@@ -11,15 +11,14 @@ last_updated: 2026-11-28
 
 ### LSI build and test evidence integration, 2026-11-28
 
-Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
 Owner: Codex; Updated: 2026-11-28; Notes: Added run evidence bound to the
 fresh build identity, exact source revision, test/TRX hashes, test selection,
-workflow identity, and hashed CI/test tooling. Ten evidence self-checks, project
-hierarchy validation, frontmatter validation, PowerShell parsing, and the
-warning-free Release solution build passed locally. Full test execution was
-blocked locally: VSTest timed out connecting to its data collector after 90
-seconds before tests executed. Hosted CI must complete the serialized full suite
-before this work is marked Complete.
+workflow identity, and hashed CI/test tooling. Hosted CI passed the warning-free
+Release solution build, all 4,083 tests with zero failures or skips, ten LSI
+evidence checks, 36 build-provenance checks, project hierarchy validation, and
+package/compiler quality gates. The local full-test attempt timed out in the
+VSTest data collector; the hosted run completed the serialized suite successfully.
 
 ## Current owner override, 2026-11-23
 
