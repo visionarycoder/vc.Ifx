@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "workflowName": "Foundations",
+  "scope": {
+    "$type": "condition",
+    "Path": "InScope",
+    "Operator": 0,
+    "Value": "True"
+  },
+  "workflows": [
+    {
+      "WorkflowName": "Foundations",
+      "Rules": [
+        {
+          "RuleName": "Arithmetic",
+          "ErrorMessage": "Amount plus fee exceeds limit.",
+          "Expression": "input1.Amount + input1.Fee <= input1.Limit"
+        },
+        {
+          "RuleName": "Date",
+          "ErrorMessage": "Booking date is outside the accepted year.",
+          "Expression": "input1.BookedOn.Year >= 2026"
+        },
+        {
+          "RuleName": "Logic",
+          "ErrorMessage": "Record requires both approval flags.",
+          "Expression": "input1.Enabled && input1.Approved"
+        },
+        {
+          "RuleName": "String",
+          "ErrorMessage": "Reference must begin with INV- and contain 2026.",
+          "Expression": "input1.Reference.StartsWith(\"INV-\") && input1.Reference.Contains(\"2026\")"
+        }
+      ]
+    }
+  ]
+}
