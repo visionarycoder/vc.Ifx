@@ -1,7 +1,7 @@
 using System.Text.Json;
 using Ifx.Filtering;
 using Ifx.Querying;
-using RulesEngine.Models;
+using global::RulesEngine.Models;
 
 namespace Ifx.Validation.RulesEngine;
 
