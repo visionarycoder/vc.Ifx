@@ -51,6 +51,7 @@
     <PackageReference Include="Polly.Core" />
     <PackageReference Include="Polly.RateLimiting" />
     <PackageReference Include="RabbitMQ.Client" />
+    <PackageReference Include="RulesEngine" />
     <PackageReference Include="SharpCompress" />
     <PackageReference Include="StackExchange.Redis" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
