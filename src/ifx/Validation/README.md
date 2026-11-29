@@ -7,6 +7,8 @@ ordered composition, and immutable structured results in the existing `Ifx` pack
 - `ValidationFailure` carries stable rule codes, messages, and optional member paths.
 - `ValidationResult` snapshots failures and exposes an immutable view.
 - `ValidationPipeline<T>` runs validators in registration order and collects all failures.
+- `IAsyncValidator<T>` permits asynchronous evaluators.
+- `RulesEngine/JsonRuleSpecification<T>` loads versioned JSON rules and composes a persisted scope with FilterSpec/QuerySpec.
 
 Application engines own domain-specific validators, including financial accounting
 invariants. Access-dependent checks require the consuming application's approved
