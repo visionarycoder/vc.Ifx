@@ -1,61 +1,57 @@
 # vc.Ifx
 
-[![Build & Test](https://github.com/visionarycoder/vc.Ifx/actions/workflows/publish.yml/badge.svg)](https://github.com/visionarycoder/vc.Ifx/actions/workflows/publish.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+**Build status:** [![Framework quality and publish](https://github.com/visionarycoder/vc.Ifx/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/visionarycoder/vc.Ifx/actions/workflows/publish.yml) · [MIT License](LICENSE)
 
-vc.Ifx is a .NET repository containing five packable framework libraries, a
-reporting executable, automated tests, benchmarks, documentation, build and
-release tooling, and repository-specific development resources.
+vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for consuming applications. It contains no application host. Consumers add the NuGet package or packages that match their runtime and development needs.
 
-The centrally configured package version is **0.4.0**. The projects target .NET 10, .NET 10 for Windows, or .NET Standard 2.0 as listed below.
+## Packages
 
-## Packable libraries
-
-| Package | Target framework | Contents |
+| Package | Use | Target framework |
 | --- | --- | --- |
-| [Ifx](src/ifx/README.md) | net10.0; net10.0-windows | Core runtime plus general, Azure, and Windows integration code; provider source guides are linked from the package README |
-| [Ifx.Roslyn](src/Ifx.Roslyn/README.md) | netstandard2.0 | Shared compiler-tooling contracts and models |
-| [Ifx.Roslyn.Analyzers](src/Ifx.Roslyn.Analyzers/README.md) | netstandard2.0 | Roslyn analyzers |
-| [Ifx.Roslyn.CodeFixes](src/Ifx.Roslyn.CodeFixes/README.md) | netstandard2.0 | IDE code fixes |
-| [Ifx.Roslyn.Generators](src/Ifx.Roslyn.Generators/README.md) | netstandard2.0 | Roslyn source generators for endpoints, interceptors, enumerations, and mappers |
+| [Ifx](src/ifx/README.md) | Runtime framework and provider integrations, including Azure and Windows MSMQ | `net10.0`; `net10.0-windows` |
+| [Ifx.Roslyn](src/Ifx.Roslyn/README.md) | Shared compiler-tooling contracts and models | `netstandard2.0` |
+| [Ifx.Roslyn.Analyzers](src/Ifx.Roslyn.Analyzers/README.md) | C# static analysis | `netstandard2.0` |
+| [Ifx.Roslyn.CodeFixes](src/Ifx.Roslyn.CodeFixes/README.md) | IDE fixes for supported analyzer diagnostics | `netstandard2.0` |
+| [Ifx.Roslyn.Generators](src/Ifx.Roslyn.Generators/README.md) | C# source generation | `netstandard2.0` |
 
-The non-packable [Ifx.Roslyn.Reporting](src/Ifx.Roslyn.Reporting/README.md)
-project is a command-line reporting executable. The solution also includes two
-benchmark projects, one integration-test project, and seven unit-test projects.
+The current package version is **0.4.0**, configured centrally in [Directory.Build.props](Directory.Build.props). The Ifx runtime package includes a broad provider dependency graph. Review its [integration guides](src/ifx/README.md) and include it when those dependencies fit your application.
+
+## Consume Ifx
+
+Choose the package you need and add it to your project. For example, an application using the runtime library can add:
+
+```xml
+<ItemGroup>
+  <PackageReference Include="Ifx" Version="0.4.0" />
+</ItemGroup>
+```
+
+The main-branch publish workflow sends validated packages to GitHub Packages. Stable version tags publish to NuGet.org. Configure the matching package source and access credentials for your environment; see the [packaging guide](docs/packaging/README.md).
+
+For packages built from a local checkout, the repository writes packages to `.nupkgs/`. Register that directory as a source in the consuming solution:
+
+```powershell
+$ifxFeed = (Resolve-Path '<path-to-vc.Ifx>\\.nupkgs').Path
+dotnet nuget add source $ifxFeed --name Ifx-Local
+```
+
+Then reference the package from the consuming project. The repository's [NuGet.config](NuGet.config) configures this local feed for projects within the vc.Ifx checkout.
 
 ## Repository contents
 
-| Path | Contents |
-| --- | --- |
-| [src/](src/) | Five libraries and the reporting executable |
-| [tests/unit/](tests/unit/) | MSTest projects for the runtime, integrations, archiving, and messaging |
-| [tests/integration/](tests/integration/) | Integration tests |
-| [tests/infrastructure/](tests/infrastructure/) | Validation and test-support resources for coverage, documentation, packaging, provenance, and reporting |
-| [performance/](performance/) | BenchmarkDotNet projects |
-| [docs/](docs/index.md) | Architecture and API documentation, ADRs, onboarding, packaging, planning, reviews, reporting, testing, and related guides |
-| [scripts/](scripts/) | PowerShell, Python, and JavaScript automation for formatting, hierarchy and dependency checks, tests, benchmarks, package validation, reporting, frontmatter, and VBD artifacts |
-| [templates/component/](templates/component/README.md) | A component project starting point |
-| [.github/](.github/readme.md) | Repository instructions, 36 prompt files, 17 skill packages, and GitHub Actions workflows |
-| [.infra/](.infra/yaml/README.md) | The reusable Framework Quality workflow action and infrastructure notes |
-| [.json/](.json/schemas/queryfilter.schema.json) | JSON schemas |
-| [.nuget/](.nuget/NuGet/NuGet.config) | An additional NuGet configuration |
+- `src/`: five packable libraries and the Roslyn reporting command-line tool.
+- `tests/`: MSTest unit and integration projects plus test infrastructure.
+- `performance/`: BenchmarkDotNet projects.
+- `docs/`: architecture, API, onboarding, packaging, and testing guidance.
+- `scripts/`: build, validation, testing, packaging, and reporting automation.
+- `.github/` and `.infra/`: repository instructions, skills, and reusable GitHub Actions quality workflow.
+- `templates/component/`: a component project starting point.
 
-At the root, `vc.Ifx.slnx` groups the solution projects. `Directory.Build.props`
-and `Directory.Build.targets` hold shared MSBuild settings,
-`Directory.Packages.props` centralizes dependency versions, `global.json`
-selects the .NET SDK, and `NuGet.config` configures package sources.
-`package.json` and its lockfile support the repository's Node-based validation
-tools.
+The root [solution](vc.Ifx.slnx) groups the repository projects. Shared build settings and dependency versions live in [Directory.Build.props](Directory.Build.props), [Directory.Build.targets](Directory.Build.targets), and [Directory.Packages.props](Directory.Packages.props).
 
-The repository has 16 solution projects: five packable libraries, the reporting
-executable, eight MSTest projects, and two benchmark projects. The current
-solution and project files are authoritative if this inventory changes.
+## Validate changes
 
-## Build and validation
-
-The repository selects the .NET SDK through [global.json](global.json) and uses
-C# 14. Node.js supports the documentation and artifact validation tools; Python
-and PowerShell are used by repository scripts. From the repository root:
+The publish workflow runs the framework quality gate for pull requests and main-branch pushes. It builds and tests the solution, validates package contents and provenance, and publishes only validated packages. To run the repository's core checks locally from PowerShell 7 with the .NET SDK selected by [global.json](global.json):
 
 ```powershell
 python scripts/Test-ProjectHierarchy.py
@@ -63,32 +59,8 @@ pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project vc.Ifx.slnx -Co
 pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -BuildOnly -Project scripts/packaging/CompilerHostSmoke.proj -Configuration Release -WarningsAsErrors
 ```
 
-[tests/README.md](tests/README.md) describes test ownership and commands.
-[docs/onboarding/readme.md](docs/onboarding/readme.md) documents prerequisites
-and setup.
-
-## Package output and publishing
-
-Packable projects write packages and symbol packages to the root `.nupkgs/`
-directory, configured in [Directory.Build.props](Directory.Build.props). The
-root [NuGet.config](NuGet.config) registers that directory as the `Ifx-Local`
-feed. For a consuming solution, register the resolved local feed path:
-
-```powershell
-$ifxFeed = (Resolve-Path .nupkgs).Path
-dotnet nuget add source $ifxFeed --name Ifx-Local
-```
-
-The [publish workflow](.github/workflows/publish.yml) validates packages and
-publishes successful main builds to GitHub Packages. Stable version tags publish
-to NuGet.org. A package version in source or a successful build does not by
-itself mean that the package has been published.
-
-Dated documents under [docs/planning/](docs/planning/) record the repository
-state and validation evidence for their stated dates. Some describe earlier
-project layouts and package versions.
+See [tests/README.md](tests/README.md) for test ownership and [docs/onboarding/readme.md](docs/onboarding/readme.md) for prerequisites and setup.
 
 ## License
 
-Original repository material uses the [MIT License](LICENSE). Third-party
-material retains its own licenses and notices.
+Original repository material uses the [MIT License](LICENSE). Third-party material retains its own licenses and notices.
