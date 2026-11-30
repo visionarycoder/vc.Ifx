@@ -31,7 +31,7 @@ The main-branch publish workflow sends validated packages to GitHub Packages. St
 For packages built from a local checkout, the repository writes packages to `.nupkgs/`. Register that directory as a source in the consuming solution:
 
 ```powershell
-$ifxFeed = (Resolve-Path '<path-to-vc.Ifx>\\.nupkgs').Path
+$ifxFeed = (Resolve-Path '<path-to-vc.Ifx>\.nupkgs').Path
 dotnet nuget add source $ifxFeed --name Ifx-Local
 ```
 
