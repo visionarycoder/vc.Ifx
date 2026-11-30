@@ -52,6 +52,7 @@
 
   <ItemGroup>
     <Folder Include="Proxy\Interceptors\QueryFiltering\" />
+    <Content Include="Validation/foundational-rules.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
