@@ -231,199 +231,76 @@
     <File Path=".github/instructions/utilities.instructions.md" />
     <File Path=".github/instructions/web.instructions.md" />
   </Folder>
-  <Folder Name="/.agents/">
-    <File Path=".agents/CSHARP-STANDARDS.md" />
-    <File Path=".agents/README.md" />
-    <File Path=".agents/copilot-guided-development.md" />
-    <File Path=".agents/copilot-instructions.md" />
-    <File Path=".agents/repo-standards.md" />
-    <File Path=".agents/skills-index.md" />
-    <File Path=".agents/versioning.md" />
-  </Folder>
-  <Folder Name="/.agents/instructions/">
-    <File Path=".agents/instructions/README.md" />
-    <File Path=".agents/instructions/algorithms.instructions.md" />
-    <File Path=".agents/instructions/angular.instructions.md" />
-    <File Path=".agents/instructions/aspire.instructions.md" />
-    <File Path=".agents/instructions/bash.instructions.md" />
-    <File Path=".agents/instructions/cmd.instructions.md" />
-    <File Path=".agents/instructions/controller-pattern.instructions.md" />
-    <File Path=".agents/instructions/copilot-instructions.md" />
-    <File Path=".agents/instructions/csharp.instructions.md" />
-    <File Path=".agents/instructions/database.instructions.md" />
-    <File Path=".agents/instructions/design-patterns.instructions.md" />
-    <File Path=".agents/instructions/docker.instructions.md" />
-    <File Path=".agents/instructions/documentation-governance.instructions.md" />
-    <File Path=".agents/instructions/frontmatter-standard.instructions.md" />
-    <File Path=".agents/instructions/git.instructions.md" />
-    <File Path=".agents/instructions/graphql.instructions.md" />
-    <File Path=".agents/instructions/html.instructions.md" />
-    <File Path=".agents/instructions/integration.instructions.md" />
-    <File Path=".agents/instructions/javascript.instructions.md" />
-    <File Path=".agents/instructions/mlnet.instructions.md" />
-    <File Path=".agents/instructions/notebooks.instructions.md" />
-    <File Path=".agents/instructions/orleans.instructions.md" />
-    <File Path=".agents/instructions/playwright.instructions.md" />
-    <File Path=".agents/instructions/powershell.instructions.md" />
-    <File Path=".agents/instructions/python.instructions.md" />
-    <File Path=".agents/instructions/sql.instructions.md" />
-    <File Path=".agents/instructions/streaming-api-json-seq.instructions.md" />
-    <File Path=".agents/instructions/streaming-api-problem-details.instructions.md" />
-    <File Path=".agents/instructions/testing.instructions.md" />
-    <File Path=".agents/instructions/utilities.instructions.md" />
-    <File Path=".agents/instructions/web.instructions.md" />
-  </Folder>
-  <Folder Name="/.agents/prompts/">
-    <File Path=".agents/prompts/README.md" />
-    <File Path=".agents/prompts/angular-vue-migration-plan.prompt.md" />
-    <File Path=".agents/prompts/build-perf.prompt.md" />
-    <File Path=".agents/prompts/code-testing-builder.prompt.md" />
-    <File Path=".agents/prompts/code-testing-fixer.prompt.md" />
-    <File Path=".agents/prompts/code-testing-generator.prompt.md" />
-    <File Path=".agents/prompts/code-testing-implementer.prompt.md" />
-    <File Path=".agents/prompts/code-testing-linter.prompt.md" />
-    <File Path=".agents/prompts/code-testing-planner.prompt.md" />
-    <File Path=".agents/prompts/code-testing-researcher.prompt.md" />
-    <File Path=".agents/prompts/code-testing-tester.prompt.md" />
-    <File Path=".agents/prompts/documentation-remediation-sweep.prompt.md" />
-    <File Path=".agents/prompts/fems-iet-builder-migration.prompt.md" />
-    <File Path=".agents/prompts/msbuild-code-review.prompt.md" />
-    <File Path=".agents/prompts/msbuild.prompt.md" />
-    <File Path=".agents/prompts/optimize-skill-suite.prompt.md" />
-    <File Path=".agents/prompts/optimizing-dotnet-performance.prompt.md" />
-    <File Path=".agents/prompts/rapid-angular-vue-migration.prompt.md" />
-    <File Path=".agents/prompts/template-engine.prompt.md" />
-    <File Path=".agents/prompts/test-quality-auditor.prompt.md" />
-    <File Path=".agents/prompts/testability-migration.prompt.md" />
-    <File Path=".agents/prompts/transform-requirements-to-ste.prompt.md" />
-    <File Path=".agents/prompts/unit-test-generation.prompt.md" />
-    <File Path=".agents/prompts/vbd-candidate-red-team.prompt.md" />
-    <File Path=".agents/prompts/vbd-candidate-synthesis.prompt.md" />
-    <File Path=".agents/prompts/vbd-conformance-planning.prompt.md" />
-    <File Path=".agents/prompts/vbd-cutover-readiness.prompt.md" />
-    <File Path=".agents/prompts/vbd-design-review.prompt.md" />
-    <File Path=".agents/prompts/vbd-developer-decision.prompt.md" />
-    <File Path=".agents/prompts/vbd-evidence-collection.prompt.md" />
-    <File Path=".agents/prompts/vbd-independent-candidate.prompt.md" />
-    <File Path=".agents/prompts/vbd-migration-rehearsal.prompt.md" />
-    <File Path=".agents/prompts/vbd-modernization-planning.prompt.md" />
-    <File Path=".agents/prompts/vbd-portfolio-review.prompt.md" />
-    <File Path=".agents/prompts/vbd-quick-hints.prompt.md" />
-    <File Path=".agents/prompts/vbd-resume-checkpoint.prompt.md" />
-    <File Path=".agents/prompts/vbd-selected-construction.prompt.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/">
-    <File Path=".agents/skills/README.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/appropriation-lifecycle-patterns/">
-    <File Path=".agents/skills/appropriation-lifecycle-patterns/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/appropriation-lifecycle-patterns/references/">
-    <File Path=".agents/skills/appropriation-lifecycle-patterns/references/appropriation-control-patterns.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/cdc-file-validation/">
-    <File Path=".agents/skills/cdc-file-validation/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/cgi-advantage-integration/">
-    <File Path=".agents/skills/cgi-advantage-integration/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/cgi-advantage-integration/references/">
-    <File Path=".agents/skills/cgi-advantage-integration/references/integration-reference.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/cgi-advantage-reporting/">
-    <File Path=".agents/skills/cgi-advantage-reporting/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/cgi-advantage-reporting/references/">
-    <File Path=".agents/skills/cgi-advantage-reporting/references/reporting-surfaces.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/create-skill/">
-    <File Path=".agents/skills/create-skill/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/legacy-trains-migration/">
-    <File Path=".agents/skills/legacy-trains-migration/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/legacy-trains-migration/references/">
-    <File Path=".agents/skills/legacy-trains-migration/references/domain-reference.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/migrate-dotnet10-to-dotnet11/">
-    <File Path=".agents/skills/migrate-dotnet10-to-dotnet11/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/migrate-dotnet10-to-dotnet11/references/">
-    <File Path=".agents/skills/migrate-dotnet10-to-dotnet11/references/aspnetcore-dotnet10to11.md" />
-    <File Path=".agents/skills/migrate-dotnet10-to-dotnet11/references/core-libraries-dotnet10to11.md" />
-    <File Path=".agents/skills/migrate-dotnet10-to-dotnet11/references/cryptography-dotnet10to11.md" />
-    <File Path=".agents/skills/migrate-dotnet10-to-dotnet11/references/csharp-compiler-dotnet10to11.md" />
-    <File Path=".agents/skills/migrate-dotnet10-to-dotnet11/references/efcore-dotnet10to11.md" />
-    <File Path=".agents/skills/migrate-dotnet10-to-dotnet11/references/runtime-jit-dotnet10to11.md" />
-    <File Path=".agents/skills/migrate-dotnet10-to-dotnet11/references/sdk-msbuild-dotnet10to11.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/migrate-dotnet8-to-dotnet9/">
-    <File Path=".agents/skills/migrate-dotnet8-to-dotnet9/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/migrate-dotnet8-to-dotnet9/references/">
-    <File Path=".agents/skills/migrate-dotnet8-to-dotnet9/references/aspnet-core-dotnet8to9.md" />
-    <File Path=".agents/skills/migrate-dotnet8-to-dotnet9/references/containers-interop-dotnet8to9.md" />
-    <File Path=".agents/skills/migrate-dotnet8-to-dotnet9/references/core-libraries-dotnet8to9.md" />
-    <File Path=".agents/skills/migrate-dotnet8-to-dotnet9/references/cryptography-dotnet8to9.md" />
-    <File Path=".agents/skills/migrate-dotnet8-to-dotnet9/references/csharp-compiler-dotnet8to9.md" />
-    <File Path=".agents/skills/migrate-dotnet8-to-dotnet9/references/deployment-runtime-dotnet8to9.md" />
-    <File Path=".agents/skills/migrate-dotnet8-to-dotnet9/references/efcore-dotnet8to9.md" />
-    <File Path=".agents/skills/migrate-dotnet8-to-dotnet9/references/sdk-msbuild-dotnet8to9.md" />
-    <File Path=".agents/skills/migrate-dotnet8-to-dotnet9/references/serialization-networking-dotnet8to9.md" />
-    <File Path=".agents/skills/migrate-dotnet8-to-dotnet9/references/winforms-wpf-dotnet8to9.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/migrate-mstest-v1v2-to-v3/">
-    <File Path=".agents/skills/migrate-mstest-v1v2-to-v3/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/saam-ontology/">
-    <File Path=".agents/skills/saam-ontology/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/saam-ontology/references/">
-    <File Path=".agents/skills/saam-ontology/references/ontology-usage-guide.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/wa-state-afrs/">
-    <File Path=".agents/skills/wa-state-afrs/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/wa-state-afrs/references/">
-    <File Path=".agents/skills/wa-state-afrs/references/afrs-file-formats.md" />
-    <File Path=".agents/skills/wa-state-afrs/references/afrs-file-specifications.md" />
-    <File Path=".agents/skills/wa-state-afrs/references/afrs-transaction-codes.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/wa-state-cams/">
-    <File Path=".agents/skills/wa-state-cams/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/wa-state-cams/references/">
-    <File Path=".agents/skills/wa-state-cams/references/cams-reference.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/wa-state-fems/">
-    <File Path=".agents/skills/wa-state-fems/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/wa-state-fems/references/">
-    <File Path=".agents/skills/wa-state-fems/references/fems-reference.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/wa-state-fiscal-policies/">
-    <File Path=".agents/skills/wa-state-fiscal-policies/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/wa-state-fiscal-policies/references/">
-    <File Path=".agents/skills/wa-state-fiscal-policies/references/policy-reference.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/wa-state-saam/">
-    <File Path=".agents/skills/wa-state-saam/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/wa-state-saam/references/">
-    <File Path=".agents/skills/wa-state-saam/references/policy-reference.md" />
-    <File Path=".agents/skills/wa-state-saam/references/saam-chapters.md" />
-    <File Path=".agents/skills/wa-state-saam/references/wa-state-fund-reference.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/wa-state-systems-bundle/">
-    <File Path=".agents/skills/wa-state-systems-bundle/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/skills/wa-state-trains/">
-    <File Path=".agents/skills/wa-state-trains/SKILL.md" />
-  </Folder>
-  <Folder Name="/.agents/templates/ISSUE-TEMPLATE/">
-    <File Path=".agents/templates/ISSUE-TEMPLATE/radar-change-proposal.md" />
-  </Folder>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   <Folder Name="/.json/" />
   <Folder Name="/.json/schemas/">
     <File Path=".json/schemas/queryfilter.schema.json" />
