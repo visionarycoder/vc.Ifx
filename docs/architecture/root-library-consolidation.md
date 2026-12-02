@@ -62,7 +62,7 @@ back to Ifx.
 
 ## Package migration
 
-The shared package version is `0.4.0`. Use the `Ifx` package for code that
+The consolidation release used package version `0.4.0`; the current repository version is `1.0.0` (see [versioning](../../.agents/versioning.md)). Use the `Ifx` package for code that
 previously referenced `Ifx.Integrations`, `Ifx.Integrations.Azure`, or
 `Ifx.Integrations.Windows`. Remove those three package references. The provider
 namespaces stay the same, but types now reside in the `Ifx` assembly. There are

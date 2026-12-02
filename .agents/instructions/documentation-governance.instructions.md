@@ -53,4 +53,4 @@ Agent uses collaborative language without commanding tone.
 
 ## Skill Orchestration
 
-Shared documentation skills are maintained in vc.Agentic. Agent starts with `documentation-governance` and loads `documentation-link-repair`, `documentation-frontmatter`, `documentation-file-placement`, or `documentation-style-collaboration` as needed. Do not recreate these packages under `.github/skills`.
+Shared documentation skills are maintained in vc.Agentic. Agent starts with `documentation-governance` and loads `documentation-link-repair`, `documentation-frontmatter`, `documentation-file-placement`, or `documentation-style-collaboration` as needed. Do not recreate these packages under `.agents/skills`.
