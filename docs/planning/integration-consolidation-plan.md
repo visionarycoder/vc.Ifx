@@ -1,8 +1,8 @@
 ---
 title: Integration project consolidation
 doc_type: plan
-status: in_progress
-last_updated: 2026-11-23
+status: archived
+last_updated: 2026-12-01
 ---
 
 # Integration project consolidation
