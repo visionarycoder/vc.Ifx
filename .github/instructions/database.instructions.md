@@ -1,35 +1,13 @@
-﻿---
-# 🔧 Copilot Instruction Metadata
-version: 1.0.0
-schema: 1
-updated: 2025-10-03
-owner: Platform/IDL
-stability: stable
-domain: database
-# version semantics: MAJOR / MINOR / PATCH
-title: Database Project Instructions
-doc_type: instruction
-status: active
-last_updated: 2026-09-10
 ---
+applyTo: '**/*'
+title: GitHub adapter - Database Project Instructions
+doc_type: instruction-adapter
+status: active
+last_updated: 2026-12-01
+---
+
 # Database Project Instructions
 
-## Scope
-Applies to `.sql`, `.dbproj`, `.dacpac`, `.psql`, and `.mdf` files.
+Before editing files covered by `applyTo`, read and follow the canonical guidance at [database.instructions.md](../../.agents/instructions/database.instructions.md) ([[instructions/database.instructions]]).
 
-## Conventions
-- Use `snake_case` for tables and columns.
-- Prefix stored procedures with `usp_`; views with `vw_`.
-- Avoid `SELECT *`; always specify columns.
-- Use `TRY...CATCH` for error handling.
-- Prefer `MERGE` or `UPSERT` for idempotent writes.
-- Use schema-qualified names (`dbo.TableName`).
-- Avoid hardcoded credentials; use parameterized connections.
-
-## Migrations
-- Document schema changes with versioned migration scripts.
-- Include rollback scripts when feasible.
-
-## 📝 Changelog
-### 1.0.0 (2025-10-03)
-- Added metadata header (initial versioning schema).
+The canonical instruction content is maintained in `.agents/instructions/database.instructions.md`.

@@ -1,37 +1,13 @@
-﻿---
-# 🔧 Copilot Instruction Metadata
-version: 1.0.0
-schema: 1
-updated: 2025-10-03
-owner: Platform/IDL
-stability: stable
-domain: playwright
-# version semantics: MAJOR / MINOR / PATCH
-title: Playwright Test Instructions
-doc_type: instruction
+---
+applyTo: '**/*'
+title: GitHub adapter - Playwright Test Instructions
+doc_type: instruction-adapter
 status: active
-last_updated: 2026-09-10
+last_updated: 2026-12-01
 ---
 
 # Playwright Test Instructions
 
-## Scope
-Applies to `.spec.ts`, `.test.ts`, and `.playwright.config.ts`.
+Before editing files covered by `applyTo`, read and follow the canonical guidance at [playwright.instructions.md](../../.agents/instructions/playwright.instructions.md) ([[instructions/playwright.instructions]]).
 
-## Conventions
-- Use Playwright for all UI testing, including Angular apps.
-- Use `test.describe` to group related tests.
-- Prefer `test.step` for granular logging.
-- Use `expect(locator).toHaveText(...)` over manual assertions.
-- Avoid hardcoded waits; use `await page.waitForSelector(...)`.
-- Use `data-testid` attributes for stable selectors.
-- Structure tests for parallel execution.
-- Include setup/teardown logic in `beforeEach` and `afterEach`.
-
-## Data-Driven Testing
-- Use `test.each([...])` for parameterized scenarios.
-- Include edge cases and boundary values.
-
-## 📝 Changelog
-### 1.0.0 (2025-10-03)
-- Added metadata header (initial versioning schema).
+The canonical instruction content is maintained in `.agents/instructions/playwright.instructions.md`.

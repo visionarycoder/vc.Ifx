@@ -8,8 +8,8 @@ on:
       - "scripts/validate-frontmatter.js"
       - "scripts/sync-solution-markdown.js"
       - "docs/analysis/**"
-      - ".github/skills/vbd-*/**"
-      - ".github/prompts/vbd-*.prompt.md"
+      - ".agents/skills/vbd-*/**"
+      - ".agents/prompts/vbd-*.prompt.md"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/vbd-analysis.yml"
@@ -20,8 +20,8 @@ on:
       - "scripts/validate-frontmatter.js"
       - "scripts/sync-solution-markdown.js"
       - "docs/analysis/**"
-      - ".github/skills/vbd-*/**"
-      - ".github/prompts/vbd-*.prompt.md"
+      - ".agents/skills/vbd-*/**"
+      - ".agents/prompts/vbd-*.prompt.md"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/vbd-analysis.yml"
@@ -162,7 +162,7 @@ jobs:
         working-directory: ${{ steps.detect-node-validation.outputs.package_dir }}
         run: npm run frontmatter:validate
 
-      - name: Verify .github Markdown files are tracked in the solution
+      - name: Verify agent and GitHub Markdown files are tracked in the solution
         if: steps.detect-node-validation.outputs.has_validation_package == 'true' && steps.detect-node-validation.outputs.has_package_lock == 'true'
         working-directory: ${{ steps.detect-node-validation.outputs.package_dir }}
         run: npm run solution:markdown:check

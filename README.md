@@ -15,7 +15,7 @@ vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for
 | [Ifx.Roslyn.CodeFixes](src/Ifx.Roslyn.CodeFixes/README.md) | IDE fixes for supported analyzer diagnostics | `netstandard2.0` |
 | [Ifx.Roslyn.Generators](src/Ifx.Roslyn.Generators/README.md) | C# source generation | `netstandard2.0` |
 
-The centrally configured package version is **0.4.0** ([Directory.Build.props](Directory.Build.props)). The `Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/ifx/README.md) before adding it to an application.
+The centrally configured package version is **1.0.0** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/ifx/README.md) before adding it to an application.
 
 ## Consume a package
 
@@ -23,7 +23,7 @@ Add the package reference that matches your application. For example:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Ifx" Version="0.4.0" />
+  <PackageReference Include="Ifx" Version="1.0.0" />
 </ItemGroup>
 ```
 
@@ -50,7 +50,7 @@ pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project vc.Ifx.slnx -Co
 pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -BuildOnly -Project scripts/packaging/CompilerHostSmoke.proj -Configuration Release -WarningsAsErrors
 ```
 
-See [tests/README.md](tests/README.md) for test ownership and [onboarding](docs/onboarding/readme.md) for prerequisites and setup.
+See [versioning](.agents/versioning.md) for version increments. See [tests/README.md](tests/README.md) for test ownership and [onboarding](docs/onboarding/readme.md) for prerequisites and setup.
 
 ## Repository layout
 
@@ -61,7 +61,9 @@ See [tests/README.md](tests/README.md) for test ownership and [onboarding](docs/
 | `performance/` | BenchmarkDotNet projects |
 | `docs/` | Architecture, API, onboarding, packaging, and testing guidance |
 | `scripts/` | Build, validation, test, packaging, and reporting automation |
-| `.github/`, `.infra/` | Repository instructions, skills, and reusable quality workflow |
+| `.agents/` | Canonical agent instructions, skills, prompts, and repository standards |
+| `.github/` | GitHub Actions workflows and Copilot discovery adapters |
+| `.infra/` | Reusable quality workflow implementation |
 | `templates/component/` | Component project starting point |
 
 The [solution](vc.Ifx.slnx) groups the repository projects. Shared build settings and dependency versions are in [Directory.Build.props](Directory.Build.props), [Directory.Build.targets](Directory.Build.targets), and [Directory.Packages.props](Directory.Packages.props).

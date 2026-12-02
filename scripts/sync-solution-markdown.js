@@ -59,9 +59,10 @@ function listMarkdownFiles(rootDirectory, relativeDirectory, excludedRelativePre
 }
 
 function getTrackedMarkdownFiles(rootDirectory) {
+  const agentMarkdownFiles = listMarkdownFiles(rootDirectory, '.agents', null);
   const githubMarkdownFiles = listMarkdownFiles(rootDirectory, '.github', '.github/workflows');
   const copilotMarkdownFiles = listMarkdownFiles(rootDirectory, '.copilot', null);
-  return [...githubMarkdownFiles, ...copilotMarkdownFiles].sort();
+  return [...new Set([...agentMarkdownFiles, ...githubMarkdownFiles, ...copilotMarkdownFiles])].sort();
 }
 
 function getSolutionFileEntries(solutionContents) {
@@ -104,7 +105,7 @@ function printMissingEntries(missingEntries) {
 function createFixtureSolution(fileEntries) {
   const lines = [
     '<Solution>',
-    '  <Folder Name="/.github/">',
+    '  <Folder Name="/.agents/">',
     ...fileEntries.map((entry) => `    <File Path="${entry}" />`),
     '  </Folder>',
     '</Solution>',
@@ -138,18 +139,18 @@ function runSelfTests() {
       fixtureRoot,
       'missing-entry-detected',
       (caseDirectory) => {
-        writeTextFile(path.join(caseDirectory, '.github', 'skills', 'fake-skill', 'SKILL.md'), '# Skill\n');
-        writeTextFile(path.join(caseDirectory, '.github', 'prompts', 'README.md'), '# Prompt README\n');
+        writeTextFile(path.join(caseDirectory, '.agents', 'skills', 'fake-skill', 'SKILL.md'), '# Skill\n');
+        writeTextFile(path.join(caseDirectory, '.agents', 'prompts', 'README.md'), '# Prompt README\n');
         writeTextFile(path.join(caseDirectory, '.github', 'workflows', 'ignored.md'), '# Ignored\n');
         writeTextFile(path.join(caseDirectory, '.copilot', 'notes.md'), '# Notes\n');
         writeTextFile(
           path.join(caseDirectory, 'fake.slnx'),
-          createFixtureSolution(['.github/prompts/README.md']),
+          createFixtureSolution(['.agents/prompts/README.md']),
         );
       },
       (caseDirectory) => {
         const missingEntries = getMissingMarkdownEntries(caseDirectory, path.join(caseDirectory, 'fake.slnx'));
-        assert.deepEqual(missingEntries, ['.copilot/notes.md', '.github/skills/fake-skill/SKILL.md']);
+        assert.deepEqual(missingEntries, ['.copilot/notes.md', '.agents/skills/fake-skill/SKILL.md']);
       },
     );
     results.push('PASS missing-entry-detected');
@@ -158,16 +159,16 @@ function runSelfTests() {
       fixtureRoot,
       'all-present',
       (caseDirectory) => {
-        writeTextFile(path.join(caseDirectory, '.github', 'skills', 'fake-skill', 'SKILL.md'), '# Skill\n');
-        writeTextFile(path.join(caseDirectory, '.github', 'prompts', 'README.md'), '# Prompt README\n');
-        writeTextFile(path.join(caseDirectory, '.github', 'ISSUE-TEMPLATE', 'case.md'), '# Template\n');
+        writeTextFile(path.join(caseDirectory, '.agents', 'skills', 'fake-skill', 'SKILL.md'), '# Skill\n');
+        writeTextFile(path.join(caseDirectory, '.agents', 'prompts', 'README.md'), '# Prompt README\n');
+        writeTextFile(path.join(caseDirectory, '.agents', 'templates', 'ISSUE-TEMPLATE', 'case.md'), '# Template\n');
         writeTextFile(path.join(caseDirectory, '.copilot', 'notes.md'), '# Notes\n');
         writeTextFile(
           path.join(caseDirectory, 'fake.slnx'),
           createFixtureSolution([
-            '.github/ISSUE-TEMPLATE/case.md',
-            '.github/prompts/README.md',
-            '.github/skills/fake-skill/SKILL.md',
+            '.agents/templates/ISSUE-TEMPLATE/case.md',
+            '.agents/prompts/README.md',
+            '.agents/skills/fake-skill/SKILL.md',
             '.copilot/notes.md',
           ]),
         );

@@ -35,8 +35,8 @@ Specialist guidance is maintained as discoverable skills:
 
 Guides for AI-assisted development:
 
-- [C# Design Patterns](../.github/instructions/design-patterns.instructions.md)
-- [Repo Standards](../.github/repo-standards.md)
+- [C# Design Patterns](../.agents/instructions/design-patterns.instructions.md)
+- [Repo Standards](../.agents/repo-standards.md)
 
 ---
 

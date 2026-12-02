@@ -1,5 +1,8 @@
 {
     "chat.agent.maxRequests": 1000,
+    "chat.promptFilesLocations": {
+        ".agents/prompts": true
+    },
     "chat.tools.terminal.autoApprove": {
         "cd": true,
         "echo": true,

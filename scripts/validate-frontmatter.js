@@ -13,7 +13,9 @@ const ALLOWED_DOC_TYPES = new Set([
     'skill',
     'prompt',
     'instruction',
-    'archive'
+    'archive',
+    'index',
+    'instruction-adapter'
 ]);
 
 const ALLOWED_STATUSES = new Set([
@@ -198,6 +200,7 @@ function collectMarkdownFiles(rootDirectory) {
 
 function validateRepository(repoRoot) {
     const rootsToScan = [
+        path.join(repoRoot, '.agents'),
         path.join(repoRoot, '.github'),
         path.join(repoRoot, 'docs')
     ];
