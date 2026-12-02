@@ -6,7 +6,7 @@ Azure integrations, and Windows MSMQ integration. The project builds for
 included only in the Windows target. Existing provider namespaces remain
 unchanged.
 
-The package includes framework contracts and primitives, filtering and query
+The package includes framework contracts and primitives, including component response contracts with independent success, error, and fault metadata; filtering and query
 composition, pipelines and proxies, archiving, local storage and secrets,
 in-memory messaging, EF Core, FTP, S3, Kafka, RabbitMQ, Redis, gRPC, OpenTelemetry,
 Azure configuration and identity, Azure storage and messaging, Key Vault, and
