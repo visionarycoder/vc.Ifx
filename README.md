@@ -5,6 +5,17 @@
 
 vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for application teams. It is a library and tooling repository; it does not contain an application host. Consumers select and reference the packages their applications require.
 
+## Agent harnesses
+
+| Harness | Entry point |
+| --- | --- |
+| Codex | [AGENTS.md](AGENTS.md) and a startup hook in [.codex/hooks.json](.codex/hooks.json) |
+| Claude Code | [CLAUDE.md](CLAUDE.md) and a startup hook in [.claude/settings.json](.claude/settings.json) |
+| Gemini CLI | [GEMINI.md](GEMINI.md) and a startup hook in [.gemini/settings.json](.gemini/settings.json) |
+| OpenCode | [AGENTS.md](AGENTS.md), loaded natively by OpenCode |
+
+All startup hooks direct agents to the repository's canonical guidance in [AGENTS.md](AGENTS.md) and [.agents/README.md](.agents/README.md). OpenCode reads the root `AGENTS.md` automatically. Python 3.8+ on `PATH` is required for the Codex, Claude Code, and Gemini CLI hooks.
+
 ## Packages
 
 | Package | Purpose | Target framework |

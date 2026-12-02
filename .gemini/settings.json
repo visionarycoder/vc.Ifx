@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "name": "vc.Ifx entry point",
+            "type": "command",
+            "command": "python scripts/agent_entry.py --gemini",
+            "timeout": 5000
+          }
+        ]
+      }
+    ]
+  }
+}
