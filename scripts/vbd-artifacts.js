@@ -17,7 +17,7 @@ const STANDARD_DIRECTORIES = Object.freeze([
 const SCHEMA_DIRECTORY = path.resolve(
   __dirname,
   '..',
-  '.github',
+  '.agents',
   'skills',
   'vbd-phased-modernization',
   'assets',
