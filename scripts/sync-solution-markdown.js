@@ -150,7 +150,7 @@ function runSelfTests() {
       },
       (caseDirectory) => {
         const missingEntries = getMissingMarkdownEntries(caseDirectory, path.join(caseDirectory, 'fake.slnx'));
-        assert.deepEqual(missingEntries, ['.copilot/notes.md', '.agents/skills/fake-skill/SKILL.md']);
+        assert.deepEqual(missingEntries, ['.agents/skills/fake-skill/SKILL.md', '.copilot/notes.md']);
       },
     );
     results.push('PASS missing-entry-detected');
