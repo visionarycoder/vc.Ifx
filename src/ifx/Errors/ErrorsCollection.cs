@@ -10,6 +10,11 @@ public sealed class ErrorCollection : IReadOnlyCollection<Error>
     private readonly IReadOnlyList<Error> items;
 
     /// <summary>
+    /// Gets an empty immutable error collection.
+    /// </summary>
+    public static ErrorCollection Empty { get; } = new(Array.Empty<Error>());
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="ErrorCollection"/> class.
     /// </summary>
     /// <param name="errors">The errors to include in the collection.</param>

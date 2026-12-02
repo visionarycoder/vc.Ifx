@@ -12,7 +12,7 @@ public class FrameworkConstantsTests
     public void Version_ShouldHaveCorrectValue()
     {
         // Assert
-        IfxConstants.Version.Should().Be("1.0.0");
+        IfxConstants.Version.Should().Be("1.1.0");
     }
 
     [TestMethod]
