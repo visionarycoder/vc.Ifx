@@ -6,8 +6,8 @@
   </Configurations>
   <Folder Name="/.github/">
     <File Path=".github/CSHARP-STANDARDS.md" />
+    <File Path=".github/copilot-guided-development.md" />
     <File Path=".github/copilot-instructions.md" />
-    <File Path=".github/readme.md" />
     <File Path=".github/repo-standards.md" />
     <File Path=".github/skills-index.md" />
   </Folder>
