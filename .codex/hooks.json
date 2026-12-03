@@ -1,0 +1,17 @@
+{
+  "description": "Point agents to the vc.Ifx entry point and ownership rules at session start.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$(git rev-parse --show-toplevel)/scripts/agent_entry.py\"",
+            "statusMessage": "Loading vc.Ifx entry point"
+          }
+        ]
+      }
+    ]
+  }
+}
