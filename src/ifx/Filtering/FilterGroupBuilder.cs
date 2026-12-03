@@ -12,42 +12,31 @@ namespace vc.Ifx.Filtering;
 public sealed class FilterGroupBuilder<T>
 {
     /// <summary>Holds the accumulated filter for the group while clauses are being added.</summary>
-    private FilterSpec<T>? spec;
+    private Expression<Func<T, bool>>? predicate;
 
-    /// <summary>Initializes an empty grouped filter builder.</summary>
-    internal FilterGroupBuilder()
-    {
-    }
+    internal FilterGroupBuilder() { }
 
-    /// <summary>Starts (or continues, combined with AND) the group with <paramref name="predicate"/>.</summary>
     public FilterGroupBuilder<T> Where(Expression<Func<T, bool>> predicate) => And(predicate);
+    public FilterGroupBuilder<T> And(Expression<Func<T, bool>> predicate) => Add(predicate, Expression.AndAlso);
+    public FilterGroupBuilder<T> Or(Expression<Func<T, bool>> predicate) => Add(predicate, Expression.OrElse);
 
-    /// <summary>Combines the group with <paramref name="predicate"/> using AND.</summary>
-    public FilterGroupBuilder<T> And(Expression<Func<T, bool>> predicate)
-    {
-        ArgumentNullException.ThrowIfNull(predicate);
-        spec = spec is null ? new FilterSpec<T>(predicate) : spec.Where(predicate);
-        return this;
-    }
-
-    /// <summary>Combines the group with <paramref name="predicate"/> using OR.</summary>
-    public FilterGroupBuilder<T> Or(Expression<Func<T, bool>> predicate)
-    {
-        ArgumentNullException.ThrowIfNull(predicate);
-        spec = spec is null ? new FilterSpec<T>(predicate) : spec.Or(new(predicate));
-        return this;
-    }
-
-    /// <summary>Negates <paramref name="predicate"/>, combined with the group using AND.</summary>
     public FilterGroupBuilder<T> Not(Expression<Func<T, bool>> predicate)
     {
         ArgumentNullException.ThrowIfNull(predicate);
-        FilterSpec<T> negated = new FilterSpec<T>(predicate).Not();
-        spec = spec is null ? negated : spec.And(negated);
+        return And(Expression.Lambda<Func<T, bool>>(Expression.Not(predicate.Body), predicate.Parameters));
+    }
+
+    private FilterGroupBuilder<T> Add(Expression<Func<T, bool>> next, Func<Expression, Expression, BinaryExpression> combine)
+    {
+        ArgumentNullException.ThrowIfNull(next);
+        if (predicate is null) predicate = next;
+        else
+        {
+            Expression right = Querying.ParameterRebinder.Rebind(next.Body, next.Parameters[0], predicate.Parameters[0]);
+            predicate = Expression.Lambda<Func<T, bool>>(combine(predicate.Body, right), predicate.Parameters);
+        }
         return this;
     }
 
-    /// <summary>Materializes the composed group. An empty group (no clauses added) matches everything.</summary>
-    /// <returns>The composed filter specification for the group.</returns>
-    internal FilterSpec<T> Build() => spec ?? FilterSpec<T>.All;
+    internal Expression<Func<T, bool>> Build() => predicate ?? throw new InvalidOperationException("A group requires a predicate.");
 }

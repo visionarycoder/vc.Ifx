@@ -13,23 +13,31 @@ vc.Ifx.Querying.EntityFrameworkCore execution extensions.
 
 ## Portable predicates
 
-Use `FilterSpec<T>` in a request DTO. System.Text.Json writes the existing
-`FilterNode` JSON shape with its `$type` discriminator and numeric operators.
-Only member paths, operators, groups and values cross the boundary.
+Use `FilterSpec<T>` in a request DTO. System.Text.Json writes version 1 with
+named operators and typed scalar values. For example, a Boolean and an integer
+membership list travel as ordinary JSON.
+
+```json
+{"version":1,"operator":"And","conditions":[{"property":"IsOpen","operator":"Equal","value":true},{"property":"Id","operator":"In","values":[2,5]}]}
+```
+
+The reader also accepts the earlier `$type` node contract. Upgrade readers first.
+Use `BuildNode()` or `ToFilterNode()` to emit legacy nodes during migration.
+Older readers cannot interpret new operations such as member comparisons.
 
 ```csharp
 using vc.Ifx.Filtering;
 using System.Text.Json;
 
-var eligible = Filter.For<Order>()
+var eligible = FilterSpec<Order>.Create()
     .GreaterThanOrEqual(order => order.Total, 100m)
     .Or(order => order.IsPriority)
-    .BuildSpec();
-var filter = Filter.For<Order>()
+    .Build();
+var filter = FilterSpec<Order>.Create()
     .Equal(order => order.IsOpen, true)
     .And(eligible)
     .Not(order => order.IsCancelled)
-    .BuildSpec();
+    .Build();
 string json = JsonSerializer.Serialize(filter);
 
 // In the receiving component:
@@ -40,25 +48,60 @@ Builder calls accumulate left to right. The example means
 `IsOpen AND (Total >= 100 OR IsPriority) AND NOT IsCancelled`.
 Each comparison adds an AND clause. Use `Or(spec)` or `Or(predicate)` for alternatives.
 `Not()` negates the entire accumulated filter. An empty builder matches all rows.
-`Build()` still returns a node. `BuildSpec()` validates the snapshot against T.
+`Build()` replaces `BuildSpec()` and returns a validated `FilterSpec<T>`.
+Change calls that expect a raw node from `Build()` to `BuildNode()`.
 Both preserve earlier snapshots when the builder changes.
 
 | Intent | Builder calls |
 | --- | --- |
 | Compare | Equal, NotEqual, GreaterThan, GreaterThanOrEqual, LessThan, LessThanOrEqual |
 | Match literal text | Contains, StartsWith, EndsWith |
-| Check membership | In |
-| Combine | Where, And, Or, Not |
-| Query collections | `Where(x => x.Lines.Any(line => line.Quantity > 0))`, All, Contains |
+| Check membership | In, NotIn |
+| Check a range | Between, NotBetween, OnDate |
+| Check presence | IsNull, IsNotNull, IsEmpty, IsNotEmpty, IsNullOrWhiteSpace |
+| Compare members | CompareMembers or `Where(x => x.Start < x.End)` |
+| Check a flag | IsTrue, IsFalse |
+| Combine | Where, And, Or, Not, AndNot, OrNot, WhereIf, AndIf, OrIf |
+| Query collections | Any, All, None, HasElements, `Where(x => x.Tags.Contains("priority"))` |
 
 The builder snapshots values when adding each clause. A directly constructed
-`new FilterSpec<T>(predicate)` captures values at serialization or `ToFilterNode()`.
+`new FilterSpec<T>(predicate)` freezes captured values immediately.
+`Between` includes both bounds by default. `OnDate` uses local calendar boundaries
+without a time zone conversion. Nested callbacks must add at least one predicate.
 Unsupported local expressions fail during translation. Typed JSON rejects missing
 constructor arguments, duplicate or unknown fields, null roots and invalid paths.
 Use the same member names and compatible types on both sides, or explicitly map
 contract fields in the accessor. The accessor owns permitted fields, operators,
 query cost and mandatory data restrictions. Apply mandatory restrictions to the
 base query before composing caller-controlled alternatives.
+
+## Contract mapping and validation
+
+```csharp
+var policy = FilterPolicy<Order>.Create()
+    .Allow(x => x.IsOpen, FilterOperation.Equals)
+    .Allow(x => x.Total, FilterOperation.GreaterOrEqual)
+    .Allow(x => x.IsPriority).Allow(x => x.IsCancelled)
+    .MaxDepth(8).MaxConditions(30).MaxMembershipValues(100).MaxPageSize(50).Build();
+var validation = policy.Validate(received, request.Size);
+if (!validation.Success) return validation;
+
+var mapping = FilterMap<Order, OrderRow>.Create()
+    .Map(x => x.IsOpen, row => row.Status == "A")
+    .Map(x => x.Total, row => row.Amount)
+    .Map(x => x.IsPriority, row => row.Priority)
+    .Map(x => x.IsCancelled, row => row.Cancelled)
+    .Build();
+var query = QuerySpec<OrderRow>.For(db.Orders.Where(row => row.TenantId == tenant))
+    .Where(received, mapping, policy);
+```
+
+Policies deny unlisted paths. Allow the collection and its element paths separately,
+for example `Lines` and `Lines.Quantity` or `Tags.$` for scalar elements.
+The default limits are depth 16, 100 conditions, 1,000 values per membership and
+500 rows per requested page. A policy supplied to Where also checks later page sizes. Bound incoming message size before deserialization.
+Policy failures return component errors. Unmapped members throw before execution.
+Mappings substitute scalar or compatible collection expressions directly into LINQ.
 
 ## Provider queries
 
@@ -101,7 +144,15 @@ single escape character quotes wildcard characters. Case sensitivity and index
 use depend on the provider, collation, pattern and indexes. Inspect generated SQL
 and the database execution plan for the deployed provider.
 
-ToListAsync applies includes and no-tracking reads. ToPagedResultAsync executes
+Use `WithIncludes(q => q.Include(x => x.Lines).ThenInclude(x => x.Product))`
+for an EF navigation chain. `AsSplitQuery()`, `TagWith()`, `AsTracking()`,
+`AsNoTracking()` and `Distinct()` configure provider execution. The Access component
+can supply provider functions directly, such as a deployment-specific
+`EF.Functions.Collate` comparison. Keep provider expressions out of FilterSpec.
+
+ToListAsync applies includes and defaults to no tracking. FirstOrDefaultAsync and
+SingleOrDefaultAsync honor the same settings. SumAsync, AverageAsync, MinAsync and
+MaxAsync aggregate the composed page. A bound Select can execute with ToListAsync. ToPagedResultAsync executes
 page and count queries sequentially on the context; the count ignores pagination
 and honors filtering. These are two queries and do not promise a transactionally
 consistent snapshot. CountAsync and AnyAsync also ignore pagination.
@@ -122,8 +173,13 @@ var next = await QuerySpec<Order>.For(db.Orders)
 ```
 
 UseKey supplies a stable identity key and final tie-breaker. Cursor and offset
-paging cannot be combined. Tokens encode sort values; they are not encrypted or
-an authorization boundary. Keep the filter and ordering consistent between pages.
+paging cannot be combined. Use non-null keys and direct member paths. Tokens
+contain the sort paths, directions, types and values. Discard pre-upgrade cursors.
+Keep the same filter and provider collation between pages. Tokens are readable and
+carry no authority. AfterCursor affects Apply, ToQueryable and materializers.
+CountAsync and AnyAsync respect the seek position and ignore offset and limit.
+Use `Page(new PageRequest(offset, size))` or `ToCursorPageAsync(new CursorRequest(size, token), ct)`.
+Only request a subsequent page when NextCursor has a value.
 
 ## Ownership
 

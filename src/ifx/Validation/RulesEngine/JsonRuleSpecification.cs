@@ -14,15 +14,13 @@ public sealed class JsonRuleSpecification<T> : IAsyncValidator<T>
 {
     private readonly global::RulesEngine.RulesEngine evaluator;
     private readonly string workflowName;
-    private readonly FilterNode? scope;
-    private readonly Func<T, bool> inScope;
+    private readonly bool hasScope;
 
-    private JsonRuleSpecification(string workflowName, FilterNode? scope, string[] workflowJson)
+    private JsonRuleSpecification(string workflowName, FilterSpec<T>? scope, string[] workflowJson)
     {
         this.workflowName = workflowName;
-        this.scope = scope;
-        Scope = FilterSpec<T>.FromFilterNode(scope);
-        inScope = Scope.Predicate.Compile();
+        hasScope = scope is not null;
+        Scope = scope ?? FilterSpec<T>.All;
         evaluator = new global::RulesEngine.RulesEngine(workflowJson);
     }
 
@@ -102,10 +100,10 @@ public sealed class JsonRuleSpecification<T> : IAsyncValidator<T>
             throw new JsonException("The named workflow is not present.");
         }
 
-        FilterNode? scope = null;
+        FilterSpec<T>? scope = null;
         if (root.TryGetProperty("scope", out var scopeElement) && scopeElement.ValueKind != JsonValueKind.Null)
         {
-            scope = JsonSerializer.Deserialize<FilterNode>(scopeElement.GetRawText())
+            scope = scopeElement.Deserialize<FilterSpec<T>>()
                 ?? throw new JsonException("The scope must be a portable Ifx FilterNode.");
         }
 
@@ -116,7 +114,7 @@ public sealed class JsonRuleSpecification<T> : IAsyncValidator<T>
     public QuerySpec<T> ApplyTo(QuerySpec<T> query)
     {
         ArgumentNullException.ThrowIfNull(query);
-        return scope is null ? query : query.ApplyFilter(scope);
+        return hasScope ? query.Where(Scope) : query;
     }
 
     /// <summary>
@@ -127,7 +125,7 @@ public sealed class JsonRuleSpecification<T> : IAsyncValidator<T>
     {
         ArgumentNullException.ThrowIfNull(value);
         cancellationToken.ThrowIfCancellationRequested();
-        if (!inScope(value))
+        if (!Scope.IsSatisfiedBy(value))
         {
             return ValidationResult.Success;
         }

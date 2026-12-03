@@ -17,9 +17,9 @@ public sealed class FluentFilterSpecTests
     public void NestedSpecificationsSurviveTwoComponentBoundaries()
     {
         var names = Filter.For<Row>().StartsWith(x => x.Name, "Al")
-            .Or(Filter.For<Row>().EndsWith(x => x.Name, "ta").BuildSpec()).BuildSpec();
+            .Or(Filter.For<Row>().EndsWith(x => x.Name, "ta").Build()).Build();
         var filter = Filter.For<Row>().GreaterThanOrEqual(x => x.Score, 10).LessThan(x => x.Id, 4)
-            .And(names).Not(new FilterSpec<Row>(x => x.Id == 3)).BuildSpec();
+            .And(names).Not(new FilterSpec<Row>(x => x.Id == 3)).Build();
         string json = JsonSerializer.Serialize(new Request(filter), JsonSerializerOptions.Web);
         json.Should().NotContain("Predicate").And.NotContain("System.Linq").And.NotContain("Ifx.");
         var received = JsonSerializer.Deserialize<Request>(json, JsonSerializerOptions.Web)!.Filter;
@@ -27,7 +27,8 @@ public sealed class FluentFilterSpecTests
         var restored = JsonSerializer.Deserialize<FilterSpec<Row>>(JsonSerializer.Serialize(next))!;
         restored.Apply(Rows).Select(x => x.Id).Should().Equal(3, 4);
         restored.Predicate.ToString().Should().NotContain("Invoke");
-        JsonSerializer.Serialize(filter).Should().Be(JsonSerializer.Serialize(filter.ToFilterNode()));
+        var legacy = JsonSerializer.Deserialize<FilterSpec<Row>>(JsonSerializer.Serialize(filter.ToFilterNode()))!;
+        legacy.Apply(Rows).Should().Equal(filter.Apply(Rows));
     }
 
     [TestMethod]
@@ -35,20 +36,20 @@ public sealed class FluentFilterSpecTests
     {
         int[] ids = [1, 2];
         var builder = Filter.For<Row>().In(x => x.Id, ids).Or(x => x.Id == 3);
-        var before = builder.BuildSpec();
+        var before = builder.Build();
         ids[0] = 4;
         var after = builder.GreaterThan(x => x.Id, 1).LessThanOrEqual(x => x.Id, 3)
-            .NotEqual(x => x.Name, "Beta").Equal(x => x.Score, 10).BuildSpec();
+            .NotEqual(x => x.Name, "Beta").Equal(x => x.Score, 10).Build();
         before.Apply(Rows).Select(x => x.Id).Should().Equal(1, 2, 3);
         after.Apply(Rows).Should().Equal(Rows[1]);
-        Filter.For<Row>().Contains(x => x.Name, "ph").Not().BuildSpec().Apply(Rows).Should().Equal(Rows[0], Rows[2]);
+        Filter.For<Row>().Contains(x => x.Name, "ph").Not().Build().Apply(Rows).Should().Equal(Rows[0], Rows[2]);
     }
 
     [TestMethod]
     public void TypedQueryBranchesComposeWithoutChangingTheOriginal()
     {
-        var first = Filter.For<Row>().Equal(x => x.Id, 1).BuildSpec();
-        var last = Filter.For<Row>().Equal(x => x.Id, 4).BuildSpec();
+        var first = Filter.For<Row>().Equal(x => x.Id, 1).Build();
+        var last = Filter.For<Row>().Equal(x => x.Id, 4).Build();
         var query = QuerySpec<Row>.For(Rows.AsQueryable()).And(first);
         query.Or(last).Not(first).ToQueryable().Should().Equal(Rows[3]);
         query.ToQueryable().Should().Equal(Rows[0]);
@@ -59,7 +60,7 @@ public sealed class FluentFilterSpecTests
     {
         DateOnly start = new(2026, 12, 1);
         var filter = Filter.For<Contract>().Where(x => x.Due >= start)
-            .And(x => x.Tags.Any(tag => tag.StartsWith("A"))).BuildSpec();
+            .And(x => x.Tags.Any(tag => tag.StartsWith("A"))).Build();
         string json = JsonSerializer.Serialize(filter);
         var received = JsonSerializer.Deserialize<FilterSpec<Entity>>(json)!;
         Entity[] rows = [new(1, start.AddDays(-1), ["A"]), new(2, start, ["B"]), new(3, start, ["ABC"])];

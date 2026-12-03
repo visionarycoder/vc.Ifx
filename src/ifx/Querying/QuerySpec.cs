@@ -9,6 +9,7 @@ public sealed class QuerySpec<T>
     private readonly Func<IQueryable<T>, QueryPlan<T>> compose;
     private readonly IQueryable<T>? source;
     private readonly bool ordered;
+    private readonly Lazy<QueryPlan<T>> bound;
 
     /// <summary>Creates an unrestricted, source-independent query shape.</summary>
     public QuerySpec() : this(QueryPlan<T>.For, null, false) { }
@@ -18,6 +19,7 @@ public sealed class QuerySpec<T>
         this.compose = compose;
         this.source = source;
         this.ordered = ordered;
+        bound = new(() => compose(source ?? throw new InvalidOperationException("Bind a source with QuerySpec.For before executing.")));
     }
 
     /// <summary>Binds a query shape to a provider without executing it.</summary>
@@ -26,6 +28,10 @@ public sealed class QuerySpec<T>
         ArgumentNullException.ThrowIfNull(source);
         return new(QueryPlan<T>.For, source, false);
     }
+
+    public QuerySpec<T> WhereIf(bool condition, Expression<Func<T, bool>> predicate) => condition ? Where(predicate) : this;
+    public QuerySpec<T> AndIf(bool condition, Expression<Func<T, bool>> predicate) => condition ? And(predicate) : this;
+    public QuerySpec<T> OrIf(bool condition, Expression<Func<T, bool>> predicate) => condition ? Or(predicate) : this;
 
     /// <summary>Combines a predicate with AND.</summary>
     public QuerySpec<T> Where(Expression<Func<T, bool>> predicate)
@@ -42,6 +48,21 @@ public sealed class QuerySpec<T>
     }
 
     /// <summary>Intersects the query with a complete specification.</summary>
+    public QuerySpec<T> Where<TContract>(FilterSpec<TContract> filter, FilterMap<TContract, T> mapping, FilterPolicy<TContract>? policy = null)
+    {
+        ArgumentNullException.ThrowIfNull(mapping);
+        policy?.EnsureAllowed(filter);
+        var query = Where(mapping.Translate(filter));
+        return policy is null ? query : query.Add(plan => plan.LimitPages(policy.PageLimit));
+    }
+
+    public QuerySpec<T> Where(FilterSpec<T> filter, FilterPolicy<T> policy)
+    {
+        ArgumentNullException.ThrowIfNull(policy);
+        policy.EnsureAllowed(filter);
+        return Where(filter).Add(plan => plan.LimitPages(policy.PageLimit));
+    }
+
     public QuerySpec<T> And(FilterSpec<T> filter) => Where(filter);
 
     /// <summary>Unions the current predicate with a complete specification.</summary>
@@ -76,17 +97,21 @@ public sealed class QuerySpec<T>
     public QuerySpec<T> Or(Func<FilterGroupBuilder<T>, FilterGroupBuilder<T>> group)
     {
         ArgumentNullException.ThrowIfNull(group);
-        return Or(group(new FilterGroupBuilder<T>()).Build().Predicate);
+        return Or(group(new FilterGroupBuilder<T>()).Build());
     }
 
     /// <summary>Combines the negated predicate with AND.</summary>
-    public QuerySpec<T> Not(Expression<Func<T, bool>> predicate) => Where(new FilterSpec<T>(predicate).Not());
+    public QuerySpec<T> Not(Expression<Func<T, bool>> predicate)
+    {
+        ArgumentNullException.ThrowIfNull(predicate);
+        return Where(Expression.Lambda<Func<T, bool>>(Expression.Not(predicate.Body), predicate.Parameters));
+    }
 
     /// <summary>Combines a negated group with AND.</summary>
     public QuerySpec<T> Not(Func<FilterGroupBuilder<T>, FilterGroupBuilder<T>> group)
     {
         ArgumentNullException.ThrowIfNull(group);
-        return Where(group(new FilterGroupBuilder<T>()).Build().Not());
+        return Not(group(new FilterGroupBuilder<T>()).Build());
     }
 
     /// <summary>Combines a predicate with AND.</summary>
@@ -194,13 +219,34 @@ public sealed class QuerySpec<T>
     public IQueryable<T> Apply(IQueryable<T> source)
     {
         ArgumentNullException.ThrowIfNull(source);
-        return compose(source).ToQueryable();
+        return ReferenceEquals(source, this.source) ? ToQueryable() : compose(source).ToQueryable();
     }
 
     /// <summary>Adds a typed provider projection.</summary>
     public QuerySpec<T, TResult> Select<TResult>(Expression<Func<T, TResult>> selector) => new(this, selector);
 
-    private QueryPlan<T> BoundPlan() => compose(source ?? throw new InvalidOperationException("Bind a source using QuerySpec.For before executing a bound query."));
+    public QuerySpec<T> Sort(SortSpec<T> sort) => ApplySort((sort ?? throw new ArgumentNullException(nameof(sort))).Clauses);
+
+    public QuerySpec<T> Page(PageRequest request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return Page(request.Offset, request.Size);
+    }
+
+    public CursorPage<T> ToCursorPage(CursorRequest request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return AfterCursor(request.After).ToCursorPage(request.Size);
+    }
+
+    public QuerySpec<T> Distinct() => Add(plan => plan.Distinct = true);
+
+    internal QuerySpec<T> ConfigureSource(Func<IQueryable<T>, IQueryable<T>> transform) =>
+        Add(plan => plan.ConfigureSource(transform));
+
+    internal QuerySpec<T> SetTracking(bool tracking) => Add(plan => plan.Tracking = tracking);
+    internal bool? Tracking => BoundPlan().Tracking;
+    private QueryPlan<T> BoundPlan() => bound.Value;
 
     private QuerySpec<T> Add(Action<QueryPlan<T>> configure, bool? ordered = null) =>
         new(input => { QueryPlan<T> plan = compose(input); configure(plan); return plan; }, source, ordered ?? this.ordered);
@@ -217,6 +263,8 @@ public sealed class QuerySpec<T, TResult>
         this.source = source;
         this.selector = selector ?? throw new ArgumentNullException(nameof(selector));
     }
+
+    public IQueryable<TResult> ToQueryable() => source.ToQueryable().Select(selector);
 
     /// <summary>Applies the query shape before projecting.</summary>
     public IQueryable<TResult> Apply(IQueryable<T> query) => source.Apply(query).Select(selector);

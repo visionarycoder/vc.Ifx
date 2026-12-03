@@ -27,16 +27,21 @@ ordering; applications supply a unique tie-breaker. Apply never enumerates the
 query. Database access code owns cancellation, context lifetime, transactions,
 tracking and provider-specific includes.
 
-QueryFilter and existing extensions remain available. The version-1 structural
+Use FilterMap for contract-to-entity expressions and FilterPolicy for allowed
+paths, operators and limits. QuerySpec accepts local EF expressions directly.
+A bound query reuses its plan and never caches rows. Cursor tokens include order
+metadata and full precision values. Restart pagination after upgrading.
+
+Legacy QueryFilter and existing extensions remain available. The version-1 structural
 JSON format has a real embedded schema, working polymorphic serialization without
 runtime type discriminators, strict validation and operator rehydration through
 core Filtering. Invalid input never becomes an unrestricted query. Case-insensitive
 compatibility filters use CLR semantics; database provider support varies.
 
-See [the contract](../../docs/filtering/query-contract.md) for versioning and
+See [the contract](../../../docs/filtering/query-contract.md) for versioning and
 validation. Tests include SQLite queries, malformed payloads, schema/operator
 consistency, null semantics and serialization roundtrips.
-See [the application-stack usage guide](../../docs/filtering/application-stack-usage.md)
+See [the application-stack usage guide](../../../docs/filtering/application-stack-usage.md)
 for layered Client/Manager/Access usage with FilterSpec and EF Core.
 
 ```powershell

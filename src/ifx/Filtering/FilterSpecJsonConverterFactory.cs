@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace vc.Ifx.Filtering;
 
-/// <summary>Uses the existing FilterNode wire contract regardless of the enclosing DTO's naming policy.</summary>
+/// <summary>Writes versioned filters and reads both current and legacy node payloads.</summary>
 internal sealed class FilterSpecJsonConverterFactory : JsonConverterFactory
 {
     private static readonly JsonSerializerOptions Wire = new()
@@ -27,7 +27,10 @@ internal sealed class FilterSpecJsonConverterFactory : JsonConverterFactory
         {
             try
             {
-                FilterNode node = JsonSerializer.Deserialize<FilterNode>(ref reader, Wire)
+                using var document = JsonDocument.ParseValue(ref reader);
+                JsonElement root = document.RootElement;
+                FilterNode node = root.TryGetProperty("version", out _) ? FilterWire.Read(root, typeof(T))
+                    : root.Deserialize<FilterNode>(Wire)
                     ?? throw new JsonException("A filter must contain a predicate.");
                 return FilterSpec<T>.FromFilterNode(node);
             }
@@ -41,7 +44,7 @@ internal sealed class FilterSpecJsonConverterFactory : JsonConverterFactory
         public override void Write(Utf8JsonWriter writer, FilterSpec<T> value, JsonSerializerOptions options)
         {
             if (value is null) throw new JsonException("A filter must contain a predicate.");
-            JsonSerializer.Serialize(writer, value.ToFilterNode(), Wire);
+            FilterWire.Write(writer, value.ToFilterNode(), typeof(T));
         }
     }
 }

@@ -48,7 +48,7 @@ public static class QueryFilterExtensions
         ArgumentNullException.ThrowIfNull(left);
         ArgumentNullException.ThrowIfNull(right);
 
-        return new QueryFilter<T>(new Filtering.FilterSpec<T>(left.Predicate).And(new(right.Predicate)).Predicate);
+        return new QueryFilter<T>(new Filtering.FilterGroupBuilder<T>().Where(left.Predicate).And(right.Predicate).Build());
     }
 
     /// <summary>
@@ -67,7 +67,7 @@ public static class QueryFilterExtensions
         ArgumentNullException.ThrowIfNull(left);
         ArgumentNullException.ThrowIfNull(right);
 
-        return new QueryFilter<T>(new Filtering.FilterSpec<T>(left.Predicate).Or(new(right.Predicate)).Predicate);
+        return new QueryFilter<T>(new Filtering.FilterGroupBuilder<T>().Where(left.Predicate).Or(right.Predicate).Build());
 
     }
 
@@ -85,7 +85,7 @@ public static class QueryFilterExtensions
 
         ArgumentNullException.ThrowIfNull(filter);
 
-        return new QueryFilter<T>(new Filtering.FilterSpec<T>(filter.Predicate).Not().Predicate);
+        return new QueryFilter<T>(new Filtering.FilterGroupBuilder<T>().Not(filter.Predicate).Build());
 
     }
 

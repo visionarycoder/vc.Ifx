@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using System.Runtime.CompilerServices;
 using System.Globalization;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -19,6 +21,7 @@ internal static class PocoFilterExpressionBuilder
             FilterConstant constant => Expression.Constant(constant.Value),
             FilterNegation not => Expression.Not(Build(not.Operand, parameter)),
             FilterGroup group => BuildGroup(group, parameter),
+            FilterMemberComparison pair => Compare(Member(parameter, pair.Path), pair.Operator, Member(parameter, pair.OtherPath)),
             FilterCondition condition => BuildCondition(condition, parameter),
             FilterCollectionCondition collection => BuildCollection(collection, parameter),
             _ => throw new NotSupportedException($"Filter node '{node.GetType().Name}' is not supported.")
@@ -41,6 +44,11 @@ internal static class PocoFilterExpressionBuilder
     private static Expression BuildCondition(FilterCondition condition, ParameterExpression parameter)
     {
         Expression member = Member(parameter, condition.Path);
+        if (condition.Operator == FilterOperation.IsNullOrWhiteSpace)
+        {
+            if (member.Type != typeof(string) || condition.Value is not null) throw new ArgumentException("Expected a string path and no value.");
+            return Expression.Call(typeof(string), nameof(string.IsNullOrWhiteSpace), Type.EmptyTypes, member);
+        }
         if (condition.Operator == FilterOperation.In)
         {
             string?[] items = JsonSerializer.Deserialize<string?[]>(condition.Value ??
@@ -66,14 +74,19 @@ internal static class PocoFilterExpressionBuilder
             return Expression.Call(member, condition.Operator.ToString(), Type.EmptyTypes,
                 Capture(condition.Value, typeof(string)));
         }
-        Expression value = Constant(condition.Value, member.Type);
-        if (member.Type.IsEnum && condition.Operator is FilterOperation.GreaterThan or FilterOperation.GreaterOrEqual or FilterOperation.LessThan or FilterOperation.LessOrEqual)
+        return Compare(member, condition.Operator, Constant(condition.Value, member.Type));
+    }
+
+    private static Expression Compare(Expression member, FilterOperation operation, Expression value)
+    {
+        if (member.Type != value.Type) throw new ArgumentException("Member comparison requires identical types.");
+        if (member.Type.IsEnum && operation is FilterOperation.GreaterThan or FilterOperation.GreaterOrEqual or FilterOperation.LessThan or FilterOperation.LessOrEqual)
         {
             Type underlying = Enum.GetUnderlyingType(member.Type);
             member = Expression.Convert(member, underlying);
             value = Expression.Convert(value, underlying);
         }
-        return condition.Operator switch
+        return operation switch
         {
             FilterOperation.Equals => Expression.Equal(member, value),
             FilterOperation.NotEquals => Expression.NotEqual(member, value),
@@ -81,7 +94,7 @@ internal static class PocoFilterExpressionBuilder
             FilterOperation.GreaterOrEqual => Expression.GreaterThanOrEqual(member, value),
             FilterOperation.LessThan => Expression.LessThan(member, value),
             FilterOperation.LessOrEqual => Expression.LessThanOrEqual(member, value),
-            _ => throw new NotSupportedException($"Condition operator '{condition.Operator}' is not supported.")
+            _ => throw new NotSupportedException($"Condition operator '{operation}' is not supported.")
         };
     }
 
@@ -106,6 +119,8 @@ internal static class PocoFilterExpressionBuilder
             Expression.Lambda(Build(condition.Predicate, element), element));
     }
 
+    private static readonly ConditionalWeakTable<Type, ConcurrentDictionary<string, MemberInfo>> Members = new();
+
     internal static Expression Member(Expression root, string path)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
@@ -113,21 +128,21 @@ internal static class PocoFilterExpressionBuilder
         Expression current = root;
         foreach (string segment in path.Split('.'))
         {
-            const BindingFlags flags = BindingFlags.Public | BindingFlags.Instance | BindingFlags.IgnoreCase;
-            PropertyInfo? property = current.Type.GetProperty(segment, flags);
-            if (property is not null && property.GetMethod is { IsPublic: true } && property.GetIndexParameters().Length == 0)
+            Type type = current.Type;
+            var members = Members.GetValue(type, static _ => new(StringComparer.OrdinalIgnoreCase));
+            MemberInfo member = members.GetOrAdd(segment, static (name, owner) =>
             {
-                current = Expression.Property(current, property);
-                continue;
-            }
-            FieldInfo? field = current.Type.GetField(segment, flags);
-            if (field is null) throw new ArgumentException($"Unknown filter path '{path}'.", nameof(path));
-            current = Expression.Field(current, field);
+                const BindingFlags flags = BindingFlags.Public | BindingFlags.Instance | BindingFlags.IgnoreCase;
+                PropertyInfo? property = owner.GetProperty(name, flags);
+                if (property?.GetMethod is { IsPublic: true } && property.GetIndexParameters().Length == 0) return property;
+                return owner.GetField(name, flags) ?? throw new ArgumentException($"Unknown filter member '{name}'.", "path");
+            }, type);
+            current = Expression.MakeMemberAccess(current, member);
         }
         return current;
     }
 
-    private static Type ElementType(Type type)
+    internal static Type ElementType(Type type)
     {
         if (type == typeof(string)) throw new NotSupportedException("A string is not a collection filter target.");
         Type? enumerable = type.GetInterfaces().Append(type)
@@ -143,13 +158,13 @@ internal static class PocoFilterExpressionBuilder
     }
 
     // A captured value lets EF extract a query parameter instead of caching a new tree per literal.
-    private static Expression Capture(object value, Type type)
+    internal static Expression Capture(object value, Type type)
     {
         Expression<Func<object>> accessor = () => value;
         return Expression.Convert(accessor.Body, type);
     }
 
-    private static object? Parse(string? text, Type type)
+    internal static object? Parse(string? text, Type type)
     {
         Type target = Nullable.GetUnderlyingType(type) ?? type;
         if (text is null)

@@ -29,5 +29,6 @@ public enum FilterOperation
     HasElements,
 
     // Membership
-    In
+    In,
+    IsNullOrWhiteSpace
 }

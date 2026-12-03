@@ -60,6 +60,8 @@ public static class ExpressionToFilterNode
                 binary.Method.DeclaringType != typeof(TimeSpan))
                 throw Unsupported(expression);
             string? path = GetPath(binary.Left, parameter);
+            if (path is not null && GetPath(binary.Right, parameter) is string other)
+                return new FilterMemberComparison(path, Comparison(binary.NodeType, false), other);
             bool inverted = path is null;
             path ??= GetPath(binary.Right, parameter);
             if (path is null) throw Unsupported(expression);
@@ -113,6 +115,9 @@ public static class ExpressionToFilterNode
 
     private static FilterNode TranslateCall(MethodCallExpression call, ParameterExpression? parameter)
     {
+        if (call.Method.DeclaringType == typeof(string) && call.Method.Name == nameof(string.IsNullOrWhiteSpace))
+            return new FilterCondition(GetPath(call.Arguments[0], parameter) ?? throw Unsupported(call),
+                FilterOperation.IsNullOrWhiteSpace, null);
         if (call.Method.DeclaringType == typeof(string) && call.Object is not null &&
             call.Arguments.Count == 1 && call.Arguments[0].Type == typeof(string))
         {

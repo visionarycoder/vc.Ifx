@@ -97,10 +97,10 @@ public sealed class FilterContractTests
     public void BuilderAndGroupSnapshotLists()
     {
         FilterBuilder<Item> builder = Filter.For<Item>().Where(item => item.Active).Where(item => item.Age > 5);
-        FilterNode first = builder.Build();
+        FilterNode first = builder.BuildNode();
         builder.Where(item => false);
         new PocoFilterExecutionStrategy().Apply(Items(), first).Should().HaveCount(2);
-        new PocoFilterExecutionStrategy().Apply(Items(), builder.Build()).Should().BeEmpty();
+        new PocoFilterExecutionStrategy().Apply(Items(), builder.BuildNode()).Should().BeEmpty();
         var children = new List<FilterNode> { new FilterConstant(true) };
         var group = new FilterGroup(FilterCombination.And, children);
         FilterGroup copied = group with { Children = children };
@@ -119,10 +119,10 @@ public sealed class FilterContractTests
     public void EmptyGroupsAndMembershipHaveBooleanIdentity()
     {
         var strategy = new PocoFilterExecutionStrategy();
-        strategy.Apply(Items(), Filter.For<Item>().Build()).Should().HaveCount(3);
+        strategy.Apply(Items(), Filter.For<Item>().BuildNode()).Should().HaveCount(3);
         strategy.Apply(Items(), new FilterGroup(FilterCombination.Or, [])).Should().BeEmpty();
         strategy.Apply(Items(), new FilterCondition("Age", FilterOperation.In, "[]")).Should().BeEmpty();
-        Filter.For<Item>().Where(item => item.Active).Build().Should().BeOfType<FilterCondition>();
+        Filter.For<Item>().Where(item => item.Active).BuildNode().Should().BeOfType<FilterCondition>();
     }
 
     [TestMethod]

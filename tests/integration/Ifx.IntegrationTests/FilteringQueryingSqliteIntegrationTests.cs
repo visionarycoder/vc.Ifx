@@ -17,6 +17,64 @@ namespace vc.Ifx.IntegrationTests;
 public sealed class FilteringQueryingSqliteIntegrationTests
 {
     [TestMethod]
+    public async Task NestedIncludesAndCollationStayInAccess()
+    {
+        await using var database = await Database.CreateAsync();
+        database.Context.Rows.Add(new Row { Id = 7, Name = "Root", Children = [new Row { Id = 8, Children = [new Row { Id = 9 }] }] });
+        await database.Context.SaveChangesAsync();
+        database.Context.ChangeTracker.Clear();
+        var spec = QuerySpec<Row>.For(database.Context.Rows)
+            .Where(x => EF.Functions.Collate(x.Name!, "NOCASE") == "root")
+            .WithIncludes(q => q.Include(x => x.Children).ThenInclude(x => x.Children))
+            .AsSplitQuery().AsTracking().AsNoTracking();
+        var root = await spec.SingleOrDefaultAsync();
+        Assert.AreEqual(9, root!.Children.Single().Children.Single().Id);
+        Assert.AreEqual(0, database.Context.ChangeTracker.Entries().Count());
+    }
+
+    private sealed record Contract(int Number, bool Eligible);
+
+    [TestMethod]
+    public async Task MappedPoliciesComputationAndAggregatesExecuteOnSqlite()
+    {
+        await using var database = await Database.CreateAsync();
+        var filter = FilterSpec<Contract>.Create().IsTrue(x => x.Eligible).GreaterThan(x => x.Number, 1).Build();
+        var received = JsonSerializer.Deserialize<FilterSpec<Contract>>(JsonSerializer.Serialize(filter))!;
+        var map = FilterMap<Contract, Row>.Create().Map(x => x.Number, r => r.Id).Map(x => x.Eligible, r => r.Score >= 10).Build();
+        var policy = FilterPolicy<Contract>.Create().Allow(x => x.Number).Allow(x => x.Eligible).Build();
+        var query = QuerySpec<Row>.For(database.Context.Rows.Where(r => r.Bucket == 1))
+            .Where(received, map, policy).AsSplitQuery().TagWith("eligible").Distinct()
+            .Sort(SortSpec<Row>.OrderBy(x => x.Id));
+        StringAssert.Contains(query.ToQueryable().ToQueryString(), "eligible");
+        Assert.AreEqual(0, database.Commands.Reads);
+        CollectionAssert.AreEqual(new[] { 2, 3 }, await query.Page(new PageRequest(0, 2)).Select(x => x.Id).ToListAsync());
+        Assert.AreEqual(10, await query.SumAsync(x => x.Id));
+        Assert.AreEqual(10.0 / 3, await query.AverageAsync(x => x.Id), 1e-10);
+        Assert.AreEqual(2, await query.MinAsync(x => x.Id));
+        Assert.AreEqual(5, await query.MaxAsync(x => x.Id));
+        Assert.AreEqual(2, (await query.FirstOrDefaultAsync())!.Id);
+        Assert.AreEqual(0, database.Context.ChangeTracker.Entries().Count());
+        Assert.AreEqual(3, (await query.AsTracking().Where(x => x.Id == 3).SingleOrDefaultAsync())!.Id);
+        Assert.AreEqual(1, database.Context.ChangeTracker.Entries().Count());
+        Assert.Throws<ArgumentException>(() => FilterMap<Contract, Row>.Create().Build().Translate(received));
+    }
+
+    [TestMethod]
+    public async Task StringCursorSeeksAcrossTiesOnSqlite()
+    {
+        await using var database = await Database.CreateAsync();
+        var query = QuerySpec<Row>.For(database.Context.Rows).Where(x => x.Name != null)
+            .OrderBy(x => x.Name).UseKey(x => x.Id);
+        var first = await query.ToCursorPageAsync(new CursorRequest(2));
+        var next = query.AfterCursor(first.NextCursor);
+        StringAssert.Contains(next.ToQueryable().ToQueryString(), ".param set");
+        CollectionAssert.AreEqual(new[] { 2, 5 }, first.Items.Select(x => x.Id).ToArray());
+        CollectionAssert.AreEqual(new[] { 6, 3, 4 }, await next.Select(x => x.Id).ToListAsync());
+        Assert.AreEqual(3, await next.CountAsync());
+        CollectionAssert.AreEqual(new[] { 6, 3 }, (await next.ToCursorPageAsync(2)).Items.Select(x => x.Id).ToArray());
+    }
+
+    [TestMethod]
     public async Task FluentJsonFilterUsesParametersAndPreservesLiteralWildcards()
     {
         await using var database = await Database.CreateAsync();
@@ -24,9 +82,9 @@ public sealed class FilteringQueryingSqliteIntegrationTests
         await database.Context.SaveChangesAsync();
         database.Commands.Reads = 0;
         var text = Filter.For<Row>().StartsWith(x => x.Name, "Al").Contains(x => x.Name, "%_")
-            .EndsWith(x => x.Name, "end").BuildSpec();
+            .EndsWith(x => x.Name, "end").Build();
         var filter = Filter.For<Row>().In(x => x.Bucket, new[] { 1, 2 }).GreaterThan(x => x.Score, 9)
-            .And(text).BuildSpec();
+            .And(text).Build();
         var restored = JsonSerializer.Deserialize<FilterSpec<Row>>(JsonSerializer.Serialize(filter))!;
         var query = QuerySpec<Row>.For(database.Context.Rows).Where(restored).ToQueryable().Select(x => x.Id);
         string sql = query.ToQueryString();
@@ -166,6 +224,7 @@ public sealed class FilteringQueryingSqliteIntegrationTests
         public string? Name { get; set; }
         public int? Score { get; set; }
         public int Bucket { get; set; }
+        public List<Row> Children { get; set; } = [];
     }
 
     public sealed record Result(int Id, string? Name, int? Score);

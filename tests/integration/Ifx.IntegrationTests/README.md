@@ -26,6 +26,9 @@ container, credentials, or external service is used.
   the original in-memory predicate. Command interception verifies deferred query
   construction and one relational read; generated SQL includes server-side
   filtering, ordering, and pagination.
+- Contract mappings and policy checks precede SQL execution. Tests cover
+  computed fields, aggregates, projected pages, tracking overrides, tagged
+  queries, split nested includes, collation and string cursors across tied rows.
 - The legacy Querying schema also rehydrates through Filtering before SQLite
   execution. Explicit null guards, nullable comparison negation, captured
   membership, malformed-child rejection, and canceled enumeration are exercised.

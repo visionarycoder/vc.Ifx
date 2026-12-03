@@ -9,6 +9,27 @@ last_updated: 2026-11-28
 
 ## Goal
 
+### Portable filters and query execution, 2026-12-03
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex. Updated: 2026-12-03. Notes: Versioned FilterSpec JSON, contract
+mapping, policy checks, query composition and cursor validation. The legacy
+QueryFilter API keeps local predicate support. See [[../filterspec/README|migration]].
+Release build passed with zero warnings and errors. All 4,113 tests passed with
+zero skips, including 19 integration tests. Five package pairs passed verification.
+All 18 dry benchmark cases ran. No coverage percentage or performance baseline
+was measured. Relational execution was verified on SQLite only.
+
+```powershell
+npm run frontmatter:validate
+npm run solution:markdown:check
+python scripts/Test-ProjectHierarchy.py
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project scripts/packaging/CompilerHostSmoke.proj
+pwsh -NoProfile -File scripts/Invoke-FrameworkBenchmarks.ps1 -Project Ifx -Job Dry -Filter '*FilteringBenchmarks*'
+```
+
 ### Framework namespace migration, 2026-12-03
 
 Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
