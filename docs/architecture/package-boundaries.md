@@ -68,7 +68,7 @@ exchange explicit commands, facts, records and results; framework implementation
 objects and provider SDK objects remain behind the owning boundary.
 
 The 2026-10-14 regroup moved archive and messaging utility projects from `src/util/`
-into `src/ifx/`. The archive contracts and BCL-backed GZip, TAR, and ZIP providers
+into `src/Ifx/`. The archive contracts and BCL-backed GZip, TAR, and ZIP providers
 now share `Ifx.Archiving`; the optional SevenZip provider retains its own package so
 `SharpCompress` stays out of the root archive package. The provider-support package
 stays separate from `Messaging.Abstractions` because its shared retry policy requires

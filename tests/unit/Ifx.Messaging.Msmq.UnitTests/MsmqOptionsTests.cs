@@ -1,8 +1,8 @@
 using FluentAssertions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using vc.Ifx.Messaging.Msmq;
+using Ifx.Messaging.Msmq;
 
-namespace vc.Ifx.Messaging.Msmq.UnitTests;
+namespace Ifx.Messaging.Msmq.UnitTests;
 
 [TestClass]
 public sealed class MsmqOptionsTests

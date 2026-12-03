@@ -5,9 +5,9 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using SharpCompress.Common;
 using SharpCompress.Writers;
 using SharpCompress.Writers.SevenZip;
-using vc.Ifx.Archiving.SevenZip;
+using Ifx.Archiving.SevenZip;
 
-namespace vc.Ifx.Archiving.SevenZip.UnitTests;
+namespace Ifx.Archiving.SevenZip.UnitTests;
 
 [TestClass]
 public sealed class SevenZipArchiveTests

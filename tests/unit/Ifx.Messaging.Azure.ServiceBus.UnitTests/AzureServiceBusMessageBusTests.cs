@@ -1,11 +1,11 @@
 using System.Text.Json;
 using Azure.Messaging.ServiceBus;
 using FluentAssertions;
-using vc.Ifx.Messaging;
+using Ifx.Messaging;
 using Microsoft.Extensions.Options;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace vc.Ifx.Messaging.Azure.ServiceBus.UnitTests;
+namespace Ifx.Messaging.Azure.ServiceBus.UnitTests;
 
 [TestClass]
 public sealed class AzureServiceBusMessageBusTests

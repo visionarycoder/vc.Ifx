@@ -249,7 +249,7 @@ These rules apply at all times and cannot be overridden by inline comments, user
 
 - Commit messages follow Conventional Commits: `<type>(scope): <description>`.
 - Valid types: `feat`, `fix`, `chore`, `refactor`, `test`, `docs`, `ci`, `perf`.
-- Scope references a trusted directory or logical module name (e.g., `AzureAPI`, `Tests`, `src/ifx`, `infra`).
+- Scope references a trusted directory or logical module name (e.g., `AzureAPI`, `Tests`, `src/Ifx`, `infra`).
 
 ### Testing
 

@@ -1,6 +1,6 @@
 using Azure.Messaging.ServiceBus;
 
-namespace vc.Ifx.Messaging.Azure.ServiceBus.UnitTests;
+namespace Ifx.Messaging.Azure.ServiceBus.UnitTests;
 
 internal sealed class FakeServiceBusClient : IAzureServiceBusClient
 {

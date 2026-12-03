@@ -21,6 +21,10 @@ for path, tree in projects.items():
         if path.stem in source and target.stem.startswith(path.stem + '.') and 'Abstractions' not in target.stem.split('.'):
             errors.append(f'Parent references child: {path.stem} -> {target.stem}')
     if path.stem in source and path.stem != 'Ifx' and 'Abstractions' not in path.stem.split('.'):
+        if path.stem.startswith('Ifx.Roslyn.') and path.stem != 'Ifx.Roslyn.Core':
+            if source.get('Ifx.Roslyn.Core') not in references:
+                errors.append(f'Missing shared compiler reference: {path.stem} -> Ifx.Roslyn.Core')
+            continue
         ancestors = [p for name, p in source.items() if path.stem.startswith(name + '.')]
         if ancestors:
             parent = max(ancestors, key=lambda p: len(p.stem))
@@ -45,7 +49,7 @@ for path in projects:
     visit(path, set(), done)
 if errors:
     raise SystemExit('\n'.join(errors))
-expected = {'Ifx', 'Ifx.Roslyn', 'Ifx.Roslyn.Analyzers', 'Ifx.Roslyn.Generators', 'Ifx.Roslyn.CodeFixes'}
+expected = {'Ifx', 'Ifx.Roslyn.Core', 'Ifx.Roslyn.Analyzers', 'Ifx.Roslyn.Generators', 'Ifx.Roslyn.CodeFixes'}
 libraries = {name for name, path in source.items() if projects[path].findtext('.//IsPackable') != 'false'}
 if libraries != expected:
     raise SystemExit(f'Production library set differs from the adopted layout: {libraries ^ expected}')
@@ -60,13 +64,13 @@ for name, library in expected_benchmarks.items():
         raise SystemExit(f'{name} must reference only its production counterpart {library}.')
 reporting = source.get('Ifx.Roslyn.Reporting')
 if reporting is None or projects[reporting].findtext('.//OutputType') != 'Exe' or projects[reporting].findtext('.//IsPackable') != 'false':
-    raise SystemExit('Ifx.Roslyn.Reporting must remain a non-packable executable under src/ifx.')
+    raise SystemExit('Ifx.Roslyn.Reporting must remain a non-packable executable under src.')
 if projects[source['Ifx']].findtext('.//TargetFrameworks') != 'net10.0;net10.0-windows':
     raise SystemExit('Ifx must target net10.0 and net10.0-windows.')
 windows_group = projects[source['Ifx']].find(".//ItemGroup[@Condition=\"'$(TargetFramework)' == 'net10.0-windows'\"]")
 if windows_group is None or windows_group.find(".//PackageReference[@Include='Experimental.System.Messaging']") is None:
     raise SystemExit('Windows MSMQ dependency must be isolated to the Windows target group.')
-for name in ['Ifx.Roslyn', 'Ifx.Roslyn.Analyzers', 'Ifx.Roslyn.Generators']:
+for name in ['Ifx.Roslyn.Core', 'Ifx.Roslyn.Analyzers', 'Ifx.Roslyn.Generators']:
     for item in projects[source[name]].findall('.//PackageReference'):
         if 'Workspaces' in item.attrib['Include']:
             raise SystemExit(f'Workspace dependency in compiler-safe project: {name}')

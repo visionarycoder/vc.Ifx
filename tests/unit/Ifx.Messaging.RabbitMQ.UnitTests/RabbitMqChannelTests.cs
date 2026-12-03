@@ -1,10 +1,10 @@
 using FluentAssertions;
-using vc.Ifx.Messaging;
+using Ifx.Messaging;
 using Moq;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 
-namespace vc.Ifx.Messaging.RabbitMQ.UnitTests;
+namespace Ifx.Messaging.RabbitMQ.UnitTests;
 
 [TestClass]
 public sealed class RabbitMqChannelTests

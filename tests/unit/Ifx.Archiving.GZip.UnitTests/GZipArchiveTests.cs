@@ -3,9 +3,9 @@ using System.Text;
 using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using vc.Ifx.Archiving.GZip;
+using Ifx.Archiving.GZip;
 
-namespace vc.Ifx.Archiving.GZip.UnitTests;
+namespace Ifx.Archiving.GZip.UnitTests;
 
 [TestClass]
 public sealed class GZipArchiveTests

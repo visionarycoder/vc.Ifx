@@ -1,7 +1,7 @@
 using System.Text.Json;
-using vc.Ifx.Messaging;
+using Ifx.Messaging;
 
-namespace vc.Ifx.Messaging.Azure.ServiceBus.UnitTests;
+namespace Ifx.Messaging.Azure.ServiceBus.UnitTests;
 
 internal static class TestData
 {

@@ -2,9 +2,9 @@ using Confluent.Kafka;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Moq;
-using vc.Ifx.Messaging;
-using vc.Ifx.Messaging.Kafka;
-using vc.Ifx.Messaging.ProviderSupport;
+using Ifx.Messaging;
+using Ifx.Messaging.Kafka;
+using Ifx.Messaging.ProviderSupport;
 
 namespace Ifx.Tests.Messaging.Kafka;
 

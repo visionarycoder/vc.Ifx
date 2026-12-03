@@ -1,10 +1,10 @@
 using System.Text.Json;
-using vc.Ifx.Messaging;
-using vc.Ifx.Messaging.ProviderSupport;
+using Ifx.Messaging;
+using Ifx.Messaging.ProviderSupport;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
-namespace vc.Ifx.Messaging.RabbitMQ.UnitTests;
+namespace Ifx.Messaging.RabbitMQ.UnitTests;
 
 internal sealed class FakeRabbitMqChannelFactory : IRabbitMqChannelFactory
 {

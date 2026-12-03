@@ -2,9 +2,9 @@ using System.Formats.Tar;
 using System.Text;
 using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
-using vc.Ifx.Archiving.Tar;
+using Ifx.Archiving.Tar;
 
-namespace vc.Ifx.Archiving.GZip.UnitTests;
+namespace Ifx.Archiving.GZip.UnitTests;
 
 [TestClass]
 public sealed class TarArchiveTests

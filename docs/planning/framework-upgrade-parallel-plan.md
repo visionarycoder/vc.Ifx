@@ -9,6 +9,11 @@ last_updated: 2026-11-28
 
 ## Goal
 
+### Integration source move and compiler project rename
+
+Status: [x] In-flight
+Owner: Codex; Updated: 2026-12-02; Notes: Consolidated sources under src/Ifx and renamed the shared compiler project to Ifx.Roslyn.Core. The project hierarchy check and Invoke-FrameworkTests.ps1 -BuildOnly -Project vc.Ifx.slnx -WarningsAsErrors passed using cached packages with NuGet audit disabled. Direct invocation passed 254 cases, including 102 month cases. VSTest could not connect to its host locally. Full-suite and coverage verification remain open.
+
 ### LSI build and test evidence integration, 2026-11-28
 
 Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete

@@ -1,8 +1,8 @@
 using FluentAssertions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using vc.Ifx.Messaging.ProviderSupport;
+using Ifx.Messaging.ProviderSupport;
 
-namespace vc.Ifx.Messaging.ProviderSupport.UnitTests.Messaging;
+namespace Ifx.Messaging.ProviderSupport.UnitTests.Messaging;
 
 [TestClass]
 public sealed class RetryPolicyTests

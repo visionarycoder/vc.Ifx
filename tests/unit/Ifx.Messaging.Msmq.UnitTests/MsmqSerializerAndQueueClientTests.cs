@@ -3,12 +3,12 @@ using System.Runtime.ExceptionServices;
 using System.Text;
 using Experimental.System.Messaging;
 using FluentAssertions;
-using vc.Ifx.Messaging;
-using vc.Ifx.Messaging.ProviderSupport;
+using Ifx.Messaging;
+using Ifx.Messaging.ProviderSupport;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using vc.Ifx.Messaging.Msmq;
+using Ifx.Messaging.Msmq;
 
-namespace vc.Ifx.Messaging.Msmq.UnitTests;
+namespace Ifx.Messaging.Msmq.UnitTests;
 
 [TestClass]
 public sealed class MsmqSerializerAndQueueClientTests

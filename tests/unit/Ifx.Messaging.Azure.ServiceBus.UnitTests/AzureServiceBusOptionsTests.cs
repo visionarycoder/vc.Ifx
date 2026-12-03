@@ -1,8 +1,8 @@
 using FluentAssertions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using vc.Ifx.Messaging.Azure.ServiceBus;
+using Ifx.Messaging.Azure.ServiceBus;
 
-namespace vc.Ifx.Messaging.Azure.ServiceBus.UnitTests;
+namespace Ifx.Messaging.Azure.ServiceBus.UnitTests;
 
 [TestClass]
 public sealed class AzureServiceBusOptionsTests

@@ -13,7 +13,7 @@ related_docs:
 
 # vc.Ifx Versioning
 
-The repository version is defined by `VersionPrefix` in [[../Directory.Build.props]]. Keep package metadata, [[../src/ifx/IfxConstants]], tests, and current documentation aligned with that value.
+The repository version is defined by `VersionPrefix` in [[../Directory.Build.props]]. Keep package metadata, [[../src/Ifx/GlobalConstants]], tests, and current documentation aligned with that value.
 
 Use the version format `MAJOR.MINOR.PATCH`:
 

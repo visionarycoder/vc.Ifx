@@ -1,11 +1,11 @@
 using FluentAssertions;
-using vc.Ifx.Messaging;
+using Ifx.Messaging;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
-namespace vc.Ifx.Messaging.RabbitMQ.UnitTests;
+namespace Ifx.Messaging.RabbitMQ.UnitTests;
 
 [TestClass]
 public sealed class RabbitMqServiceCollectionAndHandlerRegistrationTests

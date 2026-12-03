@@ -10,7 +10,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Moq;
 using OpenTelemetry.Trace;
-using vc.Ifx.Messaging.Kafka;
+using Ifx.Messaging.Kafka;
 using Ifx.Storage.S3;
 
 namespace Ifx.Tests.Integrations;

@@ -1,8 +1,8 @@
 using System.Collections.Concurrent;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using vc.Ifx.Messaging;
-using vc.Ifx.Messaging.Channels;
+using Ifx.Messaging;
+using Ifx.Messaging.Channels;
 
 namespace Ifx.Tests.Messaging;
 

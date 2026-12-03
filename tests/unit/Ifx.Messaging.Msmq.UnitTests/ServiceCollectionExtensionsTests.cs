@@ -1,12 +1,12 @@
 using FluentAssertions;
-using vc.Ifx.Messaging;
+using Ifx.Messaging;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using vc.Ifx.Messaging.Msmq;
+using Ifx.Messaging.Msmq;
 
-namespace vc.Ifx.Messaging.Msmq.UnitTests;
+namespace Ifx.Messaging.Msmq.UnitTests;
 
 [TestClass]
 public sealed class ServiceCollectionExtensionsTests

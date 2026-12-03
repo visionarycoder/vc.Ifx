@@ -336,26 +336,26 @@
     <Project Path="src/Ifx.Roslyn.Analyzers/Ifx.Roslyn.Analyzers.csproj" />
     <Project Path="src/Ifx.Roslyn.CodeFixes/Ifx.Roslyn.CodeFixes.csproj" />
     <Project Path="src/Ifx.Roslyn.Generators/Ifx.Roslyn.Generators.csproj" />
-    <Project Path="src/Ifx.Roslyn/Ifx.Roslyn.csproj" />
+    <Project Path="src/Ifx.Roslyn.Core/Ifx.Roslyn.Core.csproj" />
     <Project Path="src/Ifx.Roslyn.Reporting/Ifx.Roslyn.Reporting.csproj" />
-    <Project Path="src/ifx/Ifx.csproj" />
+    <Project Path="src/Ifx/Ifx.csproj" />
   </Folder>
   <Folder Name="/tests/" />
   <Folder Name="/scripts/" />
   <Folder Name="/tests/integration/" />
-  <Folder Name="/tests/integration/ifx/">
+  <Folder Name="/tests/integration/Ifx/">
     <Project Path="tests/integration/Ifx.IntegrationTests/Ifx.IntegrationTests.csproj" />
   </Folder>
   <Folder Name="/tests/integration/util/" />
   <Folder Name="/tests/unit/" />
-  <Folder Name="/tests/unit/ifx/">
+  <Folder Name="/tests/unit/Ifx/">
     <Project Path="tests/unit/Ifx.UnitTests/Ifx.UnitTests.csproj" />
   </Folder>
-  <Folder Name="/tests/unit/ifx/archiving/">
+  <Folder Name="/tests/unit/Ifx/archiving/">
     <Project Path="tests/unit/Ifx.Archiving.GZip.UnitTests/Ifx.Archiving.GZip.UnitTests.csproj" />
     <Project Path="tests/unit/Ifx.Archiving.SevenZip.UnitTests/Ifx.Archiving.SevenZip.UnitTests.csproj" />
   </Folder>
-  <Folder Name="/tests/unit/ifx/messaging/">
+  <Folder Name="/tests/unit/Ifx/messaging/">
     <Project Path="tests/unit/Ifx.Messaging.ProviderSupport.UnitTests/Ifx.Messaging.ProviderSupport.UnitTests.csproj" />
     <Project Path="tests/unit/Ifx.Messaging.Azure.ServiceBus.UnitTests/Ifx.Messaging.Azure.ServiceBus.UnitTests.csproj" />
     <Project Path="tests/unit/Ifx.Messaging.Msmq.UnitTests/Ifx.Messaging.Msmq.UnitTests.csproj" />
