@@ -11,15 +11,21 @@ last_updated: 2026-11-28
 
 ### Portable FilterSpec and provider QuerySpec, 2026-12-03
 
-Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
 Owner: Codex; Updated: 2026-12-03; Notes: Implemented fluent composition, typed
 JSON transport and provider parameterization. Both runtime targets built with
 zero warnings. 314 scoped unit cases and all 16 integration cases passed.
-No coverage measurement. Unscoped unit compilation remains blocked by missing
-Money, Percentage<T> and GlobalConstants.ConfigurationSection APIs.
+Recovered the displaced framework primitives and configuration section while
+preserving the other public contracts. The unrestricted Release run passed
+4,102 tests with zero failures or skips. The solution build had zero warnings
+and errors. Package checks passed for all five package and symbol pairs.
+No coverage measurement.
 
 ```powershell
 python scripts/Test-ProjectHierarchy.py
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project vc.Ifx.slnx -Configuration Release -WarningsAsErrors -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project vc.Ifx.slnx -Configuration Release -WarningsAsErrors -NoRestore -BuildOnly
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project scripts/packaging/CompilerHostSmoke.proj -Configuration Release -WarningsAsErrors -BuildOnly
 pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project src/ifx/Ifx.csproj -BuildOnly -NoRestore -WarningsAsErrors
 pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -TestSourceScope 'Filtering;Querying;Extensions' -Filter 'FullyQualifiedName~Filtering|FullyQualifiedName~Querying|FullyQualifiedName~Extensions.Month' -WarningsAsErrors -NoRestore
 pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project tests/integration/Ifx.IntegrationTests/Ifx.IntegrationTests.csproj -NoRestore -WarningsAsErrors

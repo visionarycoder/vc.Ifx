@@ -5,8 +5,8 @@
 Codex, Claude Code, and Gemini CLI startup hooks direct agents to this file and [.agents/README.md](.agents/README.md). OpenCode loads this root `AGENTS.md` natively. The hook definitions are in `.codex/hooks.json`, `.claude/settings.json`, and `.gemini/settings.json`.
 
 
-- Core runtime and general, Azure, and Windows integration sources compile into the single `Ifx` project, assembly, and package. Their source groups remain organized under `src/Ifx.Integrations*` as seams for future reusable slices. `Ifx` targets `net10.0` and `net10.0-windows`; MSMQ code and its package reference are Windows-target-only. Roslyn contracts, analyzers, generators, and code fixes remain separate projects. Reporting owns file I/O.
-- Roslyn child projects reference their shared parent. The integration source groups are not projects and are compiled by Ifx. Verify the project inventory and references with `python scripts/Test-ProjectHierarchy.py`.
+- Core runtime and provider code live under `src/ifx` by capability and compile into the single `Ifx` project, assembly, and package. `Ifx` targets `net10.0` and `net10.0-windows`. Only the Windows target includes `Messaging/Msmq` and its package dependency. Roslyn contracts, analyzers, generators, and code fixes remain separate projects. Reporting owns file I/O.
+- Roslyn child projects reference their shared parent. Verify the project inventory and references with `python scripts/Test-ProjectHierarchy.py`.
 - Place shared artifacts in their immediate owning namespace and folder. Do not introduce Abstractions folders or namespace segments in production source.
 
 - Apply Juval Lowy's Volatility-based Decomposition (VBD), modern software practices, and concise communication. Document deliberate compatibility exceptions.

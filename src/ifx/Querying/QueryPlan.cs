@@ -20,9 +20,8 @@ namespace Ifx.Querying;
 /// This type only ever produces a plain <see cref="IQueryable{T}"/> via <see cref="ToQueryable"/> —
 /// standard LINQ operators that any provider (EF Core, an in-memory list, a future provider) can
 /// translate. Provider-specific execution (no-tracking, sequential count,
-/// typed <c>Include</c>/<c>ThenInclude</c>, compiled queries, etc.) is supplied by a separate
-/// extension package such as the <c>Ifx.Integrations</c> package's <c>Ifx.Querying.EntityFrameworkCore</c> extensions, which read
-/// <see cref="Includes"/> and applies them using the target provider's own APIs.
+/// typed <c>Include</c>, etc.) is supplied by <c>Ifx.Querying.EntityFrameworkCore</c>
+/// in the same assembly. These extensions apply <see cref="Includes"/> using EF Core.
 /// </para>
 /// </remarks>
 /// <typeparam name="T">The entity/item type being queried.</typeparam>

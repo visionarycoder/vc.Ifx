@@ -14,6 +14,9 @@ public static class GlobalConstants
     /// </summary>
     public const string Version = "1.2.0";
 
+    /// <summary>The configuration section for framework settings.</summary>
+    public const string ConfigurationSection = "vc.IfxFramework";
+
     /// <summary>
     /// Timeout-related constants.
     /// </summary>
