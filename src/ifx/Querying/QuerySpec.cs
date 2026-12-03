@@ -41,6 +41,23 @@ public sealed class QuerySpec<T>
         return Where(filter.Predicate);
     }
 
+    /// <summary>Intersects the query with a complete specification.</summary>
+    public QuerySpec<T> And(FilterSpec<T> filter) => Where(filter);
+
+    /// <summary>Unions the current predicate with a complete specification.</summary>
+    public QuerySpec<T> Or(FilterSpec<T> filter)
+    {
+        ArgumentNullException.ThrowIfNull(filter);
+        return Or(filter.Predicate);
+    }
+
+    /// <summary>Excludes matches of a complete specification.</summary>
+    public QuerySpec<T> Not(FilterSpec<T> filter)
+    {
+        ArgumentNullException.ThrowIfNull(filter);
+        return Where(filter.Not());
+    }
+
     /// <summary>Adds a parenthesized predicate group.</summary>
     public QuerySpec<T> Where(Func<FilterGroupBuilder<T>, FilterGroupBuilder<T>> group)
     {

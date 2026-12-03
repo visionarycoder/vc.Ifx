@@ -7,6 +7,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Ifx.Filtering;
 using Ifx.Filtering.EntityFrameworkCore;
 using Ifx.Querying;
+using Ifx.Querying.EntityFrameworkCore;
 using Ifx.Querying.Serialization;
 using PortableNode = Ifx.Filtering.FilterNode;
 
@@ -15,6 +16,33 @@ namespace Ifx.IntegrationTests;
 [TestClass]
 public sealed class FilteringQueryingSqliteIntegrationTests
 {
+    [TestMethod]
+    public async Task FluentJsonFilterUsesParametersAndPreservesLiteralWildcards()
+    {
+        await using var database = await Database.CreateAsync();
+        database.Context.Rows.Add(new Row { Id = 7, Name = "Al%_end", Score = 12, Bucket = 1 });
+        await database.Context.SaveChangesAsync();
+        database.Commands.Reads = 0;
+        var text = Filter.For<Row>().StartsWith(x => x.Name, "Al").Contains(x => x.Name, "%_")
+            .EndsWith(x => x.Name, "end").BuildSpec();
+        var filter = Filter.For<Row>().In(x => x.Bucket, new[] { 1, 2 }).GreaterThan(x => x.Score, 9)
+            .And(text).BuildSpec();
+        var restored = JsonSerializer.Deserialize<FilterSpec<Row>>(JsonSerializer.Serialize(filter))!;
+        var query = QuerySpec<Row>.For(database.Context.Rows).Where(restored).ToQueryable().Select(x => x.Id);
+        string sql = query.ToQueryString();
+        StringAssert.Contains(sql, "WHERE");
+        StringAssert.Contains(sql, ".param set");
+        StringAssert.Contains(sql, "instr(");
+        Assert.AreEqual(0, database.Commands.Reads);
+        CollectionAssert.AreEqual(new[] { 7 }, await query.ToArrayAsync());
+        Assert.AreEqual(1, database.Commands.Reads);
+
+        var pattern = QuerySpec<Row>.For(database.Context.Rows).WhereLike(x => x.Name, "Al%").OrderBy(x => x.Id);
+        CollectionAssert.AreEqual(new[] { 2, 3, 5, 6, 7 }, await pattern.ToQueryable().Select(x => x.Id).ToArrayAsync());
+        var escaped = QuerySpec<Row>.For(database.Context.Rows).WhereLike(x => x.Name, "Al!%!_%", "!");
+        CollectionAssert.AreEqual(new[] { 7 }, await escaped.ToQueryable().Select(x => x.Id).ToArrayAsync());
+    }
+
     [TestMethod]
     public async Task PortableFilterRoundtripComposesWithRelationalPagingAndProjection()
     {

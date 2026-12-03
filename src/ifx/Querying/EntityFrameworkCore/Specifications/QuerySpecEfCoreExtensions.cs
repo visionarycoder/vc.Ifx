@@ -11,6 +11,20 @@ namespace Ifx.Querying.EntityFrameworkCore;
 /// </summary>
 public static class QuerySpecEfCoreExtensions
 {
+    /// <summary>Applies an intentional SQL LIKE pattern. Wildcards and collation follow the provider.</summary>
+    public static QuerySpec<T> WhereLike<T>(this QuerySpec<T> spec, Expression<Func<T, string?>> member, string pattern, string? escape = null)
+    {
+        ArgumentNullException.ThrowIfNull(spec);
+        ArgumentNullException.ThrowIfNull(member);
+        ArgumentNullException.ThrowIfNull(pattern);
+        if (escape is { Length: not 1 }) throw new ArgumentException("Specify one escape character.", nameof(escape));
+        Expression<Func<string?, bool>> match = escape is null
+            ? value => EF.Functions.Like(value, pattern)
+            : value => EF.Functions.Like(value, pattern, escape);
+        Expression body = ParameterRebinder.Rebind(match.Body, match.Parameters[0], member.Body);
+        return spec.Where(Expression.Lambda<Func<T, bool>>(body, member.Parameters));
+    }
+
     /// <summary>
     /// Caches the generic Entity Framework Core Include method used to apply typed include expressions.
     /// </summary>

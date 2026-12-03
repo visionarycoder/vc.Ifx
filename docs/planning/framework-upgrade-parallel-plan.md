@@ -9,6 +9,22 @@ last_updated: 2026-11-28
 
 ## Goal
 
+### Portable FilterSpec and provider QuerySpec, 2026-12-03
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex; Updated: 2026-12-03; Notes: Implemented fluent composition, typed
+JSON transport and provider parameterization. Both runtime targets built with
+zero warnings. 314 scoped unit cases and all 16 integration cases passed.
+No coverage measurement. Unscoped unit compilation remains blocked by missing
+Money, Percentage<T> and GlobalConstants.ConfigurationSection APIs.
+
+```powershell
+python scripts/Test-ProjectHierarchy.py
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project src/ifx/Ifx.csproj -BuildOnly -NoRestore -WarningsAsErrors
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -TestSourceScope 'Filtering;Querying;Extensions' -Filter 'FullyQualifiedName~Filtering|FullyQualifiedName~Querying|FullyQualifiedName~Extensions.Month' -WarningsAsErrors -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project tests/integration/Ifx.IntegrationTests/Ifx.IntegrationTests.csproj -NoRestore -WarningsAsErrors
+```
+
 ### LSI build and test evidence integration, 2026-11-28
 
 Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete

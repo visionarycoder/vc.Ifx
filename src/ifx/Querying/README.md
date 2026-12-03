@@ -8,6 +8,10 @@ Describe database query shape while retaining the caller's query provider.
 Filtering owns predicates; Querying adds immutable ordering, pagination and
 projection for database access code.
 
+Pass a deserialized `FilterSpec<T>` to `Where`, `And`, `Or` or `Not`.
+The EF extension `WhereLike` accepts an explicit SQL pattern. See
+[[../../../docs/filterspec/README|FilterSpec and QuerySpec]] for wire and provider semantics.
+
 ```csharp
 var specification = new QuerySpec<Customer>()
     .Where(customer => customer.IsActive)

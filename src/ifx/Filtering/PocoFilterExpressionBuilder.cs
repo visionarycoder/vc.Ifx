@@ -46,9 +46,12 @@ internal static class PocoFilterExpressionBuilder
             string?[] items = JsonSerializer.Deserialize<string?[]>(condition.Value ??
                 throw new ArgumentException("Membership requires a JSON array.", nameof(condition)))
                 ?? throw new ArgumentException("Membership requires a JSON array.", nameof(condition));
-            NewArrayExpression values = Expression.NewArrayInit(member.Type,
-                items.Select(item => Constant(item, member.Type)));
-            return Expression.Call(typeof(Enumerable), nameof(Enumerable.Contains), [member.Type], values, member);
+            if (items.Length == 0) return Expression.Constant(false);
+            Array values = Array.CreateInstance(member.Type, items.Length);
+            for (int index = 0; index < items.Length; index++)
+                values.SetValue(Parse(items[index], member.Type), index);
+            return Expression.Call(typeof(Enumerable), nameof(Enumerable.Contains), [member.Type],
+                Capture(values, values.GetType()), member);
         }
         if (condition.Operator == FilterOperation.Contains && member.Type != typeof(string))
         {
@@ -61,7 +64,7 @@ internal static class PocoFilterExpressionBuilder
             if (member.Type != typeof(string)) throw new NotSupportedException("String operations require a string member.");
             if (condition.Value is null) throw new ArgumentException("String operations require a non-null value.", nameof(condition));
             return Expression.Call(member, condition.Operator.ToString(), Type.EmptyTypes,
-                Expression.Constant(condition.Value));
+                Capture(condition.Value, typeof(string)));
         }
         Expression value = Constant(condition.Value, member.Type);
         if (member.Type.IsEnum && condition.Operator is FilterOperation.GreaterThan or FilterOperation.GreaterOrEqual or FilterOperation.LessThan or FilterOperation.LessOrEqual)
@@ -135,12 +138,25 @@ internal static class PocoFilterExpressionBuilder
 
     private static Expression Constant(string? text, Type type)
     {
+        object? value = Parse(text, type);
+        return value is null ? Expression.Constant(null, type) : Capture(value, type);
+    }
+
+    // A captured value lets EF extract a query parameter instead of caching a new tree per literal.
+    private static Expression Capture(object value, Type type)
+    {
+        Expression<Func<object>> accessor = () => value;
+        return Expression.Convert(accessor.Body, type);
+    }
+
+    private static object? Parse(string? text, Type type)
+    {
         Type target = Nullable.GetUnderlyingType(type) ?? type;
         if (text is null)
         {
             if (type.IsValueType && Nullable.GetUnderlyingType(type) is null)
                 throw new ArgumentException($"Null cannot be compared with '{type}'.", nameof(text));
-            return Expression.Constant(null, type);
+            return null;
         }
         object value;
         if (target == typeof(string)) value = text;
@@ -152,7 +168,6 @@ internal static class PocoFilterExpressionBuilder
         else if (target == typeof(TimeSpan)) value = TimeSpan.Parse(text, CultureInfo.InvariantCulture);
         else if (target.IsEnum) value = Enum.Parse(target, text, ignoreCase: true);
         else value = Convert.ChangeType(text, target, CultureInfo.InvariantCulture);
-        Expression constant = Expression.Constant(value, target);
-        return target == type ? constant : Expression.Convert(constant, type);
+        return value;
     }
 }

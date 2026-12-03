@@ -1,11 +1,17 @@
 using System.Linq.Expressions;
-using Ifx.Filtering;
+using System.Text.Json.Serialization;
 
 namespace Ifx.Filtering;
 
 /// <summary>An immutable predicate independent of database query shape.</summary>
+[JsonConverter(typeof(FilterSpecJsonConverterFactory))]
 public sealed class FilterSpec<T>(Expression<Func<T, bool>> predicate)
 {
+    private readonly Func<FilterNode>? snapshot;
+
+    private FilterSpec(Expression<Func<T, bool>> predicate, Func<FilterNode> snapshot) : this(predicate) =>
+        this.snapshot = snapshot;
+
     /// <summary>Gets the uncompiled predicate.</summary>
     public Expression<Func<T, bool>> Predicate { get; } = predicate ?? throw new ArgumentNullException(nameof(predicate));
 
@@ -22,13 +28,15 @@ public sealed class FilterSpec<T>(Expression<Func<T, bool>> predicate)
     public FilterSpec<T> Or(FilterSpec<T> other) => Combine(other, Expression.OrElse);
 
     /// <summary>Negates this predicate.</summary>
-    public FilterSpec<T> Not() => new(Expression.Lambda<Func<T, bool>>(Expression.Not(Predicate.Body), Predicate.Parameters));
+    public FilterSpec<T> Not() => new(Expression.Lambda<Func<T, bool>>(Expression.Not(Predicate.Body), Predicate.Parameters),
+        () => new FilterNegation(ToFilterNode()));
 
     /// <summary>Snapshots the supported expression as a portable filter.</summary>
-    public FilterNode ToFilterNode() => ExpressionToFilterNode.Translate(Predicate);
+    public FilterNode ToFilterNode() => snapshot?.Invoke() ?? ExpressionToFilterNode.Translate(Predicate);
 
     /// <summary>Hydrates a boundary predicate without adding query shape or executing data access.</summary>
-    public static FilterSpec<T> FromFilterNode(FilterNode? filter) => new(FilterExpression.Create<T>(filter));
+    public static FilterSpec<T> FromFilterNode(FilterNode? filter) =>
+        filter is null ? All : new(FilterExpression.Create<T>(filter), () => filter);
 
     /// <summary>Applies the predicate to a query provider without enumerating results.</summary>
     public IQueryable<T> Apply(IQueryable<T> source)
@@ -48,7 +56,10 @@ public sealed class FilterSpec<T>(Expression<Func<T, bool>> predicate)
     {
         ArgumentNullException.ThrowIfNull(other);
         Expression right = new ParameterSubstitution(other.Predicate.Parameters[0], Predicate.Parameters[0]).Visit(other.Predicate.Body);
-        return new(Expression.Lambda<Func<T, bool>>(combine(Predicate.Body, right), Predicate.Parameters));
+        BinaryExpression body = combine(Predicate.Body, right);
+        FilterCombination combination = body.NodeType == ExpressionType.AndAlso ? FilterCombination.And : FilterCombination.Or;
+        return new(Expression.Lambda<Func<T, bool>>(body, Predicate.Parameters),
+            () => new FilterGroup(combination, [ToFilterNode(), other.ToFilterNode()]));
     }
 
     private sealed class ParameterSubstitution(ParameterExpression source, ParameterExpression target) : ExpressionVisitor

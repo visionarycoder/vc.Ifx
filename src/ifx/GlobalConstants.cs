@@ -12,7 +12,7 @@ public static class GlobalConstants
     /// <summary>
     /// The version of the Ifx.
     /// </summary>
-    public const string Version = "1.0.0";
+    public const string Version = "1.2.0";
 
     /// <summary>
     /// Timeout-related constants.

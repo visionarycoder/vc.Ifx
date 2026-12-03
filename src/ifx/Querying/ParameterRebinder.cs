@@ -10,12 +10,12 @@ namespace Ifx.Querying;
 /// </summary>
 /// <param name="source">The parameter to replace.</param>
 /// <param name="target">The parameter that should replace <paramref name="source"/>.</param>
-internal sealed class ParameterRebinder(ParameterExpression source, ParameterExpression target) : ExpressionVisitor
+internal sealed class ParameterRebinder(ParameterExpression source, Expression target) : ExpressionVisitor
 {
     /// <inheritdoc />
     protected override Expression VisitParameter(ParameterExpression node) => node == source ? target : node;
 
     /// <summary>Rebinds <paramref name="body"/> from <paramref name="source"/> to <paramref name="target"/>.</summary>
-    public static Expression Rebind(Expression body, ParameterExpression source, ParameterExpression target) =>
+    public static Expression Rebind(Expression body, ParameterExpression source, Expression target) =>
         new ParameterRebinder(source, target).Visit(body);
 }

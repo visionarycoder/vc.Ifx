@@ -20,8 +20,9 @@ FilterNode snapshot = activeAdults.ToFilterNode();
 
 Where, And, Or and Not return new specifications. Expressions are combined by
 parameter substitution, without Invoke or premature compilation for IQueryable.
-The legacy Filter.For<T>().Where(...).Build() API remains supported and snapshots
-its builder state.
+Use `Filter.For<T>()` for fluent composition. `Build()` returns a portable node
+and `BuildSpec()` returns a typed specification suitable for JSON request DTOs.
+See [[../../../docs/filterspec/README|FilterSpec and QuerySpec]] for nested examples.
 
 ## Portable Execution
 
