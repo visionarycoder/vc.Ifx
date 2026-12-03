@@ -3,7 +3,8 @@ namespace Ifx.Primitives;
 public class Month
 {
 
-    public static readonly Month Empty = new("Empty", 0);
+    public static readonly Month Unknown = new(0);
+    public static readonly Month Empty = Unknown;
     
     #region Constants
     public const string JanuaryName = "January";
@@ -60,15 +61,15 @@ public class Month
     public static readonly Month Dec = December;
     #endregion Static Month Instances
 
-    private readonly List<string> longMonthNames = [JanuaryName, FebruaryName, MarchName, AprilName, MayName, JuneName, JulyName, AugustName, SeptemberName, OctoberName, NovemberName, DecemberName];
-    private readonly List<string> shortMonthNames = [JanAbbreviation, FebAbbreviation, MarAbbreviation, AprAbbreviation, MayName, JunAbbreviation, JulAbbreviation, AugAbbreviation, SepAbbreviation, OctAbbreviation, NovAbbreviation, DecAbbreviation];
+    private readonly List<string> longMonthNames = ["Unknown", JanuaryName, FebruaryName, MarchName, AprilName, MayName, JuneName, JulyName, AugustName, SeptemberName, OctoberName, NovemberName, DecemberName];
+    private readonly List<string> shortMonthNames = ["Unk", JanAbbreviation, FebAbbreviation, MarAbbreviation, AprAbbreviation, MayName, JunAbbreviation, JulAbbreviation, AugAbbreviation, SepAbbreviation, OctAbbreviation, NovAbbreviation, DecAbbreviation];
 
     public string Name { get; private set; }
     public string Abbrv => Name[..3];
     public int Ordinal { get; private set; }
     public int Index => Ordinal - 1;
 
-    public Month()
+    public Month() : this(0)
     {
     }
 
@@ -81,7 +82,7 @@ public class Month
         }
         else
         {
-            throw new ArgumentOutOfRangeException(nameof(ordinal), "Ordinal must be between 0 and " + longMonthNames.Count);
+            throw new ArgumentOutOfRangeException(nameof(ordinal), "Ordinal must be between 0 and 13 (upper bound exclusive).");
         }
     }
 
