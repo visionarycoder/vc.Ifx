@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Caching.Memory;
-using Ifx.Proxy.Interceptor.Caching;
+using vc.Ifx.Proxy.Interceptor.Caching;
 
-namespace Ifx.Tests.Proxy.Interceptors.Caching;
+namespace vc.Ifx.Tests.Proxy.Interceptors.Caching;
 
 [TestClass]
 public class CachePolicyTests

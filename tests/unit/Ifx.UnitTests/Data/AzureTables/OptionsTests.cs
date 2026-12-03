@@ -1,8 +1,8 @@
 using Azure.Core;
 using Microsoft.Extensions.Logging.Abstractions;
-using Ifx.Storage.Azure.Tables;
+using vc.Ifx.Storage.Azure.Tables;
 
-namespace Ifx.Tests.Data.AzureTables;
+namespace vc.Ifx.Tests.Data.AzureTables;
 
 [TestClass]
 public sealed class OptionsTests

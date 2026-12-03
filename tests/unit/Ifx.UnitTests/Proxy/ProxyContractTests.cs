@@ -2,12 +2,12 @@
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Moq;
-using Ifx.Proxy;
-using Ifx.Proxy.Exceptions;
-using Ifx.Proxy.Interceptor.Caching;
-using Ifx.Proxy.Interceptor.Retries;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Exceptions;
+using vc.Ifx.Proxy.Interceptor.Caching;
+using vc.Ifx.Proxy.Interceptor.Retries;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.Tests.Proxy;
 
 [TestClass]
 public sealed class ProxyContractTests

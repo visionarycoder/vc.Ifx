@@ -1,16 +1,16 @@
 ﻿using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging.Abstractions;
 using Polly;
-using Ifx.Proxy;
-using Ifx.Proxy.Exceptions;
-using Ifx.Proxy.Interceptor.Caching;
-using Ifx.Proxy.Interceptor.Caching.Providers;
-using Ifx.Proxy.Interceptor.QueryFiltering;
-using Ifx.Proxy.Interceptor.Resilience;
-using Ifx.Querying;
-using Ifx.Querying.Serialization;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Exceptions;
+using vc.Ifx.Proxy.Interceptor.Caching;
+using vc.Ifx.Proxy.Interceptor.Caching.Providers;
+using vc.Ifx.Proxy.Interceptor.QueryFiltering;
+using vc.Ifx.Proxy.Interceptor.Resilience;
+using vc.Ifx.Querying;
+using vc.Ifx.Querying.Serialization;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.Tests.Proxy;
 
 [TestClass]
 public sealed class AdditionalPolicyContractTests

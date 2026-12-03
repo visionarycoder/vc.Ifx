@@ -1,4 +1,4 @@
-namespace Ifx;
+namespace vc.Ifx;
 
 /// <summary>Application-owned response cache; hits can carry null values.</summary>
 public interface ICache

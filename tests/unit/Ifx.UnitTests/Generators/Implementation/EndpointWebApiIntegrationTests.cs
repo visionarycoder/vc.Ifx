@@ -5,11 +5,11 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Ifx.Generators;
-using Ifx.Web.Api.DependencyInjection;
-using Ifx.Web.Api.Responses;
+using vc.Ifx.Generators;
+using vc.Ifx.Web.Api.DependencyInjection;
+using vc.Ifx.Web.Api.Responses;
 
-namespace Ifx.Tests.Generators.Implementation;
+namespace vc.Ifx.Tests.Generators.Implementation;
 
 [TestClass]
 public sealed class EndpointWebApiIntegrationTests
@@ -18,8 +18,8 @@ public sealed class EndpointWebApiIntegrationTests
         using System;
         using System.Collections.Generic;
         using Microsoft.AspNetCore.Http;
-        using Ifx.Generators.Attributes;
-        using Ifx.Web.Api.Responses;
+        using vc.Ifx.Generators.Attributes;
+        using vc.Ifx.Web.Api.Responses;
         public static class Handlers
         {
             [GenerateEndpoint("/bad", "GET")]
@@ -84,7 +84,7 @@ public sealed class EndpointWebApiIntegrationTests
         const string source = """
             using System; using System.Threading; using System.Threading.Tasks;
             using Microsoft.AspNetCore.Mvc;
-            using Ifx.Generators.Attributes;
+            using vc.Ifx.Generators.Attributes;
             public static class Handlers
             {
                 [GenerateEndpoint("/wait", "GET")]
@@ -122,7 +122,7 @@ public sealed class EndpointWebApiIntegrationTests
             HttpResponseCatalog.UnprocessableContent.StatusCode, HttpResponseCatalog.UnprocessableContent.DefaultTitle));
         var app = builder.Build();
         app.UseIfxWebApiExceptionHandling();
-        assembly.GetType("Ifx.Generated.IfxEndpointRouteBuilderExtensions")!.GetMethod("MapGeneratedIfxEndpoints")!
+        assembly.GetType("vc.Ifx.Generated.IfxEndpointRouteBuilderExtensions")!.GetMethod("MapGeneratedIfxEndpoints")!
             .Invoke(null, [app]).Should().BeSameAs(app);
         return app;
     }

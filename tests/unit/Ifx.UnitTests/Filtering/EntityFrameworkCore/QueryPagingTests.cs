@@ -2,10 +2,10 @@ using System.Data.Common;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
-using Ifx.Querying;
-using Ifx.Querying.EntityFrameworkCore;
+using vc.Ifx.Querying;
+using vc.Ifx.Querying.EntityFrameworkCore;
 
-namespace Ifx.Tests.Filtering.EntityFrameworkCore;
+namespace vc.Ifx.Tests.Filtering.EntityFrameworkCore;
 
 [TestClass]
 public sealed class QueryPagingTests

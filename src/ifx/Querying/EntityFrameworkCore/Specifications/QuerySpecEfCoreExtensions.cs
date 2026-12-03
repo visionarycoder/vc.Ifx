@@ -1,9 +1,9 @@
 using System.Linq.Expressions;
 using System.Reflection;
 using Microsoft.EntityFrameworkCore;
-using Ifx.Querying;
+using vc.Ifx.Querying;
 
-namespace Ifx.Querying.EntityFrameworkCore;
+namespace vc.Ifx.Querying.EntityFrameworkCore;
 
 /// <summary>
 /// Entity Framework Core execution extensions for <see cref="QuerySpec{T}"/>: no-tracking reads,

@@ -13,9 +13,9 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Ifx.Generators;
+using vc.Ifx.Generators;
 
-namespace Ifx.Tests.Generators.Implementation;
+namespace vc.Ifx.Tests.Generators.Implementation;
 
 [TestClass]
 public sealed class EndpointHostingTests
@@ -29,7 +29,7 @@ public sealed class EndpointHostingTests
             using System.Threading.Tasks;
             using Microsoft.AspNetCore.Http;
             using Microsoft.AspNetCore.Mvc;
-            using Ifx.Generators.Attributes;
+            using vc.Ifx.Generators.Attributes;
             public static class Handlers
             {
                 [GenerateEndpoint("/items/{id:int}", "GET", Name="ReadItem", Summary="Read an item", Description="Item detail", Tags=new[]{"Items"}, AllowAnonymous=true)]
@@ -66,7 +66,7 @@ public sealed class EndpointHostingTests
         }));
         app.UseAuthentication();
         app.UseAuthorization();
-        var map = assembly.GetType("Ifx.Generated.IfxEndpointRouteBuilderExtensions")!.GetMethod("MapGeneratedIfxEndpoints")!;
+        var map = assembly.GetType("vc.Ifx.Generated.IfxEndpointRouteBuilderExtensions")!.GetMethod("MapGeneratedIfxEndpoints")!;
         map.Invoke(null, [app]).Should().BeSameAs(app);
         Action nullMap = () => map.Invoke(null, [null]);
         nullMap.Should().Throw<System.Reflection.TargetInvocationException>().WithInnerException<ArgumentNullException>();
@@ -107,7 +107,7 @@ public sealed class EndpointHostingTests
         var result = GeneratorHarness.Run("""
             using Microsoft.AspNetCore.Http;
             using Microsoft.AspNetCore.Http.HttpResults;
-            using Ifx.Generators.Attributes;
+            using vc.Ifx.Generators.Attributes;
             public static class Handlers
             {
                 [GenerateEndpoint("/public", "GET", AllowAnonymous=true)]
@@ -126,7 +126,7 @@ public sealed class EndpointHostingTests
         app.UseAuthentication();
         app.UseAuthorization();
         var group = app.MapGroup("/group").RequireAuthorization();
-        assembly.GetType("Ifx.Generated.IfxEndpointRouteBuilderExtensions")!.GetMethod("MapGeneratedIfxEndpoints")!.Invoke(null,
+        assembly.GetType("vc.Ifx.Generated.IfxEndpointRouteBuilderExtensions")!.GetMethod("MapGeneratedIfxEndpoints")!.Invoke(null,
             [group]).Should().BeSameAs(group);
         await app.StartAsync();
         using var client = app.GetTestClient();
@@ -145,7 +145,7 @@ public sealed class EndpointHostingTests
         var result = GeneratorHarness.Run("""
             using System; using System.Threading; using System.Threading.Tasks;
             using Microsoft.AspNetCore.Mvc;
-            using Ifx.Generators.Attributes;
+            using vc.Ifx.Generators.Attributes;
             public static class Handlers
             {
                 [GenerateEndpoint("/wait", "GET")]
@@ -172,7 +172,7 @@ public sealed class EndpointHostingTests
             context.RequestAborted = cancellation.Token;
             return next(context);
         });
-        assembly.GetType("Ifx.Generated.IfxEndpointRouteBuilderExtensions")!.GetMethod("MapGeneratedIfxEndpoints")!.Invoke(null,
+        assembly.GetType("vc.Ifx.Generated.IfxEndpointRouteBuilderExtensions")!.GetMethod("MapGeneratedIfxEndpoints")!.Invoke(null,
             [app]);
         await app.StartAsync();
         using var client = app.GetTestClient();

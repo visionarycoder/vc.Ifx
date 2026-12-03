@@ -1,4 +1,4 @@
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>
 /// Represents an immutable connection string value.

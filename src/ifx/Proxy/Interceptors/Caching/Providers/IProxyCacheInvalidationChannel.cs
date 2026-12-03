@@ -1,4 +1,4 @@
-namespace Ifx.Proxy.Interceptor.Caching.Providers;
+namespace vc.Ifx.Proxy.Interceptor.Caching.Providers;
 
 internal interface IProxyCacheInvalidationChannel
 {

@@ -1,4 +1,4 @@
-namespace Wa.Ofm.Accounting.Workday.OneWa.Ifx.Primitives;
+namespace vc.Ifx.Primitives.Finance;
 
 /// <summary>A three-letter uppercase currency code. Validates syntax, not registry membership.</summary>
 public sealed record Currency

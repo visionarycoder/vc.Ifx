@@ -1,7 +1,7 @@
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.Tests.Proxy;
 
 /// <summary>
-/// Placeholder test class for Ifx.Proxy tests.
+/// Placeholder test class for vc.Ifx.Proxy tests.
 /// Note: The Proxy project currently has compilation errors that need to be resolved
 /// before comprehensive tests can be written.
 /// </summary>

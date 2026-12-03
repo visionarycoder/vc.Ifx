@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace Ifx.Roslyn.Reporting;
+namespace vc.Ifx.Roslyn.Reporting;
 
 internal static class SourceMetrics
 {

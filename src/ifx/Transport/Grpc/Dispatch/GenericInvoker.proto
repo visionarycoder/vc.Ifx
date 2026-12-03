@@ -1,5 +1,7 @@
 syntax = "proto3";
 
+option csharp_namespace = "vc.Ifx.Pipeline.Grpc.Dispatch";
+
 service GenericInvoker {
   rpc Invoke (InvokeRequest) returns (InvokeResponse);
 }

@@ -7,9 +7,9 @@ last_updated: 2026-12-03
 
 # FilterSpec and QuerySpec
 
-Ifx.Filtering owns predicates and the portable FilterNode contract.
-Ifx.Querying owns local query composition. Ifx includes the
-Ifx.Querying.EntityFrameworkCore execution extensions.
+vc.Ifx.Filtering owns predicates and the portable FilterNode contract.
+vc.Ifx.Querying owns local query composition. Ifx includes the
+vc.Ifx.Querying.EntityFrameworkCore execution extensions.
 
 ## Portable predicates
 
@@ -18,7 +18,7 @@ Use `FilterSpec<T>` in a request DTO. System.Text.Json writes the existing
 Only member paths, operators, groups and values cross the boundary.
 
 ```csharp
-using Ifx.Filtering;
+using vc.Ifx.Filtering;
 using System.Text.Json;
 
 var eligible = Filter.For<Order>()
@@ -67,9 +67,9 @@ A source-independent shape uses Apply(source). A shape bound with For(source)
 supports ToQueryable and provider execution extensions.
 
 ```csharp
-using Ifx.Filtering;
-using Ifx.Querying;
-using Ifx.Querying.EntityFrameworkCore;
+using vc.Ifx.Filtering;
+using vc.Ifx.Querying;
+using vc.Ifx.Querying.EntityFrameworkCore;
 
 var specification = QuerySpec<Order>.For(db.Orders)
     .Where(received)
@@ -127,7 +127,7 @@ an authorization boundary. Keep the filter and ordering consistent between pages
 
 ## Ownership
 
-FilterGroupBuilder resides in Ifx.Filtering. SortClause, SortDirection, PagedResult
-and CursorPage reside in Ifx.Querying. One internal QueryPlan implements provider
+FilterGroupBuilder resides in vc.Ifx.Filtering. SortClause, SortDirection, PagedResult
+and CursorPage reside in vc.Ifx.Querying. One internal QueryPlan implements provider
 composition, sorting and pagination; it is not a public compatibility facade.
 Database access code owns context lifetime, transactions and cancellation.

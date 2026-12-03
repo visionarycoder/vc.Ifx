@@ -1,4 +1,4 @@
-namespace Wa.Ofm.Accounting.Workday.OneWa.Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>An instant normalized to UTC, independent of the original offset.</summary>
 public sealed record UtcTimestamp

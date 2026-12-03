@@ -3,9 +3,9 @@ using Azure.Security.KeyVault.Secrets;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Moq;
-using Ifx.Secrets.Azure.KeyVault;
+using vc.Ifx.Secrets.Azure.KeyVault;
 
-namespace Ifx.Tests.Secrets.AzureKeyVault;
+namespace vc.Ifx.Tests.Secrets.AzureKeyVault;
 
 [TestClass]
 public sealed class KeyVaultSecretProviderTests

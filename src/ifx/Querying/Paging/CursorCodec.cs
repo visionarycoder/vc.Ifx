@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Ifx.Querying.Paging;
+namespace vc.Ifx.Querying.Paging;
 
 internal static class CursorCodec
 {

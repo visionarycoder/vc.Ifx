@@ -1,8 +1,8 @@
-using Ifx.Component;
-using Ifx.Proxy.Exceptions;
-using Ifx.Querying;
-using Ifx.Querying.Serialization;
-using Ifx.Secrets;
+using vc.Ifx.Component;
+using vc.Ifx.Proxy.Exceptions;
+using vc.Ifx.Querying;
+using vc.Ifx.Querying.Serialization;
+using vc.Ifx.Secrets;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -16,10 +16,10 @@ using Polly.CircuitBreaker;
 using Polly.Retry;
 using System.Threading.RateLimiting;
 
-using Ifx;
-using Ifx.Pipeline;
+using vc.Ifx;
+using vc.Ifx.Pipeline;
 
-namespace Ifx.Proxy.Interceptor;
+namespace vc.Ifx.Proxy.Interceptor;
 
 /// <summary>Caches Query-suffixed requests using application-selected identity-aware keys.</summary>
 public sealed class CachingInterceptor : IInterceptor

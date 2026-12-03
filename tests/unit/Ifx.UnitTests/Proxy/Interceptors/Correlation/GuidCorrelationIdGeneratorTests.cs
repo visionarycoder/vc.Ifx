@@ -1,6 +1,6 @@
-﻿using Ifx.Proxy.Interceptor.Correlation;
+﻿using vc.Ifx.Proxy.Interceptor.Correlation;
 
-namespace Ifx.Tests.Proxy.Interceptors.Correlation;
+namespace vc.Ifx.Tests.Proxy.Interceptors.Correlation;
 
 [TestClass]
 public class GuidCorrelationIdGeneratorTests

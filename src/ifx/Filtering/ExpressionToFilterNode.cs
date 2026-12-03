@@ -3,9 +3,9 @@ using System.Globalization;
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Text.Json;
-using Ifx.Filtering;
+using vc.Ifx.Filtering;
 
-namespace Ifx.Filtering;
+namespace vc.Ifx.Filtering;
 
 /// <summary>Translates supported predicates without discarding unsupported conditions.</summary>
 public static class ExpressionToFilterNode

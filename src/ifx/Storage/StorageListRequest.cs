@@ -1,4 +1,4 @@
-namespace Ifx.Storage;
+namespace vc.Ifx.Storage;
 
 /// <summary>Requests an unordered listing of all objects with an ordinal path prefix.</summary>
 public sealed record StorageListRequest

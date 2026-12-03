@@ -1,4 +1,4 @@
-namespace Ifx.Web.Api.ExceptionHandling;
+namespace vc.Ifx.Web.Api.ExceptionHandling;
 
 /// <summary>Describes an explicit application mapping to a standard error status.</summary>
 /// <param name="StatusCode">Registered active 4xx/5xx status.</param>

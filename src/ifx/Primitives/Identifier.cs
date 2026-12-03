@@ -1,7 +1,7 @@
 using System.Globalization;
-using Ifx;
+using vc.Ifx;
 
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>
 /// Represents a strongly typed non-empty GUID identity for the specified owner type.

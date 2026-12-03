@@ -1,4 +1,4 @@
-namespace Wa.Ofm.Accounting.Workday.OneWa.Ifx.Primitives;
+namespace vc.Ifx.Primitives.Finance;
 
 /// <summary>A percentage from 0 through 100 inclusive; 15 means 15 percent.</summary>
 public sealed record Percentage

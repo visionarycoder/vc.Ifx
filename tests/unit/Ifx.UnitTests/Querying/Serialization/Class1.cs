@@ -1,7 +1,7 @@
-using Ifx.Querying;
-using Ifx.Querying.Serialization;
+using vc.Ifx.Querying;
+using vc.Ifx.Querying.Serialization;
 
-namespace Ifx.Tests.Querying.Serialization;
+namespace vc.Ifx.Tests.Querying.Serialization;
 
 [TestClass]
 public class QueryFilterSchemaTests

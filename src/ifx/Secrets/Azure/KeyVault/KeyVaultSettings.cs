@@ -1,7 +1,7 @@
 using Azure.Core;
 using Azure.Security.KeyVault.Secrets;
 
-namespace Ifx.Secrets.Azure.KeyVault;
+namespace vc.Ifx.Secrets.Azure.KeyVault;
 
 internal static class KeyVaultSettings
 {

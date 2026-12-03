@@ -1,9 +1,9 @@
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
-using Ifx.Proxy.Exceptions;
+using vc.Ifx.Proxy.Exceptions;
 
-namespace Ifx.Tests.Proxy.Exceptions;
+namespace vc.Ifx.Tests.Proxy.Exceptions;
 
 [TestClass]
 public sealed class BusinessExceptionTests

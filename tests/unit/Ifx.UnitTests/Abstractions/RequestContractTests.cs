@@ -1,6 +1,6 @@
-using Ifx;
+using vc.Ifx;
 
-namespace Ifx.Tests.Abstractions;
+namespace vc.Ifx.Tests.Abstractions;
 
 [TestClass]
 public sealed class RequestContractTests

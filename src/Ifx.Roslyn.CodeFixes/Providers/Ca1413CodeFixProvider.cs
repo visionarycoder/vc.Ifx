@@ -1,6 +1,6 @@
-using Ifx.CodeFixes.Common;
+using vc.Ifx.CodeFixes.Common;
 
-namespace Ifx.CodeFixes.Providers;
+namespace vc.Ifx.CodeFixes.Providers;
 
 /// <summary>Compatibility-only provider; remediation is withdrawn. See the support matrix.</summary>
 public sealed class Ca1413CodeFixProvider : RetiredCodeFixProvider { }

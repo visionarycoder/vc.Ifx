@@ -7,10 +7,10 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using System.Text;
-using Ifx.Storage;
-using Ifx.Storage.Azure.Blobs;
+using vc.Ifx.Storage;
+using vc.Ifx.Storage.Azure.Blobs;
 
-namespace Ifx.Tests.Storage.Azure.Blobs;
+namespace vc.Ifx.Tests.Storage.Azure.Blobs;
 
 [TestClass]
 public sealed class AzureBlobStorageProviderTests

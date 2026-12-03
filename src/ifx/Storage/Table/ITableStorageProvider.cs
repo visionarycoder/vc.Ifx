@@ -1,7 +1,7 @@
 using Azure;
 using Azure.Data.Tables;
 
-namespace Ifx.Storage.Azure.Tables;
+namespace vc.Ifx.Storage.Azure.Tables;
 
 /// <summary>
 /// Defines NoSQL table-oriented storage operations for CRUD, queries and batch operations.

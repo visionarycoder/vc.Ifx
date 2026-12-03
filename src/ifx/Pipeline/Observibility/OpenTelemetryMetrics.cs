@@ -1,9 +1,9 @@
 using System.Collections.Concurrent;
 using System.Diagnostics.Metrics;
 using System.Runtime.CompilerServices;
-using Ifx;
+using vc.Ifx;
 
-namespace Ifx.Pipeline.Observibility;
+namespace vc.Ifx.Pipeline.Observibility;
 
 public sealed class OpenTelemetryMetrics : IMetrics
 {

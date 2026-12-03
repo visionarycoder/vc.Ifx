@@ -1,11 +1,11 @@
 using System.Runtime.ExceptionServices;
-using Ifx.Web.Api.Responses;
+using vc.Ifx.Web.Api.Responses;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
-namespace Ifx.Web.Api.ExceptionHandling;
+namespace vc.Ifx.Web.Api.ExceptionHandling;
 
 /// <summary>Writes safe error responses using required headers present at the direct-handler boundary.</summary>
 /// <remarks>

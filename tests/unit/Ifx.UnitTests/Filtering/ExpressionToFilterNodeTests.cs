@@ -1,7 +1,7 @@
 using System.Linq.Expressions;
-using Ifx.Filtering;
+using vc.Ifx.Filtering;
 
-namespace Ifx.Tests.Filtering;
+namespace vc.Ifx.Tests.Filtering;
 
 /// <summary>
 /// Comprehensive unit tests for <see cref="ExpressionToFilterNode"/>.

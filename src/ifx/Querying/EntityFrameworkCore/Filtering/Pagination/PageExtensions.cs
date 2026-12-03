@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace Ifx.Pagination;
+namespace vc.Ifx.Pagination;
 public static class PageExtensions
 {
 

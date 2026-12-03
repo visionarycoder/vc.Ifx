@@ -7,7 +7,7 @@
 Compose reusable predicates and portable filters without coupling applications to
 a database provider. Database query shape and execution belong to QuerySpec/access
 packages; EF-specific translation belongs to vc.Ifx.Filtering.EntityFrameworkCore.
-The filter AST and operators ship in this package under `Ifx.Filtering`.
+The filter AST and operators ship in this package under `vc.Ifx.Filtering`.
 
 ## Predicate Specifications
 

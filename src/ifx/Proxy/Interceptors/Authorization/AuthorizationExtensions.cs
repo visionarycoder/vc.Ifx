@@ -1,10 +1,10 @@
-using Ifx;
-using Ifx.Component;
-using Ifx.Pipeline;
-using Ifx.Proxy.Exceptions;
-using Ifx.Querying;
-using Ifx.Querying.Serialization;
-using Ifx.Secrets;
+using vc.Ifx;
+using vc.Ifx.Component;
+using vc.Ifx.Pipeline;
+using vc.Ifx.Proxy.Exceptions;
+using vc.Ifx.Querying;
+using vc.Ifx.Querying.Serialization;
+using vc.Ifx.Secrets;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
@@ -19,12 +19,12 @@ using System.Threading.RateLimiting;
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
-using Ifx.Proxy.Interceptor.Authorization.Policies;
-using Ifx.Proxy.Interceptor.Security;
+using vc.Ifx.Proxy.Interceptor.Authorization.Policies;
+using vc.Ifx.Proxy.Interceptor.Security;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace Ifx.Proxy.Interceptor.Authorization;
+namespace vc.Ifx.Proxy.Interceptor.Authorization;
 
 /// <summary>
 /// Extension methods for adding comprehensive authorization services to the dependency injection container.

@@ -1,4 +1,4 @@
-namespace Ifx.Storage.Ftp;
+namespace vc.Ifx.Storage.Ftp;
 
 /// <summary>Connection settings for a single FTP endpoint. Validation does not connect.</summary>
 public sealed class FtpStorageOptions

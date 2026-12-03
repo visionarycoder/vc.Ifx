@@ -1,8 +1,8 @@
 ﻿using System.Text.Json;
 using Microsoft.Extensions.Logging.Abstractions;
-using Ifx.Proxy.Interceptor.Configuration.Local;
+using vc.Ifx.Proxy.Interceptor.Configuration.Local;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.Tests.Proxy;
 
 [TestClass]
 public sealed class LocalConfigurationContractTests

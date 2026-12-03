@@ -1,7 +1,7 @@
 using System.Linq.Expressions;
 using System.Reflection;
 
-namespace Ifx.Querying;
+namespace vc.Ifx.Querying;
 
 /// <summary>
 /// Extension methods for composing and creating <see cref="QueryFilter{T}"/> instances.

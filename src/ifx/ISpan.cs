@@ -1,4 +1,4 @@
-namespace Ifx;
+namespace vc.Ifx;
 
 /// <summary>
 /// Represents an active tracing span created by <see cref="ITracer.StartSpan"/>.

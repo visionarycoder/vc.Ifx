@@ -1,12 +1,12 @@
-using Ifx.Proxy.AspNetCore.Interceptors.Authentication.Providers;
-using Ifx.Proxy.Interceptor.Authentication;
-using Ifx.Proxy.Interceptor.Authentication.Interceptors;
-using Ifx.Proxy.Interceptor.Authentication.Jwt;
-using Ifx.Proxy.Interceptor.Authentication.Providers;
+using vc.Ifx.Proxy.AspNetCore.Interceptors.Authentication.Providers;
+using vc.Ifx.Proxy.Interceptor.Authentication;
+using vc.Ifx.Proxy.Interceptor.Authentication.Interceptors;
+using vc.Ifx.Proxy.Interceptor.Authentication.Jwt;
+using vc.Ifx.Proxy.Interceptor.Authentication.Providers;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace Ifx.Proxy.AspNetCore.Interceptors.Authentication;
+namespace vc.Ifx.Proxy.AspNetCore.Interceptors.Authentication;
 
 /// <summary>Outbound authentication dependencies; inbound schemes remain host-owned.</summary>
 public static class AuthenticationExtensions

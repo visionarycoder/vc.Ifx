@@ -2,9 +2,9 @@ using System.Globalization;
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Text.Json;
-using Ifx.Filtering;
+using vc.Ifx.Filtering;
 
-namespace Ifx.Filtering.Poco;
+namespace vc.Ifx.Filtering.Poco;
 
 internal static class PocoFilterExpressionBuilder
 {

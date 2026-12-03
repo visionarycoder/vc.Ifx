@@ -1,8 +1,8 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Ifx.Secrets;
+using vc.Ifx.Secrets;
 
-namespace Ifx.Extensions;
+namespace vc.Ifx.Extensions;
 /// <summary>
 /// Extension methods for configuring database connections and connection strings.
 /// </summary>

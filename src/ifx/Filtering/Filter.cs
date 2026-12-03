@@ -1,6 +1,6 @@
-using Ifx.Filtering;
+using vc.Ifx.Filtering;
 
-namespace Ifx.Filtering;
+namespace vc.Ifx.Filtering;
 
 public static class Filter
 {

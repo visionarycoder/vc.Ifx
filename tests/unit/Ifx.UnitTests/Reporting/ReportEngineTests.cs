@@ -1,9 +1,9 @@
 using System.Globalization;
 using System.Text.Json;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Ifx.Roslyn.Reporting;
+using vc.Ifx.Roslyn.Reporting;
 
-namespace Ifx.Tests.Reporting;
+namespace vc.Ifx.Tests.Reporting;
 
 [TestClass]
 public sealed class ReportEngineTests

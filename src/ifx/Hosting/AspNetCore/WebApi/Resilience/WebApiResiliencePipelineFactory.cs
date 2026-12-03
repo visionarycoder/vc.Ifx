@@ -2,7 +2,7 @@ using Microsoft.Extensions.Options;
 using Polly;
 using Polly.Retry;
 
-namespace Ifx.Web.Api.Resilience;
+namespace vc.Ifx.Web.Api.Resilience;
 
 /// <summary>Creates independent Polly pipelines with retry outside per-attempt timeout.</summary>
 /// <param name="options">Validated resilience settings.</param>

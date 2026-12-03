@@ -1,4 +1,4 @@
-namespace Ifx;
+namespace vc.Ifx;
 
 /// <summary>
 /// Exposes boxed primitive value metadata for infrastructure adapters.

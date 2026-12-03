@@ -1,8 +1,8 @@
-using Ifx.Analyzers.Rules;
+using vc.Ifx.Analyzers.Rules;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
 
-namespace Ifx.Tests.Roslyn.Analyzers;
+namespace vc.Ifx.Tests.Roslyn.Analyzers;
 
 [TestClass]
 public sealed class AnalyzerExecutionTests

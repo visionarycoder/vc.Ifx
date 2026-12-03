@@ -1,10 +1,10 @@
 using System.Security.Claims;
-using Ifx.Proxy.Interceptor.Authentication;
-using Ifx.Proxy.Interceptor.Authentication.Providers;
+using vc.Ifx.Proxy.Interceptor.Authentication;
+using vc.Ifx.Proxy.Interceptor.Authentication.Providers;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
-namespace Ifx.Proxy.AspNetCore.Interceptors.Authentication.Providers;
+namespace vc.Ifx.Proxy.AspNetCore.Interceptors.Authentication.Providers;
 
 /// <summary>Snapshots one host-authenticated identity; never authenticates incoming tokens.</summary>
 public class DefaultUserContextProvider : IUserContextProvider

@@ -1,6 +1,6 @@
-﻿using Ifx.Proxy.Interceptor.Authorization.Results;
+﻿using vc.Ifx.Proxy.Interceptor.Authorization.Results;
 
-namespace Ifx.Tests.Proxy.Interceptors.Security;
+namespace vc.Ifx.Tests.Proxy.Interceptors.Security;
 
 [TestClass]
 public class AuthorizationResultTests

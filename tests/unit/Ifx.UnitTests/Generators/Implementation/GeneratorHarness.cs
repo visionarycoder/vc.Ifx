@@ -4,7 +4,7 @@ using System.Runtime.Loader;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
-namespace Ifx.Tests.Generators.Implementation;
+namespace vc.Ifx.Tests.Generators.Implementation;
 
 internal static class GeneratorHarness
 {

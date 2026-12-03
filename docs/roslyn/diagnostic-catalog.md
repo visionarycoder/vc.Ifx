@@ -8,7 +8,7 @@ last_updated: 2026-11-08
 
 ## Current contract and interceptor policy
 
-IFX001 analyzes interfaces marked with the shipped Ifx.Proxy.ProxyContractAttribute.
+IFX001 analyzes interfaces marked with the shipped vc.Ifx.Proxy.ProxyContractAttribute.
 Methods return Task, Task<T>, ValueTask or ValueTask<T> and accept one typed request
 plus CancellationToken, passed by value. Request DTOs require no framework base
 class. Unmarked interfaces are outside this opt-in signature convention.
@@ -75,7 +75,7 @@ These existing three-digit IDs remain owned by vc.Ifx.Analyzers. Only IFX001 is 
 
 Other analyzer-local families are VBD architecture rules, SEC security rules and CQ code-quality constants. Generator-local GEN001 (Mapping Error, Mapping, Error) and GEN002 (Enumeration value out of range, Generation, Error) have no fix or help link and are not shared descriptors. GEN002 rejects enumeration members outside the Int32 base contract; its source, release tracking and legacy-generator tests are already implemented. Gate 3 retains these existing generator IDs as an explicit legacy-prefix compatibility exception, not permission to allocate further GEN diagnostics. New framework diagnostics use IFX plus four digits; no ID is added or renumbered by this reconciliation.
 
-IFX001 recognizes the resolved `Ifx.Proxy.ProxyContractAttribute` on interfaces, exact `System.Threading.Tasks.Task` / `Task<T>` returns, then `vc.Ifx.ServiceRequest` and `System.Threading.CancellationToken` parameter types in that order. TaskFactory and lookalike request types fail. Nonordinary interface members and unannotated interfaces are ignored. These historical attribute/request identities are retained for compatibility, not retargeted to unrelated generator abstractions. IFX002 similarly retains `Wsdot.Idl.Ifx.Attributes.RefactorAttribute`; absent reason/owner values use the documented diagnostic defaults.
+IFX001 recognizes the shipped `vc.Ifx.Proxy.ProxyContractAttribute`. Ordinary interface methods must return Task or ValueTask, optionally generic, and take a request followed by a CancellationToken. IFX002 resolves the consumer-provided `vc.Ifx.Attributes.RefactorAttribute` and uses the documented defaults for missing reason or owner values.
 
 IFX003/004 normalize constructed generic references to original definitions and isolate state per compilation. Reports have stable symbol ordering. These are usage heuristics, not reachability/linker proofs; reflection and DI need explicit review. IFX004 retains discovery exemptions for recognized serializer, ORM, data-annotation and MSTest attributes. IFX005 remains a source-order preference only; it does not authorize requests or prove authorization equivalence. IFX006 counts classes through nested namespace declarations but prunes nested types; records/structs remain outside this legacy class-only policy.
 

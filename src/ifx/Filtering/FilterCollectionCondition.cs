@@ -1,4 +1,4 @@
-namespace Ifx.Filtering;
+namespace vc.Ifx.Filtering;
 
 /// <summary>
 /// Represents a filter condition that operates on a collection property.

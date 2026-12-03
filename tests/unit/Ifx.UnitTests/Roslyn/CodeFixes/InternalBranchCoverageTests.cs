@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace Ifx.Tests.Roslyn.CodeFixes;
+namespace vc.Ifx.Tests.Roslyn.CodeFixes;
 
 [TestClass]
 public sealed class InternalBranchCoverageTests
@@ -198,7 +198,7 @@ public sealed class InternalBranchCoverageTests
     }
 
     private static MethodInfo GetStaticMethod(string name) =>
-        typeof(Ifx.CodeFixes.Providers.Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider)
+        typeof(vc.Ifx.CodeFixes.Providers.Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider)
             .GetMethod(name, BindingFlags.NonPublic | BindingFlags.Static)!;
 
     private static T Invoke<T>(MethodInfo method, params object?[] args) =>

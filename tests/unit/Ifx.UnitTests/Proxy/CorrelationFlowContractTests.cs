@@ -1,9 +1,9 @@
 ﻿using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using Ifx.Proxy;
-using Ifx.Proxy.Interceptor.Correlation;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Interceptor.Correlation;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.Tests.Proxy;
 
 [TestClass]
 public sealed class CorrelationFlowContractTests

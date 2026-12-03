@@ -1,9 +1,9 @@
 using BenchmarkDotNet.Attributes;
 using System.Text.Json;
-using Ifx.Component;
-using Ifx.Primitives;
+using vc.Ifx.Component;
+using vc.Ifx.Primitives;
 
-namespace Ifx.Benchmarks.Core;
+namespace vc.Ifx.Benchmarks.Core;
 
 public class CoreContractBenchmarks
 {

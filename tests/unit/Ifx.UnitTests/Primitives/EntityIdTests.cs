@@ -1,6 +1,6 @@
-using Ifx;
+using vc.Ifx;
 
-namespace Ifx.Tests.Primitives;
+namespace vc.Ifx.Tests.Primitives;
 
 // Test entities for EntityId tests
 

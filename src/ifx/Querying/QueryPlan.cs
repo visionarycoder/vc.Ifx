@@ -1,8 +1,8 @@
 using System.Linq.Expressions;
-using Ifx.Filtering;
-using Ifx.Filtering.Poco;
+using vc.Ifx.Filtering;
+using vc.Ifx.Filtering.Poco;
 
-namespace Ifx.Querying;
+namespace vc.Ifx.Querying;
 
 /// <summary>
 /// A fluent, generic <see cref="IQueryable{T}"/> query composer: filtering, sorting, paging and
@@ -20,7 +20,7 @@ namespace Ifx.Querying;
 /// This type only ever produces a plain <see cref="IQueryable{T}"/> via <see cref="ToQueryable"/> —
 /// standard LINQ operators that any provider (EF Core, an in-memory list, a future provider) can
 /// translate. Provider-specific execution (no-tracking, sequential count,
-/// typed <c>Include</c>, etc.) is supplied by <c>Ifx.Querying.EntityFrameworkCore</c>
+/// typed <c>Include</c>, etc.) is supplied by <c>vc.Ifx.Querying.EntityFrameworkCore</c>
 /// in the same assembly. These extensions apply <see cref="Includes"/> using EF Core.
 /// </para>
 /// </remarks>

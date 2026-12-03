@@ -8,9 +8,9 @@ using Azure.Storage;
 using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
 using Microsoft.Extensions.Logging;
-using Ifx.Storage;
+using vc.Ifx.Storage;
 
-namespace Ifx.Storage.Azure.Blobs;
+namespace vc.Ifx.Storage.Azure.Blobs;
 
 /// <summary>Block blob storage with SDK-owned retries and caller-owned streams.</summary>
 public sealed class AzureBlobStorageProvider : IStorageProvider, IObjectStorageProvider, IDisposable

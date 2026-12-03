@@ -1,10 +1,10 @@
 ﻿using Microsoft.Extensions.Logging;
 using Moq;
-using Ifx.Proxy;
-using Ifx.Proxy.Exceptions;
-using Ifx.Proxy.Interceptor.Logging;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Exceptions;
+using vc.Ifx.Proxy.Interceptor.Logging;
 
-namespace Ifx.Tests.Proxy.Interceptors.Logging;
+namespace vc.Ifx.Tests.Proxy.Interceptors.Logging;
 
 [TestClass]
 public class LoggingInterceptorTests

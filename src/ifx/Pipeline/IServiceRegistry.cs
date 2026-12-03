@@ -1,6 +1,6 @@
-using Ifx.Pipeline.Routing;
+using vc.Ifx.Pipeline.Routing;
 
-namespace Ifx.Pipeline;
+namespace vc.Ifx.Pipeline;
 
 public interface IServiceRegistry
 {

@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Ifx.Web.Api.ExceptionHandling;
+namespace vc.Ifx.Web.Api.ExceptionHandling;
 
 /// <summary>Replaceable mapping boundary between exceptions and client-facing error facts.</summary>
 public interface IProblemDetailsExceptionMapper

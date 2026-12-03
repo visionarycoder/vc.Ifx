@@ -1,4 +1,4 @@
-namespace Ifx;
+namespace vc.Ifx;
 
 /// <summary>
 /// Marks a strongly typed entity identifier and exposes its boxed primitive value

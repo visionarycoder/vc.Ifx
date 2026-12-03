@@ -1,6 +1,6 @@
-using Ifx.Logging;
+using vc.Ifx.Logging;
 
-namespace Ifx.Tests.Logging;
+namespace vc.Ifx.Tests.Logging;
 
 [TestClass]
 public class LogDelegatesTests

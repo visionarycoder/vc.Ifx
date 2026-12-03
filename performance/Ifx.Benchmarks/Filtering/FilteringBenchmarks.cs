@@ -1,9 +1,9 @@
 using BenchmarkDotNet.Attributes;
 using System.Linq.Expressions;
 using System.Text.Json;
-using Ifx.Filtering;
+using vc.Ifx.Filtering;
 
-namespace Ifx.Benchmarks.Filtering;
+namespace vc.Ifx.Benchmarks.Filtering;
 
 public class FilteringBenchmarks
 {

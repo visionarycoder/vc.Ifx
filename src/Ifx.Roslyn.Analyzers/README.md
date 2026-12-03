@@ -1,6 +1,6 @@
 # Ifx.Roslyn.Analyzers
 
-> Current project ownership: Ifx.Roslyn.Analyzers. Public namespaces are retained.
+> Current project ownership: Ifx.Roslyn.Analyzers. Public namespaces use the `vc.Ifx` root beginning with version 2.0.
 > Earlier project paths and packaging commands below are historical; see
 > [current ownership](../../docs/architecture/root-library-consolidation.md).
 

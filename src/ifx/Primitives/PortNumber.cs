@@ -1,4 +1,4 @@
-namespace Wa.Ofm.Accounting.Workday.OneWa.Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>A concrete network port. Zero (automatic binding) is deliberately excluded.</summary>
 public sealed record PortNumber

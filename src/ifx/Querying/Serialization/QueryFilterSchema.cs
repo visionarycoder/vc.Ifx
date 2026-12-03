@@ -1,6 +1,6 @@
 using System.Reflection;
 
-namespace Ifx.Querying.Serialization;
+namespace vc.Ifx.Querying.Serialization;
 
 /// <summary>
 /// Provides access to the QueryFilter JSON Schema.

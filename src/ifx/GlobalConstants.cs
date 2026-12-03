@@ -1,7 +1,7 @@
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
-namespace Ifx;
+namespace vc.Ifx;
 
 /// <summary>
 /// Provides constant values used throughout the Ifx.
@@ -12,7 +12,7 @@ public static class GlobalConstants
     /// <summary>
     /// The version of the Ifx.
     /// </summary>
-    public const string Version = "1.2.0";
+    public const string Version = "2.0.0";
 
     /// <summary>The configuration section for framework settings.</summary>
     public const string ConfigurationSection = "vc.IfxFramework";

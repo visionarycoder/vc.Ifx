@@ -1,4 +1,4 @@
-namespace Wa.Ofm.Accounting.Workday.OneWa.Ifx.Primitives;
+namespace vc.Ifx.Primitives.Finance;
 
 /// <summary>A normalized fraction from 0 through 1 inclusive.</summary>
 public sealed record Ratio

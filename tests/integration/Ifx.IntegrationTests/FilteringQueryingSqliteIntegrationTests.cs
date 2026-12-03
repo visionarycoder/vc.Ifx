@@ -4,14 +4,14 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Ifx.Filtering;
-using Ifx.Filtering.EntityFrameworkCore;
-using Ifx.Querying;
-using Ifx.Querying.EntityFrameworkCore;
-using Ifx.Querying.Serialization;
-using PortableNode = Ifx.Filtering.FilterNode;
+using vc.Ifx.Filtering;
+using vc.Ifx.Filtering.EntityFrameworkCore;
+using vc.Ifx.Querying;
+using vc.Ifx.Querying.EntityFrameworkCore;
+using vc.Ifx.Querying.Serialization;
+using PortableNode = vc.Ifx.Filtering.FilterNode;
 
-namespace Ifx.IntegrationTests;
+namespace vc.Ifx.IntegrationTests;
 
 [TestClass]
 public sealed class FilteringQueryingSqliteIntegrationTests

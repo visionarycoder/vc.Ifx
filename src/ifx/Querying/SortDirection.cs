@@ -1,4 +1,4 @@
-namespace Ifx.Querying;
+namespace vc.Ifx.Querying;
 
 public enum SortDirection
 {

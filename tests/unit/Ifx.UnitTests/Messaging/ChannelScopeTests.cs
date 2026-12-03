@@ -4,7 +4,7 @@ using Microsoft.Extensions.Hosting;
 using vc.Ifx.Messaging;
 using vc.Ifx.Messaging.Channels;
 
-namespace Ifx.Tests.Messaging;
+namespace vc.Ifx.Tests.Messaging;
 
 [TestClass]
 public sealed class ChannelScopeTests

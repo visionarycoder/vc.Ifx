@@ -128,7 +128,7 @@ responses. Failed `ProxyResponse<T>` results do not implicitly become exceptions
 
 The source under `Proxies/` is a pre-existing, excluded prototype, not a second
 supported compiled API. Active interceptor implementations live in the separate
-`Ifx.Proxy.Interceptor` package. Azure identity, configuration, Polly, and token
+`vc.Ifx.Proxy.Interceptor` package. Azure identity, configuration, Polly, and token
 validation dependencies remain with the implementation packages that use them.
 The core `Ifx.Proxy` package does not expose those providers or depend on Querying.
 

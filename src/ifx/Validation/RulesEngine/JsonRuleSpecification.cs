@@ -1,9 +1,9 @@
 using System.Text.Json;
-using Ifx.Filtering;
-using Ifx.Querying;
+using vc.Ifx.Filtering;
+using vc.Ifx.Querying;
 using global::RulesEngine.Models;
 
-namespace Ifx.Validation.RulesEngine;
+namespace vc.Ifx.Validation.RulesEngine;
 
 /// <summary>
 /// An immutable JSON-defined rule specification that reuses the portable Ifx filter AST

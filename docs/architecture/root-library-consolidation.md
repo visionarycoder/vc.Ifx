@@ -67,8 +67,8 @@ package IDs remain separate.
 FilterSpec remains the serializable predicate contract for component boundaries.
 QuerySpec composes data-access queries for provider translation. Executable
 expression trees and `IQueryable` values do not cross those boundaries.
-`Ifx.Filtering` owns predicate composition and portable filter nodes;
-`Ifx.Querying.EntityFrameworkCore` supplies EF execution extensions.
+`vc.Ifx.Filtering` owns predicate composition and portable filter nodes;
+`vc.Ifx.Querying.EntityFrameworkCore` supplies EF execution extensions.
 
 ## Validation
 

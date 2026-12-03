@@ -1,7 +1,7 @@
 using System.Linq.Expressions;
 using System.Text.Json;
 
-namespace Ifx.Filtering;
+namespace vc.Ifx.Filtering;
 
 /// <summary>Accumulates portable clauses left to right. Each build is an independent snapshot.</summary>
 public sealed class FilterBuilder<T>

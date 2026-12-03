@@ -1,7 +1,7 @@
-using Ifx.CodeFixes.Providers;
+using vc.Ifx.CodeFixes.Providers;
 using Microsoft.CodeAnalysis.CodeFixes;
 
-namespace Ifx.Tests.Roslyn.CodeFixes;
+namespace vc.Ifx.Tests.Roslyn.CodeFixes;
 
 [TestClass]
 public sealed class DiagnosticDebtCodeFixTests

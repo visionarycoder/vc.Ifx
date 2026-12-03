@@ -1,7 +1,7 @@
 using Grpc.Core;
 using Grpc.Net.Client;
 
-namespace Ifx.Pipeline.Grpc.Dispatch;
+namespace vc.Ifx.Pipeline.Grpc.Dispatch;
 
 /// <summary>Maps the stable generic wire contract onto one borrowed generated client.</summary>
 public sealed class GenericGrpcClient

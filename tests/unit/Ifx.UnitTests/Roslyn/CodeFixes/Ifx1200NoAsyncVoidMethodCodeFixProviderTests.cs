@@ -1,8 +1,8 @@
 using Microsoft.CodeAnalysis.CodeFixes;
-using Ifx.Roslyn;
-using Ifx.CodeFixes.Providers;
+using vc.Ifx.Roslyn;
+using vc.Ifx.CodeFixes.Providers;
 
-namespace Ifx.Tests.Roslyn.CodeFixes;
+namespace vc.Ifx.Tests.Roslyn.CodeFixes;
 
 [TestClass]
 public sealed class Ifx1200NoAsyncVoidMethodCodeFixProviderTests

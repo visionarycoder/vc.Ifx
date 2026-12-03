@@ -1,6 +1,6 @@
 using System.Collections;
 
-namespace Ifx.Errors;
+namespace vc.Ifx.Errors;
 
 /// <summary>
 /// Represents an immutable collection of <see cref="Error"/> instances.

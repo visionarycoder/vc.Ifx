@@ -1,8 +1,8 @@
-using Ifx.Filtering;
-using Ifx.Querying;
-using Ifx.Validation.RulesEngine;
+using vc.Ifx.Filtering;
+using vc.Ifx.Querying;
+using vc.Ifx.Validation.RulesEngine;
 
-namespace Ifx.Tests.Validation;
+namespace vc.Ifx.Tests.Validation;
 
 [TestClass]
 public sealed class JsonRuleSpecificationTests

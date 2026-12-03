@@ -1,11 +1,11 @@
 using System.Net;
 using BenchmarkDotNet.Attributes;
 using Microsoft.Extensions.DependencyInjection;
-using Ifx.Helpers;
-using Ifx.Pipeline;
-using Ifx.Pipeline.Dispatch;
+using vc.Ifx.Helpers;
+using vc.Ifx.Pipeline;
+using vc.Ifx.Pipeline.Dispatch;
 
-namespace Ifx.Benchmarks.Pipeline;
+namespace vc.Ifx.Benchmarks.Pipeline;
 
 public class HttpAdapterBenchmarks
 {

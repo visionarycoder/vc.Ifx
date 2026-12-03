@@ -1,7 +1,7 @@
 using System;
 using System.Text.RegularExpressions;
 
-namespace Ifx.Analyzers.Rules;
+namespace vc.Ifx.Analyzers.Rules;
 
 internal static class DebtDisposition
 {

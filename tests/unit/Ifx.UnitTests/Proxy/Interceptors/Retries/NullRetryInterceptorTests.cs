@@ -1,7 +1,7 @@
-﻿using Ifx.Proxy;
-using Ifx.Proxy.Interceptor.Retries;
+﻿using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Interceptor.Retries;
 
-namespace Ifx.Tests.Proxy.Interceptors.Retries;
+namespace vc.Ifx.Tests.Proxy.Interceptors.Retries;
 
 [TestClass]
 public class NullRetryInterceptorTests

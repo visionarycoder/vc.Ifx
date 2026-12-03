@@ -1,8 +1,8 @@
 ﻿using Moq;
-using Ifx.Proxy;
-using Ifx.Proxy.Interceptor;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Interceptor;
 
-namespace Ifx.Tests.Proxy.Interceptors;
+namespace vc.Ifx.Tests.Proxy.Interceptors;
 
 [TestClass]
 public class OrderedProxyInterceptorTests

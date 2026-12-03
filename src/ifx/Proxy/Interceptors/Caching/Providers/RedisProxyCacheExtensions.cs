@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using StackExchange.Redis;
 
-namespace Ifx.Proxy.Interceptor.Caching.Providers;
+namespace vc.Ifx.Proxy.Interceptor.Caching.Providers;
 
 /// <summary>Registers a Redis-backed distributed proxy cache.</summary>
 public static class RedisProxyCacheExtensions

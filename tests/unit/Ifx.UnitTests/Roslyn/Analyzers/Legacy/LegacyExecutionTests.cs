@@ -1,16 +1,16 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
-using Ifx.Analyzers.Helpers;
-using Ifx.Analyzers.Rules;
+using vc.Ifx.Analyzers.Helpers;
+using vc.Ifx.Analyzers.Rules;
 
-namespace Ifx.Tests.Roslyn.Analyzers.Legacy;
+namespace vc.Ifx.Tests.Roslyn.Analyzers.Legacy;
 
 [TestClass]
 public sealed class LegacyExecutionTests
 {
     public static IEnumerable<object[]> Rules => typeof(Ifx001Signature).Assembly.GetTypes()
-        .Where(type => type.Namespace?.StartsWith("Ifx.Analyzers.Rules", StringComparison.Ordinal) == true &&
+        .Where(type => type.Namespace?.StartsWith("vc.Ifx.Analyzers.Rules", StringComparison.Ordinal) == true &&
             (type.GetField("Rule") is not null || type.GetProperty("Rule") is not null || type == typeof(Ifx001Signature)))
         .OrderBy(type => type.Name, StringComparer.Ordinal)
         .Select(type => new object[] { type.Name });

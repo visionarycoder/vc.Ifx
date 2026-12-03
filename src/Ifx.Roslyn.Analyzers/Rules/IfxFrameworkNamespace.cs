@@ -1,7 +1,7 @@
 using System;
 using Microsoft.CodeAnalysis;
 
-namespace Ifx.Analyzers.Rules;
+namespace vc.Ifx.Analyzers.Rules;
 
 /// <summary>
 /// Shared namespace exclusion used by every Ifx analyzer so the framework's own
@@ -10,7 +10,7 @@ namespace Ifx.Analyzers.Rules;
 /// </summary>
 internal static class IfxFrameworkNamespace
 {
-    private const string RootNamespace = "vc.App.VisionaryCoder.Ifx";
+    private const string RootNamespace = "vc.Ifx";
 
     /// <summary>
     /// Determines whether <paramref name="symbol"/> is declared inside the Ifx framework

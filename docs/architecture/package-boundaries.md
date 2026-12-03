@@ -96,9 +96,8 @@ do not enable both implementations or use the archive as a new dependency.
 Pipeline observation ports belong to Pipeline; Observability implements them.
 Proxy transport ports belong to Proxy; HTTP and ASP.NET integrations consume them.
 Do not move these contracts into general Abstractions solely to share a name.
-The Filtering AST remains in the `Ifx.Filtering.Abstractions` namespace after its
-source joins the Filtering assembly. The authorization service contract keeps its
-`Ifx.Proxy.Interceptor.Abstractions` namespace after joining Proxy.Abstractions.
+The filter tree lives in `vc.Ifx.Filtering`. The authorization service contract
+lives in `vc.Ifx.Proxy`. Both ship in the Ifx assembly.
 Core Proxy owns only the invocation pipeline; Azure, Polly, and token-validation
 dependencies remain with the interceptor or provider packages that use them.
 
@@ -309,31 +308,20 @@ for blanket deletion or duplicate replacement contracts.
 
 ## Namespace and API Compatibility Inventory
 
-This is a public-identity audit, not a rename request. The source scan excluded
-obj/bin, the explicitly uncompiled Proxy `Proxies/` archive, and excluded Sample
-trees. Raw generated-source strings are not counted as declarations of the
-generator assembly. Preserve published namespaces and assemblies; a different
-namespace is a different API even when the short type name is unchanged.
+Version 2 uses `vc.Ifx` for runtime contracts and compiler tooling. Consumers
+must rebuild after updating imports, generated code and reflection names.
+The existing project names, assembly names and package IDs are unchanged.
+See [[../../README|the migration guide]] for the financial types and gRPC contracts.
 
-| Surface and evidence | Classification / owner request |
+| Surface | Namespace or metadata identity |
 | --- | --- |
-| `src/vc.Ifx/Errors/{Error,ErrorsCollection,IsRecoverableErrorSpecification}.cs` use `vc.Ifx.Errors` | Legacy organization-specific public identities in the aggregator, not newly introduced shared business-domain types. `ErrorsReadOnlyCollection` was refactored to a constructor-populated, genuinely immutable `IReadOnlyCollection<Error>`; the former `Generics/GenericReadOnlyCollection<T>` base (public `Add`/`AddRange` mutating a type advertised as read-only) was a fake-read-only anti-pattern and has been removed. |
-| `Pipeline/Observibility/Abstractions/{IMetrics,ITracer}.cs` and `Observability/Observibility/{OpenTelemetryMetrics,OpenTelemetryTracer}.cs` use `vc.Ifx.Pipeline.Observibility[.Abstractions]` | Published spelling and namespace ownership differ from the Observability package name. Pipeline/Observability owners should document the deliberate compatibility spelling and lock adapter-to-port assignability. Do not fix the spelling by silently renaming public namespaces. |
-| Abstractions `Time/IClock.cs` uses `vc.Ifx.Abstractions.Time`; aggregator `Time/{SystemClock,NullClock}.cs` use `vc.Ifx.Time`, unlike most runtime packages' `vc.Ifx` prefix | Mixed public naming convention, not duplicate clock contracts. Abstractions owns the port; aggregator owns implementations. Preserve current identities and document them in consumer examples; do not invent a second IClock solely for naming consistency. |
-| Storage.Azure.Blobs uses `vc.Ifx.Storage.Azure.Blob`; Messaging.Azure.Queues uses `Ifx.Messaging.Azure.Queues`; Data.Azure.Tables uses `vc.Ifx.Data.Azure.Table`; Filtering.EntityFrameworkCore uses `vc.Ifx.Filtering.EFCore` | Messaging.Azure.Queues now matches its project/package naming. The other provider-short namespaces remain established public identities, so provider/aggregator examples and registration code must use each package's actual namespace. |
-| KeyVault `SecretOptions.cs` uses `Ifx.Secrets.Azure.KeyVault`; retained `KeyVaultOptions` remains declared in Secrets.Abstractions under the same namespace | Two passive options APIs with different ownership/behavior. KeyVault README explicitly says `SecretOptions` is not implicitly mapped or consumed by registration. Keep the distinction; no automatic merge or type move. |
-| IFX001 recognizes `Ifx.Proxy.ProxyContractAttribute`; IFX002 recognizes `Wsdot.Idl.Ifx.Attributes.RefactorAttribute` | External legacy metadata hooks retained by the analyzer audit. No declarations of these attribute identities were found in active source; consumers must supply the legacy attributes. They are not aliases for current generator markers. Any new attribute migration is a separate versioned owner decision, not a namespace sweep. |
-| MapperGenerator emits generated code inside `namespace Generated.Mappers`; Roslyn/Generators/Reporting use `vc.Ifx.*` namespaces | Generated output contract and tooling namespace convention, respectively. Neither is evidence of an accidental runtime domain namespace. The generator is attribute-driven (`[GenerateMapper(typeof(Target))]`, not name-convention scanning); IFX2000-2007 remain unchanged, `GEN001` now also reports unmatched/mismatched mapper members. |
-
-Only the four aggregator source files above retain the `vc.Ifx`
-namespace in the audited active source set. The table preserves original owner
-requests; the resolution annotations above close their implementation follow-ups.
-Remaining compatibility identities are deliberate exceptions, not unassigned API
-removal work. Do not treat every package/namespace spelling difference as a defect.
-
-Orchestrator retains the whole-solution warning-free build, complete test/coverage
-run, final all-package inventory and package/host integration. No global gate was
-run or marked complete by this final contract audit.
+| Runtime, primitives, errors | `vc.Ifx`, `vc.Ifx.Primitives`, `vc.Ifx.Errors` |
+| Azure storage | `vc.Ifx.Storage.Azure.Blobs`, `vc.Ifx.Storage.Azure.Tables` |
+| Azure messaging and secrets | `vc.Ifx.Messaging.Azure.Queues`, `vc.Ifx.Messaging.Azure.ServiceBus`, `vc.Ifx.Secrets.Azure.KeyVault` |
+| Provider extensions | `vc.Ifx.Filtering.EntityFrameworkCore`, `vc.Ifx.Querying.EntityFrameworkCore` |
+| IFX001 | Shipped `vc.Ifx.Proxy.ProxyContractAttribute` |
+| IFX002 | Consumer-provided `vc.Ifx.Attributes.RefactorAttribute` |
+| Generated mappers and endpoints | `vc.Ifx.Generated.Mappers`, `vc.Ifx.Generated` |
 
 ## Parallel Verification
 

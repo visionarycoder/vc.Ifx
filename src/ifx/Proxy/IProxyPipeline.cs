@@ -1,4 +1,4 @@
-namespace Ifx.Proxy;
+namespace vc.Ifx.Proxy;
 /// <summary>
 /// Defines the contract for proxy pipelines that execute interceptors in order.
 /// </summary>

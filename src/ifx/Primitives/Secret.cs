@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Wa.Ofm.Accounting.Workday.OneWa.Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>
 /// A secret value whose text, equality display, and JSON forms are redacted so records, logs, and serializers never expose it.

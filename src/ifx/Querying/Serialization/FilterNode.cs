@@ -1,3 +1,3 @@
-namespace Ifx.Querying.Serialization;
+namespace vc.Ifx.Querying.Serialization;
 
 public abstract record FilterNode;

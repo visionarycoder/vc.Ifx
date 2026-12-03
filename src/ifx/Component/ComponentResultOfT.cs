@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Ifx.Component;
+namespace vc.Ifx.Component;
 
 /// <summary>
 /// Result for operations that return a value.

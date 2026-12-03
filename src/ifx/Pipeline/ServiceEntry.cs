@@ -1,4 +1,4 @@
-namespace Ifx.Pipeline.Routing;
+namespace vc.Ifx.Pipeline.Routing;
 
 /// <summary>Immutable service routing metadata.</summary>
 public sealed class ServiceEntry
@@ -8,7 +8,7 @@ public sealed class ServiceEntry
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(serviceName);
         ServiceName = serviceName;
-        EndpointUri = Ifx.Pipeline.PipelineGuard.HttpUri(endpointUri);
+        EndpointUri = vc.Ifx.Pipeline.PipelineGuard.HttpUri(endpointUri);
         IsLocal = isLocal;
     }
 

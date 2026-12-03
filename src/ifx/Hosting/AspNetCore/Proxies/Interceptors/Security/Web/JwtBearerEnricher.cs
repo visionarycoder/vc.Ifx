@@ -1,7 +1,7 @@
-using Ifx.Proxy.Interceptor.Security;
+using vc.Ifx.Proxy.Interceptor.Security;
 using Microsoft.Extensions.Logging;
 
-namespace Ifx.Proxy.AspNetCore.Interceptors.Security.Web;
+namespace vc.Ifx.Proxy.AspNetCore.Interceptors.Security.Web;
 
 public class JwtBearerEnricher : IProxySecurityEnricher
 {

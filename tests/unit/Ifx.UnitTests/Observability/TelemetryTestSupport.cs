@@ -2,7 +2,7 @@ using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Diagnostics.Metrics;
 
-namespace Ifx.Tests.Observability;
+namespace vc.Ifx.Tests.Observability;
 
 internal sealed class TraceCapture : IDisposable
 {

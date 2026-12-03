@@ -1,7 +1,7 @@
 using Azure;
-using Ifx.Messaging.Azure.Queues;
+using vc.Ifx.Messaging.Azure.Queues;
 
-namespace Ifx.Tests.Messaging.AzureQueues;
+namespace vc.Ifx.Tests.Messaging.AzureQueues;
 
 [TestClass]
 public sealed class LifecycleTests

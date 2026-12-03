@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 
-namespace Ifx.Querying;
+namespace vc.Ifx.Querying;
 
 /// <summary>
 /// Rebinds an expression built against one <see cref="ParameterExpression"/> to use a different,

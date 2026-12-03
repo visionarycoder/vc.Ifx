@@ -1,7 +1,7 @@
-using Ifx.Proxy.Interceptor.Authentication.Jwt;
+using vc.Ifx.Proxy.Interceptor.Authentication.Jwt;
 using Microsoft.Extensions.Logging;
 
-namespace Ifx.Proxy.AspNetCore.Interceptors.Security.Web;
+namespace vc.Ifx.Proxy.AspNetCore.Interceptors.Security.Web;
 
 public class WebJwtInterceptor : IProxyInterceptor
 {

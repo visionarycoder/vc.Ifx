@@ -1,10 +1,10 @@
 using System.Collections.Immutable;
 using System.Linq;
-using Ifx.Roslyn;
+using vc.Ifx.Roslyn;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
 
-namespace Ifx.Analyzers.Rules;
+namespace vc.Ifx.Analyzers.Rules;
 
 
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
@@ -36,7 +36,7 @@ public sealed class Ifx001Signature : DiagnosticAnalyzer
             {
                 return;
             }
-            var contractAttribute = c.Compilation.GetTypeByMetadataName("Ifx.Proxy.ProxyContractAttribute");
+            var contractAttribute = c.Compilation.GetTypeByMetadataName("vc.Ifx.Proxy.ProxyContractAttribute");
             if (contractAttribute is null)
                 return;
             var hasAttr = namedTypeSymbol.GetAttributes().Any(a => SymbolEqualityComparer.Default.Equals(a.AttributeClass, contractAttribute));

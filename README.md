@@ -5,6 +5,24 @@
 
 vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for application teams. It is a library and tooling repository; it does not contain an application host. Consumers select and reference the packages their applications require.
 
+## Migrating to 2.0
+
+Keep the existing NuGet IDs and assembly references. Update C# imports and
+reflection names to the `vc.Ifx` root and rebuild consumers. For example,
+use `vc.Ifx.Component`, `vc.Ifx.Filtering` and `vc.Ifx.Querying`. Regenerate
+mapper and endpoint code with the matching compiler packages.
+
+| API | Namespace |
+| --- | --- |
+| String-coded Money and owner-typed Percentage<T> | `vc.Ifx.Primitives` |
+| Currency, currency-typed Money, Percentage and Ratio | `vc.Ifx.Primitives.Finance` |
+| Generated mappers | `vc.Ifx.Generated.Mappers` |
+| Generated endpoint registry | `vc.Ifx.Generated` |
+| Generated gRPC client and messages | `vc.Ifx.Pipeline.Grpc.Dispatch` |
+
+The gRPC method path and portable filter JSON remain unchanged. IFX002 now
+looks for a consumer-defined `vc.Ifx.Attributes.RefactorAttribute`.
+
 ## Agent harnesses
 
 | Harness | Entry point |
@@ -26,7 +44,7 @@ All startup hooks direct agents to the repository's canonical guidance in [AGENT
 | [Ifx.Roslyn.CodeFixes](src/Ifx.Roslyn.CodeFixes/README.md) | IDE fixes for supported analyzer diagnostics | `netstandard2.0` |
 | [Ifx.Roslyn.Generators](src/Ifx.Roslyn.Generators/README.md) | C# source generation | `netstandard2.0` |
 
-The centrally configured package version is **1.2.0** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/ifx/README.md) before adding it to an application.
+The centrally configured package version is **2.0.0** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/ifx/README.md) before adding it to an application.
 
 ## Consume a package
 
@@ -34,7 +52,7 @@ Add the package reference that matches your application. For example:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Ifx" Version="1.2.0" />
+  <PackageReference Include="Ifx" Version="2.0.0" />
 </ItemGroup>
 ```
 

@@ -1,4 +1,4 @@
-namespace Ifx.CodeFixes.Common;
+namespace vc.Ifx.CodeFixes.Common;
 
 /// <summary>Compatibility base; blanket suppression is no longer offered.</summary>
 public abstract class PragmaSuppressCodeFixProviderBase : RetiredCodeFixProvider

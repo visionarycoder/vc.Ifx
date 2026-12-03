@@ -1,9 +1,9 @@
 ﻿using System.Globalization;
 using System.Text.Json;
-using Ifx.Proxy.Interceptor.Authentication.Jwt;
-using Ifx.Proxy.Interceptor.Configuration;
+using vc.Ifx.Proxy.Interceptor.Authentication.Jwt;
+using vc.Ifx.Proxy.Interceptor.Configuration;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.Tests.Proxy;
 
 [TestClass]
 public sealed class AuthenticationValueContractTests

@@ -1,4 +1,4 @@
-namespace Ifx.Pipeline;
+namespace vc.Ifx.Pipeline;
 
 /// <summary>A policy boundary around a request continuation.</summary>
 public interface IInterceptor

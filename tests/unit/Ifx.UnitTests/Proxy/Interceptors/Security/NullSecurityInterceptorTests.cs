@@ -1,7 +1,7 @@
-﻿using Ifx.Proxy;
-using Ifx.Proxy.Interceptor.Security;
+﻿using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Interceptor.Security;
 
-namespace Ifx.Tests.Proxy.Interceptors.Security;
+namespace vc.Ifx.Tests.Proxy.Interceptors.Security;
 
 [TestClass]
 public class NullSecurityInterceptorTests

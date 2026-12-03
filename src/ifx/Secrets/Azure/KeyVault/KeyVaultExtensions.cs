@@ -13,7 +13,7 @@ using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
 
-namespace Ifx.Secrets.Azure.KeyVault;
+namespace vc.Ifx.Secrets.Azure.KeyVault;
 
 /// <summary>Registers explicit local or remote secret retrieval.</summary>
 public static class KeyVaultExtensions
@@ -75,7 +75,7 @@ public static class KeyVaultExtensions
     }
 
     private static ISecretProvider CreateLocalProvider(IConfiguration configuration, KeyVaultOptions options) =>
-        CreateLocalProvider(typeof(Ifx.Secrets.Local.LocalSecretProvider), configuration, options);
+        CreateLocalProvider(typeof(vc.Ifx.Secrets.Local.LocalSecretProvider), configuration, options);
 
     private static ISecretProvider CreateLocalProvider(Type? providerType, IConfiguration configuration, KeyVaultOptions options)
     {

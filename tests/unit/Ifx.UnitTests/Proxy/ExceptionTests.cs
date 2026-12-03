@@ -1,8 +1,8 @@
 ﻿using System.Net.Sockets;
-using Ifx.Proxy.Exceptions;
-using Ifx.Proxy.Interceptor.Retries;
+using vc.Ifx.Proxy.Exceptions;
+using vc.Ifx.Proxy.Interceptor.Retries;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.Tests.Proxy;
 
 [TestClass]
 public class ExceptionTests

@@ -1,10 +1,10 @@
 using System.Threading;
-using Ifx.Roslyn;
-using Ifx.Analyzers.Helpers;
+using vc.Ifx.Roslyn;
+using vc.Ifx.Analyzers.Helpers;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
 
-namespace Ifx.Analyzers.Rules;
+namespace vc.Ifx.Analyzers.Rules;
 
 public static class Vbd500ContractImmutableRule
 {

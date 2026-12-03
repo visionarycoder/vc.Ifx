@@ -1,10 +1,10 @@
-using Ifx.Proxy.AspNetCore.Interceptors.Security.Web;
-using Ifx.Secrets;
+using vc.Ifx.Proxy.AspNetCore.Interceptors.Security.Web;
+using vc.Ifx.Secrets;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 
-namespace Ifx.Proxy.AspNetCore.Interceptors.Security;
+namespace vc.Ifx.Proxy.AspNetCore.Interceptors.Security;
 
 public static class SecurityInterceptorExtensions
 {

@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Logging.Abstractions;
-using Ifx.Storage;
+using vc.Ifx.Storage;
 
-namespace Ifx.Tests.Storage;
+namespace vc.Ifx.Tests.Storage;
 
 [TestClass]
 public sealed class StorageComponentTests

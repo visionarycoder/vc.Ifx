@@ -1,13 +1,13 @@
 ﻿using Microsoft.Extensions.Logging.Abstractions;
-using Ifx.Proxy;
-using Ifx.Proxy.Interceptor.Authentication.Providers;
-using Ifx.Proxy.Interceptor.Authorization.Policies;
-using Ifx.Proxy.Interceptor.Auditing;
-using Ifx.Proxy.Interceptor.Caching.Providers;
-using Ifx.Proxy.Interceptor.Correlation;
-using Ifx.Proxy.Interceptor.Logging;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Interceptor.Authentication.Providers;
+using vc.Ifx.Proxy.Interceptor.Authorization.Policies;
+using vc.Ifx.Proxy.Interceptor.Auditing;
+using vc.Ifx.Proxy.Interceptor.Caching.Providers;
+using vc.Ifx.Proxy.Interceptor.Correlation;
+using vc.Ifx.Proxy.Interceptor.Logging;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.Tests.Proxy;
 
 [TestClass]
 public sealed class NullProviderContractTests
@@ -27,7 +27,7 @@ public sealed class NullProviderContractTests
         Assert.IsFalse(await tenants.ValidateTenantContextAsync(new()));
         var tokens = new NullTokenProvider();
         await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => tokens.GetTokenAsync());
-        Assert.IsFalse((await tokens.GetTokenAsync(new Ifx.Proxy.Interceptor.Authentication.Jwt.TokenRequest())).IsSuccess);
+        Assert.IsFalse((await tokens.GetTokenAsync(new vc.Ifx.Proxy.Interceptor.Authentication.Jwt.TokenRequest())).IsSuccess);
         Assert.IsFalse(await tokens.ValidateTokenAsync("token"));
         Assert.IsFalse(tokens.ValidateToken("token"));
         Assert.IsNull(await tokens.RefreshTokenAsync("token"));

@@ -1,7 +1,7 @@
 using System.Linq.Expressions;
 using System.Text.Json.Serialization;
 
-namespace Ifx.Filtering;
+namespace vc.Ifx.Filtering;
 
 /// <summary>An immutable predicate independent of database query shape.</summary>
 [JsonConverter(typeof(FilterSpecJsonConverterFactory))]

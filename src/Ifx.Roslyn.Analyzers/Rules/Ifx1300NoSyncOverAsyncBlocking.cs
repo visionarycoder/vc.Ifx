@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Immutable;
-using Ifx.Roslyn;
+using vc.Ifx.Roslyn;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Operations;
 
-namespace Ifx.Analyzers.Rules;
+namespace vc.Ifx.Analyzers.Rules;
 
 /// <summary>Reports synchronous blocking on task-based asynchronous operations.</summary>
 [DiagnosticAnalyzer(LanguageNames.CSharp)]

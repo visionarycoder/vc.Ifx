@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace Ifx.Roslyn.Reporting;
+namespace vc.Ifx.Roslyn.Reporting;
 
 /// <summary>Inspects resolved component calls against an externally reviewed policy.</summary>
 internal static class DesignConformance

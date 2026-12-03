@@ -7,7 +7,7 @@
 Request dispatch and policy interception for .NET 10 / C# 14. This package owns
 its request, handler, routing, cache, authorization, tracing, and metrics contracts.
 No application domain-object library or dependency on WebApi/proxy is introduced.
-Logging and resilience implementations live in `Ifx.Proxy.Interceptor`; this
+Logging and resilience implementations live in `vc.Ifx.Proxy.Interceptor`; this
 contract package has no direct logging or Polly NuGet dependencies.
 
 ## Stable Adapter Contract

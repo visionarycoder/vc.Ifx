@@ -1,6 +1,6 @@
-using Ifx.Validation;
+using vc.Ifx.Validation;
 
-namespace Ifx.Tests.Validation;
+namespace vc.Ifx.Tests.Validation;
 
 [TestClass]
 public sealed class ValidationTests

@@ -1,6 +1,6 @@
-using Ifx.Proxy;
+using vc.Ifx.Proxy;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.Tests.Proxy;
 
 [TestClass]
 public class ProxyResponseTests

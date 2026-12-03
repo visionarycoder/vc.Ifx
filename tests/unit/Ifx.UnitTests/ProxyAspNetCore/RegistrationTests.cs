@@ -3,25 +3,25 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Logging;
 using Moq;
-using Ifx.Proxy;
-using Ifx.Proxy.AspNetCore.Interceptors;
-using Ifx.Proxy.AspNetCore.Interceptors.Authentication;
-using Ifx.Proxy.AspNetCore.Interceptors.Authentication.Providers;
-using Ifx.Proxy.AspNetCore.Interceptors.Security;
-using Ifx.Proxy.AspNetCore.Interceptors.Security.Web;
-using Ifx.Proxy.Interceptor;
-using Ifx.Proxy.Interceptor.Auditing;
-using Ifx.Proxy.Interceptor.Authentication;
-using Ifx.Proxy.Interceptor.Authentication.Interceptors;
-using Ifx.Proxy.Interceptor.Authentication.Jwt;
-using Ifx.Proxy.Interceptor.Authentication.Providers;
-using Ifx.Proxy.Interceptor.Caching;
-using Ifx.Proxy.Interceptor.Caching.Providers;
-using Ifx.Proxy.Interceptor.Retries;
-using Ifx.Proxy.Interceptor.Security;
-using Ifx.Secrets;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.AspNetCore.Interceptors;
+using vc.Ifx.Proxy.AspNetCore.Interceptors.Authentication;
+using vc.Ifx.Proxy.AspNetCore.Interceptors.Authentication.Providers;
+using vc.Ifx.Proxy.AspNetCore.Interceptors.Security;
+using vc.Ifx.Proxy.AspNetCore.Interceptors.Security.Web;
+using vc.Ifx.Proxy.Interceptor;
+using vc.Ifx.Proxy.Interceptor.Auditing;
+using vc.Ifx.Proxy.Interceptor.Authentication;
+using vc.Ifx.Proxy.Interceptor.Authentication.Interceptors;
+using vc.Ifx.Proxy.Interceptor.Authentication.Jwt;
+using vc.Ifx.Proxy.Interceptor.Authentication.Providers;
+using vc.Ifx.Proxy.Interceptor.Caching;
+using vc.Ifx.Proxy.Interceptor.Caching.Providers;
+using vc.Ifx.Proxy.Interceptor.Retries;
+using vc.Ifx.Proxy.Interceptor.Security;
+using vc.Ifx.Secrets;
 
-namespace Ifx.Tests.ProxyAspNetCore;
+namespace vc.Ifx.Tests.ProxyAspNetCore;
 
 [TestClass]
 public class RegistrationTests
@@ -180,7 +180,7 @@ public class RegistrationTests
     {
         var services = new ServiceCollection();
         services.AddProxyInterceptors().AddProxyPipeline();
-        Ifx.Proxy.Interceptor.Authorization.AuthorizationExtensions.AddAuthorization(services);
+        vc.Ifx.Proxy.Interceptor.Authorization.AuthorizationExtensions.AddAuthorization(services);
         var transport = new Mock<IProxyTransport>(MockBehavior.Strict);
         services.AddSingleton(transport.Object);
         using ServiceProvider provider = Build(services);

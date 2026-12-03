@@ -1,4 +1,4 @@
-namespace Wa.Ofm.Accounting.Workday.OneWa.Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>Nonblank text; preserves original whitespace, case, and Unicode.</summary>
 public sealed record NonEmptyString

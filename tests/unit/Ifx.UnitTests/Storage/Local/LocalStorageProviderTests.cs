@@ -1,10 +1,10 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using Ifx.Storage;
-using Ifx.Storage.Local;
+using vc.Ifx.Storage;
+using vc.Ifx.Storage.Local;
 
-namespace Ifx.Tests.Storage.Local;
+namespace vc.Ifx.Tests.Storage.Local;
 
 [TestClass]
 public sealed class LocalStorageProviderTests

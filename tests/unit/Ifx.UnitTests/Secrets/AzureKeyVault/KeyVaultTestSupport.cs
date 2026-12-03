@@ -6,9 +6,9 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Moq;
-using Ifx.Secrets.Azure.KeyVault;
+using vc.Ifx.Secrets.Azure.KeyVault;
 
-namespace Ifx.Tests.Secrets.AzureKeyVault;
+namespace vc.Ifx.Tests.Secrets.AzureKeyVault;
 
 internal sealed class KeyVaultTestContext : IDisposable
 {

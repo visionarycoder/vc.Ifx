@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace Ifx;
+namespace vc.Ifx;
 
 public class ServiceRequest<T> : ServiceRequest
 {

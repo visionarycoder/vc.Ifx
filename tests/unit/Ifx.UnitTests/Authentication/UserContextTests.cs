@@ -1,9 +1,9 @@
 ﻿// Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
-using Ifx.Proxy.Interceptor.Authentication;
+using vc.Ifx.Proxy.Interceptor.Authentication;
 
-namespace Ifx.Tests.Authentication;
+namespace vc.Ifx.Tests.Authentication;
 
 /// <summary>
 /// Comprehensive data-driven unit tests for UserContext with 100% code coverage.

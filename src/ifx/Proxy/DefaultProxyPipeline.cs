@@ -1,8 +1,8 @@
 using System.Reflection;
 
-using Ifx.Proxy.Attributes;
+using vc.Ifx.Proxy.Attributes;
 
-namespace Ifx.Proxy;
+namespace vc.Ifx.Proxy;
 /// <summary>
 /// Default implementation of the proxy pipeline that executes interceptors in order.
 /// </summary>

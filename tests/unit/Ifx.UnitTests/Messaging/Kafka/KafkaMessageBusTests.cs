@@ -6,7 +6,7 @@ using vc.Ifx.Messaging;
 using vc.Ifx.Messaging.Kafka;
 using vc.Ifx.Messaging.ProviderSupport;
 
-namespace Ifx.Tests.Messaging.Kafka;
+namespace vc.Ifx.Tests.Messaging.Kafka;
 
 [TestClass]
 public sealed class KafkaMessageBusTests

@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Ifx.Proxy.Http.Transports;
+namespace vc.Ifx.Proxy.Http.Transports;
 
 /// <summary>HTTP-only limits, JSON policy and core retry classification.</summary>
 public sealed class HttpProxyTransportOptions

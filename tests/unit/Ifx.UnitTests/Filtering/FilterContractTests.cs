@@ -1,10 +1,10 @@
 using System.Globalization;
 using System.Linq.Expressions;
 using System.Text.Json;
-using Ifx.Filtering;
-using Ifx.Filtering.Poco;
+using vc.Ifx.Filtering;
+using vc.Ifx.Filtering.Poco;
 
-namespace Ifx.Tests.Filtering;
+namespace vc.Ifx.Tests.Filtering;
 
 [TestClass]
 public sealed class FilterContractTests

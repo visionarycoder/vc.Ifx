@@ -1,6 +1,6 @@
-using Ifx.Primitives;
+using vc.Ifx.Primitives;
 
-namespace Ifx.Tests.Extensions;
+namespace vc.Ifx.Tests.Extensions;
 
 /// <summary>
 /// Unit tests for the Month class to ensure 100% code coverage.

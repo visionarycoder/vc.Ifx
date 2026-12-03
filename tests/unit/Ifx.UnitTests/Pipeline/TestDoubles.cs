@@ -1,10 +1,10 @@
 using System.Threading.Channels;
 
-using Ifx;
-using Ifx.Pipeline;
-using Ifx.Proxy;
+using vc.Ifx;
+using vc.Ifx.Pipeline;
+using vc.Ifx.Proxy;
 
-namespace Ifx.Tests.Pipeline;
+namespace vc.Ifx.Tests.Pipeline;
 
 public sealed record ReadQuery(string Key = "item") : IRequest<string?>;
 public sealed record WriteRequest(string Key = "item") : IRequest<string?>;

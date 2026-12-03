@@ -1,6 +1,6 @@
-using Ifx;
+using vc.Ifx;
 
-namespace Ifx.Tests.Primitives;
+namespace vc.Ifx.Tests.Primitives;
 
 [TestClass]
 public class MonthTests

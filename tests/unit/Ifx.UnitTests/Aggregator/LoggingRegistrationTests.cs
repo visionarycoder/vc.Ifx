@@ -1,9 +1,9 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Ifx.Proxy;
-using Ifx.Proxy.Interceptor.Logging;
-using LoggingRegistration = Ifx.Logging.LoggingExtensions;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Interceptor.Logging;
+using LoggingRegistration = vc.Ifx.Logging.LoggingExtensions;
 
-namespace Ifx.Tests.Aggregator;
+namespace vc.Ifx.Tests.Aggregator;
 
 [TestClass]
 public sealed class LoggingRegistrationTests
@@ -12,7 +12,7 @@ public sealed class LoggingRegistrationTests
     public void ConfiguredLoggingIncludesBothInterceptorsAndSnapshotsThresholds()
     {
         var services = Services();
-        Ifx.Logging.LoggingOptions? captured = null;
+        vc.Ifx.Logging.LoggingOptions? captured = null;
         Assert.AreSame(services, LoggingRegistration.AddLogging(services, options =>
         {
             Assert.IsTrue(options.EnableStandardLogging);

@@ -1,4 +1,4 @@
-namespace Ifx.Tests.Roslyn.Analyzers.Legacy;
+namespace vc.Ifx.Tests.Roslyn.Analyzers.Legacy;
 
 [TestClass]
 public sealed class ManagerPolicyTests
@@ -14,7 +14,7 @@ public sealed class ManagerPolicyTests
             public Data[] Children;
             public const decimal Fixed = 1;
         }
-        namespace Ifx.Values { static class Clock { public static decimal Value => 1; } }
+        namespace vc.Ifx.Values { static class Clock { public static decimal Value => 1; } }
         """;
 
     [TestMethod]
@@ -30,8 +30,8 @@ public sealed class ManagerPolicyTests
     [DataRow("bool Run(Data a) => a.Amount == Data.Fixed;", 0)]
     [DataRow("bool Run(Data a) => a.Text.Length > 0;", 0)]
     [DataRow("bool Run(string a, string b) => a.Length > b.Length;", 0)]
-    [DataRow("decimal Run() => Ifx.Values.Clock.Value + 1;", 0)]
-    [DataRow("decimal Run(Data a) => Ifx.Values.Clock.Value + a.Amount;", 1)]
+    [DataRow("decimal Run() => vc.Ifx.Values.Clock.Value + 1;", 0)]
+    [DataRow("decimal Run(Data a) => vc.Ifx.Values.Clock.Value + a.Amount;", 1)]
     [DataRow("decimal Run(decimal a) => a + 1;", 1)]
     [DataRow("decimal Run(Data[] items) => items.Sum(item => item.Amount);", 1)]
     [DataRow("int Run(Data[] items) => items.Sum(item => item.Count);", 0)]
@@ -70,7 +70,7 @@ public sealed class ManagerPolicyTests
     [TestMethod]
     public async Task InfrastructureAssemblyCalculationsAreAllowed()
     {
-        var reference = LegacyHarness.Reference("Ifx.Values", "namespace Infra { public static class Values { public static decimal Amount => 1; } }");
+        var reference = LegacyHarness.Reference("vc.Ifx.Values", "namespace Infra { public static class Values { public static decimal Amount => 1; } }");
         var diagnostics = await AnalyzerHarness.RunAsync("class C { decimal Run() => Infra.Values.Amount + 1; }", LegacyHarness.Rule("Vbd200ManagerNoBusinessLogic"), assemblyName: "Manager.Local.Service", additionalReferences: [reference]);
         Assert.AreEqual(0, diagnostics.Length);
     }

@@ -1,7 +1,7 @@
-﻿using Ifx.Proxy;
-using Ifx.Proxy.Interceptor.Resilience;
+﻿using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Interceptor.Resilience;
 
-namespace Ifx.Tests.Proxy.Interceptors.Resilience;
+namespace vc.Ifx.Tests.Proxy.Interceptors.Resilience;
 
 [TestClass]
 public class NullResilienceInterceptorTests

@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 
-namespace Ifx.Logging;
+namespace vc.Ifx.Logging;
 
 public static class LogHelper
 {

@@ -1,7 +1,7 @@
-using Ifx.Extensions;
+using vc.Ifx.Extensions;
 using System.Runtime.CompilerServices;
 
-namespace Ifx.Tests.Extensions;
+namespace vc.Ifx.Tests.Extensions;
 
 public static class StaticHelper
 {

@@ -1,7 +1,7 @@
 using System.Reflection;
-using Ifx.Generators.Attributes;
+using vc.Ifx.Generators.Attributes;
 
-namespace Ifx.Tests.Generators.Abstractions;
+namespace vc.Ifx.Tests.Generators.Abstractions;
 
 [TestClass]
 public sealed class LegacyAttributeCompatibilityTests
@@ -15,7 +15,7 @@ public sealed class LegacyAttributeCompatibilityTests
         attribute.Name.Should().Be(attribute.ClassName);
         attribute.Namespace.Should().BeEmpty();
         attribute.DefaultName.Should().BeEmpty();
-        attribute.EnumerationNamespace.Should().Be("Ifx.Primitives");
+        attribute.EnumerationNamespace.Should().Be("vc.Ifx.Primitives");
         attribute.EnumerationTypeName.Should().Be("Enumeration");
     }
 

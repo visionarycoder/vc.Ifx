@@ -1,7 +1,7 @@
 using Azure;
 using Azure.Data.Tables;
 
-namespace Ifx.Tests.Data.AzureTables;
+namespace vc.Ifx.Tests.Data.AzureTables;
 
 [TestClass]
 public sealed class BatchTests

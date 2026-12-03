@@ -2,10 +2,10 @@ using FluentAssertions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
-using Ifx.Extensions;
-using Ifx.Secrets;
+using vc.Ifx.Extensions;
+using vc.Ifx.Secrets;
 
-namespace Ifx.Tests.Extensions;
+namespace vc.Ifx.Tests.Extensions;
 
 /// <summary>
 /// Unit tests for <see cref="DataConfigurationExtensions" />.

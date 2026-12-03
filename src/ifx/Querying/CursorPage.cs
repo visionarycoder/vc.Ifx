@@ -1,4 +1,4 @@
-namespace Ifx.Querying;
+namespace vc.Ifx.Querying;
 
 /// <summary>
 /// A page of results produced by cursor (keyset) pagination: the items themselves, plus an opaque

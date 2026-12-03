@@ -1,4 +1,4 @@
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 public class Month
 {

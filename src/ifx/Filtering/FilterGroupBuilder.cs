@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 
-namespace Ifx.Filtering;
+namespace vc.Ifx.Filtering;
 
 /// <summary>
 /// A scoped builder used inside a grouped sub-clause — for example

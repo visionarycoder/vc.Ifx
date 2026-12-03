@@ -4,13 +4,13 @@ using System.Threading;
 using System.Threading.Tasks;
 
 using FluentAssertions;
-using Ifx.Analyzers.Rules;
+using vc.Ifx.Analyzers.Rules;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace Ifx.Tests.Roslyn.Analyzers;
+namespace vc.Ifx.Tests.Roslyn.Analyzers;
 
 [TestClass]
 public sealed class Ifx1300NoSyncOverAsyncBlockingTests

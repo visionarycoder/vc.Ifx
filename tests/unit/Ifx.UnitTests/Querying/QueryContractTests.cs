@@ -2,11 +2,11 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 using System.Text.Json;
-using Ifx.Filtering;
-using Ifx.Querying;
-using Ifx.Querying.Serialization;
+using vc.Ifx.Filtering;
+using vc.Ifx.Querying;
+using vc.Ifx.Querying.Serialization;
 
-namespace Ifx.Tests.Querying;
+namespace vc.Ifx.Tests.Querying;
 
 [TestClass]
 public sealed class QueryContractTests

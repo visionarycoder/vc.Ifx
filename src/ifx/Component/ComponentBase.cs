@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 
-namespace Ifx.Component;
+namespace vc.Ifx.Component;
 
 /// <summary>
 /// Base class for all framework services, providing common functionality like logging and disposal.

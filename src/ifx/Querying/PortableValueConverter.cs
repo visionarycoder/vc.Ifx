@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Globalization;
 
-namespace Ifx.Querying;
+namespace vc.Ifx.Querying;
 
 internal static class PortableValueConverter
 {

@@ -1,6 +1,6 @@
-using Ifx.Primitives;
+using vc.Ifx.Primitives;
 
-namespace Ifx.Errors;
+namespace vc.Ifx.Errors;
 
 /// <summary>Indicates whether an error permits recovery.</summary>
 public sealed class IsRecoverableError : Enumeration

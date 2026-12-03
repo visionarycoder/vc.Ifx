@@ -1,8 +1,8 @@
 ﻿using Polly;
-using Ifx.Web.Api.Resilience;
+using vc.Ifx.Web.Api.Resilience;
 using OptionsFactory = Microsoft.Extensions.Options.Options;
 
-namespace Ifx.Tests.WebApi.Resilience;
+namespace vc.Ifx.Tests.WebApi.Resilience;
 
 [TestClass]
 public sealed class WebApiResiliencePipelineFactoryTests

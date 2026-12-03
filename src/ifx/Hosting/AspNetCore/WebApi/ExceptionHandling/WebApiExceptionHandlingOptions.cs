@@ -1,6 +1,6 @@
-using Ifx.Web.Api.Responses;
+using vc.Ifx.Web.Api.Responses;
 
-namespace Ifx.Web.Api.ExceptionHandling;
+namespace vc.Ifx.Web.Api.ExceptionHandling;
 
 /// <summary>Application exception mappings and explicit diagnostic disclosure settings.</summary>
 public sealed class WebApiExceptionHandlingOptions

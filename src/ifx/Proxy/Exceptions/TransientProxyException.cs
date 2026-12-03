@@ -1,4 +1,4 @@
-namespace Ifx.Proxy.Exceptions;
+namespace vc.Ifx.Proxy.Exceptions;
 
 /// <summary>
 /// Exception thrown when a proxy operation fails due to a transient error.

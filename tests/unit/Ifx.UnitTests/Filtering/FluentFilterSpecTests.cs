@@ -1,8 +1,8 @@
 using System.Text.Json;
-using Ifx.Filtering;
-using Ifx.Querying;
+using vc.Ifx.Filtering;
+using vc.Ifx.Querying;
 
-namespace Ifx.Tests.Filtering;
+namespace vc.Ifx.Tests.Filtering;
 
 [TestClass]
 public sealed class FluentFilterSpecTests

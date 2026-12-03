@@ -1,8 +1,8 @@
 using System.Linq.Expressions;
 using System.Text.Json;
-using Ifx.Filtering;
+using vc.Ifx.Filtering;
 
-namespace Ifx.Tests.Filtering;
+namespace vc.Ifx.Tests.Filtering;
 
 [TestClass]
 public sealed class TimeOnlyRoundTripTests

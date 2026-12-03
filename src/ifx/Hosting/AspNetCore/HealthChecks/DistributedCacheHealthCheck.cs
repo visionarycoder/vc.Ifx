@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
-namespace Ifx.Hosting.AspNetCore.HealthChecks;
+namespace vc.Ifx.Hosting.AspNetCore.HealthChecks;
 
 /// <summary>Checks that the configured distributed cache can complete a read.</summary>
 public sealed class DistributedCacheHealthCheck(IDistributedCache cache) : IHealthCheck

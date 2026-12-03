@@ -3,9 +3,9 @@ using Azure.Storage.Queues;
 using Azure.Storage.Queues.Models;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using Ifx.Messaging.Azure.Queues;
+using vc.Ifx.Messaging.Azure.Queues;
 
-namespace Ifx.Tests.Messaging.AzureQueues;
+namespace vc.Ifx.Tests.Messaging.AzureQueues;
 
 internal static class QueueFixture
 {

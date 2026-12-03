@@ -1,6 +1,6 @@
 using System;
 
-namespace Ifx.Generators.Attributes;
+namespace vc.Ifx.Generators.Attributes;
 
 /// <summary>Declares a class for service-interceptor generation.</summary>
 /// <remarks>Values and the caller-owned service array are retained without validation or copying.</remarks>

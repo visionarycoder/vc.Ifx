@@ -1,10 +1,10 @@
-using Ifx;
-using Ifx.Component;
-using Ifx.Pipeline;
-using Ifx.Proxy.Exceptions;
-using Ifx.Querying;
-using Ifx.Querying.Serialization;
-using Ifx.Secrets;
+using vc.Ifx;
+using vc.Ifx.Component;
+using vc.Ifx.Pipeline;
+using vc.Ifx.Proxy.Exceptions;
+using vc.Ifx.Querying;
+using vc.Ifx.Querying.Serialization;
+using vc.Ifx.Secrets;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -23,7 +23,7 @@ using System.Threading.RateLimiting;
 
 using System.Diagnostics;
 
-namespace Ifx.Proxy.Interceptor.Logging;
+namespace vc.Ifx.Proxy.Interceptor.Logging;
 
 /// <summary>
 /// Interceptor that measures and logs the execution time of proxy operations.

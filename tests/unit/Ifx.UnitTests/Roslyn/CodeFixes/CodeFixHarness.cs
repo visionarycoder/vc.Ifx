@@ -1,15 +1,15 @@
 using System.Collections.Immutable;
 using System.Text;
-using Ifx.Analyzers.Rules;
+using vc.Ifx.Analyzers.Rules;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeActions;
 using Microsoft.CodeAnalysis.CodeFixes;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Text;
-using Ifx.Roslyn;
+using vc.Ifx.Roslyn;
 
-namespace Ifx.Tests.Roslyn.CodeFixes;
+namespace vc.Ifx.Tests.Roslyn.CodeFixes;
 
 internal sealed class CodeFixHarness : IDisposable
 {

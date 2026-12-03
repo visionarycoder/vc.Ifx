@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using Ifx.Proxy;
+using vc.Ifx.Proxy;
 using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Hosting;
@@ -10,7 +10,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using StackExchange.Redis;
 
-namespace Ifx.Proxy.Interceptor.Caching.Providers;
+namespace vc.Ifx.Proxy.Interceptor.Caching.Providers;
 
 /// <summary>Stores proxy responses in an in-process L1 and Redis-backed L2 cache.</summary>
 public sealed class DistributedProxyCache : IProxyCache, IHostedService

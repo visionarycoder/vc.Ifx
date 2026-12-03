@@ -4,7 +4,7 @@ using System.Text;
 using System.Text.Json;
 using System.Xml;
 
-namespace Ifx.Tests.Messaging.AzureQueues;
+namespace vc.Ifx.Tests.Messaging.AzureQueues;
 
 [TestClass]
 public sealed class OperationTests

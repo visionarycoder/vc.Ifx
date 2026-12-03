@@ -1,7 +1,7 @@
 using System.Reflection;
-using Ifx.Generators.Attributes;
+using vc.Ifx.Generators.Attributes;
 
-namespace Ifx.Tests.Generators.Abstractions;
+namespace vc.Ifx.Tests.Generators.Abstractions;
 
 [TestClass]
 public sealed class GenerateEndpointAttributeTests

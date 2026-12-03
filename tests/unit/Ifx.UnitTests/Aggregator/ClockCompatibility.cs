@@ -1,6 +1,6 @@
-using Ifx;
+using vc.Ifx;
 
-namespace Ifx.Time;
+namespace vc.Ifx.Time;
 
 public sealed class NullClock : IClock
 {

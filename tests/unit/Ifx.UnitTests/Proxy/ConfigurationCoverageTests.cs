@@ -1,11 +1,11 @@
 using System.Text.Json;
-using Ifx.Proxy.Interceptor.Configuration;
-using Ifx.Proxy.Interceptor.Configuration.Local;
+using vc.Ifx.Proxy.Interceptor.Configuration;
+using vc.Ifx.Proxy.Interceptor.Configuration.Local;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
-using IfxConfigurationProvider = Ifx.Proxy.Interceptor.Configuration.ConfigurationProvider;
+using IfxConfigurationProvider = vc.Ifx.Proxy.Interceptor.Configuration.ConfigurationProvider;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.Tests.Proxy;
 
 [TestClass]
 public sealed class ConfigurationCoverageTests

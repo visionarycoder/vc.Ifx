@@ -1,4 +1,4 @@
-namespace Ifx;
+namespace vc.Ifx;
 
 public sealed class Options
 {

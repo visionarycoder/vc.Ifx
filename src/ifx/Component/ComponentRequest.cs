@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Microsoft.Extensions.Logging;
 
-namespace Ifx.Component;
+namespace vc.Ifx.Component;
 
 
 /// <summary>Compatible inheritable marker for component requests; carries no implicit payload.</summary>

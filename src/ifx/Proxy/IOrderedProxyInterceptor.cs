@@ -1,4 +1,4 @@
-namespace Ifx.Proxy;
+namespace vc.Ifx.Proxy;
 
 /// Defines a contract for ordered proxy interceptors.
 public interface IOrderedProxyInterceptor : IProxyInterceptor

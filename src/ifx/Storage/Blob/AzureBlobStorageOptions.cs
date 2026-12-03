@@ -1,7 +1,7 @@
 using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
 
-namespace Ifx.Storage.Azure.Blobs;
+namespace vc.Ifx.Storage.Azure.Blobs;
 
 /// <summary>Azure Blob endpoint, container and SDK transfer settings.</summary>
 public sealed class AzureBlobStorageOptions

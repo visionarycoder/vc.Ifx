@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Ifx.Proxy.AspNetCore.Interceptors.Security.Web;
+namespace vc.Ifx.Proxy.AspNetCore.Interceptors.Security.Web;
 
 internal static class BearerHeaders
 {

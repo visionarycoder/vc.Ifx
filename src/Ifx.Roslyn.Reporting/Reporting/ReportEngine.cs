@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
-namespace Ifx.Roslyn.Reporting;
+namespace vc.Ifx.Roslyn.Reporting;
 
 /// <summary>Report generation from explicit build/test facts. Never reads or writes report files.</summary>
 public static class ReportEngine

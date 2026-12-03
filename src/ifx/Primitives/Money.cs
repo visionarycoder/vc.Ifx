@@ -1,7 +1,7 @@
 using System.Globalization;
-using Ifx;
+using vc.Ifx;
 
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>
 /// Represents a monetary amount with an ISO 4217-style currency code.

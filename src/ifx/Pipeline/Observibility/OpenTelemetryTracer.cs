@@ -1,8 +1,8 @@
 using System.Diagnostics;
-using Ifx;
-using Ifx.Pipeline;
+using vc.Ifx;
+using vc.Ifx.Pipeline;
 
-namespace Ifx.Pipeline.Observibility;
+namespace vc.Ifx.Pipeline.Observibility;
 
 public sealed class OpenTelemetryTracer : ITracer
 {

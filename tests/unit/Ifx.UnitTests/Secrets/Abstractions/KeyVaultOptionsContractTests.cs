@@ -1,6 +1,6 @@
-using Ifx.Secrets.Azure.KeyVault;
+using vc.Ifx.Secrets.Azure.KeyVault;
 
-namespace Ifx.Tests.Secrets.Abstractions;
+namespace vc.Ifx.Tests.Secrets.Abstractions;
 
 [TestClass]
 public sealed class KeyVaultOptionsContractTests

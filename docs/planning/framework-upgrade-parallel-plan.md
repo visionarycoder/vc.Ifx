@@ -9,6 +9,21 @@ last_updated: 2026-11-28
 
 ## Goal
 
+### Framework namespace migration, 2026-12-03
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex; Updated: 2026-12-03; Notes: Version 2.0.0 moves runtime, compiler
+and test namespaces to vc.Ifx. Package and assembly names are unchanged.
+The Release build passed without warnings. All 4,103 tests passed with no skips,
+including an exported namespace check. No coverage measurement.
+
+```powershell
+python scripts/Test-ProjectHierarchy.py
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project scripts/packaging/CompilerHostSmoke.proj
+```
+
 ### Portable FilterSpec and provider QuerySpec, 2026-12-03
 
 Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete

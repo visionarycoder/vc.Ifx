@@ -1,8 +1,8 @@
 using Microsoft.CodeAnalysis;
-using Ifx.Roslyn;
-using Ifx.Analyzers.Rules;
+using vc.Ifx.Roslyn;
+using vc.Ifx.Analyzers.Rules;
 
-namespace Ifx.Tests.Roslyn.Analyzers;
+namespace vc.Ifx.Tests.Roslyn.Analyzers;
 
 [TestClass]
 public sealed class Ifx1400NoUnderscorePrefixedIdentifierTests

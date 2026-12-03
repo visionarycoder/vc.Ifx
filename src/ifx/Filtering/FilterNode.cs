@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Ifx.Filtering;
+namespace vc.Ifx.Filtering;
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
 [JsonDerivedType(typeof(FilterCondition), "condition")]

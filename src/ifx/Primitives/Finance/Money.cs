@@ -1,4 +1,4 @@
-namespace Wa.Ofm.Accounting.Workday.OneWa.Ifx.Primitives;
+namespace vc.Ifx.Primitives.Finance;
 
 /// <summary>A signed decimal amount and currency. No implicit rounding or currency conversion.</summary>
 public sealed record Money

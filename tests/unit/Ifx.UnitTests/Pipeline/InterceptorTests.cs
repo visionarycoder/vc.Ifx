@@ -1,9 +1,9 @@
 using Microsoft.Extensions.Logging;
 using Polly;
-using Ifx.Pipeline;
-using Ifx.Proxy.Interceptor;
+using vc.Ifx.Pipeline;
+using vc.Ifx.Proxy.Interceptor;
 
-namespace Ifx.Tests.Pipeline;
+namespace vc.Ifx.Tests.Pipeline;
 
 [TestClass]
 public sealed class InterceptorTests
@@ -11,7 +11,7 @@ public sealed class InterceptorTests
     [TestMethod]
     public async Task EveryInterceptorGuardsDelegatesRequestsAndPreCancellation()
     {
-        Ifx.Pipeline.IInterceptor[] interceptors = [new AuthInterceptor(new AuthFake()), new CachingInterceptor(new CacheFake(), r => "key", TimeSpan.FromSeconds(1)),
+        vc.Ifx.Pipeline.IInterceptor[] interceptors = [new AuthInterceptor(new AuthFake()), new CachingInterceptor(new CacheFake(), r => "key", TimeSpan.FromSeconds(1)),
             new LoggingInterceptor(new LoggerFake()), new MetricsInterceptor(new MetricsFake()), new TracingInterceptor(new TracerFake()),
             new ResilienceInterceptor(ResiliencePipeline.Empty), new LegacyInterceptor()];
         using var source = new CancellationTokenSource();

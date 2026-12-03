@@ -1,9 +1,9 @@
-using Ifx;
-using Ifx.Component;
-using Ifx.Pipeline;
-using Ifx.Proxy.Exceptions;
-using Ifx.Querying;
-using Ifx.Querying.Serialization;
+using vc.Ifx;
+using vc.Ifx.Component;
+using vc.Ifx.Pipeline;
+using vc.Ifx.Proxy.Exceptions;
+using vc.Ifx.Querying;
+using vc.Ifx.Querying.Serialization;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,10 +17,10 @@ using Polly.Retry;
 using System.Threading.RateLimiting;
 
 using System.IdentityModel.Tokens.Jwt;
-using Ifx.Secrets;
+using vc.Ifx.Secrets;
 using Microsoft.Extensions.Logging;
 
-namespace Ifx.Proxy.Interceptor.Authentication.Interceptors;
+namespace vc.Ifx.Proxy.Interceptor.Authentication.Interceptors;
 
 /// <summary>Attaches outbound tokens from a trusted secret provider with explicit failure policy.</summary>
 public class KeyVaultJwtInterceptor : IProxyInterceptor

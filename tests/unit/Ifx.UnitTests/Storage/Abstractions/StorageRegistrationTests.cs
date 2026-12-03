@@ -1,6 +1,6 @@
-using Ifx.Storage;
+using vc.Ifx.Storage;
 
-namespace Ifx.Tests.Storage.Abstractions;
+namespace vc.Ifx.Tests.Storage.Abstractions;
 
 [TestClass]
 public sealed class StorageRegistrationTests

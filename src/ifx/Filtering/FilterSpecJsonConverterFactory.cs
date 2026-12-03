@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Ifx.Filtering;
+namespace vc.Ifx.Filtering;
 
 /// <summary>Uses the existing FilterNode wire contract regardless of the enclosing DTO's naming policy.</summary>
 internal sealed class FilterSpecJsonConverterFactory : JsonConverterFactory

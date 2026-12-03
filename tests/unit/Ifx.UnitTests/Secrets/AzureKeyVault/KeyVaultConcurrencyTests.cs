@@ -1,8 +1,8 @@
 using Azure;
 using Azure.Security.KeyVault.Secrets;
-using Ifx.Secrets.Azure.KeyVault;
+using vc.Ifx.Secrets.Azure.KeyVault;
 
-namespace Ifx.Tests.Secrets.AzureKeyVault;
+namespace vc.Ifx.Tests.Secrets.AzureKeyVault;
 
 [TestClass]
 public sealed class KeyVaultConcurrencyTests

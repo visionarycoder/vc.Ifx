@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
 
-namespace Ifx.Generators.Endpoints;
+namespace vc.Ifx.Generators.Endpoints;
 
 internal sealed class EndpointDeclaration
 {

@@ -4,9 +4,9 @@ using Azure.Data.Tables.Models;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using System.Runtime.CompilerServices;
-using Ifx.Storage.Azure.Tables;
+using vc.Ifx.Storage.Azure.Tables;
 
-namespace Ifx.Tests.Data.AzureTables;
+namespace vc.Ifx.Tests.Data.AzureTables;
 
 internal static class TableFixture
 {

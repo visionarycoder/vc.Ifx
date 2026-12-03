@@ -2,9 +2,9 @@
 using Polly;
 using Polly.CircuitBreaker;
 using Polly.Retry;
-using Ifx.Proxy.Interceptor;
+using vc.Ifx.Proxy.Interceptor;
 
-namespace Ifx.Tests.Pipeline;
+namespace vc.Ifx.Tests.Pipeline;
 
 [TestClass]
 public sealed class ResilienceTests

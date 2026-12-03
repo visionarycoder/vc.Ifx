@@ -1,7 +1,7 @@
 using System.Linq.Expressions;
-using Ifx.Filtering;
+using vc.Ifx.Filtering;
 
-namespace Ifx.Querying;
+namespace vc.Ifx.Querying;
 
 /// <summary>An immutable provider query specification. Keep it local to data access.</summary>
 public sealed class QuerySpec<T>

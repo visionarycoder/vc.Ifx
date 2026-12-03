@@ -1,4 +1,4 @@
-namespace Ifx.Proxy;
+namespace vc.Ifx.Proxy;
 
 /// <summary>
 /// Defines a contract for proxy error classifiers.

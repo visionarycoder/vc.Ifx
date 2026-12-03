@@ -1,8 +1,8 @@
-using Ifx.Filtering;
+using vc.Ifx.Filtering;
 using Microsoft.EntityFrameworkCore;
-using FilterNode = Ifx.Filtering.FilterNode;
+using FilterNode = vc.Ifx.Filtering.FilterNode;
 
-namespace Ifx.Filtering.EntityFrameworkCore;
+namespace vc.Ifx.Filtering.EntityFrameworkCore;
 
 /// <summary>Applies portable predicates without leaving the source query provider.</summary>
 public sealed class EfFilterExecutionStrategy : IFilterExecutionStrategy

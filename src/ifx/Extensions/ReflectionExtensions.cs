@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
-namespace Ifx.Extensions;
+namespace vc.Ifx.Extensions;
 /// <summary>
 /// Provides helper methods for reflection operations.
 /// </summary>

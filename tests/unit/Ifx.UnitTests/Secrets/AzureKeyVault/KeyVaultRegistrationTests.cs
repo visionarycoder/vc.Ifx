@@ -9,11 +9,11 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Ifx.Secrets;
-using Ifx.Secrets.Azure.KeyVault;
-using Ifx.Secrets.Local;
+using vc.Ifx.Secrets;
+using vc.Ifx.Secrets.Azure.KeyVault;
+using vc.Ifx.Secrets.Local;
 
-namespace Ifx.Tests.Secrets.AzureKeyVault;
+namespace vc.Ifx.Tests.Secrets.AzureKeyVault;
 
 [TestClass]
 public sealed class KeyVaultRegistrationTests

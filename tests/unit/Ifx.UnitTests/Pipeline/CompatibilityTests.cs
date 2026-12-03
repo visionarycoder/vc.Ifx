@@ -1,8 +1,8 @@
-using Ifx;
-using Ifx.Pipeline;
-using Ifx.Proxy;
+using vc.Ifx;
+using vc.Ifx.Pipeline;
+using vc.Ifx.Proxy;
 
-namespace Ifx.Tests.Pipeline;
+namespace vc.Ifx.Tests.Pipeline;
 
 [TestClass]
 public sealed class CompatibilityTests

@@ -1,4 +1,4 @@
-namespace Ifx.Generators.Attributes;
+namespace vc.Ifx.Generators.Attributes;
 
 /// <summary>Declares a static method for generated minimal API registration.</summary>
 /// <remarks>

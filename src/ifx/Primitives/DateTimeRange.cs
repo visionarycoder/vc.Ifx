@@ -1,4 +1,4 @@
-namespace Wa.Ofm.Accounting.Workday.OneWa.Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>
 /// A range of date-times. <see cref="End"/> is inclusive for <see cref="Contains"/>.

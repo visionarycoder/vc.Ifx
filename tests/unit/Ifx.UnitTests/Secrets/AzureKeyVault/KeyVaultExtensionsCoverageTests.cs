@@ -1,9 +1,9 @@
-using Ifx.Secrets.Azure.KeyVault;
+using vc.Ifx.Secrets.Azure.KeyVault;
 using Microsoft.Extensions.Configuration;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
 
-namespace Ifx.Tests.Secrets.AzureKeyVault;
+namespace vc.Ifx.Tests.Secrets.AzureKeyVault;
 
 [TestClass]
 public sealed class KeyVaultExtensionsCoverageTests

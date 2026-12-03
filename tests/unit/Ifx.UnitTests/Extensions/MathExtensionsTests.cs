@@ -1,6 +1,6 @@
-using Ifx.Extensions;
+using vc.Ifx.Extensions;
 
-namespace Ifx.Tests.Extensions;
+namespace vc.Ifx.Tests.Extensions;
 
 [TestClass]
 public class MathExtensionsTests

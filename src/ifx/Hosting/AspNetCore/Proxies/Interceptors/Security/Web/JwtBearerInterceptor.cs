@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 
-namespace Ifx.Proxy.AspNetCore.Interceptors.Security.Web;
+namespace vc.Ifx.Proxy.AspNetCore.Interceptors.Security.Web;
 
 public sealed class JwtBearerInterceptor : IProxyInterceptor
 {

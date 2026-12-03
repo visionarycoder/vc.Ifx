@@ -1,7 +1,7 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Ifx.Tests.Primitives;
+namespace vc.Ifx.Tests.Primitives;
 
 [TestClass]
 public class EntityIdentifierJsonConverterFactoryTests

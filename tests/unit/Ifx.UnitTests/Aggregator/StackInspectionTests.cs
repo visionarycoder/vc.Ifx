@@ -3,9 +3,9 @@ using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using Moq;
-using Ifx.Extensions;
+using vc.Ifx.Extensions;
 
-namespace Ifx.Tests.Aggregator;
+namespace vc.Ifx.Tests.Aggregator;
 
 [TestClass]
 public sealed class StackInspectionTests

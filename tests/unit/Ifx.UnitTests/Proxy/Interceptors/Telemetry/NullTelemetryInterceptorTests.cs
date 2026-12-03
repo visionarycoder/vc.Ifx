@@ -1,7 +1,7 @@
-﻿using Ifx.Proxy;
-using Ifx.Proxy.Interceptor.Telemetry;
+﻿using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Interceptor.Telemetry;
 
-namespace Ifx.Tests.Proxy.Interceptors.Telemetry;
+namespace vc.Ifx.Tests.Proxy.Interceptors.Telemetry;
 
 [TestClass]
 public class NullTelemetryInterceptorTests

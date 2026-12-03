@@ -1,7 +1,7 @@
 using System.Globalization;
-using Ifx;
+using vc.Ifx;
 
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>
 /// Represents a percentage value between zero and one hundred.

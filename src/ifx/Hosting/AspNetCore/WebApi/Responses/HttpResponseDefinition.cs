@@ -1,4 +1,4 @@
-namespace Ifx.Web.Api.Responses;
+namespace vc.Ifx.Web.Api.Responses;
 
 /// <summary>Describes status transience without asserting that an operation is safe to replay.</summary>
 public enum HttpRetryability

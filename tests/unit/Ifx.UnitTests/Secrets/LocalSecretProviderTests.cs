@@ -1,11 +1,11 @@
 using Microsoft.Extensions.Configuration;
 using Moq;
 using Moq.Language;
-using Ifx.Secrets;
-using Ifx.Secrets.Azure.KeyVault;
-using Ifx.Secrets.Local;
+using vc.Ifx.Secrets;
+using vc.Ifx.Secrets.Azure.KeyVault;
+using vc.Ifx.Secrets.Local;
 
-namespace Ifx.Tests.Secrets;
+namespace vc.Ifx.Tests.Secrets;
 
 [TestClass]
 public class LocalSecretProviderTests

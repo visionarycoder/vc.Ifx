@@ -1,6 +1,6 @@
-using Ifx.Extensions;
+using vc.Ifx.Extensions;
 
-namespace Ifx.Tests.Aggregator;
+namespace vc.Ifx.Tests.Aggregator;
 
 [TestClass]
 public sealed class UtilityContractTests

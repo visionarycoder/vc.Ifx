@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Ifx.Tests.Primitives;
+namespace vc.Ifx.Tests.Primitives;
 
 [TestClass]
 public sealed class IdentifierJsonConverterFactoryTests

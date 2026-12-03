@@ -1,4 +1,4 @@
-namespace Ifx.Secrets;
+namespace vc.Ifx.Secrets;
 
 /// <summary>A legacy passive options record retained for source and binary compatibility.</summary>
 /// <remarks>Provider registration uses KeyVaultOptions; this record is not automatically bound or consumed.</remarks>

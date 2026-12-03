@@ -1,6 +1,6 @@
 # Ifx.Roslyn.Generators
 
-> Current project ownership: Ifx.Roslyn.Generators. Public namespaces are retained.
+> Current project ownership: Ifx.Roslyn.Generators. Public namespaces use the `vc.Ifx` root beginning with version 2.0.
 > Earlier project paths and packaging commands below are historical; see
 > [current ownership](../../docs/architecture/root-library-consolidation.md).
 
@@ -43,7 +43,7 @@ The [v1 contract](../../docs/roslyn/minimal-api-generator-contract.md) defines s
 
 - Enumeration generation preserves both historical marker namespaces and defaults. Values must fit the Int32 base contract; `GEN002` reports an out-of-range member instead of crashing. Keyword fields are escaped and hint names include namespaces.
 - Interceptors preserve attribute aliases and defaults. Regression tests cover null service arrays, unmanaged constraints, namespace-qualified hint names and a derived method hiding a base property, alongside ordinary interface members and Task/ValueTask returns.
-- Mapper generation is opt-in via `[GenerateMapper(typeof(Target))]` on a source class, producing a reflection-free static `Map(source)` method in `Generated.Mappers`. `Bidirectional = true` also generates the reverse direction. `[MapFrom("Name")]` on a target property redirects it to a differently named source member; `[MapIgnore]` on a target property excludes it from the match requirement instead of failing the build. Every other unmatched or type-mismatched member reports `GEN001` at compile time.
+- Mapper generation is opt-in via `[GenerateMapper(typeof(Target))]` on a source class, producing a reflection-free static `Map(source)` method in `vc.Ifx.Generated.Mappers`. `Bidirectional = true` also generates the reverse direction. `[MapFrom("Name")]` on a target property redirects it to a differently named source member; `[MapIgnore]` on a target property excludes it from the match requirement instead of failing the build. Every other unmatched or type-mismatched member reports `GEN001` at compile time.
 
 ## Verification
 

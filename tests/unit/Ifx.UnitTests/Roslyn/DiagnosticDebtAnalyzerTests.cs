@@ -1,16 +1,16 @@
 using System.Collections.Immutable;
 using System.Text;
-using Ifx.Analyzers.Rules;
-using Ifx.CodeFixes.Providers;
+using vc.Ifx.Analyzers.Rules;
+using vc.Ifx.CodeFixes.Providers;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeActions;
 using Microsoft.CodeAnalysis.CodeFixes;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Text;
-using Ifx.Roslyn;
+using vc.Ifx.Roslyn;
 
-namespace Ifx.Tests.Roslyn;
+namespace vc.Ifx.Tests.Roslyn;
 
 [TestClass]
 public sealed class DiagnosticDebtAnalyzerTests

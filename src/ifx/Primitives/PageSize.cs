@@ -1,4 +1,4 @@
-namespace Wa.Ofm.Accounting.Workday.OneWa.Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>A positive page size. Application-specific limits belong at the boundary.</summary>
 public sealed record PageSize
