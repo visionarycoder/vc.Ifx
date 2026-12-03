@@ -2,8 +2,8 @@
 title: Copilot Instructions
 doc_type: policy
 status: active
-last_updated: 2026-11-11
-version: 1.7.0
+last_updated: 2026-12-02
+version: 1.7.1
 ---
 
 # GitHub Copilot Instructions
