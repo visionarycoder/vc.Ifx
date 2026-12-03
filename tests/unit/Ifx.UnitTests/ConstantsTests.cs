@@ -1,7 +1,7 @@
 namespace Ifx.Tests;
 
 /// <summary>
-/// Data-driven unit tests for the <see cref="IfxConstants"/> class.
+/// Data-driven unit tests for the <see cref="GlobalConstants"/> class.
 /// Tests all constant values to ensure they match expected values and remain stable.
 /// </summary>
 [TestClass]
@@ -13,28 +13,28 @@ public class ConstantsTests
     public void Version_ShouldHaveExpectedValue()
     {
         // Assert
-        IfxConstants.Version.Should().Be("1.0.0");
+        GlobalConstants.Version.Should().Be("1.0.0");
     }
 
     [TestMethod]
     public void ConfigurationSection_ShouldHaveExpectedValue()
     {
         // Assert
-        IfxConstants.ConfigurationSection.Should().Be("vc.IfxFramework");
+        GlobalConstants.ConfigurationSection.Should().Be("vc.IfxFramework");
     }
 
     [TestMethod]
     public void Version_ShouldNotBeNullOrEmpty()
     {
         // Assert
-        IfxConstants.Version.Should().NotBeNullOrEmpty();
+        GlobalConstants.Version.Should().NotBeNullOrEmpty();
     }
 
     [TestMethod]
     public void ConfigurationSection_ShouldNotBeNullOrEmpty()
     {
         // Assert
-        IfxConstants.ConfigurationSection.Should().NotBeNullOrEmpty();
+        GlobalConstants.ConfigurationSection.Should().NotBeNullOrEmpty();
     }
 
     #endregion
@@ -45,37 +45,37 @@ public class ConstantsTests
     public void Timeouts_DefaultHttpTimeoutSeconds_ShouldBe30()
     {
         // Assert
-        IfxConstants.Timeouts.DefaultHttpTimeoutSeconds.Should().Be(30);
+        GlobalConstants.Timeouts.DefaultHttpTimeoutSeconds.Should().Be(30);
     }
 
     [TestMethod]
     public void Timeouts_DefaultDatabaseTimeoutSeconds_ShouldBe30()
     {
         // Assert
-        IfxConstants.Timeouts.DefaultDatabaseTimeoutSeconds.Should().Be(30);
+        GlobalConstants.Timeouts.DefaultDatabaseTimeoutSeconds.Should().Be(30);
     }
 
     [TestMethod]
     public void Timeouts_DefaultCacheExpirationMinutes_ShouldBe15()
     {
         // Assert
-        IfxConstants.Timeouts.DefaultCacheExpirationMinutes.Should().Be(15);
+        GlobalConstants.Timeouts.DefaultCacheExpirationMinutes.Should().Be(15);
     }
 
     [TestMethod]
     public void Timeouts_AllValues_ShouldBePositive()
     {
         // Assert
-        IfxConstants.Timeouts.DefaultHttpTimeoutSeconds.Should().BePositive();
-        IfxConstants.Timeouts.DefaultDatabaseTimeoutSeconds.Should().BePositive();
-        IfxConstants.Timeouts.DefaultCacheExpirationMinutes.Should().BePositive();
+        GlobalConstants.Timeouts.DefaultHttpTimeoutSeconds.Should().BePositive();
+        GlobalConstants.Timeouts.DefaultDatabaseTimeoutSeconds.Should().BePositive();
+        GlobalConstants.Timeouts.DefaultCacheExpirationMinutes.Should().BePositive();
     }
 
     [TestMethod]
     public void Timeouts_HttpAndDatabaseTimeouts_ShouldBeEqual()
     {
         // Assert - Both are set to 30 seconds
-        IfxConstants.Timeouts.DefaultHttpTimeoutSeconds.Should().Be(IfxConstants.Timeouts.DefaultDatabaseTimeoutSeconds);
+        GlobalConstants.Timeouts.DefaultHttpTimeoutSeconds.Should().Be(GlobalConstants.Timeouts.DefaultDatabaseTimeoutSeconds);
     }
 
     #endregion
@@ -86,38 +86,38 @@ public class ConstantsTests
     public void Headers_CorrelationId_ShouldHaveExpectedValue()
     {
         // Assert
-        IfxConstants.Headers.CorrelationId.Should().Be("X-Correlation-ID");
+        GlobalConstants.Headers.CorrelationId.Should().Be("X-Correlation-ID");
     }
 
     [TestMethod]
     public void Headers_RequestId_ShouldHaveExpectedValue()
     {
         // Assert
-        IfxConstants.Headers.RequestId.Should().Be("X-Request-ID");
+        GlobalConstants.Headers.RequestId.Should().Be("X-Request-ID");
     }
 
     [TestMethod]
     public void Headers_UserContext_ShouldHaveExpectedValue()
     {
         // Assert
-        IfxConstants.Headers.UserContext.Should().Be("X-User-Context");
+        GlobalConstants.Headers.UserContext.Should().Be("X-User-Context");
     }
 
     [TestMethod]
     public void Headers_ApiVersion_ShouldHaveExpectedValue()
     {
         // Assert
-        IfxConstants.Headers.ApiVersion.Should().Be("Api-Version");
+        GlobalConstants.Headers.ApiVersion.Should().Be("Api-Version");
     }
 
     [TestMethod]
     public void Headers_AllValues_ShouldNotBeNullOrEmpty()
     {
         // Assert
-        IfxConstants.Headers.CorrelationId.Should().NotBeNullOrEmpty();
-        IfxConstants.Headers.RequestId.Should().NotBeNullOrEmpty();
-        IfxConstants.Headers.UserContext.Should().NotBeNullOrEmpty();
-        IfxConstants.Headers.ApiVersion.Should().NotBeNullOrEmpty();
+        GlobalConstants.Headers.CorrelationId.Should().NotBeNullOrEmpty();
+        GlobalConstants.Headers.RequestId.Should().NotBeNullOrEmpty();
+        GlobalConstants.Headers.UserContext.Should().NotBeNullOrEmpty();
+        GlobalConstants.Headers.ApiVersion.Should().NotBeNullOrEmpty();
     }
 
     [TestMethod]
@@ -134,14 +134,14 @@ public class ConstantsTests
     public void Headers_CorrelationId_ShouldContainHyphens()
     {
         // Assert - Header names should use hyphens for word separation
-        IfxConstants.Headers.CorrelationId.Should().Contain("-");
+        GlobalConstants.Headers.CorrelationId.Should().Contain("-");
     }
 
     [TestMethod]
     public void Headers_CorrelationIdAndRequestId_ShouldBeDifferent()
     {
         // Assert - These should be distinct headers
-        IfxConstants.Headers.CorrelationId.Should().NotBe(IfxConstants.Headers.RequestId);
+        GlobalConstants.Headers.CorrelationId.Should().NotBe(GlobalConstants.Headers.RequestId);
     }
 
     #endregion
@@ -152,97 +152,97 @@ public class ConstantsTests
     public void Logging_DefaultLogLevel_ShouldBeInformation()
     {
         // Assert
-        IfxConstants.Logging.DefaultLogLevel.Should().Be("Information");
+        GlobalConstants.Logging.DefaultLogLevel.Should().Be("Information");
     }
 
     [TestMethod]
     public void Logging_FrameworkCategory_ShouldHaveExpectedValue()
     {
         // Assert
-        IfxConstants.Logging.FrameworkCategory.Should().Be("Ifx");
+        GlobalConstants.Logging.FrameworkCategory.Should().Be("Ifx");
     }
 
     [TestMethod]
     public void Logging_PerformanceCategory_ShouldHaveExpectedValue()
     {
         // Assert
-        IfxConstants.Logging.PerformanceCategory.Should().Be("Ifx.Performance");
+        GlobalConstants.Logging.PerformanceCategory.Should().Be("Ifx.Performance");
     }
 
     [TestMethod]
     public void Logging_DefaultTemplate_ShouldHaveExpectedValue()
     {
         // Assert
-        IfxConstants.Logging.DefaultTemplate.Should().Be("[{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz}] [{Level:u3}] [{SourceContext}] {Message:lj}{NewLine}{Exception}");
+        GlobalConstants.Logging.DefaultTemplate.Should().Be("[{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz}] [{Level:u3}] [{SourceContext}] {Message:lj}{NewLine}{Exception}");
     }
 
     [TestMethod]
     public void Logging_CorrelationIdProperty_ShouldHaveExpectedValue()
     {
         // Assert
-        IfxConstants.Logging.CorrelationIdProperty.Should().Be("CorrelationId");
+        GlobalConstants.Logging.CorrelationIdProperty.Should().Be("CorrelationId");
     }
 
     [TestMethod]
     public void Logging_RequestIdProperty_ShouldHaveExpectedValue()
     {
         // Assert
-        IfxConstants.Logging.RequestIdProperty.Should().Be("RequestId");
+        GlobalConstants.Logging.RequestIdProperty.Should().Be("RequestId");
     }
 
     [TestMethod]
     public void Logging_UserIdProperty_ShouldHaveExpectedValue()
     {
         // Assert
-        IfxConstants.Logging.UserIdProperty.Should().Be("UserId");
+        GlobalConstants.Logging.UserIdProperty.Should().Be("UserId");
     }
 
     [TestMethod]
     public void Logging_AllValues_ShouldNotBeNullOrEmpty()
     {
         // Assert
-        IfxConstants.Logging.DefaultLogLevel.Should().NotBeNullOrEmpty();
-        IfxConstants.Logging.FrameworkCategory.Should().NotBeNullOrEmpty();
-        IfxConstants.Logging.PerformanceCategory.Should().NotBeNullOrEmpty();
-        IfxConstants.Logging.DefaultTemplate.Should().NotBeNullOrEmpty();
-        IfxConstants.Logging.CorrelationIdProperty.Should().NotBeNullOrEmpty();
-        IfxConstants.Logging.RequestIdProperty.Should().NotBeNullOrEmpty();
-        IfxConstants.Logging.UserIdProperty.Should().NotBeNullOrEmpty();
+        GlobalConstants.Logging.DefaultLogLevel.Should().NotBeNullOrEmpty();
+        GlobalConstants.Logging.FrameworkCategory.Should().NotBeNullOrEmpty();
+        GlobalConstants.Logging.PerformanceCategory.Should().NotBeNullOrEmpty();
+        GlobalConstants.Logging.DefaultTemplate.Should().NotBeNullOrEmpty();
+        GlobalConstants.Logging.CorrelationIdProperty.Should().NotBeNullOrEmpty();
+        GlobalConstants.Logging.RequestIdProperty.Should().NotBeNullOrEmpty();
+        GlobalConstants.Logging.UserIdProperty.Should().NotBeNullOrEmpty();
     }
 
     [TestMethod]
     public void Logging_PerformanceCategory_ShouldStartWithFrameworkCategory()
     {
         // Assert - Performance category should be a subcategory of framework
-        IfxConstants.Logging.PerformanceCategory.Should().StartWith(IfxConstants.Logging.FrameworkCategory);
+        GlobalConstants.Logging.PerformanceCategory.Should().StartWith(GlobalConstants.Logging.FrameworkCategory);
     }
 
     [TestMethod]
     public void Logging_DefaultTemplate_ShouldContainTimestamp()
     {
         // Assert
-        IfxConstants.Logging.DefaultTemplate.Should().Contain("{Timestamp");
+        GlobalConstants.Logging.DefaultTemplate.Should().Contain("{Timestamp");
     }
 
     [TestMethod]
     public void Logging_DefaultTemplate_ShouldContainLevel()
     {
         // Assert
-        IfxConstants.Logging.DefaultTemplate.Should().Contain("{Level");
+        GlobalConstants.Logging.DefaultTemplate.Should().Contain("{Level");
     }
 
     [TestMethod]
     public void Logging_DefaultTemplate_ShouldContainMessage()
     {
         // Assert
-        IfxConstants.Logging.DefaultTemplate.Should().Contain("{Message");
+        GlobalConstants.Logging.DefaultTemplate.Should().Contain("{Message");
     }
 
     [TestMethod]
     public void Logging_DefaultTemplate_ShouldContainException()
     {
         // Assert
-        IfxConstants.Logging.DefaultTemplate.Should().Contain("{Exception}");
+        GlobalConstants.Logging.DefaultTemplate.Should().Contain("{Exception}");
     }
 
     [TestMethod]
@@ -255,7 +255,7 @@ public class ConstantsTests
     public void Logging_DefaultLogLevel_ShouldBeValidLogLevel(string expected, string actual)
     {
         // Assert - DefaultLogLevel should match one of the valid log levels
-        if (IfxConstants.Logging.DefaultLogLevel == expected)
+        if (GlobalConstants.Logging.DefaultLogLevel == expected)
         {
             actual.Should().Be(expected);
         }
@@ -265,16 +265,16 @@ public class ConstantsTests
     public void Logging_PropertyNames_ShouldUsePascalCase()
     {
         // Assert - Property names should follow PascalCase convention
-        IfxConstants.Logging.CorrelationIdProperty.Should().MatchRegex("^[A-Z][a-zA-Z]*$");
-        IfxConstants.Logging.RequestIdProperty.Should().MatchRegex("^[A-Z][a-zA-Z]*$");
-        IfxConstants.Logging.UserIdProperty.Should().MatchRegex("^[A-Z][a-zA-Z]*$");
+        GlobalConstants.Logging.CorrelationIdProperty.Should().MatchRegex("^[A-Z][a-zA-Z]*$");
+        GlobalConstants.Logging.RequestIdProperty.Should().MatchRegex("^[A-Z][a-zA-Z]*$");
+        GlobalConstants.Logging.UserIdProperty.Should().MatchRegex("^[A-Z][a-zA-Z]*$");
     }
 
     [TestMethod]
     public void Logging_CorrelationIdAndRequestIdProperties_ShouldBeDifferent()
     {
         // Assert
-        IfxConstants.Logging.CorrelationIdProperty.Should().NotBe(IfxConstants.Logging.RequestIdProperty);
+        GlobalConstants.Logging.CorrelationIdProperty.Should().NotBe(GlobalConstants.Logging.RequestIdProperty);
     }
 
     #endregion
@@ -285,8 +285,8 @@ public class ConstantsTests
     public void Headers_CorrelationId_ShouldAlignWithLogging_CorrelationIdProperty()
     {
         // Assert - Header name (with hyphens) and logging property should represent the same concept (case-insensitive)
-        string headerWithoutPrefix = IfxConstants.Headers.CorrelationId.Replace("X-", "").Replace("-", "");
-        string loggingProperty = IfxConstants.Logging.CorrelationIdProperty;
+        string headerWithoutPrefix = GlobalConstants.Headers.CorrelationId.Replace("X-", "").Replace("-", "");
+        string loggingProperty = GlobalConstants.Logging.CorrelationIdProperty;
         headerWithoutPrefix.Should().BeEquivalentTo(loggingProperty, "both represent the same correlation ID concept");
     }
 
@@ -294,8 +294,8 @@ public class ConstantsTests
     public void Headers_RequestId_ShouldAlignWithLogging_RequestIdProperty()
     {
         // Assert - Header name (with hyphens) and logging property should represent the same concept (case-insensitive)
-        string headerWithoutPrefix = IfxConstants.Headers.RequestId.Replace("X-", "").Replace("-", "");
-        string loggingProperty = IfxConstants.Logging.RequestIdProperty;
+        string headerWithoutPrefix = GlobalConstants.Headers.RequestId.Replace("X-", "").Replace("-", "");
+        string loggingProperty = GlobalConstants.Logging.RequestIdProperty;
         headerWithoutPrefix.Should().BeEquivalentTo(loggingProperty, "both represent the same request ID concept");
     }
 
@@ -303,14 +303,14 @@ public class ConstantsTests
     public void Version_ShouldFollowSemanticVersioningFormat()
     {
         // Assert - Should match semantic versioning pattern (major.minor.patch)
-        IfxConstants.Version.Should().MatchRegex(@"^\d+\.\d+\.\d+$");
+        GlobalConstants.Version.Should().MatchRegex(@"^\d+\.\d+\.\d+$");
     }
 
     [TestMethod]
     public void ConfigurationSection_ShouldNotContainSpaces()
     {
         // Assert - Configuration section names typically don't have spaces
-        IfxConstants.ConfigurationSection.Should().NotContain(" ");
+        GlobalConstants.ConfigurationSection.Should().NotContain(" ");
     }
 
     #endregion
@@ -321,7 +321,7 @@ public class ConstantsTests
     public void Constants_ShouldBeStaticClass()
     {
         // Arrange & Act
-        Type type = typeof(IfxConstants);
+        Type type = typeof(GlobalConstants);
 
         // Assert
         type.IsAbstract.Should().BeTrue("static classes are abstract");
@@ -332,7 +332,7 @@ public class ConstantsTests
     public void Constants_Timeouts_ShouldBeStaticClass()
     {
         // Arrange & Act
-        Type type = typeof(IfxConstants.Timeouts);
+        Type type = typeof(GlobalConstants.Timeouts);
 
         // Assert
         type.IsAbstract.Should().BeTrue("static classes are abstract");
@@ -343,7 +343,7 @@ public class ConstantsTests
     public void Constants_Headers_ShouldBeStaticClass()
     {
         // Arrange & Act
-        Type type = typeof(IfxConstants.Headers);
+        Type type = typeof(GlobalConstants.Headers);
 
         // Assert
         type.IsAbstract.Should().BeTrue("static classes are abstract");
@@ -354,7 +354,7 @@ public class ConstantsTests
     public void Constants_Logging_ShouldBeStaticClass()
     {
         // Arrange & Act
-        Type type = typeof(IfxConstants.Logging);
+        Type type = typeof(GlobalConstants.Logging);
 
         // Assert
         type.IsAbstract.Should().BeTrue("static classes are abstract");
@@ -365,7 +365,7 @@ public class ConstantsTests
     public void Constants_ShouldBePublic()
     {
         // Arrange & Act
-        Type type = typeof(IfxConstants);
+        Type type = typeof(GlobalConstants);
 
         // Assert
         type.IsPublic.Should().BeTrue();
@@ -375,9 +375,9 @@ public class ConstantsTests
     public void Constants_NestedClasses_ShouldBePublic()
     {
         // Arrange & Act
-        Type timeoutsType = typeof(IfxConstants.Timeouts);
-        Type headersType = typeof(IfxConstants.Headers);
-        Type loggingType = typeof(IfxConstants.Logging);
+        Type timeoutsType = typeof(GlobalConstants.Timeouts);
+        Type headersType = typeof(GlobalConstants.Headers);
+        Type loggingType = typeof(GlobalConstants.Logging);
 
         // Assert
         timeoutsType.IsNestedPublic.Should().BeTrue();
@@ -393,39 +393,39 @@ public class ConstantsTests
     public void Timeouts_DefaultHttpTimeoutSeconds_ShouldBeReasonable()
     {
         // Assert - 30 seconds is reasonable for HTTP requests
-        IfxConstants.Timeouts.DefaultHttpTimeoutSeconds.Should().BeInRange(1, 300);
+        GlobalConstants.Timeouts.DefaultHttpTimeoutSeconds.Should().BeInRange(1, 300);
     }
 
     [TestMethod]
     public void Timeouts_DefaultDatabaseTimeoutSeconds_ShouldBeReasonable()
     {
         // Assert - 30 seconds is reasonable for database operations
-        IfxConstants.Timeouts.DefaultDatabaseTimeoutSeconds.Should().BeInRange(1, 300);
+        GlobalConstants.Timeouts.DefaultDatabaseTimeoutSeconds.Should().BeInRange(1, 300);
     }
 
     [TestMethod]
     public void Timeouts_DefaultCacheExpirationMinutes_ShouldBeReasonable()
     {
         // Assert - 15 minutes is reasonable for cache expiration
-        IfxConstants.Timeouts.DefaultCacheExpirationMinutes.Should().BeInRange(1, 1440); // 1 min to 24 hours
+        GlobalConstants.Timeouts.DefaultCacheExpirationMinutes.Should().BeInRange(1, 1440); // 1 min to 24 hours
     }
 
     [TestMethod]
     public void Headers_AllHeaders_ShouldNotContainWhitespace()
     {
         // Assert - HTTP headers should not contain whitespace
-        IfxConstants.Headers.CorrelationId.Should().NotContain(" ");
-        IfxConstants.Headers.RequestId.Should().NotContain(" ");
-        IfxConstants.Headers.UserContext.Should().NotContain(" ");
-        IfxConstants.Headers.ApiVersion.Should().NotContain(" ");
+        GlobalConstants.Headers.CorrelationId.Should().NotContain(" ");
+        GlobalConstants.Headers.RequestId.Should().NotContain(" ");
+        GlobalConstants.Headers.UserContext.Should().NotContain(" ");
+        GlobalConstants.Headers.ApiVersion.Should().NotContain(" ");
     }
 
     [TestMethod]
     public void Logging_DefaultLogLevel_ShouldNotBeNoneOrOff()
     {
         // Assert - Default log level should allow logging
-        IfxConstants.Logging.DefaultLogLevel.Should().NotBe("None");
-        IfxConstants.Logging.DefaultLogLevel.Should().NotBe("Off");
+        GlobalConstants.Logging.DefaultLogLevel.Should().NotBe("None");
+        GlobalConstants.Logging.DefaultLogLevel.Should().NotBe("Off");
     }
 
     #endregion

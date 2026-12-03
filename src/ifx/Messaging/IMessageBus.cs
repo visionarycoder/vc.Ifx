@@ -6,6 +6,7 @@ namespace vc.Ifx.Messaging;
 /// </summary>
 public interface IMessageBus
 {
+    
     /// <summary>
     /// Gets the publisher for sending messages.
     /// </summary>
@@ -17,4 +18,5 @@ public interface IMessageBus
     /// <typeparam name="TMessage">The type of message to consume.</typeparam>
     /// <param name="subscriptionName">The name of the subscription.</param>
     IMessageConsumer CreateConsumer<TMessage>(string subscriptionName) where TMessage : IMessage;
+
 }

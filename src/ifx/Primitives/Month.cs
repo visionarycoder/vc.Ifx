@@ -2,9 +2,10 @@ namespace Ifx.Primitives;
 
 public class Month
 {
-    #region Constants
-    public const string UnknownName = "Unknown";
 
+    public static readonly Month Empty = new("Empty", 0);
+    
+    #region Constants
     public const string JanuaryName = "January";
     public const string FebruaryName = "February";
     public const string MarchName = "March";
@@ -32,7 +33,6 @@ public class Month
     #endregion Constants
 
     #region Static Month Instances
-    public static readonly Month Unknown = new(UnknownName);
     public static readonly Month January = new(JanuaryName);
     public static readonly Month February = new(FebruaryName);
     public static readonly Month March = new(MarchName);
@@ -60,8 +60,8 @@ public class Month
     public static readonly Month Dec = December;
     #endregion Static Month Instances
 
-    private readonly List<string> longMonthNames = [UnknownName, JanuaryName, FebruaryName, MarchName, AprilName, MayName, JuneName, JulyName, AugustName, SeptemberName, OctoberName, NovemberName, DecemberName];
-    private readonly List<string> shortMonthNames = [UnknownName, JanAbbreviation, FebAbbreviation, MarAbbreviation, AprAbbreviation, MayName, JunAbbreviation, JulAbbreviation, AugAbbreviation, SepAbbreviation, OctAbbreviation, NovAbbreviation, DecAbbreviation];
+    private readonly List<string> longMonthNames = [JanuaryName, FebruaryName, MarchName, AprilName, MayName, JuneName, JulyName, AugustName, SeptemberName, OctoberName, NovemberName, DecemberName];
+    private readonly List<string> shortMonthNames = [JanAbbreviation, FebAbbreviation, MarAbbreviation, AprAbbreviation, MayName, JunAbbreviation, JulAbbreviation, AugAbbreviation, SepAbbreviation, OctAbbreviation, NovAbbreviation, DecAbbreviation];
 
     public string Name { get; private set; }
     public string Abbrv => Name[..3];
@@ -69,7 +69,6 @@ public class Month
     public int Index => Ordinal - 1;
 
     public Month()
-        : this(UnknownName)
     {
     }
 

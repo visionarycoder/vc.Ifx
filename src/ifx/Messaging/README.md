@@ -1,22 +1,61 @@
-# Ifx.Messaging.Abstractions
+---
+title: Ifx.Messaging.ProviderSupport
+doc_type: readme
+status: active
+last_updated: 2026-09-13
+---
 
-> Package migration (2026-11-08): this module is now included in `Ifx`.
-> Separate-package installation and assembly references below are historical.
+# Ifx.Messaging.ProviderSupport
 
+`Ifx.Messaging.ProviderSupport` provides shared helper types for reusable message-bus provider implementations that build on `Ifx.Messaging.Abstractions`.
 
-Provider-neutral messaging contracts for Ifx applications.
+## Included helpers
 
-## Contents
+### `MessageEnvelope`
 
-- `IMessage` / `MessageBase` — marker contract and base record carrying `MessageId`,
-  `CorrelationId`, and `CreatedAt`.
-- `IMessagePublisher` — publish single, batch, and scheduled messages.
-- `IMessageConsumer` / `IMessageHandler<TMessage>` — start/stop consumption and per-message
-  handling.
-- `IMessageBus` — combines a publisher with per-message-type consumer creation.
+Wraps an `IMessage` payload with a transport-level `MessageId`, optional `CorrelationId`, and `EnqueuedAtUtc` timestamp.
 
-## Usage
+```csharp
+using vc.Ifx.Messaging;
+using vc.Ifx.Messaging.ProviderSupport;
 
-Concrete messaging packages (for example `Ifx.Messaging.Azure.Queues`) may implement
-these contracts to expose a transport-neutral publish/consume surface. Packages whose
-transport does not fit the publish/subscribe shape are not required to implement them.
+public sealed record OrderPlacedMessage(string OrderNumber) : MessageBase;
+
+Guid correlationId = Guid.NewGuid();
+MessageEnvelope envelope = MessageEnvelope.Create(new OrderPlacedMessage("SO-1001"), correlationId);
+```
+
+### `RetryPolicy`
+
+Runs async work with bounded exponential backoff using the repository's existing Polly-based resilience stack.
+
+```csharp
+using vc.Ifx.Messaging.ProviderSupport;
+
+await RetryPolicy.ExecuteAsync(
+    async cancellationToken => await sender.SendAsync(envelope, cancellationToken),
+    maxAttempts: 3,
+    initialDelay: TimeSpan.FromMilliseconds(250),
+    cancellationToken);
+```
+
+### `MessagingOptionsValidationExtensions`
+
+Provides a guard-clause helper for validating required option values inside configuration validators.
+
+```csharp
+using vc.Ifx.Messaging.ProviderSupport;
+
+public sealed class QueueOptions
+{
+    public string? QueueName { get; init; }
+}
+
+public sealed class QueueOptionsValidator
+{
+    public void Validate(QueueOptions options)
+    {
+        options.QueueName.ValidateNotNullOrWhiteSpace(nameof(options.QueueName));
+    }
+}
+```

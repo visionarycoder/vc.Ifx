@@ -19,6 +19,7 @@ public interface IMessage
     /// Gets the timestamp when the message was created.
     /// </summary>
     DateTimeOffset CreatedAt { get; }
+
 }
 
 /// <summary>
