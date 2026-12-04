@@ -9,6 +9,20 @@ last_updated: 2026-11-28
 
 ## Goal
 
+### Revision storage for delivery records, 2026-12-03
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex. Updated: 2026-12-03. Notes: SQLite revision journal, conditional
+writes, request retry receipts and ordered publication. Release build passed,
+4,115 tests passed without skips, five package pairs verified. No coverage
+percentage measured. The caller supplies the SQLite provider and owns access.
+
+```powershell
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project scripts/packaging/CompilerHostSmoke.proj
+```
+
 ### Portable filters and query execution, 2026-12-03
 
 Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
