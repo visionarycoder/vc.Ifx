@@ -73,13 +73,13 @@ foreach ($project in @('tests/unit/Ifx.UnitTests/Ifx.UnitTests.csproj', 'tests/i
     Write-Host "PASS: evaluated test configuration $project"
 }
 $testProject = Join-Path $repoRoot 'tests/unit/Ifx.UnitTests/Ifx.UnitTests.csproj'
-$scopedJson = & dotnet msbuild $testProject '-p:IfxTestSourceScope=Filtering' '-p:IfxTestPackage=vc.Ifx.Filtering' '-getItem:Compile,ProjectReference' '-getProperty:OutputPath,MSBuildProjectExtensionsPath' '-m:1' '-p:BuildInParallel=false'
+$scopedJson = & dotnet msbuild $testProject '-p:IfxTestSourceScope=Filtering' '-p:IfxTestPackage=Ifx' '-getItem:Compile,ProjectReference' '-getProperty:OutputPath,MSBuildProjectExtensionsPath' '-m:1' '-p:BuildInParallel=false'
 if ($LASTEXITCODE -ne 0) { throw 'Scoped test evaluation failed.' }
 $scoped = $scopedJson | ConvertFrom-Json
 $selected = @($scoped.Items.Compile | ForEach-Object { $_.Identity.Replace('\', '/') })
 if ('Usings.cs' -notin $selected -or @($selected | Where-Object { $_ -like 'Filtering/*' }).Count -eq 0) { throw 'Scoped test setup or selected tests missing.' }
 if (@($selected | Where-Object { $_ -notmatch '^(Filtering/|Helpers/|Usings\.cs$|GlobalUsings\.cs$|AssemblyInfo\.cs$|Properties/AssemblyInfo\.cs$)' }).Count -gt 0) { throw 'Unrelated test sources leaked into scope.' }
-if (@($scoped.Items.ProjectReference).Count -ne 1 -or $scoped.Items.ProjectReference[0].Filename -ne 'vc.Ifx.Filtering') { throw 'Scoped test references were not restricted.' }
+if (@($scoped.Items.ProjectReference).Count -ne 1 -or $scoped.Items.ProjectReference[0].Filename -ne 'Ifx') { throw 'Scoped test references were not restricted.' }
 if ($scoped.Properties.OutputPath.Replace('\', '/') -notlike '*/bin/scoped/Filtering/*' -or $scoped.Properties.MSBuildProjectExtensionsPath.Replace('\', '/') -notlike '*/obj/scoped/Filtering/*') { throw 'Scoped output isolation failed.' }
 $script:passed++
 Write-Host 'PASS: scoped sources, direct references, and output isolation'
@@ -121,12 +121,12 @@ function Assert-Selection {
     return $selection
 }
 
-$single = Assert-Selection 'single-compatible' 'Filtering' 'vc.Ifx.Filtering'
-$combined = Assert-Selection 'proxy-combined' 'Proxy;Authentication;Authorization;Caching;Logging' 'vc.Ifx.Proxy'
+$single = Assert-Selection 'single-compatible' 'Filtering' 'Ifx'
+$combined = Assert-Selection 'proxy-combined' 'Proxy;Authentication;Authorization;Caching;Logging' 'Ifx'
 $unrestricted = Assert-Selection 'combined-all-references' 'Proxy;Authentication;Authorization;Caching;Logging' ''
-$legacy = Assert-Selection 'aggregator-literal-root' 'Aggregator;ConstantsTests.cs;FrameworkConstantsTests.cs' 'vc.Ifx'
-$nested = Assert-Selection 'nested-folders' 'Filtering/EntityFrameworkCore;Infrastructure' 'vc.Ifx.Filtering.EntityFrameworkCore'
-$reordered = Resolve-IfxTestSelection -ProjectPath $testProject -SourceScope ' Logging ;Proxy;Caching;Authentication;Authorization;Proxy ' -TestPackage vc.Ifx.Proxy
+$legacy = Assert-Selection 'aggregator-literal-root' 'Aggregator;ConstantsTests.cs;FrameworkConstantsTests.cs' 'Ifx'
+$nested = Assert-Selection 'nested-folders' 'Filtering/EntityFrameworkCore;Infrastructure' 'Ifx'
+$reordered = Resolve-IfxTestSelection -ProjectPath $testProject -SourceScope ' Logging ;Proxy;Caching;Authentication;Authorization;Proxy ' -TestPackage Ifx
 if ($combined.Fingerprint -cne $reordered.Fingerprint -or $combined.OutputKey -cne $reordered.OutputKey -or
     $combined.OutputKey -ceq $unrestricted.OutputKey -or $single.OutputKey -ceq $combined.OutputKey -or
     $combined.Fingerprint.Length -ne 64) { throw 'Canonical scope/reference key regression.' }
@@ -144,8 +144,8 @@ function Assert-Rejected {
 foreach ($invalid in @('../Proxy', '/Proxy', 'C:/Proxy', 'Proxy;;Logging', 'Proxy;', 'Proxy/*', 'Proxy%3BLogging', 'Proxy/../Logging', 'obj', 'MissingScope', 'Proxy/ProxyContractTests.cs', 'proxy', 'Proxy;$(Bad)')) {
     Assert-Rejected "invalid selector $invalid" { Resolve-IfxTestSelection -ProjectPath $testProject -SourceScope $invalid }
 }
-Assert-Rejected 'unknown package' { Resolve-IfxTestSelection -ProjectPath $testProject -SourceScope Proxy -TestPackage vc.Ifx.Missing }
-Assert-Rejected 'package without sources' { Resolve-IfxTestSelection -ProjectPath $testProject -TestPackage vc.Ifx.Proxy }
+Assert-Rejected 'unknown package' { Resolve-IfxTestSelection -ProjectPath $testProject -SourceScope Proxy -TestPackage Ifx.Missing }
+Assert-Rejected 'package without sources' { Resolve-IfxTestSelection -ProjectPath $testProject -TestPackage Ifx }
 $pathFixture = Join-Path $output 'path-fixture'
 $outsideFixture = Join-Path $output 'outside-fixture'
 $null = New-Item -ItemType Directory -Path $pathFixture, $outsideFixture, (Join-Path $pathFixture 'Nested')

@@ -5,6 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsTestProject>true</IsTestProject>
+    <DefineConstants Condition="'$(IfxTestPackage)' == 'Ifx'">$(DefineConstants);IFX_RUNTIME_ONLY</DefineConstants>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 
     <!-- Disable Roslyn/.NET analyzers for test project -->

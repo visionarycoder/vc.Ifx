@@ -34,8 +34,8 @@ runs:
       if: github.event_name == 'pull_request'
       shell: pwsh
       run: |
-        $env:IFX_REPORT_BUILD = Join-Path $env:GITHUB_WORKSPACE "test-results/provenance/quality-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
-        ./scripts/Invoke-FrameworkTests.ps1 -FullCoverage -Configuration Release -ReportOnly -NoBuild
+        ./tests/infrastructure/coverage/Test-CoverageInfrastructure.ps1
+        ./scripts/Invoke-FrameworkTests.ps1 -FullCoverage -Configuration Release -ReportOnly
         if ($LASTEXITCODE -ne 0) { throw 'Coverage measurement failed.' }
 
     - name: Validate LSI evidence writer
