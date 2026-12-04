@@ -4,7 +4,7 @@ using vc.Ifx.Pipeline;
 using vc.Ifx.Proxy.Exceptions;
 using vc.Ifx.Querying;
 using vc.Ifx.Querying.Serialization;
-using vc.Ifx.Secrets;
+using vc.Ifx.Providers.Secrets;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,10 +17,10 @@ using Polly.CircuitBreaker;
 using Polly.Retry;
 using System.Threading.RateLimiting;
 
-using vc.Ifx.Proxy.Interceptor.Authentication.Jwt;
+using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
 using Microsoft.Extensions.Logging;
 
-namespace vc.Ifx.Proxy.Interceptor.Authentication.Interceptors;
+namespace vc.Ifx.Proxy.Interceptors.Authentication.Interceptors;
 
 /// <summary>Acquires outbound bearer credentials without silently swallowing required-token failures.</summary>
 public class JwtAuthenticationInterceptor : IProxyInterceptor

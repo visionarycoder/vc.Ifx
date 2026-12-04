@@ -1,6 +1,6 @@
 using vc.Ifx.Proxy;
 
-namespace vc.Ifx.Tests.Proxy;
+namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public class ProxyOptionsTests

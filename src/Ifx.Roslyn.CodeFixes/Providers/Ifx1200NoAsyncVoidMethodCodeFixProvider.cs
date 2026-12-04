@@ -10,7 +10,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using vc.Ifx.Roslyn;
 
-namespace vc.Ifx.CodeFixes.Providers;
+namespace vc.Ifx.Roslyn.CodeFixes.Providers;
 
 /// <summary>Changes reviewed async void methods to async Task methods.</summary>
 [ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(Ifx1200NoAsyncVoidMethodCodeFixProvider))]

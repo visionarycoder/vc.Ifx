@@ -1,10 +1,10 @@
 using System.Collections.Immutable;
 using System.Reflection;
 using Microsoft.CodeAnalysis;
-using vc.Ifx.Generators;
+using vc.Ifx.Roslyn.Generators;
 using Moq;
 
-namespace vc.Ifx.Tests.Generators.Implementation;
+namespace vc.Ifx.UnitTests.Generators.Implementation;
 
 [TestClass]
 public sealed class MapperGeneratorInternalBranchCoverageTests
@@ -60,7 +60,7 @@ public sealed class MapperGeneratorInternalBranchCoverageTests
     public void AttributeHelperMatchesExactAttributeNames()
     {
         var compilation = GeneratorHarness.Compilation("""
-            using vc.Ifx.Generators.Attributes;
+            using vc.Ifx.Roslyn.Generators.Attributes;
             using System;
 
             namespace Example
@@ -85,17 +85,17 @@ public sealed class MapperGeneratorInternalBranchCoverageTests
         var detachedSymbol = new Mock<ISymbol>();
         detachedSymbol.Setup(symbol => symbol.GetAttributes()).Returns([new Mock<AttributeData>().Object]);
 
-        Invoke<bool>(hasAttribute, ignoredProperty, "vc.Ifx.Generators.Attributes.MapIgnoreAttribute").Should().BeTrue();
-        Invoke<bool>(hasAttribute, includedProperty, "vc.Ifx.Generators.Attributes.MapIgnoreAttribute").Should().BeFalse();
-        Invoke<bool>(hasAttribute, decoratedProperty, "vc.Ifx.Generators.Attributes.MapIgnoreAttribute").Should().BeFalse();
-        Invoke<bool>(hasAttribute, detachedSymbol.Object, "vc.Ifx.Generators.Attributes.MapIgnoreAttribute").Should().BeFalse();
+        Invoke<bool>(hasAttribute, ignoredProperty, "vc.Ifx.Roslyn.Generators.Attributes.MapIgnoreAttribute").Should().BeTrue();
+        Invoke<bool>(hasAttribute, includedProperty, "vc.Ifx.Roslyn.Generators.Attributes.MapIgnoreAttribute").Should().BeFalse();
+        Invoke<bool>(hasAttribute, decoratedProperty, "vc.Ifx.Roslyn.Generators.Attributes.MapIgnoreAttribute").Should().BeFalse();
+        Invoke<bool>(hasAttribute, detachedSymbol.Object, "vc.Ifx.Roslyn.Generators.Attributes.MapIgnoreAttribute").Should().BeFalse();
     }
 
     [TestMethod]
     public void MapFromHelperReturnsRedirectOnlyForMatchingAttribute()
     {
         var compilation = GeneratorHarness.Compilation("""
-            using vc.Ifx.Generators.Attributes;
+            using vc.Ifx.Roslyn.Generators.Attributes;
             using System;
 
             namespace Example
@@ -130,7 +130,7 @@ public sealed class MapperGeneratorInternalBranchCoverageTests
     public void GeneratorAttributeHelpersInterpretBidirectionalFlagsAndFallbackLocations()
     {
         var compilation = GeneratorHarness.Compilation("""
-            using vc.Ifx.Generators.Attributes;
+            using vc.Ifx.Roslyn.Generators.Attributes;
 
             namespace Target
             {

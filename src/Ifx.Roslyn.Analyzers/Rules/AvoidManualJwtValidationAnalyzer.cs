@@ -4,7 +4,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Operations;
 
-namespace vc.Ifx.Analyzers.Rules;
+namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
 /// <summary>
 /// Reports direct calls to <c>JwtSecurityTokenHandler.ValidateToken</c> or

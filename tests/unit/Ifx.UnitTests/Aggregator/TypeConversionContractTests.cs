@@ -1,7 +1,7 @@
 using System.Globalization;
 using vc.Ifx.Extensions;
 
-namespace vc.Ifx.Tests.Aggregator;
+namespace vc.Ifx.UnitTests.Aggregator;
 
 [TestClass]
 public sealed class TypeConversionContractTests

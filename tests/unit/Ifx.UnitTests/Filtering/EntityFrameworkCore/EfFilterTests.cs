@@ -2,9 +2,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Data.Sqlite;
 using System.Linq.Expressions;
 using vc.Ifx.Filtering;
-using vc.Ifx.Filtering.EntityFrameworkCore;
+using vc.Ifx.Querying.EntityFrameworkCore.Filtering;
 
-namespace vc.Ifx.Tests.Filtering.EntityFrameworkCore;
+namespace vc.Ifx.UnitTests.Filtering.EntityFrameworkCore;
 
 [TestClass]
 public sealed class EfFilterTests

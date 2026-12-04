@@ -3,7 +3,7 @@ using System.Linq;
 
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace vc.Ifx.Analyzers.Helpers;
+namespace vc.Ifx.Roslyn.Analyzers.Helpers;
 
 /// <summary>
 /// Detects SQL operations, safe patterns, and sanitization methods in code.

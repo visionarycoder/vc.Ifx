@@ -1,7 +1,6 @@
 using System.Text.Json;
 using System.Linq.Expressions;
 using vc.Ifx.Filtering;
-using vc.Ifx.Filtering.Poco;
 
 namespace vc.Ifx.Querying.Paging;
 

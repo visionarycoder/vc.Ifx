@@ -1,6 +1,6 @@
 using vc.Ifx.Extensions;
 
-namespace vc.Ifx.Tests.Extensions;
+namespace vc.Ifx.UnitTests.Extensions;
 
 /// <summary>
 /// Unit tests for CollectionExtensions to ensure 100% code coverage.

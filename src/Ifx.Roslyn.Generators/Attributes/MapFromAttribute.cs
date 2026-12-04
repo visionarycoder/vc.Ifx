@@ -1,6 +1,6 @@
 using System;
 
-namespace vc.Ifx.Generators.Attributes;
+namespace vc.Ifx.Roslyn.Generators.Attributes;
 
 /// <summary>Redirects a generated mapper member to read from a differently named counterpart member.</summary>
 /// <remarks>The source member name is stored verbatim; generation owns lookup and validation.</remarks>

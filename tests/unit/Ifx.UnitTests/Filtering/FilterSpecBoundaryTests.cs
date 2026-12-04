@@ -2,7 +2,7 @@ using System.Text.Json;
 using vc.Ifx.Filtering;
 using vc.Ifx.Querying;
 
-namespace vc.Ifx.Tests.Filtering;
+namespace vc.Ifx.UnitTests.Filtering;
 
 [TestClass]
 public sealed class FilterSpecBoundaryTests
@@ -66,7 +66,7 @@ public sealed class FilterSpecBoundaryTests
     [TestMethod]
     public void IfxCrossPlatformTarget_References_ExcludeSeparateProviderAssembliesAndWindowsMessaging()
     {
-        string[] references = typeof(vc.Ifx.Filtering.EntityFrameworkCore.EfFilterExecutionStrategy).Assembly
+        string[] references = typeof(vc.Ifx.Querying.EntityFrameworkCore.Filtering.EfFilterExecutionStrategy).Assembly
             .GetReferencedAssemblies().Select(item => item.Name!).ToArray();
 
         references.Should().NotContain(name => name == "Ifx.Integrations"

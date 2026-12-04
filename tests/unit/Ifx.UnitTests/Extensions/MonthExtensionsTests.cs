@@ -1,7 +1,7 @@
 using vc.Ifx.Extensions;
 using vc.Ifx.Primitives;
 
-namespace vc.Ifx.Tests.Extensions;
+namespace vc.Ifx.UnitTests.Extensions;
 
 [TestClass]
 public class MonthExtensionsTests

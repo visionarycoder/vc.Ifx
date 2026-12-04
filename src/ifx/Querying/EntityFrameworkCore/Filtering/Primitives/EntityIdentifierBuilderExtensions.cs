@@ -1,7 +1,7 @@
 using vc.Ifx.Primitives;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace vc.Ifx.Data.EntityFrameworkCore;
+namespace vc.Ifx.Querying.EntityFrameworkCore.Filtering.Primitives;
 
 public static class EntityIdentifierBuilderExtensions
 {

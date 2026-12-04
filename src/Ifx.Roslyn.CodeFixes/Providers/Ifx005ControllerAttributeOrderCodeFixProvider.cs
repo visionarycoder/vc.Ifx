@@ -11,7 +11,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using vc.Ifx.Roslyn;
 
-namespace vc.Ifx.CodeFixes.Providers;
+namespace vc.Ifx.Roslyn.CodeFixes.Providers;
 
 /// <summary>Reorders recognized controller attribute lists without removing authorization metadata.</summary>
 [ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(Ifx005ControllerAttributeOrderCodeFixProvider))]

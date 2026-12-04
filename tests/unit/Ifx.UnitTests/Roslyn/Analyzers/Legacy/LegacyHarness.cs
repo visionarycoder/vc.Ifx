@@ -1,11 +1,11 @@
 using System.Collections.Immutable;
 using System.Reflection;
-using vc.Ifx.Analyzers.Rules;
+using vc.Ifx.Roslyn.Analyzers.Rules;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 
-namespace vc.Ifx.Tests.Roslyn.Analyzers.Legacy;
+namespace vc.Ifx.UnitTests.Roslyn.Analyzers.Legacy;
 
 internal static class LegacyHarness
 {

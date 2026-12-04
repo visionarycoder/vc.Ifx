@@ -13,6 +13,8 @@ runs:
     - name: Verify dependency boundaries and solution inventory
       shell: pwsh
       run: |
+        ./scripts/Test-CSharpLayout.ps1
+        ./scripts/Test-CSharpLayoutFixtures.ps1
         python ./scripts/Test-ProjectHierarchy.py
         if ($LASTEXITCODE -ne 0) { throw 'Adopted project hierarchy validation failed.' }
 

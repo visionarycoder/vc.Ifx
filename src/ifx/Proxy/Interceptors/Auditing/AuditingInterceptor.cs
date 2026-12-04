@@ -4,7 +4,7 @@ using vc.Ifx.Pipeline;
 using vc.Ifx.Proxy.Exceptions;
 using vc.Ifx.Querying;
 using vc.Ifx.Querying.Serialization;
-using vc.Ifx.Secrets;
+using vc.Ifx.Providers.Secrets;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -22,7 +22,7 @@ using System.Threading.RateLimiting;
 
 using Microsoft.Extensions.Logging;
 
-namespace vc.Ifx.Proxy.Interceptor.Auditing;
+namespace vc.Ifx.Proxy.Interceptors.Auditing;
 /// <summary>
 /// Auditing interceptor that emits audit records for proxy operations.
 /// Order: 300 (executes last in the pipeline).

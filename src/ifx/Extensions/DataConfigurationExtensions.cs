@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using vc.Ifx.Secrets;
+using vc.Ifx.Providers.Secrets;
 
 namespace vc.Ifx.Extensions;
 /// <summary>

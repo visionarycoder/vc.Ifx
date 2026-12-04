@@ -2,7 +2,7 @@ using System.Globalization;
 using vc.Ifx.Primitives;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 
-namespace vc.Ifx.Web.AspNetCore;
+namespace vc.Ifx.Hosting.AspNetCore.Proxies.Primitives;
 
 /// <summary>Binds scalar route or query values to typed entity identifiers.</summary>
 public sealed class EntityIdModelBinder : IModelBinder

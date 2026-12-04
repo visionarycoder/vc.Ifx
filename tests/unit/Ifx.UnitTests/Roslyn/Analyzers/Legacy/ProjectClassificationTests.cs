@@ -1,7 +1,7 @@
 using vc.Ifx.Roslyn;
-using vc.Ifx.Analyzers.Helpers;
+using vc.Ifx.Roslyn.Analyzers.Helpers;
 
-namespace vc.Ifx.Tests.Roslyn.Analyzers.Legacy;
+namespace vc.Ifx.UnitTests.Roslyn.Analyzers.Legacy;
 
 [TestClass]
 public sealed class ProjectClassificationTests

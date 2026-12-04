@@ -13,9 +13,9 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using vc.Ifx.Generators;
+using vc.Ifx.Roslyn.Generators;
 
-namespace vc.Ifx.Tests.Generators.Implementation;
+namespace vc.Ifx.UnitTests.Generators.Implementation;
 
 [TestClass]
 public sealed class EndpointHostingTests
@@ -29,7 +29,7 @@ public sealed class EndpointHostingTests
             using System.Threading.Tasks;
             using Microsoft.AspNetCore.Http;
             using Microsoft.AspNetCore.Mvc;
-            using vc.Ifx.Generators.Attributes;
+            using vc.Ifx.Roslyn.Generators.Attributes;
             public static class Handlers
             {
                 [GenerateEndpoint("/items/{id:int}", "GET", Name="ReadItem", Summary="Read an item", Description="Item detail", Tags=new[]{"Items"}, AllowAnonymous=true)]
@@ -107,7 +107,7 @@ public sealed class EndpointHostingTests
         var result = GeneratorHarness.Run("""
             using Microsoft.AspNetCore.Http;
             using Microsoft.AspNetCore.Http.HttpResults;
-            using vc.Ifx.Generators.Attributes;
+            using vc.Ifx.Roslyn.Generators.Attributes;
             public static class Handlers
             {
                 [GenerateEndpoint("/public", "GET", AllowAnonymous=true)]
@@ -145,7 +145,7 @@ public sealed class EndpointHostingTests
         var result = GeneratorHarness.Run("""
             using System; using System.Threading; using System.Threading.Tasks;
             using Microsoft.AspNetCore.Mvc;
-            using vc.Ifx.Generators.Attributes;
+            using vc.Ifx.Roslyn.Generators.Attributes;
             public static class Handlers
             {
                 [GenerateEndpoint("/wait", "GET")]

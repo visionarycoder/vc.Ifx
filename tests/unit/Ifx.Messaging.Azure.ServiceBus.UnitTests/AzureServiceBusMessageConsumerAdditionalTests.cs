@@ -1,3 +1,4 @@
+using vc.Ifx.Messaging.ServiceBus;
 using FluentAssertions;
 using vc.Ifx.Messaging;
 using Microsoft.VisualStudio.TestTools.UnitTesting;

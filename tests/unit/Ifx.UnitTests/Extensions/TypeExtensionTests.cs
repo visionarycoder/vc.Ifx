@@ -5,7 +5,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 using vc.Ifx.Extensions;
 
-namespace vc.Ifx.Tests.Extensions;
+namespace vc.Ifx.UnitTests.Extensions;
 
 [TestClass]
 public sealed class TypeExtensionTests

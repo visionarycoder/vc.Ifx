@@ -9,7 +9,7 @@ using System.Text;
 using vc.Ifx.Storage;
 using vc.Ifx.Storage.Ftp;
 
-namespace vc.Ifx.Tests.Storage.Ftp;
+namespace vc.Ifx.UnitTests.Storage.Ftp;
 
 [TestClass]
 public sealed class FtpStorageProviderTests

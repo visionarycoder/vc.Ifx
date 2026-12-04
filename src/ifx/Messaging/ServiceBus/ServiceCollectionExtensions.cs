@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
-namespace vc.Ifx.Messaging.Azure.ServiceBus;
+namespace vc.Ifx.Messaging.ServiceBus;
 
 /// <summary>
 /// Registers Azure Service Bus messaging services.

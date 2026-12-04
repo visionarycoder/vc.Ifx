@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using Microsoft.CodeAnalysis;
 
-namespace vc.Ifx.Roslyn;
+namespace vc.Ifx.Roslyn.Diagnostics;
 
 /// <summary>Immutable descriptors for shared Ifx-owned diagnostic policies.</summary>
 public static class DiagnosticDescriptors

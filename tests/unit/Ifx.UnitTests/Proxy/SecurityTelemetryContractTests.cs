@@ -3,12 +3,12 @@ using Moq;
 using System.Diagnostics;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Exceptions;
-using vc.Ifx.Proxy.Interceptor.Authentication;
-using vc.Ifx.Proxy.Interceptor.Authentication.Providers;
-using vc.Ifx.Proxy.Interceptor.Security;
-using vc.Ifx.Proxy.Interceptor.Telemetry;
+using vc.Ifx.Proxy.Interceptors.Authentication;
+using vc.Ifx.Proxy.Interceptors.Authentication.Providers;
+using vc.Ifx.Proxy.Interceptors.Security;
+using vc.Ifx.Proxy.Interceptors.Telemetry;
 
-namespace vc.Ifx.Tests.Proxy;
+namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public sealed class SecurityTelemetryContractTests

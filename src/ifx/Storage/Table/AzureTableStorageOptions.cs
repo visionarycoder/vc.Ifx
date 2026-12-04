@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 using Azure.Core;
 using Azure.Data.Tables;
 
-namespace vc.Ifx.Storage.Azure.Tables;
+namespace vc.Ifx.Storage.Table;
 
 /// <summary>
 /// Configuration options for Azure Table Storage operations.

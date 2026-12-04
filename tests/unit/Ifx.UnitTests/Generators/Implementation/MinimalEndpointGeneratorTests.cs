@@ -1,13 +1,13 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
-using vc.Ifx.Generators;
+using vc.Ifx.Roslyn.Generators;
 
-namespace vc.Ifx.Tests.Generators.Implementation;
+namespace vc.Ifx.UnitTests.Generators.Implementation;
 
 [TestClass]
 public sealed class MinimalEndpointGeneratorTests
 {
-    private const string Header = "using System; using System.Threading; using System.Threading.Tasks; using vc.Ifx.Generators.Attributes; ";
+    private const string Header = "using System; using System.Threading; using System.Threading.Tasks; using vc.Ifx.Roslyn.Generators.Attributes; ";
 
     [TestMethod]
     public void SimpleRegistryMatchesGoldenSourceAndCompiles()
@@ -263,7 +263,7 @@ public sealed class MinimalEndpointGeneratorTests
     public void IncompatibleMarkerMetadataIsDiagnosedWithoutCrashing(string option)
     {
         var result = GeneratorHarness.Run(Header + $$"""
-            namespace vc.Ifx.Generators.Attributes
+            namespace vc.Ifx.Roslyn.Generators.Attributes
             {
                 public sealed class GenerateEndpointAttribute(string route, string method) : Attribute
                 {

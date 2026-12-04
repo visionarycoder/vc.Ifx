@@ -1,7 +1,7 @@
 using System.Linq.Expressions;
-using vc.Ifx.Filtering;
 
-namespace vc.Ifx.Filtering.Poco;
+
+namespace vc.Ifx.Filtering;
 
 public sealed class PocoFilterExecutionStrategy : IFilterExecutionStrategy
 {

@@ -5,7 +5,7 @@ using Azure.Identity;
 using vc.Ifx.Component;
 using Microsoft.Extensions.Logging;
 
-namespace vc.Ifx.Storage.Azure.Tables;
+namespace vc.Ifx.Storage.Table;
 
 /// <summary>Owns table semantics while the injected Azure SDK owns transport and retries.</summary>
 public sealed class AzureTableStorageProvider : ComponentBase<AzureTableStorageProvider>, ITableStorageProvider

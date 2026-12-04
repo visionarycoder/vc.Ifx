@@ -2,8 +2,8 @@ using System.Collections.Concurrent;
 using System.Security.Cryptography;
 using System.Text;
 using vc.Ifx.Proxy;
-using vc.Ifx.Proxy.Interceptor.Caching;
-using vc.Ifx.Proxy.Interceptor.Caching.Providers;
+using vc.Ifx.Proxy.Interceptors.Caching;
+using vc.Ifx.Proxy.Interceptors.Caching.Providers;
 using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,7 +11,7 @@ using Microsoft.Extensions.Options;
 using Moq;
 using StackExchange.Redis;
 
-namespace vc.Ifx.Tests.Proxy.Interceptors.Caching.Providers;
+namespace vc.Ifx.UnitTests.Proxy.Interceptors.Caching.Providers;
 
 [TestClass]
 public sealed class DistributedProxyCacheTests

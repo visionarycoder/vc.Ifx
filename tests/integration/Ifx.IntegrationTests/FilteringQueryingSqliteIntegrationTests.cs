@@ -5,9 +5,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using vc.Ifx.Filtering;
-using vc.Ifx.Filtering.EntityFrameworkCore;
+using vc.Ifx.Querying.EntityFrameworkCore.Filtering;
 using vc.Ifx.Querying;
-using vc.Ifx.Querying.EntityFrameworkCore;
+using vc.Ifx.Querying.EntityFrameworkCore.Specifications;
 using vc.Ifx.Querying.Serialization;
 using PortableNode = vc.Ifx.Filtering.FilterNode;
 

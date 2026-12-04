@@ -10,7 +10,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using StackExchange.Redis;
 
-namespace vc.Ifx.Proxy.Interceptor.Caching.Providers;
+namespace vc.Ifx.Proxy.Interceptors.Caching.Providers;
 
 /// <summary>Stores proxy responses in an in-process L1 and Redis-backed L2 cache.</summary>
 public sealed class DistributedProxyCache : IProxyCache, IHostedService

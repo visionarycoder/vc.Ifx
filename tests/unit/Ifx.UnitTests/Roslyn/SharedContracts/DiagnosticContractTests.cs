@@ -1,11 +1,12 @@
 using System.Collections.Immutable;
 using System.Globalization;
-using vc.Ifx.Analyzers.Rules;
-using vc.Ifx.CodeFixes.Providers;
+using vc.Ifx.Roslyn.Analyzers.Rules;
+using vc.Ifx.Roslyn.CodeFixes.Providers;
 using Microsoft.CodeAnalysis;
 using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Diagnostics;
 
-namespace vc.Ifx.Tests.Roslyn.SharedContracts;
+namespace vc.Ifx.UnitTests.Roslyn.SharedContracts;
 
 [TestClass]
 public sealed class DiagnosticContractTests

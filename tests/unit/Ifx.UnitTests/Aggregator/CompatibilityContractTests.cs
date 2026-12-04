@@ -4,10 +4,11 @@ using Microsoft.Extensions.DependencyInjection;
 using Moq;
 using vc.Ifx.Extensions;
 using vc.Ifx.Pagination;
-using vc.Ifx.Secrets;
+using vc.Ifx.Querying.EntityFrameworkCore.Filtering.Pagination;
+using vc.Ifx.Providers.Secrets;
 using vc.Ifx.Errors;
 
-namespace vc.Ifx.Tests.Aggregator;
+namespace vc.Ifx.UnitTests.Aggregator;
 
 [TestClass]
 public sealed class CompatibilityContractTests

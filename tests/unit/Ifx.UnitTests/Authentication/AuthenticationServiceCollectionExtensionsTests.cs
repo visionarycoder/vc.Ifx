@@ -1,14 +1,14 @@
 ﻿// Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
-using vc.Ifx.Proxy.AspNetCore.Interceptors.Authentication;
-using vc.Ifx.Proxy.AspNetCore.Interceptors.Authentication.Providers;
+using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication;
+using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication.Providers;
 using Microsoft.Extensions.DependencyInjection;
-using vc.Ifx.Proxy.Interceptor.Authentication;
-using vc.Ifx.Proxy.Interceptor.Authentication.Jwt;
-using vc.Ifx.Proxy.Interceptor.Authentication.Providers;
+using vc.Ifx.Proxy.Interceptors.Authentication;
+using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
+using vc.Ifx.Proxy.Interceptors.Authentication.Providers;
 
-namespace vc.Ifx.Tests.Authentication;
+namespace vc.Ifx.UnitTests.Authentication;
 
 /// <summary>
 /// Comprehensive data-driven unit tests for Authentication service collection extensions with 100% code coverage.

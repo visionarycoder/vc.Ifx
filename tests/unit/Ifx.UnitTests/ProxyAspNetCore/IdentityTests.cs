@@ -4,11 +4,11 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Primitives;
 using System.Net;
 using System.Security.Claims;
-using vc.Ifx.Proxy.AspNetCore.Interceptors.Authentication.Providers;
-using vc.Ifx.Proxy.Interceptor.Authentication;
-using vc.Ifx.Proxy.Interceptor.Authentication.Providers;
+using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication.Providers;
+using vc.Ifx.Proxy.Interceptors.Authentication;
+using vc.Ifx.Proxy.Interceptors.Authentication.Providers;
 
-namespace vc.Ifx.Tests.ProxyAspNetCore;
+namespace vc.Ifx.UnitTests.ProxyAspNetCore;
 
 [TestClass]
 public class IdentityTests

@@ -3,9 +3,10 @@
 
 using Moq;
 using System.Reflection;
-using vc.Ifx.Providers;
+using vc.Ifx.Providers.Correlation;
+using vc.Ifx.Providers.Request;
 
-namespace vc.Ifx.Tests;
+namespace vc.Ifx.UnitTests;
 
 [TestClass]
 public sealed class IRequestIdProviderTests

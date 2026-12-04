@@ -4,7 +4,7 @@ using vc.Ifx.Pipeline;
 using vc.Ifx.Proxy.Exceptions;
 using vc.Ifx.Querying;
 using vc.Ifx.Querying.Serialization;
-using vc.Ifx.Secrets;
+using vc.Ifx.Providers.Secrets;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -20,7 +20,7 @@ using System.Threading.RateLimiting;
 
 using System.Collections.Concurrent;
 
-namespace vc.Ifx.Proxy.Interceptor.Configuration;
+namespace vc.Ifx.Proxy.Interceptors.Configuration;
 
 public abstract class ConfigurationProvider
     : ComponentBase<ConfigurationProvider>, IConfigurationProvider

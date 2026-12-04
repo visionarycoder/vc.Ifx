@@ -1,7 +1,6 @@
 using FluentAssertions;
 using vc.Ifx.Messaging;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using vc.Ifx.Messaging.ProviderSupport;
 
 namespace vc.Ifx.Messaging.ProviderSupport.UnitTests.Messaging;
 

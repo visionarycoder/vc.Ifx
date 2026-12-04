@@ -13,11 +13,11 @@ using System.Net.Http.Headers;
 using System.Security.Claims;
 using System.Text;
 using System.Text.Encodings.Web;
-using vc.Ifx.Proxy.AspNetCore.Interceptors.Authentication;
-using vc.Ifx.Proxy.Interceptor.Authentication;
-using vc.Ifx.Proxy.Interceptor.Authentication.Providers;
+using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication;
+using vc.Ifx.Proxy.Interceptors.Authentication;
+using vc.Ifx.Proxy.Interceptors.Authentication.Providers;
 
-namespace vc.Ifx.Tests.ProxyAspNetCore;
+namespace vc.Ifx.UnitTests.ProxyAspNetCore;
 
 [TestClass]
 public class HostingTests

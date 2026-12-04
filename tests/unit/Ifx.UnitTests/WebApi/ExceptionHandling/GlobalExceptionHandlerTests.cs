@@ -5,10 +5,10 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using vc.Ifx.Web.Api.ExceptionHandling;
+using vc.Ifx.Hosting.AspNetCore.WebApi.ExceptionHandling;
 using OptionsFactory = Microsoft.Extensions.Options.Options;
 
-namespace vc.Ifx.Tests.WebApi.ExceptionHandling;
+namespace vc.Ifx.UnitTests.WebApi.ExceptionHandling;
 
 [TestClass]
 public sealed class GlobalExceptionHandlerTests

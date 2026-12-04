@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace vc.Ifx.Roslyn;
+namespace vc.Ifx.Roslyn.Diagnostics;
 
 /// <summary>
 /// Recognizes compiler and code-analysis diagnostic identifiers.

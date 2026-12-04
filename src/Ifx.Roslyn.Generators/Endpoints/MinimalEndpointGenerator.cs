@@ -8,13 +8,13 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 
-namespace vc.Ifx.Generators.Endpoints;
+namespace vc.Ifx.Roslyn.Generators.Endpoints;
 
 /// <summary>Generates explicit minimal API registration from passive endpoint declarations.</summary>
 [Generator(LanguageNames.CSharp)]
 public sealed class MinimalEndpointGenerator : IIncrementalGenerator
 {
-    internal const string AttributeName = "vc.Ifx.Generators.Attributes.GenerateEndpointAttribute";
+    internal const string AttributeName = "vc.Ifx.Roslyn.Generators.Attributes.GenerateEndpointAttribute";
     internal const string RegistryName = "vc.Ifx.Generated.IfxEndpointRouteBuilderExtensions";
     internal const string HintName = "IfxEndpointRouteBuilderExtensions.g.cs";
 

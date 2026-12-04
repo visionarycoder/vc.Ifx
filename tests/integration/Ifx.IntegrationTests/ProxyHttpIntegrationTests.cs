@@ -5,7 +5,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Exceptions;
 using vc.Ifx.Proxy.Http.Transports;
-using vc.Ifx.Proxy.Interceptor.Retries;
+using vc.Ifx.Proxy.Interceptors.Retries;
 
 namespace vc.Ifx.IntegrationTests;
 

@@ -3,9 +3,8 @@ using System.Net;
 using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
 using vc.Ifx.Pipeline;
-using vc.Ifx.Pipeline.Routing;
 
-namespace vc.Ifx.Tests.Pipeline;
+namespace vc.Ifx.UnitTests.Pipeline;
 
 [TestClass]
 public sealed class RoutingAndDispatchTests

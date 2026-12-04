@@ -9,7 +9,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Formatting;
 
-namespace vc.Ifx.CodeFixes.Providers;
+namespace vc.Ifx.Roslyn.CodeFixes.Providers;
 
 /// <summary>Offers a reviewed null guard for an unambiguous synchronous reference parameter.</summary>
 [ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(Ca1062CodeFixProvider))]

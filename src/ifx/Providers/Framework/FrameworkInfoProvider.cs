@@ -1,6 +1,6 @@
 using System.Reflection;
 
-namespace vc.Ifx.Providers;
+namespace vc.Ifx.Providers.Framework;
 
 /// <summary>
 /// Default implementation of <see cref="IFrameworkInfoProvider"/>.

@@ -2,7 +2,7 @@ using System.Linq;
 
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace vc.Ifx.Analyzers.Helpers;
+namespace vc.Ifx.Roslyn.Analyzers.Helpers;
 
 /// <summary>
 /// Shared helper methods for controller-level security analysis.

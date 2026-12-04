@@ -1,4 +1,4 @@
-namespace vc.Ifx.Secrets;
+namespace vc.Ifx.Providers.Secrets;
 
 /// <summary>
 /// A null implementation of ISecretProvider that returns null for all requests.

@@ -1,6 +1,6 @@
 using Microsoft.CodeAnalysis;
 
-namespace vc.Ifx.Generators.Endpoints;
+namespace vc.Ifx.Roslyn.Generators.Endpoints;
 
 internal static class EndpointDiagnostics
 {

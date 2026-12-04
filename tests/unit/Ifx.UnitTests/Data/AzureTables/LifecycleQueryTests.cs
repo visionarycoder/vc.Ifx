@@ -2,9 +2,9 @@ using Azure;
 using Azure.Data.Tables;
 using Azure.Data.Tables.Models;
 using Microsoft.Extensions.Logging.Abstractions;
-using vc.Ifx.Storage.Azure.Tables;
+using vc.Ifx.Storage.Table;
 
-namespace vc.Ifx.Tests.Data.AzureTables;
+namespace vc.Ifx.UnitTests.Data.AzureTables;
 
 [TestClass]
 public sealed class LifecycleQueryTests

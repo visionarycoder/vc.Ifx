@@ -1,3 +1,4 @@
+using vc.Ifx.Proxy.Interceptors.Configuration;
 using Azure.Identity;
 using vc.Ifx;
 using vc.Ifx.Component;
@@ -5,7 +6,7 @@ using vc.Ifx.Pipeline;
 using vc.Ifx.Proxy.Exceptions;
 using vc.Ifx.Querying;
 using vc.Ifx.Querying.Serialization;
-using vc.Ifx.Secrets;
+using vc.Ifx.Providers.Secrets;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Configuration.AzureAppConfiguration;
@@ -20,7 +21,7 @@ using Polly.CircuitBreaker;
 using Polly.Retry;
 using System.Threading.RateLimiting;
 
-namespace vc.Ifx.Proxy.Interceptor.Configuration.Azure;
+namespace vc.Ifx.Configuration.Azure.AppConfiguration;
 
 /// <summary>
 /// Configuration options for Azure App Configuration provider.

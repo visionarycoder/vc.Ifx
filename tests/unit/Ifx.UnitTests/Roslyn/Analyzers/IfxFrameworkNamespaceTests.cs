@@ -2,7 +2,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace vc.Ifx.Tests.Roslyn.Analyzers;
+namespace vc.Ifx.UnitTests.Roslyn.Analyzers;
 
 [TestClass]
 public sealed class IfxFrameworkNamespaceTests
@@ -24,12 +24,12 @@ public sealed class IfxFrameworkNamespaceTests
         symbol.Should().NotBeNull();
         symbol!.ToDisplayString().Should().Be(metadataName);
 
-        vc.Ifx.Analyzers.Rules.IfxFrameworkNamespace.Contains(symbol).Should().Be(expected);
+        vc.Ifx.Roslyn.Analyzers.Rules.IfxFrameworkNamespace.Contains(symbol).Should().Be(expected);
     }
 
     [TestMethod]
     public void ContainsReturnsFalseForNull()
     {
-        vc.Ifx.Analyzers.Rules.IfxFrameworkNamespace.Contains(null).Should().BeFalse();
+        vc.Ifx.Roslyn.Analyzers.Rules.IfxFrameworkNamespace.Contains(null).Should().BeFalse();
     }
 }

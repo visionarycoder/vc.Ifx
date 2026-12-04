@@ -1,4 +1,4 @@
-namespace vc.Ifx.Tests;
+namespace vc.Ifx.UnitTests;
 
 /// <summary>
 /// Unit tests for FrameworkConstants to ensure all constants have correct values.

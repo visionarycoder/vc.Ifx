@@ -4,13 +4,6 @@ using System.Text;
 
 namespace vc.Ifx.Messaging.Msmq;
 
-internal interface IMsmqQueueClient
-{
-    Task SendAsync(string queuePath, SerializedMsmqMessage message, CancellationToken cancellationToken);
-
-    Task<ReceivedMsmqMessage?> ReceiveAsync(string queuePath, TimeSpan receiveTimeout, CancellationToken cancellationToken);
-}
-
 /// <summary>
 /// Wraps direct MSMQ transport operations backed by <c>Experimental.System.Messaging</c>.
 /// </summary>

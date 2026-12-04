@@ -3,7 +3,7 @@ using System.Reflection;
 using Microsoft.EntityFrameworkCore;
 using vc.Ifx.Querying;
 
-namespace vc.Ifx.Querying.EntityFrameworkCore;
+namespace vc.Ifx.Querying.EntityFrameworkCore.Specifications;
 
 /// <summary>
 /// Entity Framework Core execution extensions for <see cref="QuerySpec{T}"/>: no-tracking reads,

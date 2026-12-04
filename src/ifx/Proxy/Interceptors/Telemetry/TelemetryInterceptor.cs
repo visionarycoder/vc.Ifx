@@ -4,7 +4,7 @@ using vc.Ifx.Pipeline;
 using vc.Ifx.Proxy.Exceptions;
 using vc.Ifx.Querying;
 using vc.Ifx.Querying.Serialization;
-using vc.Ifx.Secrets;
+using vc.Ifx.Providers.Secrets;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -23,7 +23,7 @@ using System.Threading.RateLimiting;
 
 using System.Diagnostics;
 
-namespace vc.Ifx.Proxy.Interceptor.Telemetry;
+namespace vc.Ifx.Proxy.Interceptors.Telemetry;
 /// <summary>
 /// Telemetry interceptor that creates activities and tracks proxy operations.
 /// Order: -50 (executes early in the pipeline after security).

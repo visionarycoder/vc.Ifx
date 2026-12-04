@@ -6,7 +6,7 @@ using Grpc.Net.Client;
 using vc.Ifx;
 using vc.Ifx.Pipeline;
 
-namespace vc.Ifx.Tests.PipelineGrpc;
+namespace vc.Ifx.UnitTests.PipelineGrpc;
 
 [TestClass]
 public sealed class GrpcTests

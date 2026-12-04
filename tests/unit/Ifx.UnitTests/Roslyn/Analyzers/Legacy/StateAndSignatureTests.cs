@@ -1,6 +1,6 @@
-using vc.Ifx.Analyzers.Rules;
+using vc.Ifx.Roslyn.Analyzers.Rules;
 
-namespace vc.Ifx.Tests.Roslyn.Analyzers.Legacy;
+namespace vc.Ifx.UnitTests.Roslyn.Analyzers.Legacy;
 
 [TestClass]
 public sealed class StateAndSignatureTests
@@ -33,14 +33,14 @@ public sealed class StateAndSignatureTests
     }
 
     [TestMethod]
-    [DataRow("System.Threading.Tasks.Task Run(vc.Ifx.ServiceRequest request, System.Threading.CancellationToken token);", 0)]
-    [DataRow("System.Threading.Tasks.Task<int> Run(vc.Ifx.ServiceRequest request, System.Threading.CancellationToken token);", 0)]
-    [DataRow("System.Threading.Tasks.TaskFactory Run(vc.Ifx.ServiceRequest request, System.Threading.CancellationToken token);", 1)]
-    [DataRow("void Run(vc.Ifx.ServiceRequest request, System.Threading.CancellationToken token);", 1)]
+    [DataRow("System.Threading.Tasks.Task Run(vc.Ifx.UnitTests.Abstractions.ServiceRequest request, System.Threading.CancellationToken token);", 0)]
+    [DataRow("System.Threading.Tasks.Task<int> Run(vc.Ifx.UnitTests.Abstractions.ServiceRequest request, System.Threading.CancellationToken token);", 0)]
+    [DataRow("System.Threading.Tasks.TaskFactory Run(vc.Ifx.UnitTests.Abstractions.ServiceRequest request, System.Threading.CancellationToken token);", 1)]
+    [DataRow("void Run(vc.Ifx.UnitTests.Abstractions.ServiceRequest request, System.Threading.CancellationToken token);", 1)]
     [DataRow("System.Threading.Tasks.Task Run(Other.ServiceRequest request, System.Threading.CancellationToken token);", 0)]
     [DataRow("System.Threading.Tasks.ValueTask Run(Other.ServiceRequest request, System.Threading.CancellationToken token);", 0)]
     [DataRow("System.Threading.Tasks.ValueTask<int> Run(Other.ServiceRequest request, System.Threading.CancellationToken token);", 0)]
-    [DataRow("System.Threading.Tasks.Task Run(vc.Ifx.ServiceRequest request, int token);", 1)]
+    [DataRow("System.Threading.Tasks.Task Run(vc.Ifx.UnitTests.Abstractions.ServiceRequest request, int token);", 1)]
     [DataRow("System.Threading.Tasks.Task Run();", 1)]
     [DataRow("int Value { get; }", 0)]
     public async Task ProxySignatureUsesExactTypeIdentities(string member, int expected)

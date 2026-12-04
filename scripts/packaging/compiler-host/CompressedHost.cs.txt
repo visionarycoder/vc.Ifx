@@ -31,7 +31,7 @@ var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Sp
 references.Add(MetadataReference.CreateFromFile(Path.Combine(artifacts, "Ifx", "lib", "net10.0", "Ifx.dll")));
 var parse = new CSharpParseOptions(LanguageVersion.CSharp14);
 var compilation = CSharpCompilation.Create("PackageConsumer",
-    [CSharpSyntaxTree.ParseText("using vc.Ifx.Generators.Attributes; [GenerateEnumeration(\"State\")] public enum StateSpecification { Ready, Busy }", parse)],
+    [CSharpSyntaxTree.ParseText("using vc.Ifx.Roslyn.Generators.Attributes; [GenerateEnumeration(\"State\")] public enum StateSpecification { Ready, Busy }", parse)],
     references, new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 GeneratorDriver driver = CSharpGeneratorDriver.Create(generators, parseOptions: parse);
 driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out var updated, out var diagnostics);

@@ -1,3 +1,4 @@
+using vc.Ifx.Providers.Secrets;
 using Azure.Core;
 using Azure.Identity;
 using Azure.Security.KeyVault.Secrets;
@@ -75,7 +76,7 @@ public static class KeyVaultExtensions
     }
 
     private static ISecretProvider CreateLocalProvider(IConfiguration configuration, KeyVaultOptions options) =>
-        CreateLocalProvider(typeof(vc.Ifx.Secrets.Local.LocalSecretProvider), configuration, options);
+        CreateLocalProvider(typeof(vc.Ifx.Providers.Secrets.Local.LocalSecretProvider), configuration, options);
 
     private static ISecretProvider CreateLocalProvider(Type? providerType, IConfiguration configuration, KeyVaultOptions options)
     {

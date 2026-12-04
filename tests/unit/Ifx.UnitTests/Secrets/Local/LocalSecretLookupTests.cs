@@ -1,10 +1,10 @@
 using Microsoft.Extensions.Configuration;
 using Moq;
-using vc.Ifx.Secrets;
+using vc.Ifx.Providers.Secrets;
 using vc.Ifx.Secrets.Azure.KeyVault;
-using vc.Ifx.Secrets.Local;
+using vc.Ifx.Providers.Secrets.Local;
 
-namespace vc.Ifx.Tests.Secrets.Local;
+namespace vc.Ifx.UnitTests.Secrets.Local;
 
 [TestClass]
 public sealed class LocalSecretLookupTests

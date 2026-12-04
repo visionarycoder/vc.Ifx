@@ -1,14 +1,14 @@
 using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using vc.Ifx.Storage.Azure.Tables;
-using vc.Ifx.Messaging.Azure.Queues;
+using vc.Ifx.Storage.Table;
+using vc.Ifx.Messaging.Queue;
 using vc.Ifx.Storage;
-using vc.Ifx.Storage.Azure.Blobs;
+using vc.Ifx.Storage.Blob;
 using vc.Ifx.Storage.Ftp;
 using vc.Ifx.Storage.Local;
 
-namespace vc.Ifx.Tests.Aggregator;
+namespace vc.Ifx.UnitTests.Aggregator;
 
 [TestClass]
 public sealed class RegistrationMatrixTests

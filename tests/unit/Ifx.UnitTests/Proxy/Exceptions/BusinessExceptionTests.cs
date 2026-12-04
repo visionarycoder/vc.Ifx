@@ -3,7 +3,7 @@
 
 using vc.Ifx.Proxy.Exceptions;
 
-namespace vc.Ifx.Tests.Proxy.Exceptions;
+namespace vc.Ifx.UnitTests.Proxy.Exceptions;
 
 [TestClass]
 public sealed class BusinessExceptionTests

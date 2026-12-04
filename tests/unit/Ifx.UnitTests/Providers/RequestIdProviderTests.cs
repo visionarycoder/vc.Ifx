@@ -1,9 +1,9 @@
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
-using vc.Ifx.Providers;
+using vc.Ifx.Providers.Request;
 
-namespace vc.Ifx.Tests.Providers;
+namespace vc.Ifx.UnitTests.Providers;
 
 [TestClass]
 public sealed class RequestIdProviderTests

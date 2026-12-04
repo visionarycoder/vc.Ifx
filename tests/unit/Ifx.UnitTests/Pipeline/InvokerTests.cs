@@ -1,8 +1,8 @@
 using Polly;
 using vc.Ifx.Pipeline;
-using vc.Ifx.Proxy.Interceptor;
+using vc.Ifx.Proxy.Interceptors;
 
-namespace vc.Ifx.Tests.Pipeline;
+namespace vc.Ifx.UnitTests.Pipeline;
 
 [TestClass]
 public sealed class InvokerTests

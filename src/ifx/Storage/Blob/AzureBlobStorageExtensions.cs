@@ -2,9 +2,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 
-namespace vc.Ifx.Storage;
+namespace vc.Ifx.Storage.Blob;
 
-using vc.Ifx.Storage.Azure.Blobs;
 
 public static class AzureBlobStorageExtensions
 {

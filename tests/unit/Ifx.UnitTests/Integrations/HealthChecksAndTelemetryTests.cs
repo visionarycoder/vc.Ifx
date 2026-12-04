@@ -13,7 +13,7 @@ using OpenTelemetry.Trace;
 using vc.Ifx.Messaging.Kafka;
 using vc.Ifx.Storage.S3;
 
-namespace vc.Ifx.Tests.Integrations;
+namespace vc.Ifx.UnitTests.Integrations;
 
 [TestClass]
 public sealed class HealthChecksAndTelemetryTests

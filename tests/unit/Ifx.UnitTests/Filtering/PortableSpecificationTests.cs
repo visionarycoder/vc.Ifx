@@ -2,7 +2,7 @@ using System.Text.Json;
 using vc.Ifx.Filtering;
 using vc.Ifx.Querying;
 
-namespace vc.Ifx.Tests.Filtering;
+namespace vc.Ifx.UnitTests.Filtering;
 
 [TestClass]
 public sealed class PortableSpecificationTests

@@ -11,6 +11,11 @@ last_updated: 2026-12-04
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
 
+### C# source layout, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex; Updated: 2026-12-04; Notes: Apply path-derived namespaces and collision-only generic filenames. Verify with scripts/Test-CSharpLayout.ps1 and its fixtures. Release solution build with warnings as errors passed locally. Full verification belongs to the branch CI run.
+
 ### Continuous instruction acceptance, 2026-12-04
 
 Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete

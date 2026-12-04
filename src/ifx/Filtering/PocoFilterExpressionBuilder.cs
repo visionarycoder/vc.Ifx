@@ -4,9 +4,9 @@ using System.Globalization;
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Text.Json;
-using vc.Ifx.Filtering;
 
-namespace vc.Ifx.Filtering.Poco;
+
+namespace vc.Ifx.Filtering;
 
 internal static class PocoFilterExpressionBuilder
 {

@@ -1,6 +1,6 @@
 using vc.Ifx.Pagination;
 
-namespace vc.Ifx.Tests.Pagination;
+namespace vc.Ifx.UnitTests.Pagination;
 
 /// <summary>
 /// Data-driven unit tests for the <see cref="Page{T}"/> class.

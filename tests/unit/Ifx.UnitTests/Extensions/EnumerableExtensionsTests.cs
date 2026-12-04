@@ -1,7 +1,7 @@
 using System.Collections.ObjectModel;
 using vc.Ifx.Extensions;
 
-namespace vc.Ifx.Tests.Extensions;
+namespace vc.Ifx.UnitTests.Extensions;
 
 [TestClass]
 public class EnumerableExtensionsTests

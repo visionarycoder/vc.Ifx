@@ -1,8 +1,8 @@
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeFixes;
-using vc.Ifx.CodeFixes.Providers;
+using vc.Ifx.Roslyn.CodeFixes.Providers;
 
-namespace vc.Ifx.Tests.Roslyn.CodeFixes;
+namespace vc.Ifx.UnitTests.Roslyn.CodeFixes;
 
 [TestClass]
 public sealed class LegacyProviderTests
@@ -65,7 +65,7 @@ public sealed class LegacyProviderTests
         provider.GetFixAllProvider().Should().BeNull();
     }
 
-    private sealed class CompatibilityProvider : vc.Ifx.CodeFixes.Common.PragmaSuppressCodeFixProviderBase
+    private sealed class CompatibilityProvider : vc.Ifx.Roslyn.CodeFixes.Common.PragmaSuppressCodeFixProviderBase
     {
         protected override string DiagnosticId => "CA1825";
         protected override string Title => "Legacy compatibility";

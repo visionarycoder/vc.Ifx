@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 using System.Text;
-using vc.Ifx.Analyzers.Rules;
+using vc.Ifx.Roslyn.Analyzers.Rules;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeActions;
 using Microsoft.CodeAnalysis.CodeFixes;
@@ -8,8 +8,9 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Text;
 using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Diagnostics;
 
-namespace vc.Ifx.Tests.Roslyn.CodeFixes;
+namespace vc.Ifx.UnitTests.Roslyn.CodeFixes;
 
 internal sealed class CodeFixHarness : IDisposable
 {

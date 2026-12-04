@@ -1,4 +1,4 @@
-namespace vc.Ifx.Providers;
+namespace vc.Ifx.Providers.Correlation;
 
 /// <summary>
 /// Default implementation of <see cref="ICorrelationIdProvider"/>.

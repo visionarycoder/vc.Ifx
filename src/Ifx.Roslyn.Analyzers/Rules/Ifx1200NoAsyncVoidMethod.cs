@@ -1,12 +1,13 @@
 using System.Collections.Immutable;
 using System.Threading;
 using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Diagnostics;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
 
-namespace vc.Ifx.Analyzers.Rules;
+namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
 /// <summary>Flags non-event async void methods that hide failures from callers.</summary>
 [DiagnosticAnalyzer(LanguageNames.CSharp)]

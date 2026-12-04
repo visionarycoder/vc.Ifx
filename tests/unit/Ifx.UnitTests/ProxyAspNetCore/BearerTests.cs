@@ -1,10 +1,10 @@
 ﻿using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using vc.Ifx.Proxy;
-using vc.Ifx.Proxy.AspNetCore.Interceptors.Security.Web;
-using vc.Ifx.Proxy.Interceptor.Authentication.Jwt;
+using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Security.Web;
+using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
 
-namespace vc.Ifx.Tests.ProxyAspNetCore;
+namespace vc.Ifx.UnitTests.ProxyAspNetCore;
 
 [TestClass]
 public class BearerTests

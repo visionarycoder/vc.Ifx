@@ -1,4 +1,4 @@
-namespace vc.Ifx;
+namespace vc.Ifx.Time;
 
 /// <summary>
 /// Provides the current time for framework services that need deterministic tests.

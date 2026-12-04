@@ -1,9 +1,9 @@
 ﻿using Microsoft.Extensions.Logging;
 using Moq;
 using vc.Ifx.Proxy;
-using vc.Ifx.Proxy.Interceptor.Logging;
+using vc.Ifx.Proxy.Interceptors.Logging;
 
-namespace vc.Ifx.Tests.Proxy.Interceptors.Logging;
+namespace vc.Ifx.UnitTests.Proxy.Interceptors.Logging;
 
 [TestClass]
 public class TimingInterceptorTests

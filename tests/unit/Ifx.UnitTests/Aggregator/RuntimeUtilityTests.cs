@@ -1,12 +1,12 @@
+using vc.Ifx.UnitTests.Storage;
 using System.Reflection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using vc.Ifx.Time;
 using vc.Ifx.Extensions;
-using vc.Ifx.Providers;
+using vc.Ifx.Providers.Framework;
 using vc.Ifx.Storage;
 
-namespace vc.Ifx.Tests.Aggregator;
+namespace vc.Ifx.UnitTests.Aggregator;
 
 [TestClass]
 public sealed class RuntimeUtilityTests
