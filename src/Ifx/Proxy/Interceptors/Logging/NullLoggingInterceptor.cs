@@ -29,7 +29,7 @@ namespace vc.Ifx.Proxy.Interceptors.Logging;
 /// <summary>
 /// Null object pattern implementation of logging interceptor that performs no operations.
 /// </summary>
-public sealed class NullLoggingInterceptor : IOrderedProxyInterceptor
+public sealed class NullLoggingInterceptor : IInterceptor
 {
     /// <inheritdoc />
     public int Order => 100;

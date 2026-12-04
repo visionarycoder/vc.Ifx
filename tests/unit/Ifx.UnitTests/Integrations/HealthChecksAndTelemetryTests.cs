@@ -54,10 +54,10 @@ public sealed class HealthChecksAndTelemetryTests
     {
         var services = new ServiceCollection();
         services.AddLogging();
-        services.AddIfxDistributedCacheHealthCheck(tags: ["ready"]);
-        services.AddIfxS3BucketHealthCheck();
-        services.AddIfxKafkaBrokerHealthCheck();
-        services.AddIfxOpenTelemetry("ifx-tests");
+        services.AddDistributedCacheHealthCheck(tags: ["ready"]);
+        services.AddS3BucketHealthCheck();
+        services.AddKafkaBrokerHealthCheck();
+        services.AddOpenTelemetry("ifx-tests");
 
         Assert.IsTrue(services.Any(descriptor => descriptor.ServiceType == typeof(TracerProvider)));
         using ServiceProvider provider = services.BuildServiceProvider();
@@ -69,8 +69,8 @@ public sealed class HealthChecksAndTelemetryTests
     public void ExtensionsRejectNullCollectionsAndInvalidServiceName()
     {
         IServiceCollection services = new ServiceCollection();
-        Assert.ThrowsExactly<ArgumentException>(() => services.AddIfxOpenTelemetry(" "));
-        Assert.ThrowsExactly<ArgumentNullException>(() => IfxOpenTelemetryExtensions.AddIfxOpenTelemetry(null!, "service"));
-        Assert.ThrowsExactly<ArgumentNullException>(() => IfxHealthCheckExtensions.AddIfxKafkaBrokerHealthCheck(null!));
+        Assert.ThrowsExactly<ArgumentException>(() => services.AddOpenTelemetry(" "));
+        Assert.ThrowsExactly<ArgumentNullException>(() => IfxOpenTelemetryExtensions.AddOpenTelemetry(null!, "service"));
+        Assert.ThrowsExactly<ArgumentNullException>(() => IfxHealthCheckExtensions.AddKafkaBrokerHealthCheck(null!));
     }
 }

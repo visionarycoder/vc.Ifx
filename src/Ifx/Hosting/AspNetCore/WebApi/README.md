@@ -10,7 +10,7 @@ dependency on proxy infrastructure or application domain objects.
 ```csharp
 using vc.Ifx.WebApi.DependencyInjection;
 
-builder.Services.AddIfxWebApi();
+builder.Services.AddWebApi();
 var app = builder.Build();
 app.UseIfxWebApiExceptionHandling();
 ```
@@ -23,7 +23,7 @@ does not automatically mean 409; TimeoutException does not automatically mean
 statuses:
 
 ```csharp
-builder.Services.AddIfxWebApi(options =>
+builder.Services.AddWebApi(options =>
     options.Map<OrderConflictException>(409, "Conflict"));
 ```
 
@@ -52,7 +52,7 @@ were only assigned before throwing, default middleware fallback returns 500.
 
 Prefer normal authentication challenges, routing and protocol responses. For
 intentional exception mapping, register a trusted IProblemDetailsExceptionMapper
-before AddIfxWebApi. During Map it can set the required headers AFTER reset from
+before AddWebApi. During Map it can set the required headers AFTER reset from
 trusted host configuration, then return matching valid ProblemDetails. The
 application owns the actual schemes/protocols (including Connection: Upgrade
 where required for 426). No scheme is invented and no stale headers or framing
@@ -98,7 +98,7 @@ The default enables a 30-second cooperative timeout per attempt and disables
 retry. Pass the execution token into the operation's asynchronous work.
 
 ```csharp
-builder.Services.AddIfxWebApi(configureResilience: options =>
+builder.Services.AddWebApi(configureResilience: options =>
 {
     options.EnableRetry = true;
     options.OperationsAreReplaySafe = true;
@@ -122,7 +122,7 @@ replace it with an HTTP-aware policy when those are required.
 
 Register an application IProblemDetailsExceptionMapper,
 IWebApiTransientFailureClassifier, IWebApiResiliencePipelineFactory, or
-TimeProvider before AddIfxWebApi to replace defaults. For direct construction,
+TimeProvider before AddWebApi to replace defaults. For direct construction,
 the factory accepts an optional classifier and TimeProvider. Test clocks can
 advance retries/timeouts without sleeping.
 

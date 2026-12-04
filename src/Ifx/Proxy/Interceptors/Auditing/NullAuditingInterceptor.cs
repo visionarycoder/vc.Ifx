@@ -22,7 +22,7 @@ namespace vc.Ifx.Proxy.Interceptors.Auditing;
 /// <summary>
 /// Null object pattern implementation of auditing interceptor that performs no operations.
 /// </summary>
-public sealed class NullAuditingInterceptor(int order = 300) : IOrderedProxyInterceptor
+public sealed class NullAuditingInterceptor(int order = 300) : IInterceptor
 {
     /// <inheritdoc />
     public int Order => order;

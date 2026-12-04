@@ -25,7 +25,7 @@ namespace vc.Ifx.Proxy.Interceptors.Security;
 /// <summary>
 /// Null object pattern implementation of security interceptor that performs no operations.
 /// </summary>
-public sealed class NullSecurityInterceptor : IOrderedProxyInterceptor
+public sealed class NullSecurityInterceptor : IInterceptor
 {
     /// <inheritdoc />
     public int Order => -200;

@@ -28,7 +28,7 @@ namespace vc.Ifx.Proxy.Interceptors.Logging;
 /// <summary>
 /// Interceptor that measures and logs the execution time of proxy operations.
 /// </summary>
-public sealed class TimingInterceptor(ILogger<TimingInterceptor> logger) : IOrderedProxyInterceptor
+public sealed class TimingInterceptor(ILogger<TimingInterceptor> logger) : IInterceptor
 {
     /// <inheritdoc />
     public int Order => 10;

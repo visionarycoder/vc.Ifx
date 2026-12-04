@@ -21,7 +21,7 @@ using System.Threading.RateLimiting;
 namespace vc.Ifx.Proxy.Interceptors.Retries;
 
 /// <summary>Retries explicitly classified transport failures using bounded Polly exponential backoff.</summary>
-public sealed class RetryInterceptor : IOrderedProxyInterceptor
+public sealed class RetryInterceptor : IInterceptor
 {
     private readonly ILogger<RetryInterceptor> logger;
     private readonly ResiliencePipeline pipeline;

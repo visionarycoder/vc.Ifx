@@ -28,7 +28,7 @@ namespace vc.Ifx.Proxy.Interceptors.Telemetry;
 /// Telemetry interceptor that creates activities and tracks proxy operations.
 /// Order: -50 (executes early in the pipeline after security).
 /// </summary>
-public sealed class TelemetryInterceptor : IOrderedProxyInterceptor
+public sealed class TelemetryInterceptor : IInterceptor
 {
     private static readonly ActivitySource defaultActivitySource = new("Ifx.Proxy");
     private readonly ILogger<TelemetryInterceptor> logger;

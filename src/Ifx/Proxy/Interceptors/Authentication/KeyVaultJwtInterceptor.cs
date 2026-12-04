@@ -23,7 +23,7 @@ using Microsoft.Extensions.Logging;
 namespace vc.Ifx.Proxy.Interceptors.Authentication;
 
 /// <summary>Attaches outbound tokens from a trusted secret provider with explicit failure policy.</summary>
-public class KeyVaultJwtInterceptor : IProxyInterceptor
+public class KeyVaultJwtInterceptor : IInterceptor
 {
     private readonly ISecretProvider secretProvider;
     private readonly ILogger<KeyVaultJwtInterceptor> logger;

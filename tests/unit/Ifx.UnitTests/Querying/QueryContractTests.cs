@@ -85,7 +85,7 @@ public sealed class QueryContractTests
         var node = new PropertyFilter(operation, nameof(Row.Value), value);
         string json = QueryFilterSerializer.Serialize(node);
         QueryFilterSchemaValidator.Validate(json).Should().BeEmpty();
-        FilterNode restored = QueryFilterSerializer.Deserialize(json)!;
+        SerializedFilterNode restored = QueryFilterSerializer.Deserialize(json)!;
         restored.Should().Be(node);
         string actual = string.Join(',', Rows().AsQueryable().Apply(restored.ToQueryFilter<Row>()).Select(row => row.Id));
         actual.Should().Be(expected);
@@ -103,7 +103,7 @@ public sealed class QueryContractTests
     public void StringOperatorsRetainCompatibility(string operation, string value, bool ignoreCase, string expected)
     {
         var node = new PropertyFilter(operation, nameof(Row.Name), value, ignoreCase);
-        FilterNode restored = QueryFilterSerializer.Deserialize(QueryFilterSerializer.Serialize(node))!;
+        SerializedFilterNode restored = QueryFilterSerializer.Deserialize(QueryFilterSerializer.Serialize(node))!;
         string actual = string.Join(',', Rows().Where(row => row.Name != null).AsQueryable().Apply(restored.ToQueryFilter<Row>()).Select(row => row.Id));
         actual.Should().Be(expected);
         if (ignoreCase && operation != "NotEquals")
@@ -118,7 +118,7 @@ public sealed class QueryContractTests
         var either = new CompositeFilter("Or", [first, second]);
         var not = new CompositeFilter("Not", [either]);
         var both = new CompositeFilter("And", [not, new PropertyFilter("Equals", "Value", "2")]);
-        FilterNode restored = QueryFilterSerializer.Deserialize(QueryFilterSerializer.Serialize(both))!;
+        SerializedFilterNode restored = QueryFilterSerializer.Deserialize(QueryFilterSerializer.Serialize(both))!;
         Rows().AsQueryable().Apply(restored.ToQueryFilter<Row>()).Select(row => row.Id).Should().Equal(3);
         using JsonDocument document = JsonDocument.Parse(QueryFilterSerializer.Serialize(both));
         QueryFilterSchemaValidator.IsValid(document).Should().BeTrue();
@@ -154,7 +154,7 @@ public sealed class QueryContractTests
         deserialize.Should().Throw<JsonException>();
     }
 
-    private sealed record UnknownNode : FilterNode;
+    private sealed record UnknownNode : SerializedFilterNode;
 
     [TestMethod]
     public void MalformedNodesAndUnsupportedIgnoreCaseFailBeforeExecution()

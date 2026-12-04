@@ -10,7 +10,7 @@ namespace vc.Ifx.Hosting.AspNetCore.WebApi.DependencyInjection;
 public static class WebApiServiceCollectionExtensions
 {
     /// <summary>Registers error handling and validated resilience options without replacing application services.</summary>
-    public static IServiceCollection AddIfxWebApi(
+    public static IServiceCollection AddWebApi(
         this IServiceCollection services,
         Action<WebApiExceptionHandlingOptions>? configureExceptionHandling = null,
         Action<WebApiResilienceOptions>? configureResilience = null)

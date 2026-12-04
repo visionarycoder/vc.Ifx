@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http;
@@ -19,7 +19,7 @@ public sealed class DependencyInjectionTests
     public async Task DefaultRegistrationsResolveAndProduceProblemJson()
     {
         var services = new ServiceCollection().AddLogging();
-        Assert.AreSame(services, services.AddIfxWebApi());
+        Assert.AreSame(services, services.AddWebApi());
         using var provider = services.BuildServiceProvider();
         Assert.IsInstanceOfType<ProblemDetailsExceptionMapper>(provider.GetRequiredService<IProblemDetailsExceptionMapper>());
         Assert.IsInstanceOfType<WebApiTransientFailureClassifier>(provider.GetRequiredService<IWebApiTransientFailureClassifier>());
@@ -48,7 +48,7 @@ public sealed class DependencyInjectionTests
         var clock = Mock.Of<TimeProvider>();
         var services = new ServiceCollection().AddLogging();
         services.AddSingleton(mapper).AddSingleton(classifier).AddSingleton(factory).AddSingleton(clock);
-        services.AddIfxWebApi(
+        services.AddWebApi(
             options => {options.IncludeExceptionDetails = true; options.Map<ArgumentException>(422, "Invalid content");},
             options => {options.EnableTimeout = false; options.UseJitter = false;});
         using var provider = services.BuildServiceProvider();
@@ -68,7 +68,7 @@ public sealed class DependencyInjectionTests
         foreach (bool invalidRetry in new[] {true, false})
         {
             var builder = Host.CreateApplicationBuilder();
-            builder.Services.AddIfxWebApi(
+            builder.Services.AddWebApi(
                 options => {if (!invalidRetry) options.DefaultTitle = "";},
                 options => {if (invalidRetry) options.EnableRetry = true;});
             using var host = builder.Build();
@@ -79,7 +79,7 @@ public sealed class DependencyInjectionTests
     [TestMethod]
     public void RegistrationAndMiddlewareRejectNull()
     {
-        Assert.ThrowsExactly<ArgumentNullException>(() => WebApiServiceCollectionExtensions.AddIfxWebApi(null!));
+        Assert.ThrowsExactly<ArgumentNullException>(() => WebApiServiceCollectionExtensions.AddWebApi(null!));
         Assert.ThrowsExactly<ArgumentNullException>(() => WebApiServiceCollectionExtensions.UseIfxWebApiExceptionHandling(null!));
     }
 }

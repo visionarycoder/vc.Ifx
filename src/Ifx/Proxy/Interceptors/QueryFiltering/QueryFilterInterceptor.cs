@@ -22,7 +22,7 @@ using System.Reflection;
 
 namespace vc.Ifx.Proxy.Interceptors.QueryFiltering;
 
-public sealed class QueryFilterInterceptor : IProxyInterceptor
+public sealed class QueryFilterInterceptor : IInterceptor
 {
     public async Task<ProxyResponse<T>> InvokeAsync<T>(
         ProxyContext context,
@@ -43,7 +43,7 @@ public sealed class QueryFilterInterceptor : IProxyInterceptor
             }
 
             // Deserialize and rehydrate
-            FilterNode node = QueryFilterSerializer.Deserialize(json)!;
+            SerializedFilterNode node = QueryFilterSerializer.Deserialize(json)!;
             if (typeof(T).IsGenericType &&
                 typeof(T).GetGenericTypeDefinition() == typeof(QueryFilter<>))
             {

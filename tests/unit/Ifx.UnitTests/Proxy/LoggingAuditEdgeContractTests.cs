@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using vc.Ifx.Proxy;
@@ -15,7 +15,7 @@ public sealed class LoggingAuditEdgeContractTests
     {
         Assert.ThrowsExactly<ArgumentNullException>(() => new LoggingInterceptor(null!));
         Assert.ThrowsExactly<ArgumentNullException>(() => new TimingInterceptor(null!));
-        foreach (IOrderedProxyInterceptor interceptor in new IOrderedProxyInterceptor[]
+        foreach (IInterceptor interceptor in new IInterceptor[]
         {
             new LoggingInterceptor(NullLogger<LoggingInterceptor>.Instance),
             new TimingInterceptor(NullLogger<TimingInterceptor>.Instance)

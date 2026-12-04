@@ -56,23 +56,20 @@ public static class DataConfigurationExtensions
         services.AddKeyedSingleton(serviceName, connectionStringValue);
         return services;
     }
-    /// Adds a connection string from a secret provider to the service collection.
-    /// <param name="services">The service collection to add the connection string to.</param>
-    /// <param name="secretName">The name of the secret containing the connection string.</param>
-    public static IServiceCollection AddConnectionStringFromSecret(this IServiceCollection services, string secretName)
+
+    /// <summary>Resolve the connection string during asynchronous startup, before building the container.</summary>
+    public static async Task<IServiceCollection> AddConnectionStringFromSecretAsync(this IServiceCollection services,
+        ISecretProvider secretProvider, string secretName, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(services);
+        ArgumentNullException.ThrowIfNull(secretProvider);
         ArgumentException.ThrowIfNullOrWhiteSpace(secretName);
-        services.AddSingleton<string>(provider =>
-        {
-            ISecretProvider secretProvider = provider.GetRequiredService<ISecretProvider>();
-            string? connectionStringValue = secretProvider.GetAsync(secretName).GetAwaiter().GetResult();
-            if (string.IsNullOrWhiteSpace(connectionStringValue))
-            {
-                throw new InvalidOperationException($"Connection string secret '{secretName}' is not available or empty.");
-            }
-            return connectionStringValue;
-        });
-        return services;
+        cancellationToken.ThrowIfCancellationRequested();
+        string? value = await secretProvider.GetAsync(secretName, cancellationToken).ConfigureAwait(false);
+        cancellationToken.ThrowIfCancellationRequested();
+        if (string.IsNullOrWhiteSpace(value))
+            throw new InvalidOperationException($"Connection string secret '{secretName}' is not available or empty.");
+
+        return services.AddSingleton(value);
     }
 }

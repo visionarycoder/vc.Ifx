@@ -12,7 +12,7 @@ public static class IfxHealthCheckExtensions
     /// <param name="name">The health-check name.</param>
     /// <param name="tags">Optional health-check tags.</param>
     /// <returns>The health-check builder.</returns>
-    public static IHealthChecksBuilder AddIfxDistributedCacheHealthCheck(
+    public static IHealthChecksBuilder AddDistributedCacheHealthCheck(
         this IServiceCollection services,
         string name = "ifx-distributed-cache",
         IEnumerable<string>? tags = null)
@@ -27,7 +27,7 @@ public static class IfxHealthCheckExtensions
     /// <param name="name">The health-check name.</param>
     /// <param name="tags">Optional health-check tags.</param>
     /// <returns>The health-check builder.</returns>
-    public static IHealthChecksBuilder AddIfxS3BucketHealthCheck(
+    public static IHealthChecksBuilder AddS3BucketHealthCheck(
         this IServiceCollection services,
         string name = "ifx-s3-bucket",
         IEnumerable<string>? tags = null)
@@ -42,7 +42,7 @@ public static class IfxHealthCheckExtensions
     /// <param name="name">The health-check name.</param>
     /// <param name="tags">Optional health-check tags.</param>
     /// <returns>The health-check builder.</returns>
-    public static IHealthChecksBuilder AddIfxKafkaBrokerHealthCheck(
+    public static IHealthChecksBuilder AddKafkaBrokerHealthCheck(
         this IServiceCollection services,
         string name = "ifx-kafka-broker",
         IEnumerable<string>? tags = null)

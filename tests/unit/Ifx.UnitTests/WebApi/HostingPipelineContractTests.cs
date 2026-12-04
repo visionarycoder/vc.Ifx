@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -132,7 +132,7 @@ public sealed class HostingPipelineContractTests
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = Environments.Production, Args = [] });
         builder.Logging.ClearProviders();
         builder.Services.AddSingleton(mapper);
-        builder.Services.AddIfxWebApi();
+        builder.Services.AddWebApi();
         var host = builder.Build();
         Assert.AreEqual(Environments.Production, host.Environment.EnvironmentName);
         return host;

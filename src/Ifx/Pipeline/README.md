@@ -1,14 +1,8 @@
 # vc.Ifx.Pipeline
 
-> Package migration (2026-11-08): this module is now included in `Ifx`.
-> Separate-package installation and assembly references below are historical.
-
-
-Request dispatch and policy interception for .NET 10 / C# 14. This package owns
-its request, handler, routing, cache, authorization, tracing, and metrics contracts.
-No application domain-object library or dependency on WebApi/proxy is introduced.
-Logging and resilience implementations live in `vc.Ifx.Proxy.Interceptor`; this
-contract package has no direct logging or Polly NuGet dependencies.
+The typed request dispatcher and transport pipeline share vc.Ifx.IInterceptor.
+Override the cancellation-aware typed overload for request policies and the ProxyContext overload for transport policies.
+An unimplemented path forwards the invocation. Implement both overloads only when both stages need the policy.
 
 ## Stable Adapter Contract
 
@@ -30,9 +24,8 @@ There is no cancellation-token ambient/global state.
 
 ## Invocation and Policy Order
 
-PipelineInvoker snapshots registrations and runs the first registered interceptor
-outermost, with reverse completion order. It rejects null collaborators/elements
-and multiple interceptors marked with IResilienceInterceptor. Exceptions propagate
+PipelineInvoker snapshots registrations and runs lower Order values outermost, preserving registration order for ties, with reverse completion order. It rejects null collaborators/elements
+and multiple interceptors with HandlesRequestResilience enabled. Exceptions propagate
 without wrapping. Routing occurs at the terminal, so rejected or cached requests
 do not dispatch. Suggested order: logging, tracing, metrics, authorization,
 caching, resilience, dispatcher. Authorization must precede caching to prevent

@@ -29,7 +29,7 @@ namespace vc.Ifx.Proxy.Interceptors.Correlation;
 /// <summary>
 /// Null object pattern implementation of correlation interceptor that performs no operations.
 /// </summary>
-public sealed class NullCorrelationInterceptor : IOrderedProxyInterceptor
+public sealed class NullCorrelationInterceptor : IInterceptor
 {
     /// <inheritdoc />
     public int Order => 0;

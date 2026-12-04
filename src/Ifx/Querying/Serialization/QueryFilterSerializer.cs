@@ -14,7 +14,7 @@ public static class QueryFilterSerializer
     };
 
     /// <summary>Serializes a valid filter tree. Invalid shapes are rejected.</summary>
-    public static string Serialize(FilterNode node)
+    public static string Serialize(SerializedFilterNode node)
     {
         ArgumentNullException.ThrowIfNull(node);
         string json = JsonSerializer.Serialize(node, options);
@@ -23,22 +23,22 @@ public static class QueryFilterSerializer
     }
 
     /// <summary>Deserializes a filter tree, rejecting malformed or unsupported shapes.</summary>
-    public static FilterNode? Deserialize(string json)
+    public static SerializedFilterNode? Deserialize(string json)
     {
         ArgumentNullException.ThrowIfNull(json);
-        return JsonSerializer.Deserialize<FilterNode>(json, options)
+        return JsonSerializer.Deserialize<SerializedFilterNode>(json, options)
             ?? throw new JsonException("A filter must be a JSON object.");
     }
 
-    private sealed class FilterConverter : JsonConverter<FilterNode>
+    private sealed class FilterConverter : JsonConverter<SerializedFilterNode>
     {
-        public override FilterNode Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+        public override SerializedFilterNode Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         {
             using JsonDocument document = JsonDocument.ParseValue(ref reader);
             return ReadNode(document.RootElement);
         }
 
-        public override void Write(Utf8JsonWriter writer, FilterNode value, JsonSerializerOptions options)
+        public override void Write(Utf8JsonWriter writer, SerializedFilterNode value, JsonSerializerOptions options)
         {
             switch (value)
             {
@@ -54,7 +54,7 @@ public static class QueryFilterSerializer
         }
     }
 
-    private static FilterNode ReadNode(JsonElement element)
+    private static SerializedFilterNode ReadNode(JsonElement element)
     {
         if (element.ValueKind != JsonValueKind.Object) throw new JsonException("A filter must be a JSON object.");
         var seen = new HashSet<string>(StringComparer.Ordinal);

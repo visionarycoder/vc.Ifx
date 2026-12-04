@@ -23,7 +23,7 @@ using Microsoft.Extensions.Logging;
 namespace vc.Ifx.Proxy.Interceptors.Authentication;
 
 /// <summary>Acquires outbound bearer credentials without silently swallowing required-token failures.</summary>
-public class JwtAuthenticationInterceptor : IProxyInterceptor
+public class JwtAuthenticationInterceptor : IInterceptor
 {
     private readonly ITokenProvider tokenProvider;
     private readonly ILogger<JwtAuthenticationInterceptor> logger;

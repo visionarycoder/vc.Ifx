@@ -26,7 +26,7 @@ namespace vc.Ifx.Proxy.Interceptors.Security;
 /// Security interceptor that handles authentication and authorization for proxy operations.
 /// Order: -200 (executes early in the pipeline).
 /// </summary>
-public sealed class SecurityInterceptor : IOrderedProxyInterceptor
+public sealed class SecurityInterceptor : IInterceptor
 {
     private readonly ILogger<SecurityInterceptor> logger;
     private readonly IEnumerable<IProxySecurityEnricher> enrichers;

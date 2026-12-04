@@ -25,7 +25,7 @@ namespace vc.Ifx.Proxy.Interceptors.Telemetry;
 /// <summary>
 /// Null object pattern implementation of telemetry interceptor that performs no operations.
 /// </summary>
-public sealed class NullTelemetryInterceptor : IOrderedProxyInterceptor
+public sealed class NullTelemetryInterceptor : IInterceptor
 {
     /// <inheritdoc />
     public int Order => -50;

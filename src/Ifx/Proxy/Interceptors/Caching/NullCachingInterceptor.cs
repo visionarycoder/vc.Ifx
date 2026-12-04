@@ -24,7 +24,7 @@ using System.Threading.RateLimiting;
 namespace vc.Ifx.Proxy.Interceptors.Caching;
 
 /// Null object pattern implementation of caching interceptor that performs no operations.
-public sealed class NullCachingInterceptor : IOrderedProxyInterceptor
+public sealed class NullCachingInterceptor : IInterceptor
 {
     /// <inheritdoc />
     public int Order => 150;

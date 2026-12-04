@@ -2,7 +2,7 @@
 [CmdletBinding(DefaultParameterSetName = 'Package')]
 param(
     [Parameter(Mandatory, ParameterSetName = 'Package')]
-    [ValidatePattern('^vc\.Ifx(?:\.[A-Za-z0-9]+)*$')][string] $Package,
+    [ValidatePattern('^Ifx(?:\.[A-Za-z0-9]+)*$')][string] $Package,
     [Parameter(ParameterSetName = 'Package')][string] $Filter,
     [Parameter(ParameterSetName = 'Package')][string] $TestSourceScope,
     [Parameter(ParameterSetName = 'Package')][string] $TestPackage,
@@ -21,8 +21,8 @@ Import-Module (Join-Path $repoRoot 'scripts/testing/BuildProvenance.psm1') -Forc
 $sourceProjects = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'src') -Recurse -Filter '*.csproj' | Sort-Object FullName)
 $sourceProjects = @($sourceProjects | Where-Object { [xml] $definition = Get-Content -LiteralPath $_.FullName -Raw; $null -eq $definition.SelectSingleNode('//IsPackable[text()="false"]') })
 $testProjects = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'tests') -Recurse -Filter '*.csproj' | Sort-Object FullName -Descending)
-if ($sourceProjects.Count -eq 0 -or $testProjects.Count -ne 2) {
-    throw 'Expected source projects and exactly two centralized test projects. Update this gate explicitly when adding projects.'
+if ($sourceProjects.Count -eq 0 -or 'Ifx.UnitTests' -notin $testProjects.BaseName -or 'Ifx.IntegrationTests' -notin $testProjects.BaseName) {
+    throw 'Expected source projects and both centralized test projects.'
 }
 [xml] $solution = Get-Content -LiteralPath (Join-Path $repoRoot 'vc.Ifx.slnx') -Raw
 $solutionPaths = @($solution.SelectNodes('//Project') | ForEach-Object { [IO.Path]::GetFullPath((Join-Path $repoRoot $_.Path)) })
@@ -34,7 +34,11 @@ foreach ($testProject in $testProjects) {
     $referencePaths = @($projectXml.SelectNodes('//ProjectReference') | ForEach-Object {
         [IO.Path]::GetFullPath((Join-Path $testProject.DirectoryName $_.Include))
     })
-    foreach ($source in $sourceProjects) {
+    if (-not $projectXml.SelectSingleNode('//PackageReference[@Include="coverlet.msbuild"]')) {
+        throw "$($testProject.Name) must support coverage."
+    }
+    $required = if ($testProject.BaseName -in @('Ifx.UnitTests', 'Ifx.IntegrationTests')) { $sourceProjects } else { $sourceProjects | Where-Object BaseName -eq 'Ifx' }
+    foreach ($source in $required) {
         if ($source.FullName -notin $referencePaths) { throw "$($testProject.Name) is missing a direct reference to $($source.Name)." }
     }
 }
@@ -42,7 +46,7 @@ $expected = @($sourceProjects.BaseName)
 if (-not $Full) {
     if ($Package -cnotin $expected) { throw "Unknown package: $Package" }
     $expected = @($Package)
-    $testProjects = @($testProjects | Where-Object BaseName -eq 'vc.Ifx.UnitTests')
+    $testProjects = @($testProjects | Where-Object BaseName -eq 'Ifx.UnitTests')
 }
 $selection = Resolve-IfxTestSelection -ProjectPath $testProjects[0].FullName -SourceScope $TestSourceScope -TestPackage $TestPackage
 $TestSourceScope = $selection.SourceScope

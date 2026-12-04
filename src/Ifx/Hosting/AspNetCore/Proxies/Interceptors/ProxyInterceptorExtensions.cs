@@ -172,12 +172,11 @@ public static class ProxyInterceptorExtensions
         services.TryAddEnumerable(ServiceDescriptor.Transient<IAuditSink, TSink>());
         return services;
     }
-    private static void AddOrdered<T>(IServiceCollection services) where T : class, IOrderedProxyInterceptor
+    private static void AddOrdered<T>(IServiceCollection services) where T : class, IInterceptor
     {
         services.TryAddTransient<T>();
         Func<IServiceProvider, T> factory = provider => provider.GetRequiredService<T>();
-        services.TryAddEnumerable(ServiceDescriptor.Transient<IOrderedProxyInterceptor>(factory));
-        services.TryAddEnumerable(ServiceDescriptor.Transient<IProxyInterceptor>(factory));
+        services.TryAddEnumerable(ServiceDescriptor.Transient<IInterceptor>(factory));
     }
 
     private static void Infrastructure(IServiceCollection services)

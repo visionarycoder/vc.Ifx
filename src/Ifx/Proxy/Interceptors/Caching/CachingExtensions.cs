@@ -55,8 +55,6 @@ public static class CachingExtensions
         services.TryAddSingleton<ICachePolicyProvider, NullCachePolicyProvider>();
         services.TryAddSingleton<IProxyCache, NullProxyCache>();
 
-        // Register the caching interceptor
-        services.TryAddSingleton<IOrderedProxyInterceptor>(provider => provider.GetRequiredService<CachingInterceptor>());
 
         return services;
     }
@@ -103,7 +101,6 @@ public static class CachingExtensions
             throw new ArgumentException($"Type parameter {t.FullName} must implement IProxyCache, ICachePolicyProvider or ICacheKeyProvider.", nameof(T));
         }
 
-        services.TryAddSingleton<IOrderedProxyInterceptor>(provider => provider.GetRequiredService<CachingInterceptor>());
 
         return services;
     }
@@ -232,7 +229,7 @@ public static class CachingExtensions
             provider.GetRequiredService<IProxyCache>(),
             provider.GetRequiredService<ICacheKeyProvider>(),
             provider.GetRequiredService<ICachePolicyProvider>()));
-        services.TryAddEnumerable(ServiceDescriptor.Singleton<IProxyInterceptor, CachingInterceptor>(
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<IInterceptor, CachingInterceptor>(
             provider => provider.GetRequiredService<CachingInterceptor>()));
     }
 }

@@ -30,6 +30,14 @@ runs:
         ./scripts/Invoke-FrameworkTests.ps1 -Project vc.Ifx.slnx -Configuration Release -NoBuild -NoRestore -LsiEvidence -WarningsAsErrors
         if ($LASTEXITCODE -ne 0) { throw 'Bound solution tests failed.' }
 
+    - name: Measure full solution line and branch coverage
+      if: github.event_name == 'pull_request'
+      shell: pwsh
+      run: |
+        $env:IFX_REPORT_BUILD = Join-Path $env:GITHUB_WORKSPACE "test-results/provenance/quality-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+        ./scripts/Invoke-FrameworkTests.ps1 -FullCoverage -Configuration Release -ReportOnly -NoBuild
+        if ($LASTEXITCODE -ne 0) { throw 'Coverage measurement failed.' }
+
     - name: Validate LSI evidence writer
       shell: pwsh
       run: ./tests/infrastructure/evidence/Test-VerificationEvidence.ps1

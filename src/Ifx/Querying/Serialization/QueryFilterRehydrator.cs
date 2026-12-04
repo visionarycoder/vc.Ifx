@@ -8,14 +8,14 @@ namespace vc.Ifx.Querying.Serialization;
 public static class QueryFilterRehydrator
 {
     /// <summary>Rehydrates a filter without executing a query or dropping invalid children.</summary>
-    public static QueryFilter<T> ToQueryFilter<T>(this FilterNode node)
+    public static QueryFilter<T> ToQueryFilter<T>(this SerializedFilterNode node)
     {
         ArgumentNullException.ThrowIfNull(node);
-        FilterNode snapshot = QueryFilterSerializer.Deserialize(QueryFilterSerializer.Serialize(node))!;
+        SerializedFilterNode snapshot = QueryFilterSerializer.Deserialize(QueryFilterSerializer.Serialize(node))!;
         return Build<T>(snapshot);
     }
 
-    private static QueryFilter<T> Build<T>(FilterNode node)
+    private static QueryFilter<T> Build<T>(SerializedFilterNode node)
     {
         if (node is PropertyFilter property) return BuildProperty<T>(property);
         // The structural reader has validated and snapshotted every node in this tree.

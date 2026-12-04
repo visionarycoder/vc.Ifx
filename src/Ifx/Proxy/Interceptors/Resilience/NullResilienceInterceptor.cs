@@ -25,7 +25,7 @@ namespace vc.Ifx.Proxy.Interceptors.Resilience;
 /// <summary>
 /// Null object pattern implementation of resilience interceptor that performs no operations.
 /// </summary>
-public sealed class NullResilienceInterceptor : IOrderedProxyInterceptor
+public sealed class NullResilienceInterceptor : IInterceptor
 {
     /// <inheritdoc />
     public int Order => 180;

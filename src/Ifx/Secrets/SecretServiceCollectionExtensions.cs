@@ -11,10 +11,12 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
-namespace vc.Ifx.Secrets.Azure.KeyVault;
+using vc.Ifx.Secrets.Azure.KeyVault;
+
+namespace vc.Ifx.Secrets;
 
 /// <summary>Registers explicit local or remote secret retrieval.</summary>
-public static class KeyVaultExtensions
+public static class SecretServiceCollectionExtensions
 {
     /// <summary>Registers a secret provider using validated configuration and an optional override.</summary>
     /// <param name="services">The application's service collection.</param>
@@ -27,7 +29,7 @@ public static class KeyVaultExtensions
     /// instances. Otherwise it uses noninteractive DefaultAzureCredential and SDK-only retries.
     /// Options are snapshotted at registration; configuration reload still applies to local values.
     /// </remarks>
-    public static IServiceCollection AddAzureKeyVaultSecrets(this IServiceCollection services,
+    public static IServiceCollection AddSecrets(this IServiceCollection services,
         IConfiguration configuration, Action<KeyVaultOptions>? configure = null)
     {
         ArgumentNullException.ThrowIfNull(services);
@@ -39,7 +41,7 @@ public static class KeyVaultExtensions
 
         if (settings.UseLocalSecrets)
         {
-            services.AddSingleton<ISecretProvider>(new LocalSecretProvider(configuration, settings));
+            services.TryAddSingleton<ISecretProvider>(new LocalSecretProvider(configuration, settings));
         }
         else
         {
@@ -51,14 +53,14 @@ public static class KeyVaultExtensions
             services.TryAddSingleton(KeyVaultSettings.CreateClientOptions(settings));
             services.TryAddSingleton(provider => new SecretClient(settings.VaultUri!,
                 provider.GetRequiredService<TokenCredential>(), provider.GetRequiredService<SecretClientOptions>()));
-            services.AddSingleton<ISecretProvider>(provider => new KeyVaultSecretProvider(
+            services.TryAddSingleton<ISecretProvider>(provider => new KeyVaultSecretProvider(
                 provider.GetRequiredService<SecretClient>(), Options.Create(KeyVaultSettings.Snapshot(settings)),
                 provider.GetRequiredService<IMemoryCache>(),
                 provider.GetService<ILogger<KeyVaultSecretProvider>>() ?? NullLogger<KeyVaultSecretProvider>.Instance,
                 provider.GetRequiredService<TimeProvider>()));
         }
 
-        services.AddSingleton<IOptions<KeyVaultOptions>>(Options.Create(KeyVaultSettings.Snapshot(settings)));
+        services.TryAddSingleton<IOptions<KeyVaultOptions>>(Options.Create(KeyVaultSettings.Snapshot(settings)));
         return services;
     }
 
@@ -68,7 +70,7 @@ public static class KeyVaultExtensions
     public static IServiceCollection AddNullSecrets(this IServiceCollection services)
     {
         ArgumentNullException.ThrowIfNull(services);
-        services.AddSingleton<ISecretProvider>(NullSecretProvider.Instance);
+        services.TryAddSingleton<ISecretProvider>(NullSecretProvider.Instance);
         return services;
     }
 }

@@ -26,7 +26,7 @@ namespace vc.Ifx.Proxy.Interceptors.Correlation;
 /// Correlation interceptor that manages correlation IDs for proxy operations.
 /// Order: 0 (executes in the middle of the pipeline).
 /// </summary>
-public sealed class CorrelationInterceptor : IOrderedProxyInterceptor
+public sealed class CorrelationInterceptor : IInterceptor
 {
     private readonly ILogger<CorrelationInterceptor> logger;
     private readonly ICorrelationContext correlationContext;

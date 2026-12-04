@@ -43,7 +43,7 @@ public static class CachingInterceptorExtensions
         {
             services.Configure(configure);
         }
-        services.AddSingleton<IProxyInterceptor>(provider =>
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<IInterceptor, CachingInterceptor>(provider =>
         {
             ILogger<CachingInterceptor> logger = provider.GetRequiredService<ILogger<CachingInterceptor>>();
             IMemoryCache cache = provider.GetRequiredService<IMemoryCache>();
@@ -53,7 +53,7 @@ public static class CachingInterceptorExtensions
                 logger,
                 cache,
                 options);
-        });
+        }));
         return services;
     }
     /// <summary>

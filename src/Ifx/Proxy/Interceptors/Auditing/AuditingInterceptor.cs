@@ -29,7 +29,7 @@ namespace vc.Ifx.Proxy.Interceptors.Auditing;
 /// </summary>
 /// <param name="logger">The logger instance.</param>
 /// <param name="auditSinks">The audit sinks.</param>
-public sealed class AuditingInterceptor(ILogger<AuditingInterceptor> logger, IEnumerable<IAuditSink> auditSinks) : IOrderedProxyInterceptor
+public sealed class AuditingInterceptor(ILogger<AuditingInterceptor> logger, IEnumerable<IAuditSink> auditSinks) : IInterceptor
 {
     private readonly ILogger<AuditingInterceptor> logger = logger ?? throw new ArgumentNullException(nameof(logger));
     private readonly IEnumerable<IAuditSink> auditSinks = auditSinks ?? throw new ArgumentNullException(nameof(auditSinks));

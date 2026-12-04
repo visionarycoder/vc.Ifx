@@ -1,5 +1,5 @@
 using System.Linq.Expressions;
-using FilterNode = vc.Ifx.Querying.Serialization.FilterNode;
+using SerializedFilterNode = vc.Ifx.Querying.Serialization.SerializedFilterNode;
 using System.Text.Json;
 using vc.Ifx.Filtering;
 using vc.Ifx.Querying;
@@ -86,7 +86,7 @@ public sealed class QueryContractCoverageTests
         var node = new PropertyFilter(operation, nameof(Row.Value), value);
 
         string json = QueryFilterSerializer.Serialize(node);
-        FilterNode restored = QueryFilterSerializer.Deserialize(json)!;
+        SerializedFilterNode restored = QueryFilterSerializer.Deserialize(json)!;
         string actual = string.Join(',', CreateRows().AsQueryable().Apply(restored.ToQueryFilter<Row>()).Select(row => row.Id));
 
         QueryFilterSchemaValidator.Validate(json).Should().BeEmpty();
@@ -107,7 +107,7 @@ public sealed class QueryContractCoverageTests
     {
         var node = new PropertyFilter(operation, nameof(Row.Name), value, ignoreCase);
 
-        FilterNode restored = QueryFilterSerializer.Deserialize(QueryFilterSerializer.Serialize(node))!;
+        SerializedFilterNode restored = QueryFilterSerializer.Deserialize(QueryFilterSerializer.Serialize(node))!;
         string actual = string.Join(',', CreateRows().Where(row => row.Name is not null).AsQueryable().Apply(restored.ToQueryFilter<Row>()).Select(row => row.Id));
 
         actual.Should().Be(expected);
@@ -127,7 +127,7 @@ public sealed class QueryContractCoverageTests
         var both = new CompositeFilter("And", [not, new PropertyFilter("Equals", "Value", "2")]);
 
         string json = QueryFilterSerializer.Serialize(both);
-        FilterNode restored = QueryFilterSerializer.Deserialize(json)!;
+        SerializedFilterNode restored = QueryFilterSerializer.Deserialize(json)!;
 
         CreateRows().AsQueryable().Apply(restored.ToQueryFilter<Row>()).Select(row => row.Id).Should().Equal(3);
         using JsonDocument document = JsonDocument.Parse(json);
@@ -226,7 +226,7 @@ public sealed class QueryContractCoverageTests
         new() { Id = 3, Name = null, Value = 2 }
     ];
 
-    private sealed record UnknownNode : FilterNode;
+    private sealed record UnknownNode : SerializedFilterNode;
 
     public sealed class Row
     {

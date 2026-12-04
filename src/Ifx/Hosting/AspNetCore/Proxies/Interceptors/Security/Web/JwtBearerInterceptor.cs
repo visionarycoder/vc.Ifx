@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 
 namespace vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Security.Web;
 
-public sealed class JwtBearerInterceptor : IProxyInterceptor
+public sealed class JwtBearerInterceptor : IInterceptor
 {
     private readonly Func<CancellationToken, Task<string?>> tokenProvider;
 

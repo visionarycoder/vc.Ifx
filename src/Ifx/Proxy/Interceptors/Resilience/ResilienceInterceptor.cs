@@ -26,7 +26,7 @@ namespace vc.Ifx.Proxy.Interceptors.Resilience;
 /// <summary>
 /// Interceptor that provides resilience capabilities using Microsoft.Extensions.Resilience and Polly.
 /// </summary>
-public sealed class ResilienceInterceptor(ILogger<ResilienceInterceptor> logger, ResiliencePipeline? resiliencePipeline = null) : IOrderedProxyInterceptor
+public sealed class ResilienceInterceptor(ILogger<ResilienceInterceptor> logger, ResiliencePipeline? resiliencePipeline = null) : IInterceptor
 {
 
     private readonly ILogger<ResilienceInterceptor> logger = logger ?? throw new ArgumentNullException(nameof(logger));
@@ -47,18 +47,19 @@ public sealed class ResilienceInterceptor(ILogger<ResilienceInterceptor> logger,
     {
         ArgumentNullException.ThrowIfNull(context);
         ArgumentNullException.ThrowIfNull(next);
-        cancellationToken.ThrowIfCancellationRequested();
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, context.CancellationToken);
+        linked.Token.ThrowIfCancellationRequested();
         string operationName = context.OperationName ?? "Unknown";
         string correlationId = context.CorrelationId ?? "Undefined";
         try
         {
             logger.LogDebug("Applying resilience pipeline for operation '{OperationName}'. Correlation ID: '{CorrelationId}'", operationName, correlationId);
-            ProxyResponse<T> proxyResponse = await resiliencePipeline.ExecuteAsync(async (ct) => await next(context, ct), cancellationToken);
+            ProxyResponse<T> proxyResponse = await resiliencePipeline.ExecuteAsync(ct => new ValueTask<ProxyResponse<T>>(next(context, ct)), linked.Token).ConfigureAwait(false);
             context.Metadata["ResilienceApplied"] = "true";
             logger.LogDebug("Resilience pipeline completed successfully for operation '{OperationName}'. Correlation ID: '{CorrelationId}'", operationName, correlationId);
             return proxyResponse;
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is not OperationCanceledException)
         {
             context.Metadata["ResilienceException"] = ex.GetType().Name;
             logger.LogError(ex, "Resilience pipeline failed for operation '{OperationName}'. Correlation ID: '{CorrelationId}'", operationName, correlationId);

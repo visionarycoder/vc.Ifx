@@ -14,11 +14,8 @@ public sealed class PipelineInvoker : IInvoker
     public PipelineInvoker(IEnumerable<IInterceptor> interceptors, IEndpointResolver resolver,
         ILocalDispatcher local, IRemoteDispatcher remote)
     {
-        ArgumentNullException.ThrowIfNull(interceptors);
-        this.interceptors = interceptors.ToArray();
-        if (this.interceptors.Any(item => item is null))
-            throw new ArgumentException("Interceptors cannot contain null.", nameof(interceptors));
-        if (this.interceptors.OfType<IResilienceInterceptor>().Skip(1).Any())
+        this.interceptors = InterceptorOrder.Snapshot(interceptors);
+        if (this.interceptors.Where(item => item.HandlesRequestResilience).Skip(1).Any())
             throw new ArgumentException("Register only one resilience interceptor.", nameof(interceptors));
         this.resolver = resolver ?? throw new ArgumentNullException(nameof(resolver));
         this.local = local ?? throw new ArgumentNullException(nameof(local));

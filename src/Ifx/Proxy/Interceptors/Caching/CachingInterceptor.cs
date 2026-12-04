@@ -28,7 +28,7 @@ namespace vc.Ifx.Proxy.Interceptors.Caching;
 /// Interceptor that provides intelligent caching for proxy operations to improve performance.
 /// Uses configurable cache policies and providers for flexible caching strategies.
 /// </summary>
-public sealed class CachingInterceptor : IOrderedProxyInterceptor
+public sealed class CachingInterceptor : IInterceptor
 {
     private sealed class DelegateCacheKeyProvider(Func<ProxyContext, string> keyGenerator) : ICacheKeyProvider
     {

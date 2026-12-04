@@ -22,13 +22,15 @@ using System.Threading.RateLimiting;
 namespace vc.Ifx.Proxy.Interceptors;
 
 /// <summary>Executes exactly one application-supplied resilience policy.</summary>
-public sealed class ResilienceInterceptor : IResilienceInterceptor
+public sealed class ResilienceInterceptor : IInterceptor
 {
     private readonly ResiliencePipeline? pipeline;
     private readonly AsyncPolicy? legacyPolicy;
 
     /// <inheritdoc />
     public int Order => 10;
+
+    public bool HandlesRequestResilience => true;
 
     /// <summary>Creates an interceptor using current Polly pipeline APIs.</summary>
     public ResilienceInterceptor(ResiliencePipeline pipeline) =>

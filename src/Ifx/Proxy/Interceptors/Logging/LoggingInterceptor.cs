@@ -26,7 +26,7 @@ namespace vc.Ifx.Proxy.Interceptors.Logging;
 /// <summary>
 /// Interceptor that provides comprehensive logging for proxy operations including success, failure, and exception scenarios.
 /// </summary>
-public sealed class LoggingInterceptor(ILogger<LoggingInterceptor> logger) : IOrderedProxyInterceptor
+public sealed class LoggingInterceptor(ILogger<LoggingInterceptor> logger) : IInterceptor
 {
     /// <inheritdoc />
     public int Order => 100;

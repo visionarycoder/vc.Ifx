@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging;
 
 namespace vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Security.Web;
 
-public class WebJwtInterceptor : IProxyInterceptor
+public class WebJwtInterceptor : IInterceptor
 {
     private readonly ITokenProvider tokenProvider;
     private readonly string audience;

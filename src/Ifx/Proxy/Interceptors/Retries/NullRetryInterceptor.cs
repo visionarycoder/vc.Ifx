@@ -25,7 +25,7 @@ namespace vc.Ifx.Proxy.Interceptors.Retries;
 /// <summary>
 /// Null object pattern implementation of retry interceptor that performs no operations.
 /// </summary>
-public sealed class NullRetryInterceptor : IOrderedProxyInterceptor
+public sealed class NullRetryInterceptor : IInterceptor
 {
     /// <inheritdoc />
     public int Order => 200;

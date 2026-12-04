@@ -41,7 +41,7 @@ public static class SecurityInterceptorExtensions
         if (services.Any(descriptor => descriptor.ServiceType == typeof(JwtBearerInterceptor)))
             return services;
         services.TryAddScoped(factory);
-        services.AddScoped<IProxyInterceptor>(provider => provider.GetRequiredService<JwtBearerInterceptor>());
+        services.AddScoped<IInterceptor>(provider => provider.GetRequiredService<JwtBearerInterceptor>());
         return services;
     }
 }

@@ -13,11 +13,11 @@ public sealed class InvokerTests
         var events = new List<string>();
         var resolver = new ResolverFake();
         var local = new LocalFake { Call = (request, token) => { events.Add("dispatch"); return Task.FromResult<object?>("answer"); } };
-        var interceptors = new List<vc.Ifx.Pipeline.IInterceptor> { new Ordered("a", events), new Ordered("b", events) };
+        var interceptors = new List<vc.Ifx.IInterceptor> { new Ordered("b", events, 10), new Ordered("a", events, -10), new Ordered("c", events, 10) };
         var invoker = new PipelineInvoker(interceptors, resolver, local, new LegacyRemote());
         interceptors.Clear();
         Assert.AreEqual("answer", await invoker.InvokeAsync<ReadQuery, string?>(new()));
-        CollectionAssert.AreEqual(new[] { "a:before", "b:before", "dispatch", "b:after", "a:after" }, events);
+        CollectionAssert.AreEqual(new[] { "a:before", "b:before", "c:before", "dispatch", "c:after", "b:after", "a:after" }, events);
         Assert.AreEqual(1, resolver.Calls);
     }
 
@@ -91,8 +91,10 @@ public sealed class InvokerTests
         Assert.ThrowsExactly<ArgumentException>(() => new PipelineInvoker([resilience, resilience], new ResolverFake(), new LocalFake(), new LegacyRemote()));
     }
 
-    private sealed class Ordered(string name, List<string> events) : vc.Ifx.Pipeline.IInterceptor
+    private sealed class Ordered(string name, List<string> events, int order) : vc.Ifx.IInterceptor
     {
+        public int Order => order;
+
         public async Task<TResponse> InvokeAsync<TRequest, TResponse>(TRequest request, Func<TRequest, Task<TResponse>> next) where TRequest : IRequest<TResponse>
         {
             events.Add(name + ":before");

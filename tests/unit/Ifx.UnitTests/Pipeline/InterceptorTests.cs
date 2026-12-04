@@ -11,7 +11,7 @@ public sealed class InterceptorTests
     [TestMethod]
     public async Task EveryInterceptorGuardsDelegatesRequestsAndPreCancellation()
     {
-        vc.Ifx.Pipeline.IInterceptor[] interceptors = [new AuthInterceptor(new AuthFake()), new CachingInterceptor(new CacheFake(), r => "key", TimeSpan.FromSeconds(1)),
+        vc.Ifx.IInterceptor[] interceptors = [new AuthInterceptor(new AuthFake()), new CachingInterceptor(new CacheFake(), r => "key", TimeSpan.FromSeconds(1)),
             new LoggingInterceptor(new LoggerFake()), new MetricsInterceptor(new MetricsFake()), new TracingInterceptor(new TracerFake()),
             new ResilienceInterceptor(ResiliencePipeline.Empty), new LegacyInterceptor()];
         using var source = new CancellationTokenSource();
