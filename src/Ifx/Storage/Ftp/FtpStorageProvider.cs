@@ -108,35 +108,43 @@ public sealed class FtpStorageProvider : IStorageProvider, IObjectStorageProvide
         string normalized = LegacyPath(path);
         return ExecuteAsync(async client => await FindAsync(client, normalized, cancellationToken).ConfigureAwait(false) is not null, cancellationToken);
     }
+
     public Task<bool> FileExistsAsync(FileInfo fileInfo, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(fileInfo);
         return FileExistsAsync(fileInfo.FullName, cancellationToken);
     }
+
     public async Task<string> ReadAllTextAsync(string path, CancellationToken cancellationToken = default)
         => Encoding.UTF8.GetString(await ReadAllBytesAsync(path, cancellationToken).ConfigureAwait(false));
+
     public async Task<byte[]> ReadAllBytesAsync(string path, CancellationToken cancellationToken = default)
     {
         using Stream stream = await ReadAsync(LegacyPath(path), false, cancellationToken).ConfigureAwait(false);
         return ((MemoryStream)stream).ToArray();
     }
+
     public Task WriteAllTextAsync(string path, string content, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(content);
         return WriteAllBytesAsync(path, Encoding.UTF8.GetBytes(content), cancellationToken);
     }
+
     public async Task WriteAllBytesAsync(string path, byte[] bytes, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(bytes);
         using var stream = new MemoryStream(bytes, writable: false);
         await UploadAsync(LegacyPath(path), stream, false, cancellationToken).ConfigureAwait(false);
     }
+
     public Task DeleteFileAsync(string path, CancellationToken cancellationToken = default) => DeletePathAsync(LegacyPath(path), cancellationToken);
+
     public Task<bool> DirectoryExistsAsync(string path, CancellationToken cancellationToken = default)
     {
         string normalized = LegacyPath(path);
         return ExecuteAsync(client => client.DirectoryExists(normalized, cancellationToken), cancellationToken);
     }
+
     public async Task<DirectoryInfo> CreateDirectoryAsync(string path, CancellationToken cancellationToken = default)
     {
         string normalized = LegacyPath(path);
@@ -144,6 +152,7 @@ public sealed class FtpStorageProvider : IStorageProvider, IObjectStorageProvide
         await ExecuteAsync(client => client.CreateDirectory(normalized, true, cancellationToken), cancellationToken).ConfigureAwait(false);
         return result;
     }
+
     public Task DeleteDirectoryAsync(string path, bool recursive = true, CancellationToken cancellationToken = default)
     {
         string normalized = LegacyPath(path);
@@ -160,10 +169,13 @@ public sealed class FtpStorageProvider : IStorageProvider, IObjectStorageProvide
             return true;
         }, cancellationToken);
     }
+
     public Task<string[]> GetFilesAsync(string path, string searchPattern = "*", CancellationToken cancellationToken = default)
         => NamesAsync(path, searchPattern, FtpObjectType.File, cancellationToken);
+
     public Task<string[]> GetDirectoriesAsync(string path, string searchPattern = "*", CancellationToken cancellationToken = default)
         => NamesAsync(path, searchPattern, FtpObjectType.Directory, cancellationToken);
+
     public async IAsyncEnumerable<string> EnumerateFilesAsync(string path, string searchPattern = "*", [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         foreach (string name in await NamesAsync(path, searchPattern, FtpObjectType.File, cancellationToken).ConfigureAwait(false))
@@ -173,7 +185,9 @@ public sealed class FtpStorageProvider : IStorageProvider, IObjectStorageProvide
         }
         cancellationToken.ThrowIfCancellationRequested();
     }
+
     public string GetFullPath(string path) => new UriBuilder(options.ServerUri) { Path = LegacyPath(path) }.Uri.AbsoluteUri;
+
     public string? GetDirectoryName(string path)
     {
         string normalized = LegacyPath(path);
@@ -181,6 +195,7 @@ public sealed class FtpStorageProvider : IStorageProvider, IObjectStorageProvide
         int separator = normalized.LastIndexOf('/');
         return separator == 0 ? "/" : normalized[..separator];
     }
+
     public string GetFileName(string path)
     {
         string normalized = LegacyPath(path);

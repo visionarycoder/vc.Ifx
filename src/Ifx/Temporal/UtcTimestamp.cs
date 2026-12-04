@@ -12,7 +12,10 @@ public sealed record UtcTimestamp
         new((clock ?? TimeProvider.System).GetUtcNow());
 
     public UtcTimestamp Add(TimeSpan duration) => new(Value.Add(duration));
+
     public override string ToString() => Value.ToString("O", CultureInfo.InvariantCulture);
+
     public static explicit operator DateTimeOffset(UtcTimestamp value) => value.Value;
+
     public static explicit operator UtcTimestamp(DateTimeOffset value) => new(value);
 }

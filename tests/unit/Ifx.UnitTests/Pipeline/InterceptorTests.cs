@@ -132,7 +132,9 @@ public sealed class InterceptorTests
             var metrics = new MetricsFake();
             var clock = new ManualClock { Ticks = 10 };
             var interceptor = new MetricsInterceptor(metrics, clock);
+
             async Task Run() => await interceptor.InvokeAsync<ReadQuery, string?>(new(), (request, token) => { clock.Ticks = 52; return failure is null ? Next(request, token) : Task.FromException<string?>(failure); }, default);
+
             if (failure is null) await Run();
             else Assert.AreSame(failure, await Assert.ThrowsAsync<Exception>(Run));
             Assert.AreEqual(1, metrics.Counters.Count(c => c.Metric == "requests_total"));
@@ -152,7 +154,9 @@ public sealed class InterceptorTests
             var tracer = new TracerFake();
             var interceptor = new TracingInterceptor(tracer);
             Correlation.CurrentId = failure is null ? "parent" : null;
+
             async Task Run() => await interceptor.InvokeAsync<ReadQuery, string?>(new(), (request, token) => failure is null ? Next(request, token) : Task.FromException<string?>(failure), default);
+
             if (failure is null) await Run();
             else Assert.AreSame(failure, await Assert.ThrowsAsync<Exception>(Run));
             Assert.AreEqual("ReadQuery", tracer.Name);
@@ -170,6 +174,7 @@ public sealed class InterceptorTests
     }
 
     private static Task<string?> Next(ReadQuery request, CancellationToken token) => Task.FromResult<string?>("ok");
+
     private static Task<string?> Never(ReadQuery request, CancellationToken token) => throw new AssertFailedException("Continuation must not execute.");
 
     private sealed class LoggerFake : ILogger<LoggingInterceptor>
@@ -178,13 +183,17 @@ public sealed class InterceptorTests
         public bool NullScope { get; set; }
         public int Disposals { get; private set; }
         public List<(LogLevel Level, string Text, Exception? Error)> Messages { get; } = [];
+
         public bool IsEnabled(LogLevel logLevel) => true;
+
         public IDisposable? BeginScope<TState>(TState state) where TState : notnull
         {
             Scope = (Dictionary<string, object>)(object)state;
             return NullScope ? null : new ScopeLease(this);
         }
+
         public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) => Messages.Add((logLevel, formatter(state, exception), exception));
+
         private sealed class ScopeLease(LoggerFake owner) : IDisposable { public void Dispose() => owner.Disposals++; }
     }
 }

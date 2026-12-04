@@ -1,3 +1,10 @@
+---
+title: "vc.Ifx.Secrets.Azure.KeyVault"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
+
 # vc.Ifx.Secrets.Azure.KeyVault
 
 Azure Key Vault retrieval for .NET 10 and stable C# 14, using the Azure SDK's
@@ -114,28 +121,6 @@ These are per-attempt settings, not an overall deadline: SDK handling of
 overall operation deadline is required. See the
 [Azure SDK retry options](https://learn.microsoft.com/en-us/dotnet/api/azure.core.retryoptions?view=azure-dotnet).
 
-## Compatibility And Verification
+## Registration precedence
 
-Deliberate corrections to previous behavior are explicit local selection,
-propagating non-404 failures, honoring cancellation, validating configuration and
-secret validity, and deterministic duplicate handling in sequential batches.
-The legacy API identities and passive options defaults are preserved.
-
-Run the centralized wrapper to serialize shared assembly instrumentation:
-
-```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 `
-    -CoveragePackage vc.Ifx.Secrets.Azure.KeyVault `
-    -Filter FullyQualifiedName~Secrets.AzureKeyVault
-```
-
-Tests under `Secrets/AzureKeyVault` use virtual SDK clients, a manual TimeProvider,
-MemoryCache, in-memory configuration, and an in-memory HTTP handler for actual
-SDK retry behavior. They require no Azure credentials, live vault, network,
-timed sleeps, or secrets. On 2026-09-09 the enforced coverage command passed
-75/75 tests with 172/172 lines and 78/78 branches covered (100% line, branch, and
-method coverage). The package build passed with zero warnings and errors.
-[Final local acceptance](../../../../../docs/planning/local-verification-20260910.md)
-subsequently passed the full solution, suite, strict package coverage, reporting,
-and package validation. Hosted execution and publication remain external checks;
-local tests do not establish live Key Vault deployment behavior.
+`AddSecrets` preserves an existing `ISecretProvider`. Configure one provider per service collection. The [registration entry point](../../SecretServiceCollectionExtensions.cs) selects local or remote mode. [KeyVaultRegistration](KeyVaultRegistration.cs) owns Azure SDK wiring.

@@ -5,6 +5,7 @@ public interface ICache
 {
     /// <summary>Looks up a value using the legacy contract.</summary>
     Task<(bool Hit, T value)> TryGetAsync<T>(string key);
+
     /// <summary>Stores a value using the legacy contract.</summary>
     Task SetAsync<T>(string key, T value, TimeSpan ttl);
 

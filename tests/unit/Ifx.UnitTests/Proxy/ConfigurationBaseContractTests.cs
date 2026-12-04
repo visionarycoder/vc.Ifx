@@ -62,7 +62,8 @@ public sealed class ConfigurationBaseContractTests
             }
             using var configuredRoot = (ConfigurationRoot)new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
             {
-                ["Config:Endpoint"] = "https://example.azconfig.io", ["Config:Label"] = "configured"
+                ["Config:Endpoint"] = "https://example.azconfig.io",
+                ["Config:Label"] = "configured"
             }).Build();
             var configuredServices = new ServiceCollection();
             ConfigExtensions.AddAzureAppConfiguration(configuredServices, configuredRoot);
@@ -117,7 +118,9 @@ public sealed class ConfigurationBaseContractTests
         int enteredOnce = 0;
         using var root = (ConfigurationRoot)new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
-            ["key"] = "value", ["app:child"] = "nested", ["appOther"] = "outside"
+            ["key"] = "value",
+            ["app:child"] = "nested",
+            ["appOther"] = "outside"
         }).Build();
         using var provider = new TestProvider(new BaseOptions(), root, new CallbackLogger(() =>
         {
@@ -146,22 +149,33 @@ public sealed class ConfigurationBaseContractTests
     }
 
     public sealed class Box { }
+
     private sealed class BaseOptions : ConfigurationProviderOptions { }
+
     private sealed class TestProvider : ProviderBase
     {
         public TestProvider(ConfigurationProviderOptions options, IConfiguration root, ILogger<ProviderBase>? logger = null)
             : base(options, logger ?? NullLogger<ProviderBase>.Instance) => configuration = root;
+
         public void Store(string key, object value) => AddToCache(key, value);
+
         public bool Read<T>(string key, out T value) => TryGetFromCache(key, out value);
+
         public override T GetValue<T>(string key, T defaultValue) => defaultValue;
+
         public override bool SetValue<T>(string key, T value) => true;
+
         public override T GetSection<T>(string sectionName) => new();
+
         public override Task<bool> RefreshAsync(CancellationToken cancellationToken = default) => Task.FromResult(Refresh());
     }
+
     private sealed class CallbackLogger(Action callback) : ILogger<ProviderBase>
     {
         public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+
         public bool IsEnabled(LogLevel logLevel) => true;
+
         public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) => callback();
     }
 }

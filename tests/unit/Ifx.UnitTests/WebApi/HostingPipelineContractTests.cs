@@ -191,6 +191,7 @@ public sealed class HostingPipelineContractTests
     private sealed class ObservingMapper(Func<HttpContext, Exception, ProblemDetails> map) : IProblemDetailsExceptionMapper
     {
         public int Calls { get; private set; }
+
         public ProblemDetails Map(HttpContext context, Exception error) { Calls++; return map(context, error); }
     }
 }

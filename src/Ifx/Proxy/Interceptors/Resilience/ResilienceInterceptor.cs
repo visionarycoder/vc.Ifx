@@ -12,7 +12,6 @@ namespace vc.Ifx.Proxy.Interceptors.Resilience;
 /// </summary>
 public sealed class ResilienceInterceptor(ILogger<ResilienceInterceptor> logger, ResiliencePipeline? resiliencePipeline = null) : IInterceptor
 {
-
     private readonly ILogger<ResilienceInterceptor> logger = logger ?? throw new ArgumentNullException(nameof(logger));
     private readonly ResiliencePipeline resiliencePipeline = resiliencePipeline ?? CreateDefaultPipeline();
 

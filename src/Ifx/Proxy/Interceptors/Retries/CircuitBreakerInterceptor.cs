@@ -8,6 +8,9 @@ namespace vc.Ifx.Proxy.Interceptors.Retries;
 /// <summary>Preserves consecutive-failure breaker semantics through Polly's compatibility policy.</summary>
 public sealed class CircuitBreakerInterceptor : IInterceptor
 {
+    /// <inheritdoc />
+    public int Order => 0;
+
     private readonly AsyncCircuitBreakerPolicy policy;
     private readonly ILogger<CircuitBreakerInterceptor> logger;
 

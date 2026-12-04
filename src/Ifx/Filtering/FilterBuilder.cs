@@ -10,12 +10,17 @@ public sealed class FilterBuilder<T>
     private FilterCombination combination = FilterCombination.And;
 
     public FilterBuilder<T> Where(Expression<Func<T, bool>> predicate) => And(predicate);
+
     public FilterBuilder<T> And(Expression<Func<T, bool>> predicate) => Add(ExpressionToFilterNode.Translate(predicate));
+
     public FilterBuilder<T> Or(Expression<Func<T, bool>> predicate) => Add(ExpressionToFilterNode.Translate(predicate), FilterCombination.Or);
+
     public FilterBuilder<T> Not(Expression<Func<T, bool>> predicate) => Add(new FilterNegation(ExpressionToFilterNode.Translate(predicate)));
 
     public FilterBuilder<T> And(FilterSpec<T> filter) => Add(Snapshot(filter));
+
     public FilterBuilder<T> Or(FilterSpec<T> filter) => Add(Snapshot(filter), FilterCombination.Or);
+
     public FilterBuilder<T> Not(FilterSpec<T> filter) => Add(new FilterNegation(Snapshot(filter)));
 
     /// <summary>Negates the entire accumulated expression.</summary>
@@ -28,14 +33,21 @@ public sealed class FilterBuilder<T>
     }
 
     public FilterBuilder<T> Equal<TValue>(Expression<Func<T, TValue>> member, TValue value) => Compare(member, FilterOperation.Equals, value);
+
     public FilterBuilder<T> NotEqual<TValue>(Expression<Func<T, TValue>> member, TValue value) => Compare(member, FilterOperation.NotEquals, value);
+
     public FilterBuilder<T> GreaterThan<TValue>(Expression<Func<T, TValue>> member, TValue value) => Compare(member, FilterOperation.GreaterThan, value);
+
     public FilterBuilder<T> GreaterThanOrEqual<TValue>(Expression<Func<T, TValue>> member, TValue value) => Compare(member, FilterOperation.GreaterOrEqual, value);
+
     public FilterBuilder<T> LessThan<TValue>(Expression<Func<T, TValue>> member, TValue value) => Compare(member, FilterOperation.LessThan, value);
+
     public FilterBuilder<T> LessThanOrEqual<TValue>(Expression<Func<T, TValue>> member, TValue value) => Compare(member, FilterOperation.LessOrEqual, value);
 
     public FilterBuilder<T> Contains(Expression<Func<T, string?>> member, string value) => Text(member, FilterOperation.Contains, value);
+
     public FilterBuilder<T> StartsWith(Expression<Func<T, string?>> member, string value) => Text(member, FilterOperation.StartsWith, value);
+
     public FilterBuilder<T> EndsWith(Expression<Func<T, string?>> member, string value) => Text(member, FilterOperation.EndsWith, value);
 
     public FilterBuilder<T> In<TValue>(Expression<Func<T, TValue>> member, IEnumerable<TValue> values)
@@ -46,16 +58,25 @@ public sealed class FilterBuilder<T>
     }
 
     public FilterBuilder<T> WhereIf(bool condition, Expression<Func<T, bool>> predicate) => AndIf(condition, predicate);
+
     public FilterBuilder<T> AndIf(bool condition, Expression<Func<T, bool>> predicate) => condition ? And(predicate) : this;
+
     public FilterBuilder<T> OrIf(bool condition, Expression<Func<T, bool>> predicate) => condition ? Or(predicate) : this;
 
     public FilterBuilder<T> And(Func<FilterBuilder<T>, FilterBuilder<T>> group) => Add(Group(group));
+
     public FilterBuilder<T> Or(Func<FilterBuilder<T>, FilterBuilder<T>> group) => Add(Group(group), FilterCombination.Or);
+
     public FilterBuilder<T> AndNot(Func<FilterBuilder<T>, FilterBuilder<T>> group) => Add(new FilterNegation(Group(group)));
+
     public FilterBuilder<T> OrNot(Func<FilterBuilder<T>, FilterBuilder<T>> group) => Add(new FilterNegation(Group(group)), FilterCombination.Or);
+
     public FilterBuilder<T> AndNot(FilterSpec<T> spec) => Not(spec);
+
     public FilterBuilder<T> OrNot(FilterSpec<T> spec) => Add(new FilterNegation(Snapshot(spec)), FilterCombination.Or);
+
     public FilterBuilder<T> AndNot(Expression<Func<T, bool>> predicate) => Not(predicate);
+
     public FilterBuilder<T> OrNot(Expression<Func<T, bool>> predicate) => OrNot(new FilterSpec<T>(predicate));
 
     private static FilterNode Group(Func<FilterBuilder<T>, FilterBuilder<T>> group)
@@ -67,11 +88,17 @@ public sealed class FilterBuilder<T>
     }
 
     public FilterBuilder<T> IsTrue(Expression<Func<T, bool>> member) => Equal(member, true);
+
     public FilterBuilder<T> IsFalse(Expression<Func<T, bool>> member) => Equal(member, false);
+
     public FilterBuilder<T> IsNull<V>(Expression<Func<T, V>> member) => Add(new FilterCondition(Path(member), FilterOperation.Equals, null));
+
     public FilterBuilder<T> IsNotNull<V>(Expression<Func<T, V>> member) => Add(new FilterCondition(Path(member), FilterOperation.NotEquals, null));
+
     public FilterBuilder<T> IsEmpty(Expression<Func<T, string?>> member) => Equal(member, "");
+
     public FilterBuilder<T> IsNotEmpty(Expression<Func<T, string?>> member) => And(g => g.IsNotNull(member).NotEqual(member, ""));
+
     public FilterBuilder<T> IsNullOrWhiteSpace(Expression<Func<T, string?>> member) =>
         Add(new FilterCondition(Path(member), FilterOperation.IsNullOrWhiteSpace, null));
 

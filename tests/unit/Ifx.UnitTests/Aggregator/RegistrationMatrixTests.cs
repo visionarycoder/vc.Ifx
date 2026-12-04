@@ -159,7 +159,10 @@ public sealed class RegistrationMatrixTests
     };
 
     private static FtpStorageOptions Ftp(string name) => new() { Host = name + ".invalid", Username = name, Password = "test-only" };
+
     private static AzureBlobStorageOptions Blob(string name) => new() { ConnectionString = "UseDevelopmentStorage=true", ContainerName = name };
+
     private static AzureQueueStorageOptions Queue(string name) => new() { ConnectionString = "UseDevelopmentStorage=true", QueueName = name };
+
     private static AzureTableStorageOptions Table(string name) => new() { ConnectionString = "UseDevelopmentStorage=true", TableName = name };
 }

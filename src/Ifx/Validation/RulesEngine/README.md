@@ -1,4 +1,13 @@
-# JSON RulesEngine specification
+---
+title: "vc.Ifx.Validation.RulesEngine"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
+
+# vc.Ifx.Validation.RulesEngine
+
+Import `vc.Ifx.Validation.RulesEngine` for [JsonRuleSpecification<T>](JsonRuleSpecification.cs). The [validation contracts](../README.md) live one namespace above it.
 
 `JsonRuleSpecification<T>` loads a versioned JSON document and implements
 `IAsyncValidator<T>`. Rule expressions remain in JSON; no runtime rule mutation or

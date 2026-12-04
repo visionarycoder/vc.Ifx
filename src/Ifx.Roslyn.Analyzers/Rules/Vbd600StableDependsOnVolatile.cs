@@ -53,5 +53,4 @@ public static class Vbd600StableDependsOnVolatile
             return;
         }
     }
-
 }

@@ -1,61 +1,21 @@
 ---
-title: Ifx.Messaging.ProviderSupport
+title: "vc.Ifx.Messaging"
 doc_type: readme
 status: active
-last_updated: 2026-09-13
+last_updated: 2026-12-04
 ---
 
-# Ifx.Messaging.ProviderSupport
+# vc.Ifx.Messaging
 
-`Ifx.Messaging.ProviderSupport` provides shared helper types for reusable message-bus provider implementations that build on `Ifx.Messaging.Abstractions`.
+The `Ifx` package includes [IMessageBus](IMessageBus.cs), [IMessagePublisher](IMessagePublisher.cs), [IMessageConsumer](IMessageConsumer.cs) and [IMessageHandler<T>](IMessageHandler.cs). Import `vc.Ifx.Messaging` for the contracts and the provider namespace for registration.
 
-## Included helpers
+| Provider | Registration | Use |
+| --- | --- | --- |
+| [Channels](Channels/README.md) | `AddChannelMessaging` | In-process delivery |
+| [Kafka](Kafka/KafkaServiceCollectionExtensions.cs) | `AddKafkaMessaging` | Kafka transport |
+| [RabbitMQ](RabbitMQ/README.md) | `AddRabbitMqMessaging` | Exchange and queue routing |
+| [Azure Service Bus](ServiceBus/README.md) | `AddAzureServiceBusMessaging` | Queue or topic delivery |
+| [MSMQ](Msmq/README.md) | `AddMsmqMessaging` | Windows target only |
+| [Azure Queue Storage](Queue/README.md) | `AddAzureQueueStorage` | Explicit receive, visibility and acknowledgement operations |
 
-### `MessageEnvelope`
-
-Wraps an `IMessage` payload with a transport-level `MessageId`, optional `CorrelationId`, and `EnqueuedAtUtc` timestamp.
-
-```csharp
-using vc.Ifx.Messaging;
-using vc.Ifx.Messaging.ProviderSupport;
-
-public sealed record OrderPlacedMessage(string OrderNumber) : MessageBase;
-
-Guid correlationId = Guid.NewGuid();
-MessageEnvelope envelope = MessageEnvelope.Create(new OrderPlacedMessage("SO-1001"), correlationId);
-```
-
-### `RetryPolicy`
-
-Runs async work with bounded exponential backoff using the repository's existing Polly-based resilience stack.
-
-```csharp
-using vc.Ifx.Messaging.ProviderSupport;
-
-await RetryPolicy.ExecuteAsync(
-    async cancellationToken => await sender.SendAsync(envelope, cancellationToken),
-    maxAttempts: 3,
-    initialDelay: TimeSpan.FromMilliseconds(250),
-    cancellationToken);
-```
-
-### `MessagingOptionsValidationExtensions`
-
-Provides a guard-clause helper for validating required option values inside configuration validators.
-
-```csharp
-using vc.Ifx.Messaging.ProviderSupport;
-
-public sealed class QueueOptions
-{
-    public string? QueueName { get; init; }
-}
-
-public sealed class QueueOptionsValidator
-{
-    public void Validate(QueueOptions options)
-    {
-        options.QueueName.ValidateNotNullOrWhiteSpace(nameof(options.QueueName));
-    }
-}
-```
+[MessageEnvelope](MessageEnvelope.cs) associates a payload with a message ID, correlation ID and enqueue time. [RetryPolicy](RetryPolicy.cs) supplies bounded retries. Choose one retry owner for an operation to avoid multiplying attempts across layers.

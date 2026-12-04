@@ -41,6 +41,7 @@ public sealed class QueryPagingTests
     }
 
     private sealed class Row { public int Id { get; set; } }
+
     private sealed class Context(DbContextOptions<Context> options) : DbContext(options)
     {
         public DbSet<Row> Rows => Set<Row>();

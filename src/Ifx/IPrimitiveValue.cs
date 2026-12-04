@@ -15,4 +15,3 @@ public interface IPrimitiveValue
     /// </summary>
     object BoxedValue { get; }
 }
-

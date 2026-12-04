@@ -256,7 +256,9 @@ public sealed class KeyVaultRegistrationTests
         defaults.UseLocalSecrets.Should().BeFalse();
         var changed = defaults with
         {
-            KeyVaultUri = new Uri("https://vault.example/"), CacheTtl = TimeSpan.Zero, UseLocalSecrets = true
+            KeyVaultUri = new Uri("https://vault.example/"),
+            CacheTtl = TimeSpan.Zero,
+            UseLocalSecrets = true
         };
         changed.KeyVaultUri.Should().Be(new Uri("https://vault.example/"));
         changed.CacheTtl.Should().Be(TimeSpan.Zero);
@@ -270,6 +272,7 @@ public sealed class KeyVaultRegistrationTests
     {
         public override AccessToken GetToken(TokenRequestContext requestContext, CancellationToken cancellationToken) =>
             new("test-token", DateTimeOffset.MaxValue);
+
         public override ValueTask<AccessToken> GetTokenAsync(TokenRequestContext requestContext, CancellationToken cancellationToken) =>
             ValueTask.FromResult(GetToken(requestContext, cancellationToken));
     }

@@ -4,7 +4,6 @@ using Microsoft.Extensions.Logging;
 
 namespace vc.Ifx.Storage.Table;
 
-
 public static class AzureTableStorageRegistrationExtensions
 {
     /// <summary>

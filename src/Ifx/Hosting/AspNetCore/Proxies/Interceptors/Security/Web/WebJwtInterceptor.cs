@@ -6,6 +6,9 @@ namespace vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Security.Web;
 
 public class WebJwtInterceptor : IInterceptor
 {
+    /// <inheritdoc />
+    public int Order => 0;
+
     private readonly ITokenProvider tokenProvider;
     private readonly string audience;
     private readonly string[] scopes;

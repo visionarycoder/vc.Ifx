@@ -3,12 +3,12 @@ using Microsoft.Extensions.DependencyInjection;
 using vc.Ifx.Secrets;
 
 namespace vc.Ifx.Configuration;
+
 /// <summary>
 /// Extension methods for configuring database connections and connection strings.
 /// </summary>
 public static class DataConfigurationExtensions
 {
-
     /// <summary>
     /// Adds a connection string from configuration to the service collection.
     /// </summary>

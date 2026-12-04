@@ -26,7 +26,10 @@ public class ProxyCacheBenchmarks
     }
 
     [Benchmark] public Task<ProxyResponse<byte[]>?> Hit() => cache.GetAsync<byte[]>("hit");
+
     [Benchmark] public Task<ProxyResponse<byte[]>?> Miss() => cache.GetAsync<byte[]>("absent");
+
     [Benchmark] public Task Replace() => cache.SetAsync("replace", response, TimeSpan.FromHours(1));
+
     [GlobalCleanup] public void Cleanup() => memory.Dispose();
 }

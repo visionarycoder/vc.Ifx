@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 
 namespace vc.Ifx.Collections;
+
 public static class EnumerableExtensions
 {
     /// <summary>
@@ -124,6 +125,7 @@ public static class EnumerableExtensions
         value = default;
         return false;
     }
+
     /// <summary>
     /// Safely tries to get the last element of a sequence.
     /// </summary>

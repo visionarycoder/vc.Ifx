@@ -10,10 +10,13 @@ public class ProxyResponse<T>
     /// Gets or sets the response data.
     /// </summary>
     public T? Data { get; set; }
+
     /// Gets or sets a value indicating whether the operation was successful.
     public bool IsSuccess { get; set; }
+
     /// Gets or sets the error message if the operation failed.
     public string? ErrorMessage { get; set; }
+
     /// Gets or sets the status code.
     public int? StatusCode { get; set; }
 

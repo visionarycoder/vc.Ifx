@@ -22,6 +22,7 @@ public sealed class ResilienceInterceptor : IInterceptor
     /// <summary>Retains existing policy consumers without wrapping them in another retry strategy.</summary>
     public ResilienceInterceptor(AsyncPolicy policy) =>
         legacyPolicy = policy ?? throw new ArgumentNullException(nameof(policy));
+
     /// <inheritdoc />
     public Task<TResponse> InvokeAsync<TRequest, TResponse>(TRequest request, Func<TRequest, Task<TResponse>> next)
         where TRequest : IRequest<TResponse> => InvokeAsync(request, PipelineGuard.Adapt(next), CancellationToken.None);

@@ -1,13 +1,13 @@
+---
+title: "vc.Ifx.Filtering"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
+
 # vc.Ifx.Filtering
 
-> Package migration (2026-11-08): this module is now included in `Ifx`.
-> Separate-package installation and assembly references below are historical.
-
-
-Compose reusable predicates and portable filters without coupling applications to
-a database provider. Database query shape and execution belong to QuerySpec/access
-packages; EF-specific translation belongs to vc.Ifx.Filtering.EntityFrameworkCore.
-The filter AST and operators ship in this package under `vc.Ifx.Filtering`.
+Compose reusable predicates with `FilterSpec<T>`. [Querying](../Querying/README.md) owns ordering, paging and projection. [EF Core](../Querying/EntityFrameworkCore/Filtering/README.md) owns provider-specific translation. Use `vc.Ifx.Filtering.FilterNode` for the portable filter tree and `vc.Ifx.Querying.Serialization.SerializedFilterNode` for the separate query-filter format.
 
 ## Predicate Specifications
 
@@ -46,12 +46,3 @@ See [the contract](../../../docs/filtering/filter-contract.md) for supported syn
 scalar collection paths, serialization, compatibility and application validation.
 See [the application-stack usage guide](../../../docs/filtering/application-stack-usage.md)
 for layered Client/Manager/Access usage with QuerySpec and EF Core.
-
-## Verification
-
-```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage vc.Ifx.Filtering -Filter FullyQualifiedName~Filtering
-```
-
-Tests compare translated and JSON-roundtripped predicates with CLR execution,
-including nested collections, nulls, NaN, captured values and malformed filters.

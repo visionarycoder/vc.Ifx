@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Logging.Abstractions;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Exceptions;
 using vc.Ifx.Proxy.Interceptors.Retries;
@@ -13,8 +13,11 @@ public sealed class CircuitBreakerContractTests
     {
         var breaker = new CircuitBreakerInterceptor(NullLogger<CircuitBreakerInterceptor>.Instance, 2);
         var context = new ProxyContext();
+
         Task<ProxyResponse<int>> Fail(ProxyContext request, CancellationToken token) => throw new InvalidOperationException("failure");
+
         Task<ProxyResponse<int>> Success(ProxyContext request, CancellationToken token) => Task.FromResult(ProxyResponse<int>.Success(1));
+
         Func<Task> failure = () => breaker.InvokeAsync<int>(context, Fail);
         await failure.Should().ThrowAsync<InvalidOperationException>();
         breaker.State.Should().Be(CircuitBreakerState.Closed);
@@ -38,7 +41,9 @@ public sealed class CircuitBreakerContractTests
         Action duration = () => new CircuitBreakerInterceptor(NullLogger<CircuitBreakerInterceptor>.Instance, 1, TimeSpan.Zero);
         duration.Should().Throw<ArgumentOutOfRangeException>();
         var breaker = new CircuitBreakerInterceptor(NullLogger<CircuitBreakerInterceptor>.Instance, 1, TimeSpan.FromMinutes(1));
+
         Task<ProxyResponse<int>> Canceled(ProxyContext request, CancellationToken token) => throw new OperationCanceledException();
+
         Func<Task> cancellation = () => breaker.InvokeAsync<int>(new ProxyContext(), Canceled);
         await cancellation.Should().ThrowAsync<OperationCanceledException>();
         breaker.State.Should().Be(CircuitBreakerState.Closed);

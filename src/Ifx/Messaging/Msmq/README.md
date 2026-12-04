@@ -1,19 +1,19 @@
 ---
-title: Ifx.Messaging.Msmq
+title: "vc.Ifx.Messaging.Msmq"
 doc_type: readme
 status: active
-last_updated: 2026-09-13
+last_updated: 2026-12-04
 ---
 
-# Ifx.Messaging.Msmq
+# vc.Ifx.Messaging.Msmq
 
-`Ifx.Messaging.Msmq` provides an MSMQ-backed implementation of `Ifx.Messaging.Abstractions`.
+`vc.Ifx.Messaging.Msmq` provides an MSMQ-backed implementation of `vc.Ifx.Messaging`.
 
 ## Windows-only constraint
 
-- The package targets `net10.0-windows`.
+- MSMQ is compiled only for the `net10.0-windows` target of `Ifx`.
 - MSMQ requires the Windows Message Queuing feature to be installed on the host.
-- The package uses the `System.Messaging` API surface through `Experimental.System.Messaging` because modern `.NET` does not ship MSMQ support in-box.
+- The provider uses the `System.Messaging` API surface through `Experimental.System.Messaging` because modern `.NET` does not ship MSMQ support in-box.
 - Runtime message operations fail when MSMQ is not installed or the configured queue does not exist.
 
 ## Options
@@ -61,3 +61,5 @@ public sealed class OrderPlacedHandler : IMessageHandler<OrderPlacedMessage>
     }
 }
 ```
+
+See [messaging contracts and provider selection](../README.md).

@@ -8,9 +8,13 @@ namespace vc.Ifx.UnitTests.Filtering;
 public sealed class FluentFilterSpecTests
 {
     private sealed record Row(int Id, string? Name, int? Score);
+
     private sealed record Request(FilterSpec<Row> Filter);
+
     private sealed record Contract(DateOnly Due, string[] Tags);
+
     private sealed record Entity(int Id, DateOnly Due, List<string> Tags);
+
     private static readonly Row[] Rows = [new(1, null, null), new(2, "Alpha", 10), new(3, "Beta", 20), new(4, "Alpha", 30)];
 
     [TestMethod]

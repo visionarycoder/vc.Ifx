@@ -22,6 +22,8 @@ public sealed record PositiveValue<T> where T : struct, INumber<T>
     }
 
     public override string ToString() => Value.ToString(null, CultureInfo.InvariantCulture);
+
     public static explicit operator T(PositiveValue<T> value) => value.Value;
+
     public static explicit operator PositiveValue<T>(T value) => new(value);
 }

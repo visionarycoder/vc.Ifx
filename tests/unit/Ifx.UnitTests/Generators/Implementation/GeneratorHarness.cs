@@ -9,6 +9,7 @@ namespace vc.Ifx.UnitTests.Generators.Implementation;
 internal static class GeneratorHarness
 {
     internal static readonly CSharpParseOptions ParseOptions = new(LanguageVersion.CSharp14);
+
     private static readonly ImmutableArray<MetadataReference> References = [
         ..((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
         .Split(Path.PathSeparator)
@@ -61,11 +62,13 @@ internal static class GeneratorHarness
     {
         internal string Source => string.Join("\n", Run.Results.SelectMany(result => result.GeneratedSources).Select(source => source.SourceText.ToString()));
         internal ImmutableArray<Diagnostic> Diagnostics => Run.Diagnostics;
+
         internal void AssertCompiles()
         {
             AssertNoErrors(Diagnostics);
             AssertNoErrors(Compilation.GetDiagnostics());
         }
+
         internal Assembly Emit()
         {
             AssertCompiles();

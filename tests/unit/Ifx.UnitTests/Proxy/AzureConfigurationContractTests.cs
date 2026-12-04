@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Configuration.AzureAppConfiguration;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Primitives;
@@ -13,7 +13,10 @@ public sealed class AzureConfigurationContractTests
 {
     private static AzureConfigurationProviderOptions Options(bool cache = true, bool refresh = true, string? prefix = null) => new()
     {
-        Endpoint = new("https://example.azconfig.io"), KeyPrefix = prefix, EnableCaching = cache, EnableRefresh = refresh
+        Endpoint = new("https://example.azconfig.io"),
+        KeyPrefix = prefix,
+        EnableCaching = cache,
+        EnableRefresh = refresh
     };
 
     [TestMethod]
@@ -147,6 +150,7 @@ public sealed class AzureConfigurationContractTests
     }
 
     public sealed class Box { public int Value { get; set; } }
+
     private sealed class ReloadSource : Microsoft.Extensions.Configuration.ConfigurationProvider, IDisposable
     {
         public Dictionary<string, string?> Values { get; } = [];
@@ -154,6 +158,7 @@ public sealed class AzureConfigurationContractTests
         public bool Disposed { get; private set; }
         public int Loads { get; private set; }
         public Action? OnLoad { get; set; }
+
         public override void Load()
         {
             Loads++;
@@ -161,6 +166,7 @@ public sealed class AzureConfigurationContractTests
             if (Fail) throw new InvalidOperationException("reload failure");
             Data = new Dictionary<string, string?>(Values, StringComparer.OrdinalIgnoreCase);
         }
+
         public void Dispose() => Disposed = true;
     }
 }

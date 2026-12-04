@@ -1,4 +1,5 @@
 namespace vc.Ifx.Proxy;
+
 /// <summary>
 /// Default implementation of the proxy pipeline that executes interceptors in order.
 /// </summary>
@@ -8,6 +9,7 @@ public sealed class DefaultProxyPipeline(IEnumerable<IInterceptor> interceptors,
 {
     private readonly IReadOnlyList<IInterceptor> orderedInterceptors = InterceptorOrder.Snapshot(interceptors);
     private readonly IProxyTransport transport = transport ?? throw new ArgumentNullException(nameof(transport));
+
     /// <summary>
     /// Sends a request through the pipeline and returns a response.
     /// </summary>

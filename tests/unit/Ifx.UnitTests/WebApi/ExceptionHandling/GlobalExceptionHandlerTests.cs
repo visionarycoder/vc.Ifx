@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
@@ -25,7 +25,7 @@ public sealed class GlobalExceptionHandlerTests
     {
         var mapper = new Mock<IProblemDetailsExceptionMapper>();
         mapper.Setup(x => x.Map(It.IsAny<HttpContext>(), It.IsAny<Exception>()))
-            .Returns(() => new ProblemDetails {Status = status, Title = "Error"});
+            .Returns(() => new ProblemDetails { Status = status, Title = "Error" });
         return new(mapper.Object, writer, NullLogger<GlobalExceptionHandler>.Instance);
     }
 
@@ -99,7 +99,7 @@ public sealed class GlobalExceptionHandlerTests
         Assert.AreEqual(404, context.Response.StatusCode);
         Assert.AreEqual(0, context.Response.Body.Length);
         Assert.AreEqual(0, writer.Calls);
-        foreach (int status in new[] {103, 200, 204, 205, 304, 418, 499, 510, 999})
+        foreach (int status in new[] { 103, 200, 204, 205, 304, 418, 499, 510, 999 })
         {
             context = Context();
             await Assert.ThrowsExactlyAsync<ArgumentOutOfRangeException>(() =>
@@ -136,7 +136,7 @@ public sealed class GlobalExceptionHandlerTests
         context.Request.Path = "/orders";
         context.Request.QueryString = new("?token=secret");
         context.TraceIdentifier = "trace";
-        var writer = new Writer {Write = details => ValueTask.FromResult(false)};
+        var writer = new Writer { Write = details => ValueTask.FromResult(false) };
         var handler = new GlobalExceptionHandler(new ProblemDetailsExceptionMapper(
             OptionsFactory.Create(new WebApiExceptionHandlingOptions())), writer, NullLogger<GlobalExceptionHandler>.Instance);
         Assert.IsTrue(await handler.TryHandleAsync(context, new Exception("secret"), default));
@@ -152,7 +152,7 @@ public sealed class GlobalExceptionHandlerTests
     [TestMethod]
     public async Task CancellationDuringWriteIsLinkedAndOriginalTokenIsRestored()
     {
-        foreach (bool cancelCaller in new[] {true, false})
+        foreach (bool cancelCaller in new[] { true, false })
         {
             using var caller = new CancellationTokenSource();
             using var request = new CancellationTokenSource();
@@ -180,7 +180,7 @@ public sealed class GlobalExceptionHandlerTests
         using var source = new CancellationTokenSource();
         context.RequestAborted = source.Token;
         var failure = new InvalidOperationException("writer failed");
-        var writer = new Writer {Write = details => throw failure};
+        var writer = new Writer { Write = details => throw failure };
         Assert.AreSame(failure, await Assert.ThrowsExactlyAsync<InvalidOperationException>(() =>
             Handler(writer).TryHandleAsync(context, new Exception(), default).AsTask()));
         Assert.AreEqual(source.Token, context.RequestAborted);
@@ -195,7 +195,9 @@ public sealed class GlobalExceptionHandlerTests
     {
         public int Calls { get; private set; }
         public Func<ProblemDetailsContext, ValueTask<bool>> Write { get; init; } = details => ValueTask.FromResult(true);
+
         public ValueTask WriteAsync(ProblemDetailsContext context) => throw new AssertFailedException("Use TryWriteAsync.");
+
         public ValueTask<bool> TryWriteAsync(ProblemDetailsContext context)
         {
             Calls++;

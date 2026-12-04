@@ -73,7 +73,9 @@ public sealed class CapabilityDependencyTests
     private static bool Allowed(string path, string dependency)
     {
         var owner = path.Split('/')[0];
+
         bool In(string prefix) => dependency == prefix || dependency.StartsWith(prefix + ".", StringComparison.Ordinal);
+
         if (Foundations.Contains(owner))
             return dependency == "vc.Ifx" || In("vc.Ifx." + owner) ||
                 owner == "Finance" && In("vc.Ifx.Numerics") ||

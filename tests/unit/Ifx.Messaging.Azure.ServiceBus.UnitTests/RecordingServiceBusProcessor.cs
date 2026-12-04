@@ -24,5 +24,4 @@ internal sealed class RecordingServiceBusProcessor : ServiceBusProcessor
         StopCalls++;
         return Task.CompletedTask;
     }
-
 }

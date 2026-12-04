@@ -1,5 +1,3 @@
-
-
 namespace vc.Ifx.Messaging;
 
 /// <summary>

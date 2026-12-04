@@ -8,14 +8,12 @@ namespace vc.Ifx.Component;
 /// <typeparam name="T">The concrete component type for typed logging.</typeparam>
 public abstract class ComponentBase<T>(ILogger<T> logger) : IDisposable where T : class
 {
-
     private bool disposed;
 
     /// <summary>
     /// Gets the logger instance for this component.
     /// </summary>
     protected ILogger<T> Logger { get; } = logger ?? throw new ArgumentNullException(nameof(logger));
-
 
     /// <summary>
     /// Releases all resources used by the ComponentBase.
@@ -45,5 +43,4 @@ public abstract class ComponentBase<T>(ILogger<T> logger) : IDisposable where T 
             throw new ObjectDisposedException(GetType().Name);
         }
     }
-
 }

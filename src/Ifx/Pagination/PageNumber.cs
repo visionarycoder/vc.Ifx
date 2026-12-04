@@ -28,6 +28,8 @@ public sealed record PageNumber
     }
 
     public override string ToString() => Value.ToString(CultureInfo.InvariantCulture);
+
     public static explicit operator int(PageNumber value) => value.Value;
+
     public static explicit operator PageNumber(int value) => new(value);
 }

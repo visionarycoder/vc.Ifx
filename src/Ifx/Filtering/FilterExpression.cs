@@ -1,7 +1,5 @@
 using System.Linq.Expressions;
 
-
-
 namespace vc.Ifx.Filtering;
 
 /// <summary>Creates provider-consumable expressions from portable filter nodes.</summary>

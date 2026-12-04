@@ -10,5 +10,6 @@ internal sealed class ResolverFake : IEndpointResolver
 {
     public EndpointResolution Endpoint { get; set; } = new(true);
     public int Calls { get; private set; }
+
     public EndpointResolution Resolve(Type requestType) { Calls++; return Endpoint; }
 }

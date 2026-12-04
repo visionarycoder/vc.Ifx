@@ -9,7 +9,6 @@ namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
 public static class Vbd301EngineNoManagerDependency
 {
-
     public static readonly DiagnosticDescriptor Rule = new(DiagnosticIds.Vbd301EngineCannotDependOnManager, "Engines cannot depend upon managers", "Engine '{0}' contains reference to manager", "Architecture", DiagnosticSeverity.Error, isEnabledByDefault: true, helpLinkUri: "https://github.com/visionarycoder/Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy");
 
     public static void Initialize(AnalysisContext context)
@@ -102,5 +101,4 @@ public static class Vbd301EngineNoManagerDependency
         var ns = typeSymbol.ContainingNamespace?.ToDisplayString() ?? string.Empty;
         return !string.IsNullOrWhiteSpace(ns) && ns.StartsWith("Manager.", StringComparison.Ordinal);
     }
-
 }

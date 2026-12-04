@@ -55,11 +55,11 @@ public sealed class ProjectClassificationTests
             Assert.AreEqual(item.Name, ProjectAnalyzer.GetProjectTypeName(item.Type));
         }
         foreach (var source in expected)
-        foreach (var target in expected)
-        {
-            bool allowed = source.Type is ProjectType.Test or ProjectType.Benchmarks or ProjectType.Unknown || target.Type == ProjectType.Unknown || source.Level >= target.Level;
-            Assert.AreEqual(allowed, ProjectAnalyzer.IsDependencyAllowed(source.Type, target.Type), $"{source.Type} -> {target.Type}");
-        }
+            foreach (var target in expected)
+            {
+                bool allowed = source.Type is ProjectType.Test or ProjectType.Benchmarks or ProjectType.Unknown || target.Type == ProjectType.Unknown || source.Level >= target.Level;
+                Assert.AreEqual(allowed, ProjectAnalyzer.IsDependencyAllowed(source.Type, target.Type), $"{source.Type} -> {target.Type}");
+            }
     }
 
     [TestMethod]
@@ -68,7 +68,7 @@ public sealed class ProjectClassificationTests
         // Rows/columns: Unknown, Access, Engine, Manager, Client, Infrastructure.
         string[] rows = ["111111", "010001", "011001", "011101", "011111", "111111"];
         foreach (Layer from in Enum.GetValues<Layer>())
-        foreach (Layer to in Enum.GetValues<Layer>())
-            Assert.AreEqual(rows[(int)from][(int)to] == '1', ProjectAnalyzer.IsLayerDependencyAllowed(from, to), $"{from} -> {to}");
+            foreach (Layer to in Enum.GetValues<Layer>())
+                Assert.AreEqual(rows[(int)from][(int)to] == '1', ProjectAnalyzer.IsLayerDependencyAllowed(from, to), $"{from} -> {to}");
     }
 }

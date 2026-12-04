@@ -21,6 +21,7 @@ public sealed class FilterSpec<T>
     }
 
     public static FilterBuilder<T> Create() => new();
+
     public Expression<Func<T, bool>> Predicate => expression.Value;
 
     /// <summary>Gets a specification matching every item.</summary>

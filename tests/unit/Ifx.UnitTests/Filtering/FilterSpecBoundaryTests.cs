@@ -60,7 +60,6 @@ public sealed class FilterSpecBoundaryTests
             || (name.StartsWith("Ifx.", StringComparison.Ordinal) && name != "Ifx"));
     }
 
-
     private sealed record Row(int Id, string Name);
 
     [TestMethod]

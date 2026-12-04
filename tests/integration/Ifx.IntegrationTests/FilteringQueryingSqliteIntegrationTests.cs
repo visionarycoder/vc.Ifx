@@ -237,6 +237,7 @@ public sealed class FilteringQueryingSqliteIntegrationTests
     private sealed class CommandCapture : DbCommandInterceptor
     {
         public int Reads { get; set; }
+
         public override ValueTask<InterceptionResult<DbDataReader>> ReaderExecutingAsync(DbCommand command,
             CommandEventData eventData, InterceptionResult<DbDataReader> result, CancellationToken cancellationToken = default)
         {

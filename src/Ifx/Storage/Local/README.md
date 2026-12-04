@@ -1,12 +1,15 @@
+---
+title: "vc.Ifx.Storage.Local"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
+
 # vc.Ifx.Storage.Local
-
-> Package migration (2026-11-08): this module is now included in `Ifx`.
-> Separate-package installation and assembly references below are historical.
-
 
 Native filesystem storage for .NET 10 and stable C# 14. The provider implements
 both the compatible `IStorageProvider` file/directory API and the provider-neutral
-`IObjectStorageProvider` API. It depends inward on Storage.Abstractions and uses
+`IObjectStorageProvider` API. It uses the contracts in `vc.Ifx.Storage` and
 Microsoft logging; no filesystem adapter or shared domain model is introduced.
 
 ## Construction and root scope
@@ -26,13 +29,10 @@ the instance. Construction does not create a directory or verify permissions.
 
 **The root applies only to object operations.** All legacy file/directory methods
 still accept native relative or absolute paths, regardless of the configured root.
-The package does not add DI dependencies or registrations. Existing aggregator
-`AddLocalStorage(options)` registration selects the options-and-logger constructor;
-DI can still use the logger-only constructor when no options are registered.
-Applications can register an explicitly constructed instance under either interface
-when using the new object API. Current aggregator named registrations share an
-unkeyed options singleton: do not assume different named registrations receive
-different roots. Per-name options/factory registration requires an aggregator change.
+Register `AddLocalStorage(options)` for the default file provider. Each
+`AddNamedLocalStorage(name, options)` registration captures its own options.
+Use keyed resolution to choose a root. Only the concrete local provider retains
+synchronous filesystem methods. See [provider registration](../README.md).
 
 ## Object paths and facts
 
@@ -116,23 +116,3 @@ operation. Async enumeration is lazy instead of materializing the full directory
 and observes cancellation even for an empty directory. Some native-operation errors
 can be thrown before a task is returned. Native exceptions propagate without redundant
 catch/rethrow layers; path operations emit debug logs without content or credentials.
-
-## Verification
-
-Tests under `tests/unit/Ifx.UnitTests/Storage/Local` use uniquely owned temporary
-directories and deterministic stream controls. They cover both interfaces, root
-capture, validation, metadata, missing paths, ownership, cancellation, failure
-propagation, prefix filtering, and competing create-only writes. No live service,
-random timing delay, or symlink privilege is required.
-
-```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -TestSourceScope Storage/Local -TestPackage vc.Ifx.Storage.Local -CoveragePackage vc.Ifx.Storage.Local -Filter FullyQualifiedName~Storage.Local
-```
-
-Use the infrastructure wrapper for builds and tests so coverage instrumentation is
-serialized. The command compiles all local-storage tests, including the DI constructor
-selection check, and measures the complete local package; it is not full-suite
-evidence. Measured coverage and remaining global gates are recorded in this
-package's section of `docs/planning/framework-upgrade-parallel-plan.md`. Filesystem
-behavior is verified on the test host's operating system; passing Windows tests does
-not establish Unix permission behavior or network-filesystem consistency guarantees.

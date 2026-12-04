@@ -56,11 +56,13 @@ public sealed class ProxyContractTests
         negativeDelay.Should().Throw<ArgumentOutOfRangeException>();
         var policy = Retry(new ProxyOptions { MaxRetries = 0, RetryDelay = TimeSpan.Zero });
         int calls = 0;
+
         Task<ProxyResponse<int>> Next(ProxyContext context, CancellationToken token)
         {
             calls++;
             throw new RetryableTransportException("temporary");
         }
+
         Func<Task> run = () => policy.InvokeAsync<int>(new ProxyContext(), Next);
         await run.Should().ThrowAsync<RetryableTransportException>();
         calls.Should().Be(1);
@@ -71,23 +73,27 @@ public sealed class ProxyContractTests
     {
         var policy = Retry(new ProxyOptions { MaxRetries = 3, RetryDelay = TimeSpan.Zero });
         int calls = 0;
+
         Task<ProxyResponse<int>> Next(ProxyContext context, CancellationToken token)
         {
             calls++;
             return Task.FromResult(ProxyResponse<int>.Success(1));
         }
+
         Func<Task> explicitCancellation = () => policy.InvokeAsync<int>(new ProxyContext(), Next, new CancellationToken(true));
         await explicitCancellation.Should().ThrowAsync<OperationCanceledException>();
         Func<Task> legacyCancellation = () => policy.InvokeAsync<int>(new ProxyContext { CancellationToken = new CancellationToken(true) }, Next);
         await legacyCancellation.Should().ThrowAsync<OperationCanceledException>();
         calls.Should().Be(0);
         using var cancellation = new CancellationTokenSource();
+
         Task<ProxyResponse<int>> CancelThenFail(ProxyContext context, CancellationToken token)
         {
             calls++;
             cancellation.Cancel();
             throw new RetryableTransportException("temporary");
         }
+
         Func<Task> duringCall = () => policy.InvokeAsync<int>(new ProxyContext(), CancelThenFail, cancellation.Token);
         await duringCall.Should().ThrowAsync<OperationCanceledException>();
         calls.Should().Be(1);

@@ -63,12 +63,10 @@ public static class QueryFilterExtensions
     /// </example>
     public static QueryFilter<T> Or<T>(this QueryFilter<T> left, QueryFilter<T> right)
     {
-
         ArgumentNullException.ThrowIfNull(left);
         ArgumentNullException.ThrowIfNull(right);
 
         return new QueryFilter<T>(new Filtering.FilterGroupBuilder<T>().Where(left.Predicate).Or(right.Predicate).Build());
-
     }
 
     /// <summary>
@@ -82,11 +80,9 @@ public static class QueryFilterExtensions
     /// </example>
     public static QueryFilter<T> Not<T>(this QueryFilter<T> filter)
     {
-
         ArgumentNullException.ThrowIfNull(filter);
 
         return new QueryFilter<T>(new Filtering.FilterGroupBuilder<T>().Not(filter.Predicate).Build());
-
     }
 
     /// <summary>
@@ -101,7 +97,6 @@ public static class QueryFilterExtensions
     /// </example>
     public static QueryFilter<T> Contains<T>(Expression<Func<T, string>> selector, string? value)
     {
-
         ArgumentNullException.ThrowIfNull(selector);
 
         if (string.IsNullOrWhiteSpace(value))
@@ -114,7 +109,6 @@ public static class QueryFilterExtensions
         MethodCallExpression body = Expression.Call(selector.Body, nameof(string.Contains), Type.EmptyTypes, constant);
 
         return new QueryFilter<T>(Expression.Lambda<Func<T, bool>>(body, param));
-
     }
 
     /// <summary>
@@ -129,7 +123,6 @@ public static class QueryFilterExtensions
     /// </example>
     public static QueryFilter<T> StartsWith<T>(Expression<Func<T, string>> selector, string? value)
     {
-
         ArgumentNullException.ThrowIfNull(selector);
 
         if (string.IsNullOrWhiteSpace(value))
@@ -142,7 +135,6 @@ public static class QueryFilterExtensions
         MethodCallExpression body = Expression.Call(selector.Body, nameof(string.StartsWith), Type.EmptyTypes, constant);
 
         return new QueryFilter<T>(Expression.Lambda<Func<T, bool>>(body, param));
-
     }
 
     /// <summary>
@@ -157,7 +149,6 @@ public static class QueryFilterExtensions
     /// </example>
     public static QueryFilter<T> EndsWith<T>(Expression<Func<T, string>> selector, string? value)
     {
-
         ArgumentNullException.ThrowIfNull(selector);
 
         if (string.IsNullOrWhiteSpace(value))
@@ -170,7 +161,6 @@ public static class QueryFilterExtensions
         MethodCallExpression body = Expression.Call(selector.Body, nameof(string.EndsWith), Type.EmptyTypes, constant);
 
         return new QueryFilter<T>(Expression.Lambda<Func<T, bool>>(body, param));
-
     }
 
     /// <summary>
@@ -189,7 +179,6 @@ public static class QueryFilterExtensions
     /// </example>
     public static QueryFilter<T> Join<T>(this IEnumerable<QueryFilter<T>> filters, bool useAnd = true)
     {
-
         ArgumentNullException.ThrowIfNull(filters);
 
         using IEnumerator<QueryFilter<T>> e = filters.GetEnumerator();
@@ -205,7 +194,6 @@ public static class QueryFilterExtensions
             current = useAnd ? current.And(next) : current.Or(next);
         }
         return current;
-
     }
 
     /// <summary>
@@ -231,7 +219,6 @@ public static class QueryFilterExtensions
     /// </example>
     public static QueryFilter<T> ContainsIgnoreCase<T>(Expression<Func<T, string>> selector, string? value)
     {
-
         ArgumentNullException.ThrowIfNull(selector);
 
         if (string.IsNullOrWhiteSpace(value))
@@ -249,7 +236,6 @@ public static class QueryFilterExtensions
         BinaryExpression body = Expression.AndAlso(notNull, containsCall);
 
         return new QueryFilter<T>(Expression.Lambda<Func<T, bool>>(body, param));
-
     }
 
     /// <summary>

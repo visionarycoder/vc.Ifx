@@ -20,12 +20,17 @@ public sealed record Money : IPrimitiveValue<decimal>
 
     [JsonIgnore]
     public decimal Value => Amount;
+
     [JsonIgnore]
     public Type ValueType => typeof(decimal);
+
     [JsonIgnore]
     public object BoxedValue => Amount;
+
     public static Money Create(decimal amount, string currency) => new(amount, currency);
+
     public static Money Zero(string currency) => new(0m, currency);
+
     public static explicit operator decimal(Money money) => money.Amount;
 
     public static Money Parse(string? text)

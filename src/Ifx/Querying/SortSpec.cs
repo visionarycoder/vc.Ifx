@@ -6,6 +6,7 @@ namespace vc.Ifx.Querying;
 public sealed class SortSpec<T>
 {
     private readonly SortClause[] clauses;
+
     private SortSpec(SortClause[] clauses) => this.clauses = clauses;
 
     public IReadOnlyList<SortClause> Clauses => Array.AsReadOnly(clauses);

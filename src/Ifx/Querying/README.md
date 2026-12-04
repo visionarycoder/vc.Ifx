@@ -1,8 +1,11 @@
+---
+title: "vc.Ifx.Querying"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
+
 # vc.Ifx.Querying
-
-> Package migration (2026-11-08): this module is now included in `Ifx`.
-> Separate-package installation and assembly references below are historical.
-
 
 Describe database query shape while retaining the caller's query provider.
 Filtering owns predicates; Querying adds immutable ordering, pagination and
@@ -44,10 +47,6 @@ consistency, null semantics and serialization roundtrips.
 See [the application-stack usage guide](../../../docs/filtering/application-stack-usage.md)
 for layered Client/Manager/Access usage with FilterSpec and EF Core.
 
-```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -TestSourceScope Querying -TestPackage vc.Ifx.Querying -CoveragePackage vc.Ifx.Querying -Filter FullyQualifiedName~Querying
-```
+## Paging and serialization
 
-Verified 110 tests, 323/323 lines and 156/156 branches. Whole-solution and final
-package verification remain separate gates in the parallel upgrade plan.
-
+Use `OffsetPageRequest` for a zero-based offset and positive size. `vc.Ifx.Pagination.PageRequest` represents page numbers. Use `CursorRequest` for continuation-based paging. [SerializedFilterNode](Serialization/SerializedFilterNode.cs) belongs to the query-filter serializer. [FilterNode](../Filtering/FilterNode.cs) belongs to the portable filter tree.

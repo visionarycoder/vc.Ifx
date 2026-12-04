@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 using Polly;
 using Polly.CircuitBreaker;
 using Polly.Retry;
@@ -103,11 +103,16 @@ public sealed class ResilienceTests
 
         var breaker = new ResilienceInterceptor(new ResiliencePipelineBuilder { TimeProvider = clock }.AddCircuitBreaker(new CircuitBreakerStrategyOptions
         {
-            FailureRatio = 1, MinimumThroughput = 2, SamplingDuration = TimeSpan.FromSeconds(30), BreakDuration = TimeSpan.FromSeconds(5),
+            FailureRatio = 1,
+            MinimumThroughput = 2,
+            SamplingDuration = TimeSpan.FromSeconds(30),
+            BreakDuration = TimeSpan.FromSeconds(5),
             ShouldHandle = new PredicateBuilder().Handle<InvalidOperationException>()
         }).Build());
         int attempts = 0;
+
         Task<string?> Call(ReadQuery request, CancellationToken token) { attempts++; throw new InvalidOperationException(); }
+
         await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => breaker.InvokeAsync<ReadQuery, string?>(new(), Call, default));
         await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => breaker.InvokeAsync<ReadQuery, string?>(new(), Call, default));
         var broken = await Assert.ThrowsAsync<Exception>(() => breaker.InvokeAsync<ReadQuery, string?>(new(), Call, default));

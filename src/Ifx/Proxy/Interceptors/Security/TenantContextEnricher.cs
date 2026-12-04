@@ -21,6 +21,7 @@ using System.Threading.RateLimiting;
 using vc.Ifx.Proxy.Interceptors.Authentication;
 
 namespace vc.Ifx.Proxy.Interceptors.Security;
+
 /// <summary>
 /// Security enricher that adds tenant information to the proxy context.
 /// </summary>
@@ -28,10 +29,12 @@ namespace vc.Ifx.Proxy.Interceptors.Security;
 public class TenantContextEnricher(ITenantContextProvider tenantProvider) : IProxySecurityEnricher
 {
     private readonly ITenantContextProvider tenantProvider = tenantProvider ?? throw new ArgumentNullException(nameof(tenantProvider));
+
     /// <summary>
     /// Gets the execution order for this enricher.
     /// </summary>
     public int Order => 200;
+
     /// <summary>
     /// Enriches the context with current tenant information.
     /// </summary>

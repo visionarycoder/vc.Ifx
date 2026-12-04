@@ -45,6 +45,7 @@ public sealed class ChannelScopeTests
     {
         public ConcurrentQueue<Guid> Ids { get; } = new();
         public TaskCompletionSource Disposed { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
         public int DisposeCount;
     }
 

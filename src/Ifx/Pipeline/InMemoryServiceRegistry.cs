@@ -1,6 +1,5 @@
 using System.Collections.Concurrent;
 
-
 namespace vc.Ifx.Pipeline;
 
 /// <summary>Concurrent exact-type registration with replacement semantics.</summary>

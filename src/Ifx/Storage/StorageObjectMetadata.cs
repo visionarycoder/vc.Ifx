@@ -30,12 +30,16 @@ public sealed record StorageObjectMetadata
 
     /// <summary>Gets the opaque object path.</summary>
     public string Path { get; }
+
     /// <summary>Gets the content length in bytes when available.</summary>
     public long? Length { get; }
+
     /// <summary>Gets the last modification time when available.</summary>
     public DateTimeOffset? LastModified { get; }
+
     /// <summary>Gets the media type when available.</summary>
     public string? ContentType { get; }
+
     /// <summary>Gets the opaque version when available.</summary>
     public string? Version { get; }
 }

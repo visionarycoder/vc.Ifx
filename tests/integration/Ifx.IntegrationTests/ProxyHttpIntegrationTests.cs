@@ -219,12 +219,14 @@ public sealed class ProxyHttpIntegrationTests
     private sealed class Handler(Func<HttpRequestMessage, int, CancellationToken, Task<HttpResponseMessage>> send) : HttpMessageHandler
     {
         public int Attempts { get; private set; }
+
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) => send(request, ++Attempts, cancellationToken);
     }
 
     private sealed class TrackedContent(string value) : ByteArrayContent(Encoding.UTF8.GetBytes(value))
     {
         public int Disposals { get; private set; }
+
         protected override void Dispose(bool disposing) { if (disposing) Disposals++; base.Dispose(disposing); }
     }
 
@@ -232,12 +234,14 @@ public sealed class ProxyHttpIntegrationTests
     {
         public TaskCompletionSource Entered { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
         public bool Disposed { get; private set; }
+
         public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
         {
             Entered.TrySetResult();
             await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
             throw new AssertFailedException("Response read must be canceled.");
         }
+
         protected override void Dispose(bool disposing) { Disposed |= disposing; base.Dispose(disposing); }
     }
 }

@@ -13,10 +13,13 @@ public sealed class ReportEngineTests
     private const string Sarif = """{"version":"2.1.0","runs":[{"tool":{"driver":{"name":"compiler"}},"results":[]}]}""";
 
     private static string Coverage(int lineHits = 1, int branchHits = 1) =>
-        JsonSerializer.Serialize(new Dictionary<string, object> { [Package + ".dll"] = new
+        JsonSerializer.Serialize(new Dictionary<string, object>
         {
-            file = new { type = new { method = new { Lines = new Dictionary<string, int> { ["1"] = lineHits }, Branches = new[] { new { Hits = branchHits } } } } }
-        } });
+            [Package + ".dll"] = new
+            {
+                file = new { type = new { method = new { Lines = new Dictionary<string, int> { ["1"] = lineHits }, Branches = new[] { new { Hits = branchHits } } } } }
+            }
+        });
 
     private static ReportRequest Request(string? coverage = "default", string? sarif = Sarif, SourceEvidence[]? sources = null) =>
         new("revision", "scoped", [Package], coverage == "default" ? Coverage() : coverage,
@@ -136,7 +139,9 @@ public sealed class ReportEngineTests
             new { ruleId = "note", level = "note", message = new { text = "note" }, properties = new { MetricName = "M" }, suppressions = new[] { new { kind = "inSource" } } },
             new { ruleId = "none", level = "none", message = new { text = "none" }, properties = new { other = 1 }, suppressions = Array.Empty<object>() }
         ];
+
         string Log(object[] entries) => JsonSerializer.Serialize(new { version = "2.1.0", runs = new[] { new { tool = new { driver = new { name = "compiler" } }, results = entries } } });
+
         FrameworkReport report = ReportEngine.Create(Request(sarif: Log(results)));
         Assert.IsTrue(report.Passed);
         DiagnosticFact metric = report.Packages[0].Diagnostics.Single(diagnostic => diagnostic.RuleId == "IFX1100");

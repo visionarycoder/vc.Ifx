@@ -1,4 +1,5 @@
 using vc.Ifx.Configuration;
+
 namespace vc.Ifx.UnitTests.Primitives;
 
 [TestClass]

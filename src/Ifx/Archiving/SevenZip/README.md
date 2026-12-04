@@ -1,11 +1,13 @@
-# Ifx.Archiving.SevenZip
+---
+title: "vc.Ifx.Archiving.SevenZip"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
 
-7z archive helpers for listing and extracting `.7z` files.
+# vc.Ifx.Archiving.SevenZip
 
-`Ifx.Archiving.SevenZip` exposes read-only 7z operations for `Ifx.Archiving`.
-The provider supports archive listing and extraction through `IArchiveProvider`.
-It does not add 7z archive creation APIs to this package. `SharpCompress` remains
-an optional dependency of this package and is not added to `Ifx.Archiving`.
+[SevenZipArchive](SevenZipArchive.cs) implements `IArchiveProvider` for listing and extracting 7z files. SharpCompress ships as a dependency of `Ifx`. The provider has no archive creation API.
 
 ## Usage
 

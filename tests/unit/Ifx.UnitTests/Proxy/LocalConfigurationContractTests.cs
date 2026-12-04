@@ -79,8 +79,11 @@ public sealed class LocalConfigurationContractTests
         File.WriteAllText(overlay, "{\"App\":{\"Nested\":{\"Name\":\"overlay\"}}}");
         using var provider = new LocalConfigurationProvider(new LocalConfigurationProviderOptions
         {
-            BasePath = files.Directory, FilePath = files.Path, AdditionalFiles = [overlay],
-            ReloadOnChange = false, EnableCaching = false
+            BasePath = files.Directory,
+            FilePath = files.Path,
+            AdditionalFiles = [overlay],
+            ReloadOnChange = false,
+            EnableCaching = false
         }, NullLogger<LocalConfigurationProvider>.Instance);
         provider.GetSection<Setting>("App:Nested").Name.Should().Be("overlay");
         provider.GetValue("App:Value", new Setting()).Name.Should().Be("main");
@@ -118,8 +121,11 @@ public sealed class LocalConfigurationContractTests
         files.Write("initial");
         using var provider = new LocalConfigurationProvider(new LocalConfigurationProviderOptions
         {
-            BasePath = files.Directory, FilePath = "settings.json", KeyPrefix = "App",
-            CacheExpiration = TimeSpan.FromMilliseconds(1), ReloadOnChange = true
+            BasePath = files.Directory,
+            FilePath = "settings.json",
+            KeyPrefix = "App",
+            CacheExpiration = TimeSpan.FromMilliseconds(1),
+            ReloadOnChange = true
         }, NullLogger<LocalConfigurationProvider>.Instance);
         provider.GetValue("Value", new Setting()).Name.Should().Be("initial");
         provider.configuration["App:Value"] = JsonSerializer.Serialize(new Setting { Name = "updated" });
@@ -138,16 +144,24 @@ public sealed class LocalConfigurationContractTests
     {
         public string Directory { get; } = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "ifx-config-" + Guid.NewGuid().ToString("N"));
         public string Path => System.IO.Path.Combine(Directory, "settings.json");
+
         public Files() => System.IO.Directory.CreateDirectory(Directory);
+
         public void Write(string value) => File.WriteAllText(Path, JsonSerializer.Serialize(new
         {
             App = new { Value = JsonSerializer.Serialize(new Setting { Name = value }), Nested = new Setting { Name = value } },
             AppExtra = new { Wrong = "outside-prefix" }
         }));
+
         public LocalConfigurationProvider Provider(string? prefix = "App", bool optional = false) => new(new LocalConfigurationProviderOptions
         {
-            BasePath = Directory, FilePath = "settings.json", KeyPrefix = prefix, Optional = optional, ReloadOnChange = false
+            BasePath = Directory,
+            FilePath = "settings.json",
+            KeyPrefix = prefix,
+            Optional = optional,
+            ReloadOnChange = false
         }, NullLogger<LocalConfigurationProvider>.Instance);
+
         public void Dispose() => System.IO.Directory.Delete(Directory, recursive: true);
     }
 }

@@ -16,8 +16,11 @@ public sealed record Identity<T> : IPrimitiveValue<Guid>
     }
 
     public static Identity<T> Create(Guid value) => new(value);
+
     public static Identity<T> New() => new(Guid.CreateVersion7());
+
     public static Identity<T> NewRandom() => new(Guid.NewGuid());
+
     public static Identity<T> Parse(string? value) =>
         TryParse(value, out var identity) ? identity : throw new FormatException("Invalid identity value.");
 
@@ -28,6 +31,8 @@ public sealed record Identity<T> : IPrimitiveValue<Guid>
     }
 
     public override string ToString() => Value.ToString("D");
+
     public static explicit operator Guid(Identity<T> value) => value.Value;
+
     public static explicit operator Identity<T>(Guid value) => new(value);
 }

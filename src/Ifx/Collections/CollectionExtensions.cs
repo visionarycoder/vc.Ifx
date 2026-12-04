@@ -2,7 +2,6 @@ namespace vc.Ifx.Collections;
 
 public static class CollectionExtensions
 {
-
     /// <summary>
     /// Determines whether the collection is null or contains no elements.
     /// </summary>

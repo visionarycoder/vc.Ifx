@@ -68,22 +68,22 @@ public static class ReportEngine
         if (modules.Length == 0) return null;
         long lines = 0, coveredLines = 0, branches = 0, coveredBranches = 0;
         foreach (JsonProperty file in modules[0].Value.EnumerateObject())
-        foreach (JsonProperty type in file.Value.EnumerateObject())
-        foreach (JsonProperty method in type.Value.EnumerateObject())
-        {
-            foreach (JsonProperty line in method.Value.GetProperty("Lines").EnumerateObject())
-            {
-                long hits = ReadHits(line.Value);
-                lines++;
-                if (hits > 0) coveredLines++;
-            }
-            foreach (JsonElement branch in method.Value.GetProperty("Branches").EnumerateArray())
-            {
-                long hits = ReadHits(branch.GetProperty("Hits"));
-                branches++;
-                if (hits > 0) coveredBranches++;
-            }
-        }
+            foreach (JsonProperty type in file.Value.EnumerateObject())
+                foreach (JsonProperty method in type.Value.EnumerateObject())
+                {
+                    foreach (JsonProperty line in method.Value.GetProperty("Lines").EnumerateObject())
+                    {
+                        long hits = ReadHits(line.Value);
+                        lines++;
+                        if (hits > 0) coveredLines++;
+                    }
+                    foreach (JsonElement branch in method.Value.GetProperty("Branches").EnumerateArray())
+                    {
+                        long hits = ReadHits(branch.GetProperty("Hits"));
+                        branches++;
+                        if (hits > 0) coveredBranches++;
+                    }
+                }
         string status = lines == 0 ? "NoExecutableLines" :
             lines == coveredLines && branches == coveredBranches ? "Passed" : "BelowThreshold";
         return new(coveredLines, lines, coveredBranches, branches,
@@ -171,6 +171,7 @@ public static class ReportEngine
     }
 
     private static string Number(long? value) => value?.ToString(CultureInfo.InvariantCulture) ?? "Unknown";
+
     private static string Escape(string value) => value.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;")
         .Replace("|", "&#124;").Replace("`", "&#96;").Replace("\r", " ").Replace("\n", " ");
 }

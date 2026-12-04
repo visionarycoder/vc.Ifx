@@ -1,4 +1,11 @@
-# vc.Ifx.Filtering.EntityFrameworkCore
+---
+title: "vc.Ifx.Querying.EntityFrameworkCore.Filtering"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
+
+# vc.Ifx.Querying.EntityFrameworkCore.Filtering
 
 Apply portable vc.Ifx filters to EF Core queryables while preserving provider
 execution, projection, pagination and cancellation at the database access boundary.
@@ -18,6 +25,4 @@ null/nullable comparisons, string predicates, IN, ordering/projection/paging,
 and canceled database execution. SQLite evidence does not guarantee identical
 collation or translation on every provider; test the deployed provider as well.
 
-```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage vc.Ifx.Filtering.EntityFrameworkCore -Filter FullyQualifiedName~Filtering.EntityFrameworkCore
-```
+Use `vc.Ifx.Querying.EntityFrameworkCore.Filtering.Pagination` for page execution and `vc.Ifx.Querying.EntityFrameworkCore.Filtering.Identification` for entity identifier conversions. See [Querying](../../README.md).

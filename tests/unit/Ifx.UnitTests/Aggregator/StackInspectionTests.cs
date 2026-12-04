@@ -68,6 +68,7 @@ public sealed class StackInspectionTests
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
         public static string Name() => ReflectionExtensions.NameOfCallingClass();
+
         [MethodImpl(MethodImplOptions.NoInlining)]
         public static Type? Type() => ReflectionExtensions.TypeOfCallingClass();
     }

@@ -70,11 +70,13 @@ public sealed class BatchTests
         var table = new TableFake();
         using var provider = TableFixture.Provider(table);
         using var cancellation = new CancellationTokenSource();
+
         IEnumerable<TableTransactionAction> CanceledActions()
         {
             cancellation.Cancel();
             yield return new(TableTransactionActionType.Add, TableFixture.Entity());
         }
+
         Func<Task> canceled = () => provider.SubmitBatchAsync(CanceledActions(), cancellation.Token);
         await canceled.Should().ThrowAsync<OperationCanceledException>();
         table.Calls.Should().BeEmpty();

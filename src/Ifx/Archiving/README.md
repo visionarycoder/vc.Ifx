@@ -1,13 +1,13 @@
-# Ifx.Archiving
+---
+title: "vc.Ifx.Archiving"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
 
-> Package migration (2026-11-08): this module is now included in `Ifx`.
-> Separate-package installation and assembly references below are historical.
+# vc.Ifx.Archiving
 
-
-Archive contracts and BCL-backed GZip, TAR, and ZIP providers for vc.Ifx.
-`Ifx.Archiving` does not depend on third-party archive libraries. The optional
-`Ifx.Archiving.SevenZip` package adds 7z support and keeps its `SharpCompress`
-dependency outside this package.
+The `Ifx` runtime includes BCL-backed GZip, TAR and ZIP providers. The [SevenZip provider](SevenZip/README.md) uses SharpCompress for 7z listing and extraction.
 
 ## Providers
 
@@ -16,6 +16,7 @@ dependency outside this package.
 | GZip | `GZipArchive` | `AddGZipArchiveProvider()` |
 | TAR | `TarArchive` | `AddTarArchiveProvider()` |
 | ZIP | `ZipArchive` | `AddZipArchiveProvider()` |
+| 7z | `SevenZipArchive` | `AddSevenZipArchiving()` |
 
 Each provider implements `IArchiveProvider` and supports listing and extraction.
 GZip represents one compressed stream as one logical entry; `.tgz` output is

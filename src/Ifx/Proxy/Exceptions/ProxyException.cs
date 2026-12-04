@@ -6,7 +6,6 @@ namespace vc.Ifx.Proxy.Exceptions;
 [Serializable]
 public class ProxyException : Exception
 {
-
     /// <summary>
     /// Initializes a new instance of the <see cref="ProxyException"/> class.
     /// </summary>
@@ -20,5 +19,4 @@ public class ProxyException : Exception
     /// <param name="message">The message that describes the error.</param>
     /// <param name="innerException">The exception that is the cause of the current exception.</param>
     public ProxyException(string message, Exception innerException) : base(message, innerException) { }
-
 }

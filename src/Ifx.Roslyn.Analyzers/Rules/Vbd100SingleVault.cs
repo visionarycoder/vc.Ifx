@@ -67,5 +67,4 @@ public static class Vbd100SingleVault
     }
 
     private static bool IsVolatilityLayer(Layer layer) => layer is Layer.Access or Layer.Engine or Layer.Manager or Layer.Client;
-
 }

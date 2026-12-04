@@ -1,34 +1,20 @@
+---
+title: "vc.Ifx.Pipeline"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
+
 # vc.Ifx.Pipeline
 
-The typed request dispatcher and transport pipeline share vc.Ifx.IInterceptor.
-Override the cancellation-aware typed overload for request policies and the ProxyContext overload for transport policies.
-An unimplemented path forwards the invocation. Implement both overloads only when both stages need the policy.
-
-## Stable Adapter Contract
-
-All existing no-token signatures remain, including IInvoker.InvokeAsync,
-IInterceptor.InvokeAsync, ILocalDispatcher/IRemoteDispatcher.DispatchAsync,
-ICache.TryGetAsync/SetAsync, and IAuthorizationService.AuthorizeAsync.
-IRequestHandler.HandleAsync(request, CancellationToken ct), ISerializer,
-ITracer, ISpan, and IMetrics are unchanged, including existing namespaces.
-New overloads append a required CancellationToken. IInterceptor's new next
-delegate is Func<TRequest, CancellationToken, Task<TResponse>>.
-
-Default interface implementations check cancellation before delegating to old
-implementations, keeping existing gRPC/Observability/cache/auth adapters usable.
-The interceptor bridge checks cancellation before invoking its continuation.
-Bridges cannot interrupt legacy work. Consumers should implement the new
-overloads and forward tokens to transport/cache/auth operations; do not replace
-the old methods. Built-ins implement both overloads and forward tokens throughout.
-There is no cancellation-token ambient/global state.
+The typed request dispatcher and transport pipeline use [IInterceptor](../IInterceptor.cs). Override the typed continuation for request policies and the proxy continuation for transport policies. The default implementation forwards the other path. Pass the supplied cancellation token to the next delegate. The compatibility overload can check cancellation before forwarding, but cannot interrupt work already running without a token.
 
 ## Invocation and Policy Order
 
 PipelineInvoker snapshots registrations and runs lower Order values outermost, preserving registration order for ties, with reverse completion order. It rejects null collaborators/elements
 and multiple interceptors with HandlesRequestResilience enabled. Exceptions propagate
 without wrapping. Routing occurs at the terminal, so rejected or cached requests
-do not dispatch. Suggested order: logging, tracing, metrics, authorization,
-caching, resilience, dispatcher. Authorization must precede caching to prevent
+do not dispatch. [Built-in priorities](../Proxy/Interceptors/README.md) determine the actual order. Authorization must precede caching to prevent
 cached responses bypassing authorization.
 
 Each invocation uses the existing Correlation.CurrentId or creates one, sharing
@@ -98,28 +84,4 @@ EndpointResolution and ServiceEntry constructor shapes are retained.
 The gRPC adapter implements the cancellation-aware IRemoteDispatcher overload
 and forwards its token to the gRPC call. Observability adapters retain their
 interfaces and verify idempotent span End/Dispose behavior and the updated
-metric meanings. Hosts should register supplied collaborators explicitly; this
-package does not invent provider DI registrations.
-
-## Verification
-
-Use the infrastructure wrapper:
-
-```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage vc.Ifx.Pipeline -TestSourceScope Pipeline -TestPackage vc.Ifx.Pipeline -Filter FullyQualifiedName~Tests.Pipeline -WarningsAsErrors
-```
-
-Verified 2026-09-09: 33/33 deterministic scoped tests; 314/314 lines and 92/92
-branches (100%), with warnings treated as errors. Evidence:
-`test-results/coverage/vc.Ifx.Pipeline/292ab125e54744308434cc6310e17e3a/summary.json`
-and the adjacent `vc.Ifx.UnitTests/tests.trx`. No package coverage exclusions were
-added. Serialized, warnings-as-errors builds of vc.Ifx.Pipeline.Grpc and
-vc.Ifx.Observability passed unchanged with zero warnings/errors. These builds
-prove source compatibility, not full consumer behavior or binary compatibility.
-
-These initial scoped results are superseded by
-[final local acceptance](../../../docs/planning/local-verification-20260910.md), which
-passed the full solution, suite, strict package coverage, reporting, and packaging.
-Hosted execution, publication, and hands-on IDE acceptance remain external checks.
-Primary references: [Polly retry](https://www.pollydocs.org/strategies/retry.html)
-and [platform context injection](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.distributedcontextpropagator.inject?view=net-10.0).
+metric meanings. Hosts register the resolver, dispatchers and policies explicitly.

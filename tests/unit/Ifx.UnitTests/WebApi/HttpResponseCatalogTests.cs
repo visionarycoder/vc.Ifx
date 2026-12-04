@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using Microsoft.AspNetCore.Http;
 using vc.Ifx.Hosting.AspNetCore.WebApi.Responses;
 
@@ -118,7 +118,7 @@ public sealed class HttpResponseCatalogTests
             HttpResponseCatalog.InternalServerError, HttpResponseCatalog.BadGateway,
             HttpResponseCatalog.ServiceUnavailable, HttpResponseCatalog.GatewayTimeout
         ];
-        CollectionAssert.AreEqual(new[] {401,403,404,409,422,429,500,502,503,504}, helpers.Select(x => x.StatusCode).ToArray());
+        CollectionAssert.AreEqual(new[] { 401, 403, 404, 409, 422, 429, 500, 502, 503, 504 }, helpers.Select(x => x.StatusCode).ToArray());
         foreach (var entry in helpers) Assert.AreSame(entry, HttpResponseCatalog.Get(entry.StatusCode));
     }
 
@@ -138,12 +138,12 @@ public sealed class HttpResponseCatalogTests
     public void BodyRulesCoverEveryStatusAndRequestMethod()
     {
         foreach (var entry in HttpResponseCatalog.All)
-        foreach (string method in new[] {"GET", "POST", "HEAD", "head", "CONNECT", "connect"})
-        {
-            bool expected = entry.AllowsBody && !method.Equals("HEAD", StringComparison.OrdinalIgnoreCase)
-                && !(method.Equals("CONNECT", StringComparison.OrdinalIgnoreCase) && entry.StatusCode is >= 200 and < 300);
-            Assert.AreEqual(expected, HttpResponseCatalog.CanWriteBody(entry.StatusCode, method));
-        }
+            foreach (string method in new[] { "GET", "POST", "HEAD", "head", "CONNECT", "connect" })
+            {
+                bool expected = entry.AllowsBody && !method.Equals("HEAD", StringComparison.OrdinalIgnoreCase)
+                    && !(method.Equals("CONNECT", StringComparison.OrdinalIgnoreCase) && entry.StatusCode is >= 200 and < 300);
+                Assert.AreEqual(expected, HttpResponseCatalog.CanWriteBody(entry.StatusCode, method));
+            }
         Assert.ThrowsExactly<ArgumentNullException>(() => HttpResponseCatalog.CanWriteBody(200, null!));
         Assert.ThrowsExactly<ArgumentException>(() => HttpResponseCatalog.CanWriteBody(200, " "));
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => HttpResponseCatalog.CanWriteBody(999, "GET"));

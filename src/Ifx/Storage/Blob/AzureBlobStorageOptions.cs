@@ -8,26 +8,37 @@ public sealed class AzureBlobStorageOptions
 {
     /// <summary>SDK connection string, required unless credential-chain authentication is selected.</summary>
     public string? ConnectionString { get; init; }
+
     /// <summary>HTTPS account endpoint for credential-chain authentication.</summary>
     public string? StorageAccountUri { get; init; }
+
     /// <summary>Lowercase ASCII container name, 3-63 characters.</summary>
     public required string ContainerName { get; init; }
+
     /// <summary>Use DefaultAzureCredential, which includes managed identity but also development credentials.</summary>
     public bool UseManagedIdentity { get; init; }
+
     /// <summary>Access tier applied to block blob uploads.</summary>
     public AccessTier DefaultAccessTier { get; init; } = AccessTier.Hot;
+
     /// <summary>Create the container before writes, never during construction or reads.</summary>
     public bool CreateContainerIfNotExists { get; init; } = true;
+
     /// <summary>Public access used only when a container is created; defaults to private.</summary>
     public PublicAccessType ContainerPublicAccess { get; init; } = PublicAccessType.None;
+
     /// <summary>SDK network timeout per attempt, not a whole-operation deadline.</summary>
     public int TimeoutMilliseconds { get; init; } = 30000;
+
     /// <summary>Initial and maximum SDK transfer chunk size; also used by legacy byte reads.</summary>
     public int BufferSize { get; init; } = 4 * 1024 * 1024;
+
     /// <summary>Maximum SDK retries after the first attempt. Zero disables retries.</summary>
     public int MaxRetries { get; init; } = 3;
+
     /// <summary>Initial exponential retry delay in milliseconds.</summary>
     public int RetryDelayMilliseconds { get; init; } = 800;
+
     /// <summary>Maximum exponential retry delay in milliseconds.</summary>
     public int MaxRetryDelayMilliseconds { get; init; } = 8000;
 

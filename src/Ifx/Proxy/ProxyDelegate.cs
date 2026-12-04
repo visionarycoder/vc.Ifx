@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
 namespace vc.Ifx.Proxy;
+
 /// <summary>
 /// Delegate for proxy operations.
 /// </summary>

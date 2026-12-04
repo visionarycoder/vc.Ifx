@@ -53,6 +53,7 @@ public sealed class AnalyzerExecutionTests
     }
 
     private static DiagnosticAnalyzer CreateAnalyzer(bool nesting) => nesting ? new MethodNestingAnalyzer() : new DiagnosticDebtAnalyzer();
+
     private static string Describe(Diagnostic diagnostic) => $"{diagnostic.Id}:{diagnostic.Severity}:{diagnostic.Location.SourceSpan}:{diagnostic.GetMessage()}:" +
         string.Join(";", diagnostic.Properties.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => $"{pair.Key}={pair.Value}"));
 }

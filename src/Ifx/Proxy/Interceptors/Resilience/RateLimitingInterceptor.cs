@@ -7,6 +7,9 @@ namespace vc.Ifx.Proxy.Interceptors.Resilience;
 /// <summary>Applies per-operation and identity sliding-window limits using the .NET rate limiter.</summary>
 public sealed class RateLimitingInterceptor : IInterceptor, IDisposable
 {
+    /// <inheritdoc />
+    public int Order => 0;
+
     private readonly ILogger<RateLimitingInterceptor> logger;
     private readonly PartitionedRateLimiter<ProxyContext> limiter;
 

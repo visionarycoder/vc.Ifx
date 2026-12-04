@@ -1,6 +1,5 @@
 using System.Text.RegularExpressions;
 
-
 namespace vc.Ifx.Pipeline;
 
 /// <summary>Conventional DNS discovery in the default Kubernetes namespace.</summary>

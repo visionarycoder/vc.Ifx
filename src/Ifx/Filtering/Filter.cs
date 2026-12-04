@@ -1,5 +1,3 @@
-
-
 namespace vc.Ifx.Filtering;
 
 public static class Filter

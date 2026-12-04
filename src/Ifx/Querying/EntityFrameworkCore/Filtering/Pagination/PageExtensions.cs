@@ -2,9 +2,9 @@ using vc.Ifx.Pagination;
 using Microsoft.EntityFrameworkCore;
 
 namespace vc.Ifx.Querying.EntityFrameworkCore.Filtering.Pagination;
+
 public static class PageExtensions
 {
-
     // Offset-based (simple, fine for small/medium datasets)
     public static async Task<Page<T>> ToPageAsync<T>(this IQueryable<T> query, vc.Ifx.Pagination.PageRequest request, CancellationToken cancellationToken = default)
     {
@@ -18,7 +18,6 @@ public static class PageExtensions
             .Take(request.PageSize)
             .ToListAsync(cancellationToken);
         return new Page<T>(items, count, request.PageNumber, request.PageSize);
-
     }
 
     // Token-based hook (for high-scale/unstable ordering; implement per store)

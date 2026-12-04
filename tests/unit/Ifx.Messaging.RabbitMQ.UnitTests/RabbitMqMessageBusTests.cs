@@ -424,5 +424,4 @@ public sealed class RabbitMqMessageBusTests
             return taskCompletionSource.Task;
         }
     }
-
 }

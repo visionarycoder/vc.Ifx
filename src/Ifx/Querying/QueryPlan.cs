@@ -7,11 +7,14 @@ internal sealed class QueryPlan<T>
 {
     /// <summary>Stores the base queryable that all composed operations are applied to.</summary>
     private IQueryable<T> source;
+
     internal void ConfigureSource(Func<IQueryable<T>, IQueryable<T>> transform) => source = transform(source);
+
     /// <summary>Stores the composed filter specification, when filtering has been requested.</summary>
     private FilterGroupBuilder<T>? filter;
     private readonly Lazy<Paging.CursorCodec<T>> codec;
     private int pageLimit = int.MaxValue;
+
     internal void LimitPages(int limit) => pageLimit = Math.Min(pageLimit, limit);
 
     private void ValidatePage(int size)
@@ -21,16 +24,22 @@ internal sealed class QueryPlan<T>
 
     internal bool Distinct { get; set; }
     internal bool? Tracking { get; set; }
+
     /// <summary>Stores the registered sort keys in the order they should be applied.</summary>
     private readonly List<(LambdaExpression KeySelector, SortDirection Direction)> ordering = [];
+
     /// <summary>Stores provider-specific eager-load expressions to be applied by execution extensions.</summary>
     private readonly List<LambdaExpression> includes = [];
+
     /// <summary>Stores the number of rows to skip for offset paging.</summary>
     private int? skip;
+
     /// <summary>Stores the number of rows to take for offset paging.</summary>
     private int? take;
+
     /// <summary>Stores the stable key selector used to guarantee deterministic cursor ordering.</summary>
     private LambdaExpression? key;
+
     /// <summary>Stores the opaque cursor token used to resume keyset pagination.</summary>
     private string? cursorToken;
 
@@ -55,6 +64,7 @@ internal sealed class QueryPlan<T>
     internal void ClearOrdering() => ordering.Clear();
 
     internal void Where(Expression<Func<T, bool>> predicate) => (filter ??= new()).And(predicate);
+
     internal void Or(Expression<Func<T, bool>> predicate) => (filter ??= new()).Or(predicate);
 
     // ─── Sorting ─────────────────────────────────────────────────────────────

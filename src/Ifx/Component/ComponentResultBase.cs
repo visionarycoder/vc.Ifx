@@ -37,4 +37,3 @@ public abstract class ComponentResultBase(bool isSuccess, string? errorMessage, 
             ExceptionDispatchInfo.Throw(exception);
     }
 }
-

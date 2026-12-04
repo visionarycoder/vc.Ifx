@@ -1,4 +1,4 @@
-﻿using System.IdentityModel.Tokens.Jwt;
+using System.IdentityModel.Tokens.Jwt;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using vc.Ifx.Proxy;
@@ -205,34 +205,46 @@ public sealed class OutboundAuthenticationContractTests
     }
 
     private static Task<ProxyResponse<int>> Next(ProxyContext context, CancellationToken token) => Task.FromResult(ProxyResponse<int>.Success(1));
+
     private static Mock<ISecretProvider> Secret(string? token)
     {
         var secret = new Mock<ISecretProvider>();
         secret.Setup(x => x.GetAsync(It.IsAny<string>(), It.IsAny<CancellationToken>())).ReturnsAsync(token);
         return secret;
     }
+
     private static string StoredToken(bool expired = false, bool future = false) => new JwtSecurityTokenHandler().WriteToken(
         new JwtSecurityToken(notBefore: DateTime.UtcNow.AddMinutes(future ? 1 : -10), expires: DateTime.UtcNow.AddMinutes(expired ? -1 : 5)));
+
     private static JwtOptions OAuthOptions() => new()
     {
-        Authority = "https://issuer.example", Audience = "audience", ClientId = "client", ClientSecret = "secret"
+        Authority = "https://issuer.example",
+        Audience = "audience",
+        ClientId = "client",
+        ClientSecret = "secret"
     };
+
     private class StoredInterceptor(ISecretProvider provider, KeyVaultJwtOptions options)
         : KeyVaultJwtInterceptor(provider, NullLogger<KeyVaultJwtInterceptor>.Instance, options)
     {
         public bool Inspect(string token) => IsTokenValid(token);
+
         public string Format(string token) => FormatTokenForHeader(token);
+
         public Task<string?> Refresh(CancellationToken token) => TryRefreshTokenAsync(token);
     }
+
     private sealed class RefreshingStoredInterceptor(ISecretProvider provider, KeyVaultJwtOptions options, string refreshed)
         : StoredInterceptor(provider, options)
     {
         protected override Task<string?> TryRefreshTokenAsync(CancellationToken cancellationToken) => Task.FromResult<string?>(refreshed);
     }
+
     private sealed class OAuthInterceptor(ITokenProvider provider, JwtOptions options)
         : JwtAuthenticationInterceptor(provider, NullLogger<JwtAuthenticationInterceptor>.Instance, options)
     {
         public bool Inspect(string? token) => IsTokenValid(token);
+
         public bool NeedsRefresh(TokenResult result) => ShouldRefreshToken(result);
     }
 }

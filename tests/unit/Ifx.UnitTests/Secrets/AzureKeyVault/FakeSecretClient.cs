@@ -13,6 +13,7 @@ namespace vc.Ifx.UnitTests.Secrets.AzureKeyVault;
 internal sealed class FakeSecretClient : SecretClient
 {
     internal ConcurrentQueue<(string Name, string? Version, CancellationToken Token)> Calls { get; } = new();
+
     internal Func<string, string?, CancellationToken, Task<Response<KeyVaultSecret>>> Retrieve { get; set; } =
         (name, version, token) => Task.FromResult(KeyVaultTestContext.Response());
 

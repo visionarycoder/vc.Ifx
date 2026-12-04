@@ -26,8 +26,10 @@ public sealed record StorageWriteRequest
 
     /// <summary>Gets the opaque object path.</summary>
     public string Path { get; }
+
     /// <summary>Gets the caller-owned stream.</summary>
     public Stream Content { get; }
+
     /// <summary>Gets whether replacement is allowed. False requires atomic create-only support.</summary>
     public bool Overwrite { get; }
 }

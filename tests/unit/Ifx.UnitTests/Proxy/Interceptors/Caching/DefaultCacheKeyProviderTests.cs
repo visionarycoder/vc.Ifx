@@ -1,4 +1,4 @@
-﻿using vc.Ifx.Proxy;
+using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Interceptors.Caching;
 
 namespace vc.Ifx.UnitTests.Proxy.Interceptors.Caching;
@@ -373,7 +373,6 @@ public class DefaultCacheKeyProviderTests
         // Act
         string key1 = provider.GenerateKey<string>(context1);
         string key2 = provider.GenerateKey<string>(context2);
-
     }
 
     #endregion

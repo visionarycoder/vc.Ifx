@@ -30,7 +30,6 @@ public static class Vbd202ManagerCannotDependOnAccess
         var compilation = context.Compilation;
         var assemblyName = context.Compilation.Assembly.Name;
 
-
         var currentLayer = ProjectAnalyzer.GetLayer(assemblyName!);
         if (currentLayer is Layer.Unknown or Layer.Infrastructure)
             return;

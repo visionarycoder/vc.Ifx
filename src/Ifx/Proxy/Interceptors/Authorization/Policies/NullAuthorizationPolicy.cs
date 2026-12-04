@@ -60,7 +60,7 @@ public sealed class NullAuthorizationPolicy : IAuthorizationPolicy
         var result = AuthorizationResult.Failure("No authorization policy configured - using null implementation");
         result.Context["PolicyType"] = "NullAuthorizationPolicy";
         result.Context["Reason"] = "Explicit authorization policy registration required";
-        
+
         return Task.FromResult(result);
     }
 }

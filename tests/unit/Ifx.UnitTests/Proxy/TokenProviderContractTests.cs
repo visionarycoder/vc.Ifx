@@ -1,4 +1,4 @@
-﻿using System.IdentityModel.Tokens.Jwt;
+using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using System.Security.Claims;
 using System.Text;
@@ -210,8 +210,13 @@ public sealed class TokenProviderContractTests
 
     private static JwtOptions Options() => new()
     {
-        Authority = "https://issuer.example", Audience = "audience", Issuer = "issuer",
-        SigningKey = SigningKey, ClientId = "client", ClientSecret = "secret", ClockSkew = TimeSpan.Zero
+        Authority = "https://issuer.example",
+        Audience = "audience",
+        Issuer = "issuer",
+        SigningKey = SigningKey,
+        ClientId = "client",
+        ClientSecret = "secret",
+        ClockSkew = TimeSpan.Zero
     };
 
     private static DefaultTokenProvider Provider(HttpClient client, JwtOptions options)

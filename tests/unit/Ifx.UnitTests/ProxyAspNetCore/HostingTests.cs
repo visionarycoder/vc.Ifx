@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -101,10 +101,14 @@ public class HostingTests
                 var handler = new JwtSecurityTokenHandler { MapInboundClaims = false };
                 ClaimsPrincipal principal = handler.ValidateToken(header.Parameter, new TokenValidationParameters
                 {
-                    ValidIssuer = "issuer", ValidAudience = "audience", ValidateIssuerSigningKey = true,
+                    ValidIssuer = "issuer",
+                    ValidAudience = "audience",
+                    ValidateIssuerSigningKey = true,
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(SigningKey)),
-                    ValidAlgorithms = [SecurityAlgorithms.HmacSha256], ClockSkew = TimeSpan.Zero,
-                    RequireSignedTokens = true, ValidateLifetime = true
+                    ValidAlgorithms = [SecurityAlgorithms.HmacSha256],
+                    ClockSkew = TimeSpan.Zero,
+                    RequireSignedTokens = true,
+                    ValidateLifetime = true
                 }, out SecurityToken validated);
                 validated.Should().NotBeNull();
                 return Task.FromResult(AuthenticateResult.Success(new AuthenticationTicket(principal, "Test")));

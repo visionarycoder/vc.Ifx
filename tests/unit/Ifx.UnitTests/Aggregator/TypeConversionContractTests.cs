@@ -235,7 +235,10 @@ public sealed class TypeConversionContractTests
     }
 
     private enum IntChoice { One = 1, Two = 2 }
+
     private enum ByteChoice : byte { One = 1 }
+
     private sealed class ThrowingText { public override string ToString() => throw new InvalidOperationException(); }
+
     private sealed class NullText { public override string ToString() => null!; }
 }

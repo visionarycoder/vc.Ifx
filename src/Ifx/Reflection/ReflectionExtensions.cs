@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 
 namespace vc.Ifx.Reflection;
+
 /// <summary>
 /// Provides helper methods for reflection operations.
 /// </summary>

@@ -1,18 +1,42 @@
+---
+title: "Ifx"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
+
 # Ifx
 
-The `Ifx` package contains the cross-platform runtime, general integrations,
-Azure integrations, and Windows MSMQ integration. The project builds for
-`net10.0` and `net10.0-windows`; Windows-only MSMQ source and its dependency are
-included only in the Windows target. Provider sources live under their owning capabilities.
+Install the `Ifx` NuGet package for the runtime and its integrations. The assembly targets `net10.0` and `net10.0-windows`. Only the Windows target includes MSMQ. Use the [repository guide](../../README.md) for package versions, compiler tooling and migration notes.
 
-The package includes framework contracts and primitives, including component response contracts with independent success, error, and fault metadata; filtering and query
-composition, pipelines and proxies, archiving, local storage and secrets,
-in-memory messaging, EF Core, FTP, S3, Kafka, RabbitMQ, Redis, gRPC, OpenTelemetry,
-Azure configuration and identity, Azure storage and messaging, Key Vault, and
-MSMQ support. The unified package has a broader dependency graph than the former
-provider packages. Review the provider guides before registering integrations.
+## Choose a capability
 
-- [EF Core filtering](Querying/EntityFrameworkCore/Filtering/README.md), [gRPC](Transport/Grpc/README.md) and [storage](Storage/README.md)
-- [Azure Service Bus](Messaging/ServiceBus/README.md), [Blob Storage](Storage/Blob/README.md), [Table Storage](Storage/Table/README.md) and [Key Vault](Secrets/Azure/KeyVault/README.md)
-- [Windows MSMQ](Messaging/Msmq/README.md)
-- [Project ownership and migration](../../docs/architecture/root-library-consolidation.md)
+| Task | Start here |
+| --- | --- |
+| Define requests, outcomes and typed values | [Component and value contracts](Contracts.md) |
+| Compose a predicate and execute an ordered query | [Filtering](Filtering/README.md), [Querying](Querying/README.md), [EF Core](Querying/EntityFrameworkCore/Filtering/README.md) |
+| Validate input | [Validation](Validation/README.md) and [JSON rules](Validation/RulesEngine/README.md) |
+| Dispatch a typed request locally or remotely | [Pipeline](Pipeline/README.md) and [gRPC](Transport/Grpc/README.md) |
+| Wrap transport calls in policies | [Proxy](Proxy/README.md), [interceptor inventory](Proxy/Interceptors/README.md) and [HTTP](Proxy/Http/README.md) |
+| Host endpoints or request-scoped adapters | [Web API](Hosting/AspNetCore/WebApi/README.md) and [ASP.NET Core proxies](Hosting/AspNetCore/Proxies/README.md) |
+| Read configuration and secrets | [Configuration](Configuration/ConfigurationProvider.cs), [Secrets](Secrets/README.md) and [Key Vault](Secrets/Azure/KeyVault/README.md) |
+| Exchange messages | [Messaging providers](Messaging/README.md) |
+| Read and write data | [Storage](Storage/README.md) and [archives](Archiving/README.md) |
+
+## Register a policy
+
+```csharp
+using Microsoft.Extensions.DependencyInjection;
+using vc.Ifx;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Interceptors.Logging;
+
+services.AddProxyPipeline();
+services.AddLoggingInterceptor();
+```
+
+Register an `IProxyTransport` before resolving the scoped `IProxyPipeline`. Use `AddInterceptor<T>()` for a custom policy. Lower order values run first. Equal values preserve registration order.
+
+## Verify changes
+
+Run `./scripts/Invoke-FrameworkTests.ps1 -Project vc.Ifx.slnx -Configuration Release -WarningsAsErrors` in PowerShell at the repository root. See [test and coverage commands](../../tests/README.md) for focused checks and coverage reports.

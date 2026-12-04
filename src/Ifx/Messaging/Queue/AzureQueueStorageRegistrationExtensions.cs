@@ -5,7 +5,6 @@ using Microsoft.Extensions.Logging;
 
 namespace vc.Ifx.Messaging.Queue;
 
-
 public static class AzureQueueStorageRegistrationExtensions
 {
     /// <summary>

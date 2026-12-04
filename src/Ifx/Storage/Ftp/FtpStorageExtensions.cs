@@ -4,8 +4,6 @@ using Microsoft.Extensions.Logging;
 
 namespace vc.Ifx.Storage.Ftp;
 
-
-
 public static class FtpStorageExtensions
 {
     /// <summary>

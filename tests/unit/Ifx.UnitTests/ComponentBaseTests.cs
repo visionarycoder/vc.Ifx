@@ -44,8 +44,11 @@ public class ComponentBaseTests
     {
         public int DisposeCalls { get; private set; }
         public bool LastDisposing { get; private set; }
+
         public void CheckUsable() => ThrowIfDisposed();
+
         public void InvokeDispose(bool disposing) => Dispose(disposing);
+
         protected override void Dispose(bool disposing)
         {
             DisposeCalls++;
@@ -59,6 +62,7 @@ public class ComponentBaseTests
     /// <summary>
     /// Concrete implementation of ComponentBase for testing purposes.
     /// </summary>
+
     public class TestComponent(ILogger<TestComponent> logger) : ComponentBase<TestComponent>(logger)
     {
         /// <summary>
@@ -258,6 +262,7 @@ public class ComponentBaseTests
     /// <summary>
     /// Second concrete implementation to test generic type parameter.
     /// </summary>
+
     public class AnotherTestComponent(ILogger<AnotherTestComponent> logger) : ComponentBase<AnotherTestComponent>(logger)
     {
         public ILogger<AnotherTestComponent> ExposedLogger => Logger;

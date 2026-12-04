@@ -19,13 +19,16 @@ internal sealed class ServiceFake(TableFake table) : TableServiceClient
     public TestPages<TableItem>? AsyncPages { get; private set; }
     public Action? OnYield { get; set; }
     public Action? OnComplete { get; set; }
+
     public override TableClient GetTableClient(string tableName) { TableName = tableName; return ReturnNull ? null! : table; }
+
     public override Pageable<TableItem> Query(string? filter = null, int? maxPerPage = null, CancellationToken cancellationToken = default)
     {
         Filter = filter; Token = cancellationToken;
         if (Failure is not null) throw Failure;
         return Pageable<TableItem>.FromPages(Pages);
     }
+
     public override AsyncPageable<TableItem> QueryAsync(string? filter = null, int? maxPerPage = null, CancellationToken cancellationToken = default)
     {
         Filter = filter; Token = cancellationToken;

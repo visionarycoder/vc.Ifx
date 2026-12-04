@@ -1,18 +1,23 @@
-# vc.Ifx.Proxy.AspNetCore
+---
+title: "vc.Ifx.Hosting.AspNetCore.Proxies"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
+
+# vc.Ifx.Hosting.AspNetCore.Proxies
 
 ASP.NET Core identity and outbound authentication adapters for vc.Ifx proxies.
 
 ## Contracts And Trust
 
-Existing registration methods, provider interfaces, constructors and protected
-extension hooks remain available. Proxy and Secrets.Abstractions contracts and
-dependencies are unchanged. Register the adapters per request; they do not own
-authentication schemes, tenant directories, authorization policy or retry policy.
+Import `vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors` for registration.
+Register request-scoped adapters through the host. The host owns authentication
+schemes, tenant directories and authorization policies.
 The host must authenticate inbound requests and validate issuer, audience,
 signature and lifetime before populating `HttpContext.User`.
 ASP.NET Core retains model binding ownership. Do not bind user or tenant authority
-from request DTOs; resolve the context providers instead. No custom model binder
-or additional public authentication scheme is introduced.
+from request DTOs; resolve the context providers instead. The [identifier binder](Identification/EntityIdModelBinder.cs) handles identifier conversion.
 
 The default user provider accepts exactly one authenticated identity, ignores
 unauthenticated identities, and rejects conflicting subject/tenant claims.
@@ -43,7 +48,7 @@ Outbound bearer adapters reject missing or malformed credentials, replace stale
 values for their configured credential header, propagate cancellation and downstream exceptions unchanged,
 and never classify authentication failures as transient. Web JWT validation is
 delegated to `ITokenProvider`; legacy WebJwtOptions issuer/signing fields do not
-configure inbound validation. No retry is introduced by this package.
+configure inbound validation. These authentication adapters do not perform retries.
 
 ## Registration And Migration
 
@@ -62,9 +67,8 @@ Typed JWT registration now requires a valid `JwtOptions` subclass instead of
 silently ignoring the supplied type. Setup validation rejects singleton identity
 providers; normal DI scope validation remains the host's responsibility.
 Core resilience configuration remains owned by the injected Polly pipeline;
-`ProxyOptions` does not reconfigure a separately supplied Polly pipeline. Ordered
-interceptors are forwarded to both public interceptor interfaces so the core
-`DefaultProxyPipeline` executes them. Canonical `IProxyAuthorizationPolicy`
+`ProxyOptions` does not reconfigure a separately supplied Polly pipeline. The scoped
+`DefaultProxyPipeline` resolves `IEnumerable<IInterceptor>` and sorts it by `Order`. Canonical `IProxyAuthorizationPolicy`
 registrations compose with the core's legacy policy bridge; the adapter does not
 wrap legacy policies a second time. Authorization remains explicit: a pipeline
 without policies is not an authorization boundary.
@@ -72,22 +76,11 @@ without policies is not an authorization boundary.
 Hosts relying on unauthenticated tenant headers, arbitrary tenant lookup, implicit
 Admin permissions, anonymous validation, swallowed cancellation, or missing-token
 requests must migrate to explicit authentication/authorization policy. Existing
-aggregator registration calls remain source compatible. Invoke the HTTP context
+hosts should use the registration methods above. Invoke the HTTP context
 providers only inside a request; background jobs must carry an explicit snapshot.
 
 References: [ASP.NET Core HttpContext guidance](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/use-http-context),
 [trusted forwarded headers](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/proxy-load-balancer),
 and [RFC 6750 bearer authorization](https://www.rfc-editor.org/rfc/rfc6750#section-2.1).
 
-See the [framework upgrade plan](https://github.com/visionarycoder/vc.Ifx/blob/main/docs/planning/framework-upgrade-parallel-plan.md) for implementation and verification status.
-
-## Verification
-
-The serialized scoped command below passes 25 tests with strict 561/561 line and
-190/190 branch coverage (100% each), with warnings treated as errors. Evidence:
-`test-results/coverage/vc.Ifx.Proxy.AspNetCore/2ac7ef6f49a64ba7b413a49fb68c5739/summary.json`.
-This is package-scoped evidence, not a claim that global integration gates passed.
-
-```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage vc.Ifx.Proxy.AspNetCore -TestSourceScope ProxyAspNetCore -TestPackage vc.Ifx.Proxy.AspNetCore -Filter FullyQualifiedName~Tests.ProxyAspNetCore -WarningsAsErrors
-```
+See the [interceptor inventory](../../../Proxy/Interceptors/README.md) for the seven default registrations and optional policies.

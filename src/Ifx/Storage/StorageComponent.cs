@@ -11,7 +11,6 @@ namespace vc.Ifx.Storage;
 /// </summary>
 public class StorageComponent(ILogger<StorageComponent> logger) : ComponentBase<StorageComponent>(logger)
 {
-
     private readonly ILogger<StorageComponent> logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
     // File operations

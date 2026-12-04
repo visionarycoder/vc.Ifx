@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 using System.Threading.Channels;
 using Polly;
 using vc.Ifx.Hosting.AspNetCore.WebApi.Resilience;
@@ -11,8 +11,11 @@ public sealed class ResilienceContractTests
 {
     private static WebApiResilienceOptions RetryOptions() => new()
     {
-        EnableRetry = true, OperationsAreReplaySafe = true, EnableTimeout = false,
-        RetryDelay = TimeSpan.Zero, UseJitter = false
+        EnableRetry = true,
+        OperationsAreReplaySafe = true,
+        EnableTimeout = false,
+        RetryDelay = TimeSpan.Zero,
+        UseJitter = false
     };
 
     private static ResiliencePipeline Pipeline(WebApiResilienceOptions options,
@@ -40,12 +43,12 @@ public sealed class ResilienceContractTests
         ];
         foreach (var mutate in invalid)
         {
-            var options = new WebApiResilienceOptions {EnableTimeout = false};
+            var options = new WebApiResilienceOptions { EnableTimeout = false };
             mutate(options);
             Assert.Throws<ArgumentException>(() => Pipeline(options));
         }
-        Assert.IsNotNull(Pipeline(new() {RetryAttemptCount = 100, RetryDelay = TimeSpan.FromDays(1), Timeout = TimeSpan.FromDays(1)}));
-        Assert.IsNotNull(Pipeline(new() {Timeout = TimeSpan.FromMilliseconds(10)}));
+        Assert.IsNotNull(Pipeline(new() { RetryAttemptCount = 100, RetryDelay = TimeSpan.FromDays(1), Timeout = TimeSpan.FromDays(1) }));
+        Assert.IsNotNull(Pipeline(new() { Timeout = TimeSpan.FromMilliseconds(10) }));
     }
 
     [TestMethod]
@@ -96,7 +99,7 @@ public sealed class ResilienceContractTests
     [TestMethod]
     public async Task DefaultsAndNonTransientFailuresNeverRetry()
     {
-        foreach (var pipeline in new[] {Pipeline(new()), Pipeline(RetryOptions())})
+        foreach (var pipeline in new[] { Pipeline(new()), Pipeline(RetryOptions()) })
         {
             int calls = 0;
             await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => pipeline.ExecuteAsync(token =>
@@ -118,7 +121,7 @@ public sealed class ResilienceContractTests
     [TestMethod]
     public async Task ReplaceableClassifierCannotOverrideCancellation()
     {
-        var classifier = new Classifier {Transient = true};
+        var classifier = new Classifier { Transient = true };
         var pipeline = Pipeline(RetryOptions(), classifier);
         int calls = 0;
         await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => pipeline.ExecuteAsync(token =>
@@ -222,6 +225,7 @@ public sealed class ResilienceContractTests
     {
         public bool Transient { get; init; }
         public int Calls { get; set; }
+
         public bool IsTransient(Exception exception) { Calls++; return Transient; }
     }
 
@@ -229,30 +233,38 @@ public sealed class ResilienceContractTests
     private sealed class ManualClock : TimeProvider
     {
         private readonly Channel<(ManualTimer Timer, TimeSpan Due)> scheduled = Channel.CreateUnbounded<(ManualTimer, TimeSpan)>();
+
         public override ITimer CreateTimer(TimerCallback callback, object? state, TimeSpan dueTime, TimeSpan period)
         {
             var timer = new ManualTimer(this, callback, state);
             timer.Change(dueTime, period);
             return timer;
         }
+
         public async Task<TimeSpan> FireNextAsync()
         {
             var item = await scheduled.Reader.ReadAsync();
             item.Timer.Fire();
             return item.Due;
         }
+
         public async Task WaitForTimerAsync() => await scheduled.Reader.ReadAsync();
+
         private sealed class ManualTimer(ManualClock clock, TimerCallback callback, object? state) : ITimer
         {
             private bool disposed;
+
             public bool Change(TimeSpan dueTime, TimeSpan period)
             {
                 if (dueTime != global::System.Threading.Timeout.InfiniteTimeSpan)
                     clock.scheduled.Writer.TryWrite((this, dueTime));
                 return true;
             }
+
             public void Fire() { if (!disposed) callback(state); }
+
             public void Dispose() => disposed = true;
+
             public ValueTask DisposeAsync() { Dispose(); return ValueTask.CompletedTask; }
         }
     }

@@ -30,7 +30,9 @@ public sealed class QuerySpec<T>
     }
 
     public QuerySpec<T> WhereIf(bool condition, Expression<Func<T, bool>> predicate) => condition ? Where(predicate) : this;
+
     public QuerySpec<T> AndIf(bool condition, Expression<Func<T, bool>> predicate) => condition ? And(predicate) : this;
+
     public QuerySpec<T> OrIf(bool condition, Expression<Func<T, bool>> predicate) => condition ? Or(predicate) : this;
 
     /// <summary>Combines a predicate with AND.</summary>
@@ -245,7 +247,9 @@ public sealed class QuerySpec<T>
         Add(plan => plan.ConfigureSource(transform));
 
     internal QuerySpec<T> SetTracking(bool tracking) => Add(plan => plan.Tracking = tracking);
+
     internal bool? Tracking => BoundPlan().Tracking;
+
     private QueryPlan<T> BoundPlan() => bound.Value;
 
     private QuerySpec<T> Add(Action<QueryPlan<T>> configure, bool? ordered = null) =>

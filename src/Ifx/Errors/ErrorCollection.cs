@@ -47,5 +47,4 @@ public sealed class ErrorCollection : IReadOnlyCollection<Error>
     public IEnumerator<Error> GetEnumerator() => items.GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
-
 }

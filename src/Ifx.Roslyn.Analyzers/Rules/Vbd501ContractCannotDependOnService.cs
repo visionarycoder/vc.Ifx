@@ -59,5 +59,4 @@ public static class Vbd501ContractCannotDependOnService
 
         return null;
     }
-
 }

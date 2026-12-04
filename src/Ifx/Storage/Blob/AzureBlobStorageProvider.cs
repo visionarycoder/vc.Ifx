@@ -121,10 +121,13 @@ public sealed class AzureBlobStorageProvider : IStorageProvider, IObjectStorageP
         ArgumentNullException.ThrowIfNull(fileInfo);
         return FileExistsAsync(fileInfo.FullName, cancellationToken);
     }
+
     public async Task<bool> FileExistsAsync(string path, CancellationToken cancellationToken = default)
         => await GetMetadataAsync(new(LegacyName(path)), cancellationToken).ConfigureAwait(false) is not null;
+
     public async Task<string> ReadAllTextAsync(string path, CancellationToken cancellationToken = default)
         => Encoding.UTF8.GetString(await ReadAllBytesAsync(path, cancellationToken).ConfigureAwait(false));
+
     public async Task<byte[]> ReadAllBytesAsync(string path, CancellationToken cancellationToken = default)
     {
         using Stream content = await OpenReadAsync(new(LegacyName(path)), cancellationToken).ConfigureAwait(false);
@@ -133,24 +136,29 @@ public sealed class AzureBlobStorageProvider : IStorageProvider, IObjectStorageP
         cancellationToken.ThrowIfCancellationRequested();
         return buffer.ToArray();
     }
+
     public Task WriteAllTextAsync(string path, string content, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(content);
         return WriteAllBytesAsync(path, Encoding.UTF8.GetBytes(content), cancellationToken);
     }
+
     public async Task WriteAllBytesAsync(string path, byte[] bytes, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(bytes);
         using var content = new MemoryStream(bytes, writable: false);
         await WriteAsync(new(LegacyName(path), content), cancellationToken).ConfigureAwait(false);
     }
+
     public Task DeleteFileAsync(string path, CancellationToken cancellationToken = default) => DeleteAsync(new(LegacyName(path)), cancellationToken);
+
     public async Task<bool> DirectoryExistsAsync(string path, CancellationToken cancellationToken = default)
     {
         string prefix = DirectoryPrefix(path);
         await foreach (BlobItem item in ReadItemsAsync(prefix, cancellationToken).ConfigureAwait(false)) return true;
         return false;
     }
+
     public async Task<DirectoryInfo> CreateDirectoryAsync(string path, CancellationToken cancellationToken = default)
     {
         string prefix = DirectoryPrefix(path);
@@ -158,6 +166,7 @@ public sealed class AzureBlobStorageProvider : IStorageProvider, IObjectStorageP
         await WriteAllBytesAsync(prefix + ".directory", [], cancellationToken).ConfigureAwait(false);
         return result;
     }
+
     public async Task DeleteDirectoryAsync(string path, bool recursive = true, CancellationToken cancellationToken = default)
     {
         string prefix = DirectoryPrefix(path);
@@ -167,10 +176,13 @@ public sealed class AzureBlobStorageProvider : IStorageProvider, IObjectStorageP
         foreach (string name in names) await DeleteAsync(new(name), cancellationToken).ConfigureAwait(false);
         cancellationToken.ThrowIfCancellationRequested();
     }
+
     public Task<string[]> GetFilesAsync(string path, string searchPattern = "*", CancellationToken cancellationToken = default)
         => NamesAsync(path, searchPattern, false, cancellationToken);
+
     public Task<string[]> GetDirectoriesAsync(string path, string searchPattern = "*", CancellationToken cancellationToken = default)
         => NamesAsync(path, searchPattern, true, cancellationToken);
+
     private async Task<string[]> NamesAsync(string path, string pattern, bool directories, CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(pattern);
@@ -191,24 +203,28 @@ public sealed class AzureBlobStorageProvider : IStorageProvider, IObjectStorageP
         }
         return names.ToArray();
     }
+
     public async IAsyncEnumerable<string> EnumerateFilesAsync(string path, string searchPattern = "*", [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(searchPattern);
         await foreach (BlobItem item in ReadItemsAsync(DirectoryPrefix(path), cancellationToken).ConfigureAwait(false))
             if (!IsMarker(item.Name) && MatchesPattern(GetFileName(item.Name), searchPattern)) yield return item.Name;
     }
+
     public string GetFullPath(string path)
     {
         string name = LegacyName(path);
         // Do not leak SAS credentials through a descriptive legacy path result.
         return containerClient.GetBlobClient(name).Uri.GetLeftPart(UriPartial.Path);
     }
+
     public string? GetDirectoryName(string path)
     {
         string name = LegacyName(path);
         int separator = name.LastIndexOf('/');
         return separator < 0 ? null : name[..separator];
     }
+
     public string GetFileName(string path)
     {
         string name = LegacyName(path);
@@ -280,12 +296,14 @@ public sealed class AzureBlobStorageProvider : IStorageProvider, IObjectStorageP
         if (name.Split('/').Any(segment => segment is "." or "..")) throw new ArgumentException("Dot path segments are not supported.", nameof(name));
         return name;
     }
+
     private void ValidatePrefix(string prefix)
     {
         ThrowIfDisposed();
         if (prefix.Length > 1024 || prefix.StartsWith('/') || prefix.Contains('\\') || prefix.Any(char.IsControl))
             throw new ArgumentException("Use a container-relative blob name/prefix up to 1024 characters without backslashes or controls.", nameof(prefix));
     }
+
     private string LegacyName(string path)
     {
         ThrowIfDisposed();
@@ -294,8 +312,11 @@ public sealed class AzureBlobStorageProvider : IStorageProvider, IObjectStorageP
         while (name.Contains("//", StringComparison.Ordinal)) name = name.Replace("//", "/", StringComparison.Ordinal);
         return ObjectName(name);
     }
+
     private string DirectoryPrefix(string path) => LegacyName(path).TrimEnd('/') + "/";
+
     private static bool IsMarker(string name) => name.EndsWith("/.directory", StringComparison.Ordinal);
+
     private static bool MatchesPattern(string value, string pattern) => Regex.IsMatch(value,
         "\\A" + Regex.Escape(pattern).Replace("\\*", ".*").Replace("\\?", ".") + "\\z",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.NonBacktracking);

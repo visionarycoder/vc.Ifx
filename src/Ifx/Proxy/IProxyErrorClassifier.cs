@@ -11,6 +11,7 @@ public interface IProxyErrorClassifier
     /// <param name="exception">The exception to classify.</param>
     /// <returns>True if the exception should be retried; otherwise, false.</returns>
     bool ShouldRetry(Exception exception);
+
     /// Determines whether an exception is transient.
     /// <returns>True if the exception is transient; otherwise, false.</returns>
     bool IsTransient(Exception exception);

@@ -18,7 +18,6 @@ using Polly.CircuitBreaker;
 using Polly.Retry;
 using System.Threading.RateLimiting;
 
-
 namespace vc.Ifx.Proxy.Interceptors;
 
 /// <summary>Records operation status and deterministically ends/disposes spans.</summary>

@@ -1,5 +1,3 @@
-
-
 namespace vc.Ifx.Pipeline;
 
 /// <summary>Resolves the latest route, defaulting missing registrations to local dispatch.</summary>

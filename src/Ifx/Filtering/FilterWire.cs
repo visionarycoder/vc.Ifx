@@ -1,7 +1,6 @@
 using System.Linq.Expressions;
 using System.Text.Json;
 
-
 namespace vc.Ifx.Filtering;
 
 internal static class FilterWire
@@ -28,8 +27,11 @@ internal static class FilterWire
     internal static FilterNode Read(JsonElement element, Type type, bool root = true)
     {
         var fields = element.EnumerateObject().ToDictionary(p => p.Name, p => p.Value);
+
         JsonElement Take(string key) => fields.Remove(key, out var value) ? value : throw new JsonException($"Missing '{key}'.");
+
         string Text(string key) => Take(key).GetString() ?? throw new JsonException($"Expected '{key}'.");
+
         if (root && Take("version").GetInt32() != 1) throw new JsonException("Unsupported filter version.");
         string name = Text("operator");
         FilterNode node;

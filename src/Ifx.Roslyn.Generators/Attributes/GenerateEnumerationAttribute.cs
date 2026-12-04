@@ -10,14 +10,19 @@ public sealed class GenerateEnumerationAttribute : Attribute
 {
     /// <summary>Gets the requested generated class name.</summary>
     public string ClassName { get; }
+
     /// <summary>Gets the compatibility alias for <see cref="ClassName"/>.</summary>
     public string Name => ClassName;
+
     /// <summary>Gets or sets the output namespace; empty delegates selection to the generator.</summary>
     public string Namespace { get; set; }
+
     /// <summary>Gets or sets the default member name; empty delegates selection to the generator.</summary>
     public string DefaultName { get; set; }
+
     /// <summary>Gets or sets the base-type namespace; defaults to vc.Ifx.</summary>
     public string EnumerationNamespace { get; set; }
+
     /// <summary>Gets or sets the base-type name; defaults to Enumeration.</summary>
     public string EnumerationTypeName { get; set; }
 

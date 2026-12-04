@@ -1,13 +1,13 @@
+---
+title: "vc.Ifx.Proxy.Http"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
+
 # vc.Ifx.Proxy.Http
 
-> Package migration (2026-11-08): this module is now included in `Ifx`.
-> Separate-package installation and assembly references below are historical.
-
-
-HTTP transport for the stable `vc.Ifx.Proxy` invocation contracts, targeting .NET 10
-and C# 14. Namespace: `vc.Ifx.Proxy.Transports`. HTTP serialization,
-headers, message ownership and transport error classification stay in this package;
-the core pipeline owns invocation policy and optional retries.
+[HttpProxyTransport](Transports/HttpProxyTransport.cs) implements `vc.Ifx.Proxy.IProxyTransport`. Import `vc.Ifx.Proxy.Http.Transports` and supply an `HttpClient`. The host owns client configuration and lifetime.
 
 ## Construction
 
@@ -32,7 +32,7 @@ The formerly internal transport is now public so consumers can register it direc
 as `IProxyTransport`. An additive constructor accepts `HttpProxyTransportOptions`.
 Neither constructor sends requests, changes the client's settings or takes ownership
 of the client/handler. A host can register the client and transport with normal DI;
-there is no second HTTP-client abstraction or aggregator registration in this package.
+the host supplies the configured client.
 
 Configure base address, credentials, proxy, redirects, decompression, cookies, certificate
 validation and default headers on the host-owned client/handler. They remain host policy.
@@ -152,20 +152,3 @@ Set `ClassifyRetryableFailures = false` when classification/retry belongs elsewh
 then transient statuses remain response envelopes and network exceptions remain original.
 `Retry-After` is preserved in the header snapshot but is not consumed by the stable core
 exception contract. There is no claim of Retry-After-aware scheduling or exactly-once calls.
-
-## Verification
-
-```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -TestSourceScope ProxyHttp -TestPackage vc.Ifx.Proxy.Http -CoveragePackage vc.Ifx.Proxy.Http -Filter FullyQualifiedName~ProxyHttp
-```
-
-Tests use real HttpClient instances with fake HttpMessageHandlers; no network listeners,
-live services, sleeps as correctness assertions, or mocked HttpClient methods are required.
-They cover methods/URLs, headers, bodies, JSON/text/binary responses, ownership/disposal,
-bounded bodies, caller/context cancellation, header and body deadlines, exception identity,
-replay classification, disabled classification, DI construction and serializer snapshots.
-The [parallel plan](../../../../docs/planning/framework-upgrade-parallel-plan.md) records
-package evidence. [Final local acceptance](../../../../docs/planning/local-verification-20260910.md)
-passed the warning-free Release solution build, full suite, strict coverage,
-reporting, and package checks. Hosted execution and publication remain external
-checks; local transport tests do not prove live service behavior.

@@ -9,6 +9,7 @@ namespace vc.Ifx.UnitTests.Pipeline;
 internal sealed class LegacyInterceptor : IInterceptor
 {
     public Action? Before { get; set; }
+
     public Task<TResponse> InvokeAsync<TRequest, TResponse>(TRequest request, Func<TRequest, Task<TResponse>> next) where TRequest : IRequest<TResponse>
     {
         Before?.Invoke();

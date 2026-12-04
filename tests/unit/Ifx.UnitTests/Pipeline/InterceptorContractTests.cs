@@ -66,5 +66,6 @@ public sealed class InterceptorContractTests
     }
 
     public sealed class PassThrough : IInterceptor { }
+
     public sealed class Second : IInterceptor { }
 }

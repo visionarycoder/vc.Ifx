@@ -116,5 +116,4 @@ public static class Vbd800OrmMustBeReferencedByServiceOnly
 
         return result;
     }
-
 }

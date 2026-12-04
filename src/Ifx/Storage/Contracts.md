@@ -1,13 +1,11 @@
-# Storage Contracts
+---
+title: "Storage contracts"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
 
-> Current ownership (2026-11-08): these contracts reside directly in Storage and
-> the Ifx.Storage namespace, within the Ifx library.
-> Separate-package installation and assembly references below are historical.
-
-
-Storage contracts for .NET 10 and stable C# 14. The package has no package or
-project dependencies. Storage mechanisms stay behind Access contracts; these
-types describe infrastructure requests and facts, not shared domain entities.
+# Storage contracts
 
 ## File and object contracts
 
@@ -17,7 +15,7 @@ The concrete local provider also offers synchronous filesystem operations.
 Use `IObjectStorageProvider` for portable object storage.
 
 `IObjectStorageProvider` is an independent, optional contract for object storage.
-The Local, FTP and Azure Blobs providers now implement it alongside their legacy
+The Local, FTP and Azure Blobs providers now implement it alongside the file and directory
 interface. Their READMEs and conformance suites describe implemented capabilities
 and provider-specific limits. It requires these members:
 
@@ -80,79 +78,10 @@ cancellation of later stream reads are responsibilities of the concrete provider
 returned stream and must be documented there.
 
 These are requirements of the object contract, not a change to the behavior of
-legacy filesystem overloads. This package introduces no SDK wrappers or retry policy.
+legacy filesystem overloads. Each provider owns its retry policy.
 
-## Provider Implementations
+## Registration and provider selection
 
-Local, FTP, and Blob implement `IObjectStorageProvider` alongside their legacy
-interface. The five operations cover the plan's read/write/exists/
-list/delete/metadata needs; metadata absence supplies the exists result. Separate
-directory, copy, move, retry, locking, and conditional-version operations are not
-part of this contract.
+[StorageFactoryOptions](StorageFactoryOptions.cs) holds named implementations and their options. Register an implementation with `RegisterImplementation` and validate the configuration with `Validate()`. Use [StorageRegistrationBuilder](StorageRegistrationBuilder.cs) to compose named services. Queue and table registrations have dedicated contracts.
 
-| Fact or behavior | Local | FTP | Azure Blobs |
-| --- | --- | --- | --- |
-| `Path` | Object path relative to the configured root | Object path relative to the configured remote root | Blob name relative to the configured container |
-| `Length` | File byte length | Server-reported size, otherwise null | Blob content length |
-| `LastModified` | File's UTC modification time | Server timestamp only when available and its timezone is known, otherwise null | Blob last-modified timestamp |
-| `ContentType` | Null; do not infer from extension | Null unless genuinely supplied by the server | Stored blob content type |
-| `Version` | Null; modification time is not a version token | Null unless the server supplies a version token | Opaque ETag including its original representation |
-| `CreateOnly` | Advertise only after implementing and testing exclusive creation | Omit unless the chosen server/client mechanism guarantees atomic create-only writes | Advertise only after implementing and testing the SDK's conditional create operation |
-
-Workers must advertise only implemented and tested capabilities. Creation-only
-support cannot be inferred from an ordinary overwrite option. Provider roots,
-credentials, timeouts, and SDK-specific options remain in the provider packages.
-SDK clients with existing mocking seams should be injected directly; this contract
-does not require an additional SDK adapter layer.
-
-The aggregator's existing storage extension methods intentionally register only
-legacy `IStorageProvider`. At the application composition boundary, resolve that
-service once and cast the built-in Local/FTP/Blob instance to
-`IObjectStorageProvider`; pass that same instance to the consuming component.
-Do not register or resolve a second transient alias for the same provider, and do
-not dispose a DI-owned provider separately. Custom legacy providers need not
-implement the optional interface. See the aggregator README's portable composition
-example. This abstraction package adds no DI or changes to frozen requests/results.
-
-## Factory compatibility
-
-`StorageFactoryOptions.Implementations` is a live, read-only dictionary view;
-casting the view cannot mutate registrations. Names use ordinal, case-sensitive
-comparison and later registrations replace an exact matching name. Configure once
-before concurrent use; concurrent registration and reading are unsupported.
-
-The aggregator owns registration. `Validate()` explicitly rejects blank names and
-types that are not closed, concrete classes. It accepts an empty collection and
-does not require `IStorageProvider`, because existing registrations include queue
-and table providers. Provider options and activation dependencies belong to their
-owners. Validation is opt-in to preserve existing builders that permit blank names;
-applications should call it before activation. Null names and types are rejected
-at registration and leave existing entries intact.
-
-`StorageImplementation(Type ImplementationType, object? Options = null)` retains
-its positional constructor, deconstruction, init properties, and record equality.
-It is a passive descriptor, so callers can construct descriptors with abstract or
-interface types. The options object is retained by reference; equality follows that
-object's equality implementation. The descriptor itself performs no validation.
-
-## Verification
-
-Focused tests live in `tests/unit/Ifx.UnitTests/Storage/Abstractions` and cover
-record defaults, guards, equality, stream ownership, registration validation,
-read-only exposure, compatibility, and the shape of the portable interface.
-Existing factory and descriptor tests provide additional compatibility coverage.
-Provider I/O, DI, cancellation execution, and SDK failure mapping belong to provider
-and aggregator suites; an interface-only test cannot prove those implementations.
-
-```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -BuildOnly -Project src/vc.Ifx.Storage.Abstractions/vc.Ifx.Storage.Abstractions.csproj -NoRestore
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage vc.Ifx.Storage.Abstractions -Filter 'FullyQualifiedName~Storage.Abstractions|FullyQualifiedName~StorageFactoryOptionsTests|FullyQualifiedName~StorageImplementationTests'
-```
-
-Project completion also requires Orchestrator's whole-solution build, full-suite,
-coverage policy, and packaging verification. Targeted coverage does not prove those
-global gates. See the owned planning section for measured results and handoff.
-The infrastructure wrapper serializes builds, tests, and coverage against other
-workers using the wrapper, preventing shared test assembly instrumentation races.
-Its coverage report check enforces the package thresholds. Do not run ad hoc builds
-or test commands concurrently with shared test assembly instrumentation.
+See the [provider matrix](README.md) for the service types and registration methods.

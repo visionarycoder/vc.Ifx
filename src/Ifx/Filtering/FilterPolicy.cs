@@ -41,10 +41,15 @@ public sealed class FilterPolicy<T>
         }
 
         public Builder MaxDepth(int value) { depth = Positive(value); return this; }
+
         public Builder MaxConditions(int value) { count = Positive(value); return this; }
+
         public Builder MaxMembershipValues(int value) { membership = Positive(value); return this; }
+
         public Builder MaxPageSize(int value) { pageSize = Positive(value); return this; }
+
         private static int Positive(int value) { ArgumentOutOfRangeException.ThrowIfNegativeOrZero(value); return value; }
+
         public FilterPolicy<T> Build() => new(paths, depth, count, membership, pageSize);
     }
 

@@ -1,4 +1,3 @@
-
 namespace vc.Ifx.Errors;
 
 /// <summary>Indicates whether an error permits recovery.</summary>

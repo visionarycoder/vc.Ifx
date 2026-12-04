@@ -96,6 +96,7 @@ public sealed class SdkTransportTests
 
         protected override HttpResponseMessage Send(HttpRequestMessage request, CancellationToken cancellationToken)
             => Respond(request, request.Content?.ReadAsStringAsync(cancellationToken).GetAwaiter().GetResult() ?? "");
+
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
             => Respond(request, request.Content is null ? "" : await request.Content.ReadAsStringAsync(cancellationToken));
 

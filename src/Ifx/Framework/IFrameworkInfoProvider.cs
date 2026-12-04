@@ -2,12 +2,12 @@
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
 namespace vc.Ifx.Framework;
+
 /// <summary>
 /// Provides information about the Ifx.
 /// </summary>
 public interface IFrameworkInfoProvider
 {
-
     /// <summary>
     /// Gets the current framework version.
     /// </summary>

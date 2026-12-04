@@ -14,8 +14,10 @@ public sealed class ServiceEntry
 
     /// <summary>Gets the service name.</summary>
     public string ServiceName { get; }
+
     /// <summary>Gets the endpoint URI.</summary>
     public Uri EndpointUri { get; }
+
     /// <summary>Gets whether dispatch remains in-process.</summary>
     public bool IsLocal { get; }
 }

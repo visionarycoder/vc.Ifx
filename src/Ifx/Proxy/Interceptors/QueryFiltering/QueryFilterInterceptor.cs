@@ -7,6 +7,9 @@ namespace vc.Ifx.Proxy.Interceptors.QueryFiltering;
 
 public sealed class QueryFilterInterceptor : IInterceptor
 {
+    /// <inheritdoc />
+    public int Order => 0;
+
     public async Task<ProxyResponse<T>> InvokeAsync<T>(
         ProxyContext context,
         ProxyDelegate<T> next,
