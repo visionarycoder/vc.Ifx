@@ -42,3 +42,11 @@ idempotent destination that rejects stale revisions. ConfirmPublication only
 after durable delivery. A restart may redeliver an unconfirmed receipt.
 Content hashes detect inconsistent bytes. The host owns authorization,
 independent evidence, backup and recovery.
+
+### Portable publication and recovery
+
+Use `ReadHistory(address)` to read validated, ordered revisions of an individual stream. Use the original request ID and expected prior revision when reconstructing a local projection in a new, isolated database. Never import over a divergent live journal.
+
+For publications to a versioned destination, prefer `ConfirmPublication(requestId, destinationRevision, contentSha256)` after the protected host independently verifies the committed bytes at that destination revision. The confirmation and destination reference commit atomically. Identical retries return without changing the evidence; conflicting destination revisions, mismatched digests and out-of-order confirmations fail. `ReadPublicationRevision(requestId)` returns the stored reference or null when no evidence exists, including publications confirmed with the original one-argument API. A legacy confirmation may be supplemented only after independent verification. Call `Initialize()` before using the new API, including on an existing database.
+
+The journal is not a Git merge format, an authorization mechanism or a distributed transaction coordinator. Keep it on the runtime host. The consuming application owns event encoding, authentication, authority fencing, publication to protected repositories, artifact verification and recovery reconciliation. A Git revision reference recorded by this API is caller-supplied evidence, not independently authenticated by Ifx.

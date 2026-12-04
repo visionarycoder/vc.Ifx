@@ -41,6 +41,59 @@ public sealed class SqliteRevisionStoreTests
             Assert.AreEqual("b", journal.NextPublication()!.RequestId);
             journal.ConfirmPublication("b");
             Assert.IsNull(journal.NextPublication());
+            Assert.IsNull(journal.ReadPublicationRevision("a"));
+            Assert.AreEqual(2, journal.ReadHistory("item").Count);
+            Assert.AreEqual("one", journal.ReadHistory("item")[0].Content);
+            Assert.AreEqual("two", journal.ReadHistory("item")[1].Content);
+            Assert.AreEqual(0, journal.ReadHistory("unknown").Count);
+        }
+        finally { File.Delete(file); }
+    }
+
+    [TestMethod]
+    public void PublicationEvidenceIsOrderedAtomicAndPersistent()
+    {
+        string file = Path.GetTempFileName();
+        try
+        {
+            string settings = new SqliteConnectionStringBuilder { DataSource = file, Pooling = false }.ToString();
+            using (var connection = new SqliteConnection(settings))
+            {
+                connection.Open();
+                var journal = new SqliteRevisionStore(connection);
+                journal.Initialize();
+                var first = journal.Commit("agent/sa", 0, "one", "first");
+                var second = journal.Commit("agent/sa", 1, "two", "second");
+                Assert.Throws<ArgumentException>(() => journal.ConfirmPublication("", "commit", first.Sha256));
+                Assert.Throws<ArgumentException>(() => journal.ConfirmPublication("one", "", first.Sha256));
+                Assert.Throws<ArgumentException>(() => journal.ConfirmPublication("one", "commit", ""));
+                Assert.Throws<ArgumentException>(() => journal.ReadPublicationRevision(""));
+                Assert.Throws<ArgumentException>(() => journal.ReadHistory(""));
+                Assert.Throws<InvalidOperationException>(() => journal.ConfirmPublication("missing", "commit", first.Sha256));
+                Assert.Throws<InvalidDataException>(() => journal.ConfirmPublication("one", "commit", second.Sha256));
+                Assert.Throws<InvalidOperationException>(() => journal.ConfirmPublication("two", "commit", second.Sha256));
+                Assert.IsNull(journal.ReadPublicationRevision("one"));
+                Assert.IsNull(journal.ReadPublicationRevision("two"));
+                Assert.AreEqual("one", journal.NextPublication()!.RequestId);
+                journal.ConfirmPublication("one", "commit-1", first.Sha256);
+                journal.ConfirmPublication("one", "commit-1", first.Sha256);
+                Assert.Throws<InvalidOperationException>(() => journal.ConfirmPublication("one", "commit-2", first.Sha256));
+                Assert.AreEqual("two", journal.NextPublication()!.RequestId);
+            }
+
+            using var reopened = new SqliteConnection(settings);
+            reopened.Open();
+            var restored = new SqliteRevisionStore(reopened);
+            restored.Initialize();
+            Assert.AreEqual("commit-1", restored.ReadPublicationRevision("one"));
+            Assert.IsNull(restored.ReadPublicationRevision("two"));
+            var pending = restored.NextPublication()!;
+            Assert.AreEqual("two", pending.RequestId);
+            restored.ConfirmPublication("two");
+            Assert.IsNull(restored.ReadPublicationRevision("two"));
+            restored.ConfirmPublication("two", "commit-2", pending.Sha256);
+            Assert.AreEqual("commit-2", restored.ReadPublicationRevision("two"));
+            Assert.IsNull(restored.NextPublication());
         }
         finally { File.Delete(file); }
     }
@@ -63,5 +116,6 @@ public sealed class SqliteRevisionStoreTests
         command.CommandText = "UPDATE IfxRevisions SET Content='different' WHERE Revision=2";
         command.ExecuteNonQuery();
         Assert.Throws<InvalidDataException>(() => store.Read("work"));
+        Assert.Throws<InvalidDataException>(() => store.ReadHistory("work"));
     }
 }

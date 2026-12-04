@@ -778,7 +778,7 @@ See the [runtime guide](../src/Ifx/README.md), [component contracts](../src/Ifx/
 | Type | Declared operations |
 | --- | --- |
 | [RecordRevision](../src/Ifx/Storage/Sqlite/RecordRevision.cs) | — |
-| [SqliteRevisionStore](../src/Ifx/Storage/Sqlite/SqliteRevisionStore.cs) | `Commit`, `ConfirmPublication`, `Initialize`, `NextPublication`, `Read`, `Receipt` |
+| [SqliteRevisionStore](../src/Ifx/Storage/Sqlite/SqliteRevisionStore.cs) | `Commit`, `ConfirmPublication`, `Initialize`, `NextPublication`, `Read`, `ReadHistory`, `ReadPublicationRevision`, `Receipt` |
 
 ## vc.Ifx.Storage.Table
 

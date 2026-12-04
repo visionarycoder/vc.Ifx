@@ -18,6 +18,8 @@ public sealed class SqliteRevisionStore(DbConnection connection)
                 RequestId TEXT UNIQUE NOT NULL, Content TEXT NOT NULL, Sha256 TEXT NOT NULL,
                 Published INTEGER NOT NULL DEFAULT 0, UNIQUE(Address, Revision));
             CREATE INDEX IF NOT EXISTS IfxPending ON IfxRevisions(Sequence) WHERE Published=0;
+            CREATE TABLE IF NOT EXISTS IfxPublicationEvidence (
+                RequestId TEXT PRIMARY KEY NOT NULL, DestinationRevision TEXT NOT NULL);
             """);
         command.ExecuteNonQuery();
     }
@@ -30,6 +32,20 @@ public sealed class SqliteRevisionStore(DbConnection connection)
             WHERE Address=@address AND (@revision IS NULL OR Revision=@revision) ORDER BY Revision DESC LIMIT 1
             """, null, ("address", address), ("revision", revision));
         return ReadOne(command);
+    }
+
+    /// <summary>Read and validate the immutable revisions for an address in ascending order.</summary>
+    public IReadOnlyList<RecordRevision> ReadHistory(string address)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(address);
+        using var command = Command("""
+            SELECT Address,Revision,RequestId,Content,Sha256 FROM IfxRevisions
+            WHERE Address=@address ORDER BY Revision
+            """, null, ("address", address));
+        using var reader = command.ExecuteReader();
+        var history = new List<RecordRevision>();
+        while (reader.Read()) history.Add(ReadCurrent(reader));
+        return history;
     }
 
     public RecordRevision? Receipt(string requestId)
@@ -81,10 +97,60 @@ public sealed class SqliteRevisionStore(DbConnection connection)
     public void ConfirmPublication(string requestId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(requestId);
+        MarkPublished(requestId, null);
+    }
+
+    /// <summary>
+    /// Confirm a publication with a destination revision and independently observed content digest.
+    /// The caller must authenticate the destination and verify delivery before calling.
+    /// </summary>
+    public void ConfirmPublication(string requestId, string destinationRevision, string contentSha256)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(requestId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(destinationRevision);
+        ArgumentException.ThrowIfNullOrWhiteSpace(contentSha256);
+
+        using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
+        using var lookup = ByRequest(requestId, transaction);
+        var receipt = ReadOne(lookup) ?? throw new InvalidOperationException("Unknown publication.");
+        if (!string.Equals(receipt.Sha256, contentSha256, StringComparison.Ordinal))
+            throw new InvalidDataException("Published content does not match the committed digest.");
+
+        string? previous = ReadPublicationRevision(requestId, transaction);
+        if (previous is not null && !string.Equals(previous, destinationRevision, StringComparison.Ordinal))
+            throw new InvalidOperationException("Publication evidence conflicts with the recorded destination revision.");
+
+        MarkPublished(requestId, transaction);
+        if (previous is null)
+        {
+            using var evidence = Command("""
+                INSERT INTO IfxPublicationEvidence(RequestId,DestinationRevision) VALUES(@request,@destination)
+                """, transaction, ("request", requestId), ("destination", destinationRevision));
+            evidence.ExecuteNonQuery();
+        }
+        transaction.Commit();
+    }
+
+    /// <summary>Return the recorded destination revision, or null for unconfirmed or legacy publications.</summary>
+    public string? ReadPublicationRevision(string requestId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(requestId);
+        return ReadPublicationRevision(requestId, null);
+    }
+
+    private string? ReadPublicationRevision(string requestId, DbTransaction? transaction)
+    {
+        using var command = Command("SELECT DestinationRevision FROM IfxPublicationEvidence WHERE RequestId=@request",
+            transaction, ("request", requestId));
+        return command.ExecuteScalar() as string;
+    }
+
+    private void MarkPublished(string requestId, DbTransaction? transaction)
+    {
         using var command = Command("""
             UPDATE IfxRevisions SET Published=1 WHERE RequestId=@request AND
             (Published=1 OR Sequence=(SELECT MIN(Sequence) FROM IfxRevisions WHERE Published=0))
-            """, null, ("request", requestId));
+            """, transaction, ("request", requestId));
         if (command.ExecuteNonQuery() != 1) throw new InvalidOperationException("Unknown or out-of-order publication.");
     }
 
@@ -95,7 +161,11 @@ public sealed class SqliteRevisionStore(DbConnection connection)
     private static RecordRevision? ReadOne(DbCommand command)
     {
         using var reader = command.ExecuteReader();
-        if (!reader.Read()) return null;
+        return reader.Read() ? ReadCurrent(reader) : null;
+    }
+
+    private static RecordRevision ReadCurrent(DbDataReader reader)
+    {
         var result = new RecordRevision(reader.GetString(0), reader.GetInt64(1), reader.GetString(2), reader.GetString(3), reader.GetString(4));
         if (Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(result.Content))) != result.Sha256)
             throw new InvalidDataException("Stored content does not match its digest.");
