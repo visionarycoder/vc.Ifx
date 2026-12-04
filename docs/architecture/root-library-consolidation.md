@@ -2,7 +2,7 @@
 title: Ifx Project Ownership and Reusable Slices
 doc_type: reference
 status: active
-last_updated: 2026-12-03
+last_updated: 2026-12-04
 ---
 
 # Ifx Project Ownership and Reusable Slices
@@ -32,6 +32,8 @@ and Azure providers in `Configuration`, `Messaging`, `Secrets` and `Storage`.
 MSMQ lives in `Messaging/Msmq`. The `net10.0-windows` target alone
 includes MSMQ source and the `Experimental.System.Messaging` dependency. The
 cross-platform `net10.0` target omits both.
+
+See the [runtime API index](../component-surface.md) for type ownership and the [interceptor inventory](../../src/Ifx/Proxy/Interceptors/README.md) for ordering and proposed namespace changes in a future major release.
 
 ## Dependency and slice policy
 

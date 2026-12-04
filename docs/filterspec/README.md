@@ -2,7 +2,7 @@
 title: FilterSpec and QuerySpec
 doc_type: guide
 status: active
-last_updated: 2026-12-03
+last_updated: 2026-12-04
 ---
 
 # FilterSpec and QuerySpec
@@ -178,7 +178,7 @@ contain the sort paths, directions, types and values. Discard pre-upgrade cursor
 Keep the same filter and provider collation between pages. Tokens are readable and
 carry no authority. AfterCursor affects Apply, ToQueryable and materializers.
 CountAsync and AnyAsync respect the seek position and ignore offset and limit.
-Use `Page(new PageRequest(offset, size))` or `ToCursorPageAsync(new CursorRequest(size, token), ct)`.
+Use `Page(new OffsetPageRequest(offset, size))` or `ToCursorPageAsync(new CursorRequest(size, token), ct)`.
 Only request a subsequent page when NextCursor has a value.
 
 ## Ownership

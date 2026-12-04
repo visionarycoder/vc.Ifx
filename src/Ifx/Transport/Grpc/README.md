@@ -1,11 +1,11 @@
 ---
-title: "vc.Ifx.Transport.Grpc"
+title: "vc.Ifx.Transport.Grpc.Dispatch"
 doc_type: readme
 status: active
 last_updated: 2026-12-04
 ---
 
-# vc.Ifx.Transport.Grpc
+# vc.Ifx.Transport.Grpc.Dispatch
 
 [GrpcRemoteDispatcher](Dispatch/GrpcRemoteDispatcher.cs) implements remote typed dispatch in `vc.Ifx.Transport.Grpc.Dispatch`. The [protobuf contract](Dispatch/GenericInvoker.proto) defines the unary `GenericInvoker.Invoke` method.
 

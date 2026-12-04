@@ -7,7 +7,7 @@ vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for
 
 ## Changes in 4.0.1
 
-All built-in interceptors now declare `Order` explicitly. Priorities and public namespaces are unchanged. The [interceptor inventory](src/Ifx/Proxy/Interceptors/README.md) covers default registration, timing, metrics and the ordering adapter. See the [runtime guide](src/Ifx/README.md) for current namespaces and provider registration.
+All built-in interceptors now declare `Order` explicitly. Priorities and public namespaces are unchanged. The [interceptor inventory](src/Ifx/Proxy/Interceptors/README.md) covers default registration, timing, metrics and the ordering adapter. See the [runtime guide](src/Ifx/README.md) for current namespaces and provider registration. The [runtime API index](docs/component-surface.md) links public types to their source files.
 
 ## Migrating to 4.0
 

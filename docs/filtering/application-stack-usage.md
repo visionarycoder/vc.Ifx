@@ -2,7 +2,7 @@
 title: Using FilterSpec and QuerySpec in an Application Stack
 doc_type: guide
 status: active
-last_updated: 2026-12-03
+last_updated: 2026-12-04
 ---
 # Using FilterSpec and QuerySpec in an Application Stack
 
@@ -21,14 +21,14 @@ Use [[../filterspec/README|FilterSpec and QuerySpec]] for the complete API and m
 
 ```csharp
 public sealed record CustomerCriteria(bool Active, decimal Balance);
-public sealed record CustomerSearch(FilterSpec<CustomerCriteria> Filter, PageRequest Page);
+public sealed record CustomerSearch(FilterSpec<CustomerCriteria> Filter, OffsetPageRequest Page);
 
 var request = new CustomerSearch(
     FilterSpec<CustomerCriteria>.Create()
         .IsTrue(x => x.Active)
         .Between(x => x.Balance, 10m, 100m)
         .Build(),
-    new PageRequest(0, 25));
+    new OffsetPageRequest(0, 25));
 string payload = JsonSerializer.Serialize(request);
 ```
 
@@ -70,8 +70,4 @@ projection, tracking and transaction scope.
 
 ## Verification
 
-```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage vc.Ifx.Filtering -Filter FullyQualifiedName~Filtering
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -TestSourceScope Querying -TestPackage vc.Ifx.Querying -CoveragePackage vc.Ifx.Querying -Filter FullyQualifiedName~Querying
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage vc.Ifx.Filtering.EntityFrameworkCore -Filter FullyQualifiedName~Filtering.EntityFrameworkCore
-```
+Use the [framework test wrapper](../../tests/README.md) with source scopes `Filtering` and `Querying` in separate runs. Run the full solution to include provider integration tests.
