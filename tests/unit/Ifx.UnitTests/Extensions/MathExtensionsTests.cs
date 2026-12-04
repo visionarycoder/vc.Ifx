@@ -1,4 +1,4 @@
-using vc.Ifx.Extensions;
+using vc.Ifx.Numerics;
 
 namespace vc.Ifx.UnitTests.Extensions;
 

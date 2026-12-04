@@ -4,7 +4,6 @@ using System.Diagnostics;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Exceptions;
 using vc.Ifx.Proxy.Interceptors.Authentication;
-using vc.Ifx.Proxy.Interceptors.Authentication.Providers;
 using vc.Ifx.Proxy.Interceptors.Security;
 using vc.Ifx.Proxy.Interceptors.Telemetry;
 

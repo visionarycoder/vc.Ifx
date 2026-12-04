@@ -1,11 +1,17 @@
+using vc.Ifx.Text;
 using System.Collections;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
-using vc.Ifx.Extensions;
+using vc.Ifx.Collections;
+using vc.Ifx.Conversion;
+using vc.Ifx.Numerics;
+using vc.Ifx.Reflection;
+using vc.Ifx.Temporal;
+using vc.Ifx.Configuration;
 using vc.Ifx.Pagination;
 using vc.Ifx.Querying.EntityFrameworkCore.Filtering.Pagination;
-using vc.Ifx.Providers.Secrets;
+using vc.Ifx.Secrets;
 using vc.Ifx.Errors;
 
 namespace vc.Ifx.UnitTests.Aggregator;

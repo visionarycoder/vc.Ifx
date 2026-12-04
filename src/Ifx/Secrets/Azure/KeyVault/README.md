@@ -21,9 +21,7 @@ services.AddAzureKeyVaultSecrets(configuration, options =>
 Registration binds the `KeyVault` configuration section, applies the optional
 callback, validates the selected mode, and snapshots the options. Later mutations
 to callback-captured or resolved options do not silently change the registered
-provider. Existing public constructors, registration methods, and passive options
-types remain available. `KeyVaultOptions` is still defined in Secrets.Abstractions;
-no reverse provider dependency is introduced.
+provider. `KeyVaultOptions` lives in `vc.Ifx.Secrets`. Local registration constructs `LocalSecretProvider` directly.
 
 Remote mode requires an absolute HTTPS vault URI with no user information, path
 beyond `/`, query, or fragment. It uses `DefaultAzureCredential` with interactive

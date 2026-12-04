@@ -1,5 +1,5 @@
 ﻿using vc.Ifx.Proxy;
-using vc.Ifx.Proxy.Interceptors.Caching.Providers;
+using vc.Ifx.Proxy.Interceptors.Caching;
 
 namespace vc.Ifx.UnitTests.Proxy.Interceptors.Caching;
 

@@ -1,9 +1,9 @@
 using Microsoft.Extensions.Configuration;
 using Moq;
 using Moq.Language;
-using vc.Ifx.Providers.Secrets;
+using vc.Ifx.Secrets;
 using vc.Ifx.Secrets.Azure.KeyVault;
-using vc.Ifx.Providers.Secrets.Local;
+using vc.Ifx.Secrets.Local;
 
 namespace vc.Ifx.UnitTests.Secrets;
 

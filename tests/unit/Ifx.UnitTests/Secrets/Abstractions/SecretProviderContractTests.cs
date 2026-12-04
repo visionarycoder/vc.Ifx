@@ -1,5 +1,5 @@
 using System.Collections;
-using vc.Ifx.Providers.Secrets;
+using vc.Ifx.Secrets;
 
 namespace vc.Ifx.UnitTests.Secrets.Abstractions;
 

@@ -1,4 +1,4 @@
-using vc.Ifx.Providers.Secrets;
+using vc.Ifx.Secrets;
 using vc.Ifx.Secrets.Azure.KeyVault;
 
 namespace vc.Ifx.UnitTests.Secrets.Abstractions;

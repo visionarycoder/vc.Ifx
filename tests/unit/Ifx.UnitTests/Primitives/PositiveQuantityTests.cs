@@ -1,3 +1,4 @@
+using vc.Ifx.Numerics;
 using vc.Ifx;
 
 namespace vc.Ifx.UnitTests.Primitives;

@@ -2,8 +2,13 @@ using vc.Ifx.UnitTests.Storage;
 using System.Reflection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using vc.Ifx.Extensions;
-using vc.Ifx.Providers.Framework;
+using vc.Ifx.Collections;
+using vc.Ifx.Conversion;
+using vc.Ifx.Numerics;
+using vc.Ifx.Reflection;
+using vc.Ifx.Temporal;
+using vc.Ifx.Configuration;
+using vc.Ifx.Framework;
 using vc.Ifx.Storage;
 
 namespace vc.Ifx.UnitTests.Aggregator;
@@ -48,7 +53,7 @@ public sealed class RuntimeUtilityTests
         values.AddRange([1, 2]);
         values.AddRange([]);
         CollectionAssert.AreEqual(new[] { 1, 2 }, values.ToArray());
-        Assert.ThrowsExactly<ArgumentNullException>(() => vc.Ifx.Extensions.CollectionExtensions.AddRange<int>(null!, []));
+        Assert.ThrowsExactly<ArgumentNullException>(() => vc.Ifx.Collections.CollectionExtensions.AddRange<int>(null!, []));
         Assert.ThrowsExactly<ArgumentNullException>(() => values.AddRange(null!));
         var observed = new List<int>();
         ((IEnumerable<int>)values).ForEach(observed.Add);

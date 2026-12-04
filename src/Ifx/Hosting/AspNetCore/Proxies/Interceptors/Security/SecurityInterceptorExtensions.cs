@@ -1,6 +1,6 @@
 using vc.Ifx.Proxy;
 using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Security.Web;
-using vc.Ifx.Providers.Secrets;
+using vc.Ifx.Secrets;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;

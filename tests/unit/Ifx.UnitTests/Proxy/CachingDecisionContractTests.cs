@@ -3,7 +3,6 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Interceptors.Caching;
-using vc.Ifx.Proxy.Interceptors.Caching.Providers;
 
 namespace vc.Ifx.UnitTests.Proxy;
 

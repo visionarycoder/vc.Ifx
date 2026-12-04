@@ -1,3 +1,4 @@
+using vc.Ifx.Identification;
 using vc.Ifx.Roslyn.Generators;
 
 namespace vc.Ifx.UnitTests.Generators.Implementation;
@@ -6,7 +7,7 @@ namespace vc.Ifx.UnitTests.Generators.Implementation;
 public sealed class LegacyGeneratorTests
 {
     private const string Header = "using System; using System.Threading.Tasks; using vc.Ifx.Roslyn.Generators.Attributes; ";
-    private const string EnumerationBase = "namespace vc.Ifx.Primitives { public abstract class Enumeration(int id, string name) { public int Id { get; } = id; public string Name { get; } = name; } }";
+    private const string EnumerationBase = "namespace vc.Ifx { public abstract class Enumeration(int id, string name) { public int Id { get; } = id; public string Name { get; } = name; } }";
 
     [TestMethod]
     public void EnumerationDefaultAndExplicitOptionsCompileAndRun()
@@ -28,7 +29,7 @@ public sealed class LegacyGeneratorTests
     [TestMethod]
     [DataRow("[GenerateEnumeration(\"Status\")]")]
     [DataRow("[GenerateEnumeration(\"Status\", \"Missing\")]")]
-    [DataRow("[GenerateEnumeration(\"Status\", DefaultName=\"Busy\", Namespace=\"Output\", EnumerationNamespace=\"vc.Ifx.Primitives\", EnumerationTypeName=\"Enumeration\")]")]
+    [DataRow("[GenerateEnumeration(\"Status\", DefaultName=\"Busy\", Namespace=\"Output\", EnumerationNamespace=\"vc.Ifx\", EnumerationTypeName=\"Enumeration\")]")]
     public void EnumerationFallbackAndNamespaceOptionsCompile(string attribute) => GeneratorHarness.Run(
         Header + attribute + " public enum Code { Ready, Busy }" + EnumerationBase, new EnumerationGenerator()).AssertCompiles();
 

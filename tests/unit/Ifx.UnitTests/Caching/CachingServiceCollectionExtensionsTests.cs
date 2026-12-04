@@ -3,11 +3,10 @@
 
 using Microsoft.Extensions.DependencyInjection;
 using vc.Ifx.Proxy.Interceptors.Caching;
-using vc.Ifx.Proxy.Interceptors.Caching.Providers;
-using DefaultCacheKeyProvider = vc.Ifx.Proxy.Interceptors.Caching.Providers.DefaultCacheKeyProvider;
-using DefaultCachePolicyProvider = vc.Ifx.Proxy.Interceptors.Caching.Providers.DefaultCachePolicyProvider;
-using ICacheKeyProvider = vc.Ifx.Proxy.Interceptors.Caching.Providers.ICacheKeyProvider;
-using ICachePolicyProvider = vc.Ifx.Proxy.Interceptors.Caching.Providers.ICachePolicyProvider;
+using DefaultCacheKeyProvider = vc.Ifx.Proxy.Interceptors.Caching.DefaultCacheKeyProvider;
+using DefaultCachePolicyProvider = vc.Ifx.Proxy.Interceptors.Caching.DefaultCachePolicyProvider;
+using ICacheKeyProvider = vc.Ifx.Proxy.Interceptors.Caching.ICacheKeyProvider;
+using ICachePolicyProvider = vc.Ifx.Proxy.Interceptors.Caching.ICachePolicyProvider;
 
 namespace vc.Ifx.UnitTests.Caching;
 

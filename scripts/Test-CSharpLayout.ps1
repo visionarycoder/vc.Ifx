@@ -17,6 +17,11 @@ $types = foreach ($file in Get-ChildItem -LiteralPath $Root -Filter *.cs -Recurs
         $prefix = $xml.SelectSingleNode('//RootNamespace').InnerText
         if (!$prefix) { $prefix = 'vc.' + $project[0].BaseName }
         $sub = [IO.Path]::GetRelativePath($dir.FullName, $file.DirectoryName)
+        $isTooling = $project[0].BaseName -like 'Ifx.Roslyn.*'
+        $isTest = $xml.SelectSingleNode('//IsTestProject').InnerText -eq 'true' -or $path -match '^tests/'
+        if (!$isTest -and !$isTooling -and $sub -match '(^|[\\/])(Primitives|Helpers|Utilities|Providers|Extensions|Abstractions)([\\/]|$)') {
+            $errorsFound.Add("$path requires a capability folder")
+        }
         if ($sub -ne '.') { $prefix += '.' + $sub.Replace('\','.').Replace('/','.') }
     } elseif ($path -cmatch '^samples/components/(.+)/[^/]+\.cs$') {
         $prefix = 'vc.Agentic.Samples.Components.' + $Matches[1].Replace('/','.')

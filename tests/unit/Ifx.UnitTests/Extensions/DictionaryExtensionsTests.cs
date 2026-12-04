@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 using System.Collections.ObjectModel;
-using vc.Ifx.Extensions;
+using vc.Ifx.Collections;
 
 namespace vc.Ifx.UnitTests.Extensions;
 

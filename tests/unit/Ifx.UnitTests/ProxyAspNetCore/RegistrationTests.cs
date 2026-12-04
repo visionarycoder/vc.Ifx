@@ -6,20 +6,16 @@ using Moq;
 using vc.Ifx.Proxy;
 using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors;
 using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication;
-using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication.Providers;
 using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Security;
 using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Security.Web;
 using vc.Ifx.Proxy.Interceptors;
 using vc.Ifx.Proxy.Interceptors.Auditing;
 using vc.Ifx.Proxy.Interceptors.Authentication;
-using vc.Ifx.Proxy.Interceptors.Authentication.Interceptors;
 using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
-using vc.Ifx.Proxy.Interceptors.Authentication.Providers;
 using vc.Ifx.Proxy.Interceptors.Caching;
-using vc.Ifx.Proxy.Interceptors.Caching.Providers;
 using vc.Ifx.Proxy.Interceptors.Retries;
 using vc.Ifx.Proxy.Interceptors.Security;
-using vc.Ifx.Providers.Secrets;
+using vc.Ifx.Secrets;
 
 namespace vc.Ifx.UnitTests.ProxyAspNetCore;
 

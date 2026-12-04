@@ -5,7 +5,7 @@ using vc.Ifx.Logging;
 namespace vc.Ifx.UnitTests.Logging;
 
 /// <summary>
-/// Data-driven unit tests for the <see cref="LogHelper"/> class.
+/// Data-driven unit tests for the <see cref="LogWriter"/> class.
 /// Tests all synchronous and asynchronous logging methods with various scenarios.
 /// </summary>
 [TestClass]
@@ -28,7 +28,7 @@ public class LogHelperTests
         const string message = "Trace message";
 
         // Act
-        LogHelper.LogTraceMessage(mockLogger.Object, message);
+        LogWriter.LogTraceMessage(mockLogger.Object, message);
 
         // Assert
         mockLogger.Verify(
@@ -49,7 +49,7 @@ public class LogHelperTests
         var exception = new InvalidOperationException("Test exception");
 
         // Act
-        LogHelper.LogTraceMessage(mockLogger.Object, message, exception);
+        LogWriter.LogTraceMessage(mockLogger.Object, message, exception);
 
         // Assert
         mockLogger.Verify(
@@ -69,7 +69,7 @@ public class LogHelperTests
         const string message = "Debug message";
 
         // Act
-        LogHelper.LogDebugMessage(mockLogger.Object, message);
+        LogWriter.LogDebugMessage(mockLogger.Object, message);
 
         // Assert
         mockLogger.Verify(
@@ -90,7 +90,7 @@ public class LogHelperTests
         var exception = new ArgumentException("Test exception");
 
         // Act
-        LogHelper.LogDebugMessage(mockLogger.Object, message, exception);
+        LogWriter.LogDebugMessage(mockLogger.Object, message, exception);
 
         // Assert
         mockLogger.Verify(
@@ -110,7 +110,7 @@ public class LogHelperTests
         const string message = "Information message";
 
         // Act
-        LogHelper.LogInformationMessage(mockLogger.Object, message);
+        LogWriter.LogInformationMessage(mockLogger.Object, message);
 
         // Assert
         mockLogger.Verify(
@@ -131,7 +131,7 @@ public class LogHelperTests
         var exception = new Exception("Test exception");
 
         // Act
-        LogHelper.LogInformationMessage(mockLogger.Object, message, exception);
+        LogWriter.LogInformationMessage(mockLogger.Object, message, exception);
 
         // Assert
         mockLogger.Verify(
@@ -151,7 +151,7 @@ public class LogHelperTests
         const string message = "Warning message";
 
         // Act
-        LogHelper.LogWarningMessage(mockLogger.Object, message);
+        LogWriter.LogWarningMessage(mockLogger.Object, message);
 
         // Assert
         mockLogger.Verify(
@@ -172,7 +172,7 @@ public class LogHelperTests
         var exception = new TimeoutException("Test exception");
 
         // Act
-        LogHelper.LogWarningMessage(mockLogger.Object, message, exception);
+        LogWriter.LogWarningMessage(mockLogger.Object, message, exception);
 
         // Assert
         mockLogger.Verify(
@@ -192,7 +192,7 @@ public class LogHelperTests
         const string message = "Error message";
 
         // Act
-        LogHelper.LogErrorMessage(mockLogger.Object, message);
+        LogWriter.LogErrorMessage(mockLogger.Object, message);
 
         // Assert
         mockLogger.Verify(
@@ -213,7 +213,7 @@ public class LogHelperTests
         var exception = new IOException("Test exception");
 
         // Act
-        LogHelper.LogErrorMessage(mockLogger.Object, message, exception);
+        LogWriter.LogErrorMessage(mockLogger.Object, message, exception);
 
         // Assert
         mockLogger.Verify(
@@ -233,7 +233,7 @@ public class LogHelperTests
         const string message = "Critical message";
 
         // Act
-        LogHelper.LogCriticalMessage(mockLogger.Object, message);
+        LogWriter.LogCriticalMessage(mockLogger.Object, message);
 
         // Assert
         mockLogger.Verify(
@@ -254,7 +254,7 @@ public class LogHelperTests
         var exception = new OutOfMemoryException("Test exception");
 
         // Act
-        LogHelper.LogCriticalMessage(mockLogger.Object, message, exception);
+        LogWriter.LogCriticalMessage(mockLogger.Object, message, exception);
 
         // Assert
         mockLogger.Verify(
@@ -281,7 +281,7 @@ public class LogHelperTests
     public void Log_WithValidLogLevel_ShouldLogAtCorrectLevel(LogLevel logLevel, string message)
     {
         // Act
-        LogHelper.Log(mockLogger.Object, message, logLevel);
+        LogWriter.Log(mockLogger.Object, message, logLevel);
 
         // Assert
         mockLogger.Verify(
@@ -301,7 +301,7 @@ public class LogHelperTests
         const string message = "Default level message";
 
         // Act
-        LogHelper.Log(mockLogger.Object, message);
+        LogWriter.Log(mockLogger.Object, message);
 
         // Assert
         mockLogger.Verify(
@@ -322,7 +322,7 @@ public class LogHelperTests
         var exception = new ApplicationException("Test exception");
 
         // Act
-        LogHelper.Log(mockLogger.Object, message, LogLevel.Error, exception);
+        LogWriter.Log(mockLogger.Object, message, LogLevel.Error, exception);
 
         // Assert
         mockLogger.Verify(
@@ -343,7 +343,7 @@ public class LogHelperTests
         const LogLevel invalidLogLevel = (LogLevel)999;
 
         // Act
-        Action act = () => LogHelper.Log(mockLogger.Object, message, invalidLogLevel);
+        Action act = () => LogWriter.Log(mockLogger.Object, message, invalidLogLevel);
 
         // Assert
         act.Should().Throw<ArgumentOutOfRangeException>()
@@ -362,7 +362,7 @@ public class LogHelperTests
         const string message = "Async trace message";
 
         // Act
-        await LogHelper.LogTraceMessageAsync(mockLogger.Object, message);
+        await LogWriter.LogTraceMessageAsync(mockLogger.Object, message);
 
         // Assert
         mockLogger.Verify(
@@ -383,7 +383,7 @@ public class LogHelperTests
         var exception = new InvalidOperationException("Test exception");
 
         // Act
-        await LogHelper.LogTraceMessageAsync(mockLogger.Object, message, exception);
+        await LogWriter.LogTraceMessageAsync(mockLogger.Object, message, exception);
 
         // Assert
         mockLogger.Verify(
@@ -405,7 +405,7 @@ public class LogHelperTests
         cts.Cancel();
 
         // Act
-        Func<Task> act = async () => await LogHelper.LogTraceMessageAsync(mockLogger.Object, message, null, cts.Token);
+        Func<Task> act = async () => await LogWriter.LogTraceMessageAsync(mockLogger.Object, message, null, cts.Token);
 
         // Assert
         await act.Should().ThrowAsync<OperationCanceledException>();
@@ -426,7 +426,7 @@ public class LogHelperTests
         const string message = "Async debug message";
 
         // Act
-        await LogHelper.LogDebugMessageAsync(mockLogger.Object, message);
+        await LogWriter.LogDebugMessageAsync(mockLogger.Object, message);
 
         // Assert
         mockLogger.Verify(
@@ -447,7 +447,7 @@ public class LogHelperTests
         var exception = new ArgumentException("Test exception");
 
         // Act
-        await LogHelper.LogDebugMessageAsync(mockLogger.Object, message, exception);
+        await LogWriter.LogDebugMessageAsync(mockLogger.Object, message, exception);
 
         // Assert
         mockLogger.Verify(
@@ -467,7 +467,7 @@ public class LogHelperTests
         const string message = "Async information message";
 
         // Act
-        await LogHelper.LogInformationMessageAsync(mockLogger.Object, message);
+        await LogWriter.LogInformationMessageAsync(mockLogger.Object, message);
 
         // Assert
         mockLogger.Verify(
@@ -488,7 +488,7 @@ public class LogHelperTests
         var exception = new Exception("Test exception");
 
         // Act
-        await LogHelper.LogInformationMessageAsync(mockLogger.Object, message, exception);
+        await LogWriter.LogInformationMessageAsync(mockLogger.Object, message, exception);
 
         // Assert
         mockLogger.Verify(
@@ -508,7 +508,7 @@ public class LogHelperTests
         const string message = "Async warning message";
 
         // Act
-        await LogHelper.LogWarningMessageAsync(mockLogger.Object, message);
+        await LogWriter.LogWarningMessageAsync(mockLogger.Object, message);
 
         // Assert
         mockLogger.Verify(
@@ -529,7 +529,7 @@ public class LogHelperTests
         var exception = new TimeoutException("Test exception");
 
         // Act
-        await LogHelper.LogWarningMessageAsync(mockLogger.Object, message, exception);
+        await LogWriter.LogWarningMessageAsync(mockLogger.Object, message, exception);
 
         // Assert
         mockLogger.Verify(
@@ -549,7 +549,7 @@ public class LogHelperTests
         const string message = "Async error message";
 
         // Act
-        await LogHelper.LogErrorMessageAsync(mockLogger.Object, message);
+        await LogWriter.LogErrorMessageAsync(mockLogger.Object, message);
 
         // Assert
         mockLogger.Verify(
@@ -570,7 +570,7 @@ public class LogHelperTests
         var exception = new IOException("Test exception");
 
         // Act
-        await LogHelper.LogErrorMessageAsync(mockLogger.Object, message, exception);
+        await LogWriter.LogErrorMessageAsync(mockLogger.Object, message, exception);
 
         // Assert
         mockLogger.Verify(
@@ -590,7 +590,7 @@ public class LogHelperTests
         const string message = "Async critical message";
 
         // Act
-        await LogHelper.LogCriticalMessageAsync(mockLogger.Object, message);
+        await LogWriter.LogCriticalMessageAsync(mockLogger.Object, message);
 
         // Assert
         mockLogger.Verify(
@@ -611,7 +611,7 @@ public class LogHelperTests
         var exception = new OutOfMemoryException("Test exception");
 
         // Act
-        await LogHelper.LogCriticalMessageAsync(mockLogger.Object, message, exception);
+        await LogWriter.LogCriticalMessageAsync(mockLogger.Object, message, exception);
 
         // Assert
         mockLogger.Verify(
@@ -638,7 +638,7 @@ public class LogHelperTests
     public async Task LogAsync_WithValidLogLevel_ShouldLogAtCorrectLevel(LogLevel logLevel, string message)
     {
         // Act
-        await LogHelper.LogAsync(mockLogger.Object, message, logLevel);
+        await LogWriter.LogAsync(mockLogger.Object, message, logLevel);
 
         // Assert
         mockLogger.Verify(
@@ -658,7 +658,7 @@ public class LogHelperTests
         const string message = "Async default level message";
 
         // Act
-        await LogHelper.LogAsync(mockLogger.Object, message);
+        await LogWriter.LogAsync(mockLogger.Object, message);
 
         // Assert
         mockLogger.Verify(
@@ -679,7 +679,7 @@ public class LogHelperTests
         var exception = new ApplicationException("Test exception");
 
         // Act
-        await LogHelper.LogAsync(mockLogger.Object, message, LogLevel.Error, exception);
+        await LogWriter.LogAsync(mockLogger.Object, message, LogLevel.Error, exception);
 
         // Assert
         mockLogger.Verify(
@@ -701,7 +701,7 @@ public class LogHelperTests
         cts.Cancel();
 
         // Act
-        Func<Task> act = async () => await LogHelper.LogAsync(mockLogger.Object, message, cancellationToken: cts.Token);
+        Func<Task> act = async () => await LogWriter.LogAsync(mockLogger.Object, message, cancellationToken: cts.Token);
 
         // Assert
         await act.Should().ThrowAsync<OperationCanceledException>();
@@ -723,7 +723,7 @@ public class LogHelperTests
         const LogLevel invalidLogLevel = (LogLevel)999;
 
         // Act
-        Func<Task> act = async () => await LogHelper.LogAsync(mockLogger.Object, message, invalidLogLevel);
+        Func<Task> act = async () => await LogWriter.LogAsync(mockLogger.Object, message, invalidLogLevel);
 
         // Assert
         await act.Should().ThrowAsync<ArgumentOutOfRangeException>()
@@ -742,7 +742,7 @@ public class LogHelperTests
         const string message = "";
 
         // Act
-        LogHelper.LogInformationMessage(mockLogger.Object, message);
+        LogWriter.LogInformationMessage(mockLogger.Object, message);
 
         // Assert
         mockLogger.Verify(
@@ -762,7 +762,7 @@ public class LogHelperTests
         const string message = "";
 
         // Act
-        await LogHelper.LogInformationMessageAsync(mockLogger.Object, message);
+        await LogWriter.LogInformationMessageAsync(mockLogger.Object, message);
 
         // Assert
         mockLogger.Verify(
@@ -782,7 +782,7 @@ public class LogHelperTests
         const string message = "Message without exception";
 
         // Act
-        LogHelper.Log(mockLogger.Object, message, LogLevel.Information, null);
+        LogWriter.Log(mockLogger.Object, message, LogLevel.Information, null);
 
         // Assert
         mockLogger.Verify(
@@ -802,7 +802,7 @@ public class LogHelperTests
         const string message = "Async message without exception";
 
         // Act
-        await LogHelper.LogAsync(mockLogger.Object, message, LogLevel.Information, null);
+        await LogWriter.LogAsync(mockLogger.Object, message, LogLevel.Information, null);
 
         // Assert
         mockLogger.Verify(

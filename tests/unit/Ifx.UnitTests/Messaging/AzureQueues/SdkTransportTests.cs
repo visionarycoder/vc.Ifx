@@ -1,3 +1,4 @@
+using vc.Ifx.Text;
 using Azure;
 using Azure.Core.Pipeline;
 using Azure.Storage.Queues;

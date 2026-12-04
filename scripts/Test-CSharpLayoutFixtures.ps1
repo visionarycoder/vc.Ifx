@@ -9,6 +9,10 @@ function ExpectFailure([string] $message) {
 }
 try {
     Set-Content "$root/Example.csproj" '<Project><PropertyGroup><RootNamespace>vc.Example</RootNamespace></PropertyGroup></Project>'
+    $null = New-Item -ItemType Directory -Path "$root/Primitives"
+    Set-Content "$root/Primitives/Month.cs" 'namespace vc.Example.Primitives; public class Month {}'
+    ExpectFailure 'requires a capability folder'
+    Remove-Item -LiteralPath "$root/Primitives/Month.cs"
     Set-Content "$root/Identity.cs" 'namespace vc.Example; public class Identity<TOwner> { class Nested {} }'
     & $check -Root $root
     Rename-Item "$root/Identity.cs" 'IdentityOfT.cs'

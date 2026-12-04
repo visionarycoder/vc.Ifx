@@ -4,7 +4,7 @@ using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using Moq;
-using vc.Ifx.Extensions;
+using vc.Ifx.Reflection;
 
 namespace vc.Ifx.UnitTests.Extensions;
 

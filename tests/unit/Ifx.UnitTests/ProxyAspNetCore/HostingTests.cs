@@ -15,7 +15,6 @@ using System.Text;
 using System.Text.Encodings.Web;
 using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication;
 using vc.Ifx.Proxy.Interceptors.Authentication;
-using vc.Ifx.Proxy.Interceptors.Authentication.Providers;
 
 namespace vc.Ifx.UnitTests.ProxyAspNetCore;
 

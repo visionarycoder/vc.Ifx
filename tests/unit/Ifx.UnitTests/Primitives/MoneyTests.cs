@@ -1,3 +1,5 @@
+using vc.Ifx.Finance;
+using System.Text.Json;
 using vc.Ifx;
 
 namespace vc.Ifx.UnitTests.Primitives;
@@ -5,6 +7,24 @@ namespace vc.Ifx.UnitTests.Primitives;
 [TestClass]
 public class MoneyTests
 {
+    [TestMethod]
+    public void CurrencyAndAmountRoundTripWithoutInfrastructureMetadata()
+    {
+        var money = new Money(12.34m, Currency.Usd);
+        string json = JsonSerializer.Serialize(money);
+        JsonSerializer.Deserialize<Money>(json).Should().Be(money);
+        json.Should().NotContain("ValueType").And.NotContain("BoxedValue");
+        Money.Parse(money.ToString()).Should().Be(money);
+    }
+
+    [TestMethod]
+    public void PercentageAndArithmeticPreserveCurrency()
+    {
+        var money = new Money(100m, Currency.Usd);
+        money.Apply(new vc.Ifx.Numerics.Percentage(15)).Should().Be(new Money(15m, "USD"));
+        (money + money / 2m).Should().Be(new Money(150m, "USD"));
+    }
+
     #region Construction
 
     [TestMethod]
@@ -18,7 +38,7 @@ public class MoneyTests
         var money = new Money(expectedAmount, currency);
 
         money.Amount.Should().Be(expectedAmount);
-        money.Currency.Should().Be(expectedCurrency);
+        money.Currency.Code.Should().Be(expectedCurrency);
         money.Value.Should().Be(expectedAmount);
     }
 
@@ -44,7 +64,7 @@ public class MoneyTests
         var money = Money.Create(12.34m, "usd");
 
         money.Amount.Should().Be(12.34m);
-        money.Currency.Should().Be("USD");
+        money.Currency.Code.Should().Be("USD");
     }
 
     [TestMethod]
@@ -53,7 +73,7 @@ public class MoneyTests
         var money = Money.Zero("usd");
 
         money.Amount.Should().Be(0m);
-        money.Currency.Should().Be("USD");
+        money.Currency.Code.Should().Be("USD");
     }
 
     #endregion
@@ -66,7 +86,7 @@ public class MoneyTests
         var money = Money.Parse("usd 12.34");
 
         money.Amount.Should().Be(12.34m);
-        money.Currency.Should().Be("USD");
+        money.Currency.Code.Should().Be("USD");
     }
 
     [TestMethod]
@@ -93,7 +113,7 @@ public class MoneyTests
         result.Should().BeTrue();
         money.Should().NotBeNull();
         money!.Amount.Should().Be(12.34m);
-        money.Currency.Should().Be("USD");
+        money.Currency.Code.Should().Be("USD");
     }
 
     [TestMethod]
@@ -125,7 +145,7 @@ public class MoneyTests
         Money result = left.Add(right);
 
         result.Amount.Should().Be(12.50m);
-        result.Currency.Should().Be("USD");
+        result.Currency.Code.Should().Be("USD");
     }
 
     [TestMethod]
@@ -160,7 +180,7 @@ public class MoneyTests
         Money result = left.Subtract(right);
 
         result.Amount.Should().Be(7.50m);
-        result.Currency.Should().Be("USD");
+        result.Currency.Code.Should().Be("USD");
     }
 
     [TestMethod]

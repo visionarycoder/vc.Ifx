@@ -3,7 +3,7 @@ using System.Text;
 using FluentAssertions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-using vc.Ifx.Extensions;
+using vc.Ifx.Conversion;
 
 namespace vc.Ifx.UnitTests.Extensions;
 

@@ -2,7 +2,7 @@
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
 using vc.Ifx.Proxy;
-using vc.Ifx.Proxy.Interceptors.Caching.Providers;
+using vc.Ifx.Proxy.Interceptors.Caching;
 
 namespace vc.Ifx.UnitTests.Caching.Providers;
 

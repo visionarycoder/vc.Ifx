@@ -2,11 +2,9 @@
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
 using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication;
-using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication.Providers;
 using Microsoft.Extensions.DependencyInjection;
 using vc.Ifx.Proxy.Interceptors.Authentication;
 using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
-using vc.Ifx.Proxy.Interceptors.Authentication.Providers;
 
 namespace vc.Ifx.UnitTests.Authentication;
 

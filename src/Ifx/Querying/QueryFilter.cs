@@ -1,4 +1,4 @@
-// vc.Ifx.Extensions.Querying
+// vc.Ifx.Querying
 
 using System.Linq.Expressions;
 namespace vc.Ifx.Querying;

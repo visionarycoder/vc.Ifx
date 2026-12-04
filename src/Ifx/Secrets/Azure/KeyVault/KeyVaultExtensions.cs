@@ -1,4 +1,5 @@
-using vc.Ifx.Providers.Secrets;
+using vc.Ifx.Secrets.Local;
+using vc.Ifx.Secrets;
 using Azure.Core;
 using Azure.Identity;
 using Azure.Security.KeyVault.Secrets;
@@ -9,10 +10,6 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
-using System.Diagnostics.CodeAnalysis;
-using System.Diagnostics;
-using System.Reflection;
-using System.Runtime.ExceptionServices;
 
 namespace vc.Ifx.Secrets.Azure.KeyVault;
 
@@ -42,7 +39,7 @@ public static class KeyVaultExtensions
 
         if (settings.UseLocalSecrets)
         {
-            services.AddSingleton(CreateLocalProvider(configuration, settings));
+            services.AddSingleton<ISecretProvider>(new LocalSecretProvider(configuration, settings));
         }
         else
         {
@@ -73,37 +70,5 @@ public static class KeyVaultExtensions
         ArgumentNullException.ThrowIfNull(services);
         services.AddSingleton<ISecretProvider>(NullSecretProvider.Instance);
         return services;
-    }
-
-    private static ISecretProvider CreateLocalProvider(IConfiguration configuration, KeyVaultOptions options) =>
-        CreateLocalProvider(typeof(vc.Ifx.Providers.Secrets.Local.LocalSecretProvider), configuration, options);
-
-    private static ISecretProvider CreateLocalProvider(Type? providerType, IConfiguration configuration, KeyVaultOptions options)
-    {
-        ArgumentNullException.ThrowIfNull(configuration);
-        ArgumentNullException.ThrowIfNull(options);
-        if (providerType is null)
-        {
-            throw new InvalidOperationException("Local secrets support requires the Ifx.Secrets.Local assembly.");
-        }
-
-        try
-        {
-            object? provider = Activator.CreateInstance(providerType, configuration, KeyVaultSettings.Snapshot(options));
-            return provider as ISecretProvider
-                ?? throw new InvalidOperationException("Local secrets support could not create an ISecretProvider instance.");
-        }
-        catch (TargetInvocationException exception) when (exception.InnerException is not null)
-        {
-            return Rethrow<ISecretProvider>(exception.InnerException);
-        }
-    }
-
-    [ExcludeFromCodeCoverage]
-    [DoesNotReturn]
-    private static T Rethrow<T>(Exception exception)
-    {
-        ExceptionDispatchInfo.Capture(exception).Throw();
-        throw new UnreachableException();
     }
 }
