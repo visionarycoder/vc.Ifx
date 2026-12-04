@@ -1,17 +1,9 @@
-using vc.Ifx.Secrets.Local;
-using vc.Ifx.Secrets;
-using Azure.Core;
-using Azure.Identity;
-using Azure.Security.KeyVault.Secrets;
-using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
-
 using vc.Ifx.Secrets.Azure.KeyVault;
+using vc.Ifx.Secrets.Local;
 
 namespace vc.Ifx.Secrets;
 
@@ -45,19 +37,7 @@ public static class SecretServiceCollectionExtensions
         }
         else
         {
-            KeyVaultSettings.ValidateRemote(settings, requireUri: true);
-            services.AddMemoryCache();
-            services.TryAddSingleton<TimeProvider>(TimeProvider.System);
-            services.TryAddSingleton<TokenCredential>(_ =>
-                new DefaultAzureCredential(new DefaultAzureCredentialOptions { ExcludeInteractiveBrowserCredential = true }));
-            services.TryAddSingleton(KeyVaultSettings.CreateClientOptions(settings));
-            services.TryAddSingleton(provider => new SecretClient(settings.VaultUri!,
-                provider.GetRequiredService<TokenCredential>(), provider.GetRequiredService<SecretClientOptions>()));
-            services.TryAddSingleton<ISecretProvider>(provider => new KeyVaultSecretProvider(
-                provider.GetRequiredService<SecretClient>(), Options.Create(KeyVaultSettings.Snapshot(settings)),
-                provider.GetRequiredService<IMemoryCache>(),
-                provider.GetService<ILogger<KeyVaultSecretProvider>>() ?? NullLogger<KeyVaultSecretProvider>.Instance,
-                provider.GetRequiredService<TimeProvider>()));
+            KeyVaultRegistration.Register(services, settings);
         }
 
         services.TryAddSingleton<IOptions<KeyVaultOptions>>(Options.Create(KeyVaultSettings.Snapshot(settings)));

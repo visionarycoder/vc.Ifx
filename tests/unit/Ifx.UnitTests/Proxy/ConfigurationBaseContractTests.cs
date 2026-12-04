@@ -1,10 +1,11 @@
+using vc.Ifx.Configuration.Azure.AppConfiguration;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using vc.Ifx.Configuration;
-using ConfigExtensions = vc.Ifx.Configuration.ConfigurationExtensions;
+using ConfigExtensions = vc.Ifx.Configuration.Azure.AppConfiguration.AzureConfigurationExtensions;
 using ProviderBase = vc.Ifx.Configuration.ConfigurationProvider;
 
 namespace vc.Ifx.UnitTests.Proxy;
@@ -37,7 +38,7 @@ public sealed class ConfigurationBaseContractTests
             int calls = 0;
             Assert.AreSame(services, ConfigExtensions.AddAzureAppConfiguration(services, root, options => calls++));
             using var container = services.BuildServiceProvider();
-            var options = container.GetRequiredService<ConfigurationOptions>();
+            var options = container.GetRequiredService<AzureConfigurationProviderOptions>();
             Assert.IsNull(options.Endpoint);
             Assert.AreEqual("Production", options.Label);
             Assert.AreEqual("App:Sentinel", options.SentinelKey);
@@ -50,8 +51,8 @@ public sealed class ConfigurationBaseContractTests
             Assert.AreEqual(0, builder.Sources.Count);
             foreach (var configured in new[]
             {
-                new ConfigurationOptions { Endpoint = new("https://example.azconfig.io"), Label = "Test" },
-                new ConfigurationOptions { UseConnectionString = true, ConnectionString = "Endpoint=https://example.azconfig.io;Id=id;Secret=YWJj" }
+                new AzureConfigurationProviderOptions { Endpoint = new("https://example.azconfig.io"), Label = "Test" },
+                new AzureConfigurationProviderOptions { UseConnectionString = true, ConnectionString = "Endpoint=https://example.azconfig.io;Id=id;Secret=YWJj" }
             })
             {
                 var configuredBuilder = new ConfigurationBuilder();
@@ -66,12 +67,12 @@ public sealed class ConfigurationBaseContractTests
             var configuredServices = new ServiceCollection();
             ConfigExtensions.AddAzureAppConfiguration(configuredServices, configuredRoot);
             using var configuredContainer = configuredServices.BuildServiceProvider();
-            Assert.AreEqual("configured", configuredContainer.GetRequiredService<ConfigurationOptions>().Label);
+            Assert.AreEqual("configured", configuredContainer.GetRequiredService<AzureConfigurationProviderOptions>().Label);
             Assert.ThrowsExactly<ArgumentNullException>(() => ConfigExtensions.AddAzureAppConfiguration((IServiceCollection)null!, root));
             Assert.ThrowsExactly<ArgumentNullException>(() => ConfigExtensions.AddAzureAppConfiguration(services, null!));
             Assert.ThrowsExactly<ArgumentNullException>(() => ConfigExtensions.AddAzureAppConfiguration((IConfigurationBuilder)null!, options));
-            Assert.ThrowsExactly<ArgumentNullException>(() => ConfigExtensions.AddAzureAppConfiguration(builder, (ConfigurationOptions)null!));
-            Assert.ThrowsExactly<InvalidOperationException>(() => ConfigExtensions.AddAzureAppConfiguration(builder, new ConfigurationOptions { UseConnectionString = true }));
+            Assert.ThrowsExactly<ArgumentNullException>(() => ConfigExtensions.AddAzureAppConfiguration(builder, (AzureConfigurationProviderOptions)null!));
+            Assert.ThrowsExactly<InvalidOperationException>(() => ConfigExtensions.AddAzureAppConfiguration(builder, new AzureConfigurationProviderOptions { UseConnectionString = true }));
         }
         finally { ConfigExtensions.ConfigurationKey = original; }
     }
