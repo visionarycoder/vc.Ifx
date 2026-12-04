@@ -83,7 +83,7 @@ public class Month
         }
         else
         {
-            throw new ArgumentOutOfRangeException(nameof(ordinal), "Ordinal must be between 0 and 12.");
+            throw new ArgumentOutOfRangeException(nameof(ordinal), "Ordinal must be between 0 and 13 (upper bound exclusive).");
         }
     }
 
