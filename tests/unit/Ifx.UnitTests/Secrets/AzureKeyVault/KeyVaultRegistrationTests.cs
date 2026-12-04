@@ -22,9 +22,9 @@ public sealed class KeyVaultRegistrationTests
     public void RegistrationRejectsNullArguments()
     {
         using var configuration = new ConfigurationManager();
-        Action noServices = () => KeyVaultExtensions.AddAzureKeyVaultSecrets(null!, configuration);
-        Action noConfiguration = () => new ServiceCollection().AddAzureKeyVaultSecrets(null!);
-        Action noNullServices = () => KeyVaultExtensions.AddNullSecrets(null!);
+        Action noServices = () => SecretServiceCollectionExtensions.AddSecrets(null!, configuration);
+        Action noConfiguration = () => new ServiceCollection().AddSecrets(null!);
+        Action noNullServices = () => SecretServiceCollectionExtensions.AddNullSecrets(null!);
 
         noServices.Should().Throw<ArgumentNullException>().WithParameterName("services");
         noConfiguration.Should().Throw<ArgumentNullException>().WithParameterName("configuration");
@@ -40,7 +40,7 @@ public sealed class KeyVaultRegistrationTests
         configuration["Local:Secrets:Password"] = "first";
         var services = new ServiceCollection();
 
-        services.AddAzureKeyVaultSecrets(configuration).Should().BeSameAs(services);
+        services.AddSecrets(configuration).Should().BeSameAs(services);
         using ServiceProvider scope = services.BuildServiceProvider();
         ISecretProvider provider = scope.GetRequiredService<ISecretProvider>();
         provider.Should().BeOfType<LocalSecretProvider>();
@@ -57,7 +57,7 @@ public sealed class KeyVaultRegistrationTests
     {
         using var configuration = new ConfigurationManager();
         var services = new ServiceCollection();
-        services.AddAzureKeyVaultSecrets(configuration, options =>
+        services.AddSecrets(configuration, options =>
         {
             options.UseLocalSecrets = true;
             options.VaultUri = new Uri("http://invalid-for-remote.example/");
@@ -66,7 +66,7 @@ public sealed class KeyVaultRegistrationTests
         using ServiceProvider scope = services.BuildServiceProvider();
         scope.GetRequiredService<ISecretProvider>().Should().BeOfType<LocalSecretProvider>();
 
-        Action invalidPrefix = () => new ServiceCollection().AddAzureKeyVaultSecrets(configuration, options =>
+        Action invalidPrefix = () => new ServiceCollection().AddSecrets(configuration, options =>
         {
             options.UseLocalSecrets = true;
             options.LocalSecretsPrefix = "Invalid::Prefix";
@@ -86,7 +86,7 @@ public sealed class KeyVaultRegistrationTests
     {
         using var configuration = new ConfigurationManager();
         var services = new ServiceCollection();
-        Action action = () => services.AddAzureKeyVaultSecrets(configuration,
+        Action action = () => services.AddSecrets(configuration,
             options => options.VaultUri = uri is null ? null : new Uri(uri, UriKind.RelativeOrAbsolute));
 
         action.Should().Throw<ArgumentException>().WithParameterName("options");
@@ -103,7 +103,7 @@ public sealed class KeyVaultRegistrationTests
     public void RemoteModeRejectsInvalidCacheAndRetryOptions(string invalid)
     {
         using var configuration = new ConfigurationManager();
-        Action action = () => new ServiceCollection().AddAzureKeyVaultSecrets(configuration, options =>
+        Action action = () => new ServiceCollection().AddSecrets(configuration, options =>
         {
             options.VaultUri = new Uri("https://vault.example/");
             switch (invalid)
@@ -143,7 +143,7 @@ public sealed class KeyVaultRegistrationTests
         using var configuration = new ConfigurationManager();
         configuration["KeyVault:VaultUri"] = "https://vault.example/";
         var services = new ServiceCollection();
-        services.AddAzureKeyVaultSecrets(configuration);
+        services.AddSecrets(configuration);
         using ServiceProvider scope = services.BuildServiceProvider();
 
         scope.GetRequiredService<TokenCredential>().Should().BeOfType<DefaultAzureCredential>();
@@ -173,7 +173,7 @@ public sealed class KeyVaultRegistrationTests
         services.AddSingleton<TimeProvider>(clock);
         services.AddSingleton<ILogger<KeyVaultSecretProvider>>(logger);
         KeyVaultOptions? captured = null;
-        services.AddAzureKeyVaultSecrets(configuration, options =>
+        services.AddSecrets(configuration, options =>
         {
             options.MaxRetries = 10;
             options.RetryDelay = TimeSpan.FromSeconds(30);
@@ -207,7 +207,7 @@ public sealed class KeyVaultRegistrationTests
         var credential = new TestCredential();
         var services = new ServiceCollection();
         services.AddSingleton<TokenCredential>(credential);
-        services.AddAzureKeyVaultSecrets(configuration, options =>
+        services.AddSecrets(configuration, options =>
         {
             options.VaultUri = new Uri("https://vault.example/");
             options.MaxRetries = retries;

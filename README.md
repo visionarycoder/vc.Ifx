@@ -5,6 +5,39 @@
 
 vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for application teams. It is a library and tooling repository; it does not contain an application host. Consumers select and reference the packages their applications require.
 
+## Migrating to 4.0
+
+Version 4 changes public type identities and the storage contract. Rebuild consumers after updating the calls below.
+
+| Previous API | Version 4 |
+| --- | --- |
+| Pipeline and proxy interceptor interfaces, order attribute | Implement `vc.Ifx.IInterceptor` and expose `int Order`. Register with `services.AddInterceptor<T>()`. |
+| `AddAzureKeyVaultSecrets` | Import `vc.Ifx.Secrets` and call `services.AddSecrets(configuration)`. Local secrets require explicit opt-in. |
+| `AddConnectionStringFromSecret` | Await `services.AddConnectionStringFromSecretAsync(provider, name, cancellationToken)` during startup. |
+| `AddIfxWebApi`, `UseIfxWebApiExceptionHandling`, `AddIfxOpenTelemetry` | Use `AddWebApi`, `UseWebApiExceptionHandling`, `AddOpenTelemetry`. The three health check methods also drop the Ifx prefix. |
+| Logging registration overloads | Use `AddLoggingInterceptor()`, `AddTimingInterceptor()` or `AddLoggingInterceptors(configure)` in `vc.Ifx.Proxy.Interceptors.Logging`. |
+| Proxy configuration types | Import `vc.Ifx.Configuration` or `vc.Ifx.Configuration.Local`. Azure App Configuration uses `AzureConfigurationProviderOptions` in `vc.Ifx.Configuration.Azure.AppConfiguration`. |
+| `Identifier<T>` | Use `Identity<T>`. Call `NewRandom()` for UUID v4 or `New()` for UUID v7. Register `IdentityJsonConverterFactory` for scalar GUID payloads. |
+| `NonEmptyString` | Use `NonEmptyText` to preserve whitespace. Owner-specific `NonEmptyText<T>` trims surrounding whitespace. |
+| `Querying.PageRequest`, `Querying.Serialization.FilterNode` | Use `OffsetPageRequest` and `SerializedFilterNode`. Page-number requests remain in Pagination. Cursor requests still use `CursorRequest`. |
+| Blocking calls on `IStorageProvider` | Await the corresponding Async method. LocalStorageProvider retains synchronous local operations. |
+
+Lower Order values wrap higher ones. The default is zero and ties preserve registration order.
+Override the typed request overload, the proxy overload or both. A policy forwards calls on paths it does not implement.
+Keep authorization ahead of caching. Typed resilience runs inside timing and metrics so retries count as one logical operation.
+Set `HandlesRequestResilience` on custom typed retry policies to prevent accidental duplication.
+
+### Dependency boundaries before the package split
+
+Keep the runtime in one assembly. Finance may depend on Numerics. Identification, Numerics,
+Temporal and Text depend only on shared value contracts and the BCL, with no I/O.
+Configuration and Secrets own their provider contracts. Provider folders own SDK access.
+Interceptors consume these capabilities. Hosting composes providers and policies.
+The architecture tests check these directions and the project hierarchy gate checks project cycles.
+
+For storage-backed identifiers, `EntityIdentifier<TEntity,TKey>` preserves raw keys on materialization.
+Use `Create` to validate application input. This preserves the existing EF and scalar JSON conventions.
+
 ## Migrating to 3.0
 
 Keep the existing NuGet IDs and assembly references. Update C# imports and
@@ -61,7 +94,7 @@ All startup hooks direct agents to the repository's canonical guidance in [AGENT
 
 The shared compiler package and assembly have moved from `Ifx.Roslyn` to `Ifx.Roslyn.Core`. Update direct references and imports to `vc.Ifx.Roslyn.Core` and `vc.Ifx.Roslyn.Core.Diagnostics`, then rebuild. Analyzer, generator, code fix and reporting project names are unchanged.
 
-The centrally configured package version is **3.0.0** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
+The centrally configured package version is **4.0.0** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
 
 ## Consume a package
 
@@ -69,7 +102,7 @@ Add the package reference that matches your application. For example:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Ifx" Version="3.0.0" />
+  <PackageReference Include="Ifx" Version="4.0.0" />
 </ItemGroup>
 ```
 

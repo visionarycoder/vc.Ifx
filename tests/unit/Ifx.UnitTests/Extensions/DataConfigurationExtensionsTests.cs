@@ -279,103 +279,48 @@ public sealed class DataConfigurationExtensionsTests
 
     #endregion
 
-    #region AddConnectionStringFromSecret Tests
-
     [TestMethod]
-    public void AddConnectionStringFromSecret_WithResolvedSecret_RegistersSingletonString()
+    public async Task SecretRegistrationValidatesInputsBeforeLookup()
     {
-        // Arrange
-        const string secretName = "database-secret";
-        const string connectionString = "Server=secret;Database=app;";
-        IServiceCollection services = new ServiceCollection();
-        var secretProvider = new Mock<ISecretProvider>(MockBehavior.Strict);
-        secretProvider
-            .Setup(provider => provider.GetAsync(secretName, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(connectionString);
-
-        services.AddSingleton(secretProvider.Object);
-        services.AddConnectionStringFromSecret(secretName);
-
-        // Act
-        using ServiceProvider serviceProvider = services.BuildServiceProvider();
-        string resolvedConnectionString = serviceProvider.GetRequiredService<string>();
-
-        // Assert
-        resolvedConnectionString.Should().Be(connectionString);
-        secretProvider.Verify(provider => provider.GetAsync(secretName, It.IsAny<CancellationToken>()), Times.Once);
+        var services = new ServiceCollection();
+        var provider = new Mock<ISecretProvider>(MockBehavior.Strict);
+        await Assert.ThrowsExactlyAsync<ArgumentNullException>(() => DataConfigurationExtensions.AddConnectionStringFromSecretAsync(null!, provider.Object, "db"));
+        await Assert.ThrowsExactlyAsync<ArgumentNullException>(() => services.AddConnectionStringFromSecretAsync(null!, "db"));
+        await Assert.ThrowsExactlyAsync<ArgumentNullException>(() => services.AddConnectionStringFromSecretAsync(provider.Object, null!));
+        await Assert.ThrowsExactlyAsync<ArgumentException>(() => services.AddConnectionStringFromSecretAsync(provider.Object, " "));
+        await Assert.ThrowsExactlyAsync<OperationCanceledException>(() => services.AddConnectionStringFromSecretAsync(provider.Object, "db", new CancellationToken(true)));
+        provider.VerifyNoOtherCalls();
     }
 
     [TestMethod]
-    public void AddConnectionStringFromSecret_WithNullServices_ThrowsArgumentNullException()
-    {
-        // Act
-        Action action = () => DataConfigurationExtensions.AddConnectionStringFromSecret(null!, "database-secret");
-
-        // Assert
-        action.Should().ThrowExactly<ArgumentNullException>()
-            .Which.ParamName.Should().Be("services");
-    }
-
-    [TestMethod]
-    public void AddConnectionStringFromSecret_WithNullSecretName_ThrowsArgumentNullException()
-    {
-        // Arrange
-        IServiceCollection services = new ServiceCollection();
-
-        // Act
-        Action action = () => services.AddConnectionStringFromSecret(null!);
-
-        // Assert
-        action.Should().ThrowExactly<ArgumentNullException>()
-            .Which.ParamName.Should().Be("secretName");
-    }
-
-    [DataTestMethod]
-    [DataRow("")]
-    [DataRow(" ")]
-    [DataRow("   ")]
-    public void AddConnectionStringFromSecret_WithWhitespaceSecretName_ThrowsArgumentException(string secretName)
-    {
-        // Arrange
-        IServiceCollection services = new ServiceCollection();
-
-        // Act
-        Action action = () => services.AddConnectionStringFromSecret(secretName);
-
-        // Assert
-        action.Should().ThrowExactly<ArgumentException>()
-            .Which.ParamName.Should().Be("secretName");
-    }
-
-    [DataTestMethod]
     [DataRow(null)]
     [DataRow("")]
     [DataRow(" ")]
-    [DataRow("   ")]
-    public void AddConnectionStringFromSecret_WithUnavailableSecret_ThrowsInvalidOperationException(string? secretValue)
+    public async Task MissingSecretLeavesCollectionUnchanged(string? value)
     {
-        // Arrange
-        const string secretName = "database-secret";
-        IServiceCollection services = new ServiceCollection();
-        var secretProvider = new Mock<ISecretProvider>(MockBehavior.Strict);
-        secretProvider
-            .Setup(provider => provider.GetAsync(secretName, It.IsAny<CancellationToken>()))
-            .ReturnsAsync(secretValue);
-
-        services.AddSingleton(secretProvider.Object);
-        services.AddConnectionStringFromSecret(secretName);
-
-        // Act
-        using ServiceProvider serviceProvider = services.BuildServiceProvider();
-        Action action = () => _ = serviceProvider.GetRequiredService<string>();
-
-        // Assert
-        action.Should().ThrowExactly<InvalidOperationException>()
-            .WithMessage("Connection string secret 'database-secret' is not available or empty.");
-        secretProvider.Verify(provider => provider.GetAsync(secretName, It.IsAny<CancellationToken>()), Times.Once);
+        var services = new ServiceCollection();
+        var provider = new Mock<ISecretProvider>();
+        provider.Setup(p => p.GetAsync("db", default)).ReturnsAsync(value);
+        await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => services.AddConnectionStringFromSecretAsync(provider.Object, "db"));
+        Assert.AreEqual(0, services.Count);
     }
 
-    #endregion
+    [TestMethod]
+    public async Task SecretRegistrationForwardsCancellationAndCommitsOnlyAfterSuccess()
+    {
+        using var source = new CancellationTokenSource();
+        var services = new ServiceCollection();
+        var provider = new Mock<ISecretProvider>(MockBehavior.Strict);
+        var completion = new TaskCompletionSource<string?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        provider.Setup(p => p.GetAsync("db", source.Token)).Returns(completion.Task);
+        var registration = services.AddConnectionStringFromSecretAsync(provider.Object, "db", source.Token);
+        Assert.AreEqual(0, services.Count);
+        completion.SetResult("resolved");
+        Assert.AreSame(services, await registration);
+        using var container = services.BuildServiceProvider();
+        Assert.AreEqual("resolved", container.GetRequiredService<string>());
+        provider.Verify(p => p.GetAsync("db", source.Token), Times.Once);
+    }
 
     private static IConfiguration CreateConfiguration(string connectionName, string? connectionString)
     {

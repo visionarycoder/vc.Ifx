@@ -1,20 +1,4 @@
-using vc.Ifx;
-using vc.Ifx.Component;
-using vc.Ifx.Pipeline;
-using vc.Ifx.Proxy.Exceptions;
-using vc.Ifx.Querying;
-using vc.Ifx.Querying.Serialization;
-using vc.Ifx.Secrets;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Logging.Abstractions;
-using Microsoft.Extensions.Options;
-using Microsoft.Extensions.Primitives;
-using Polly;
-using Polly.CircuitBreaker;
-using Polly.Retry;
-using System.Threading.RateLimiting;
+using vc.Ifx.Caching;
 
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
@@ -28,7 +12,7 @@ namespace vc.Ifx.Proxy.Interceptors.Caching;
 /// Interceptor that provides intelligent caching for proxy operations to improve performance.
 /// Uses configurable cache policies and providers for flexible caching strategies.
 /// </summary>
-public sealed class CachingInterceptor : IOrderedProxyInterceptor
+public sealed class CachingInterceptor : IInterceptor
 {
     private sealed class DelegateCacheKeyProvider(Func<ProxyContext, string> keyGenerator) : ICacheKeyProvider
     {
@@ -89,7 +73,7 @@ public sealed class CachingInterceptor : IOrderedProxyInterceptor
         {
             logger.LogDebug("Caching disabled for operation '{OperationName}'. Correlation ID: '{CorrelationId}'",
                 operationName, correlationId);
-            return await next(context, cancellationToken);
+            return await next(context, cancellationToken).ConfigureAwait(false);
         }
 
         CachePolicy cachePolicy = policyProvider.GetPolicy(context);
@@ -97,7 +81,7 @@ public sealed class CachingInterceptor : IOrderedProxyInterceptor
         {
             logger.LogDebug("Caching policy disabled for operation '{OperationName}'. Correlation ID: '{CorrelationId}'",
                 operationName, correlationId);
-            return await next(context, cancellationToken);
+            return await next(context, cancellationToken).ConfigureAwait(false);
         }
 
         string? cacheKey = keyProvider.GenerateKey(context);
@@ -105,37 +89,31 @@ public sealed class CachingInterceptor : IOrderedProxyInterceptor
         {
             logger.LogDebug("Cache key generation bypassed caching for operation '{OperationName}'. Correlation ID: '{CorrelationId}'",
                 operationName, correlationId);
-            return await next(context, cancellationToken);
+            return await next(context, cancellationToken).ConfigureAwait(false);
         }
 
-        ProxyResponse<T>? cachedResponse = await proxyCache.GetAsync<T>(cacheKey, cancellationToken);
-        if (cachedResponse != null)
-        {
-            logger.LogDebug("Cache hit for operation '{OperationName}' with key '{CacheKey}'. Correlation ID: '{CorrelationId}'",
-                operationName, cacheKey, correlationId);
-            context.Metadata["CacheHit"] = true;
-            context.Metadata["CacheKey"] = cacheKey;
-            return cachedResponse;
-        }
-
-        logger.LogDebug("Cache miss for operation '{OperationName}' with key '{CacheKey}'. Correlation ID: '{CorrelationId}'",
-            operationName, cacheKey, correlationId);
-
-        ProxyResponse<T> response = await next(context, cancellationToken);
-        if (ShouldCacheResponse(response, cachePolicy))
-        {
-            TimeSpan expiration = GetExpiration(context, cachePolicy);
-            if (expiration > TimeSpan.Zero)
-            {
-                await proxyCache.SetAsync(cacheKey, response, expiration, cancellationToken);
-                logger.LogDebug("Cached successful response for operation '{OperationName}' with key '{CacheKey}' for {Duration}. Correlation ID: '{CorrelationId}'",
-                    operationName, cacheKey, expiration, correlationId);
-            }
-        }
-
-        context.Metadata["CacheHit"] = false;
+        var entry = await CacheAside.GetOrCreateAsync(LookupAsync(), token => next(context, token),
+            StoreAsync, cancellationToken).ConfigureAwait(false);
+        context.Metadata["CacheHit"] = entry.Hit;
         context.Metadata["CacheKey"] = cacheKey;
-        return response;
+        logger.LogDebug("Cache lookup for {OperationName} completed. Hit: {CacheHit}. Correlation ID: {CorrelationId}",
+            operationName, entry.Hit, correlationId);
+        return entry.Value;
+
+        async Task<(bool Hit, ProxyResponse<T> Value)> LookupAsync()
+        {
+            var response = await proxyCache.GetAsync<T>(cacheKey, cancellationToken).ConfigureAwait(false);
+            return (response is not null, response!);
+        }
+
+        Task StoreAsync(ProxyResponse<T> response, CancellationToken token)
+        {
+            if (!ShouldCacheResponse(response, cachePolicy)) return Task.CompletedTask;
+            var expiration = GetExpiration(context, cachePolicy);
+            return expiration > TimeSpan.Zero
+                ? proxyCache.SetAsync(cacheKey, response, expiration, token)
+                : Task.CompletedTask;
+        }
     }
 
     private static ICacheKeyProvider CreateKeyProvider(CachingOptions options)

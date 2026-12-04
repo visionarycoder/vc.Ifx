@@ -7,9 +7,9 @@ additional client wrapper or live vault is required for testing.
 ## Registration
 
 ```csharp
-using vc.Ifx.Secrets.Azure.KeyVault;
+using vc.Ifx.Secrets;
 
-services.AddAzureKeyVaultSecrets(configuration, options =>
+services.AddSecrets(configuration, options =>
 {
     options.VaultUri = new Uri("https://example.vault.azure.net/");
     options.CacheTtl = TimeSpan.FromMinutes(5);
@@ -40,7 +40,7 @@ or cache.
 ## Explicit Local Mode
 
 ```csharp
-services.AddAzureKeyVaultSecrets(configuration, options =>
+services.AddSecrets(configuration, options =>
 {
     options.UseLocalSecrets = true;
     options.LocalSecretsPrefix = "Services:Secrets";

@@ -1,37 +1,10 @@
 # vc.Ifx.Proxy
 
-## Package Scope
-
-`Ifx.Proxy` contains the transport-independent invocation pipeline and its DI
-registration. Its direct package dependencies are `Microsoft.Extensions.Caching.Memory`
-and `Microsoft.Extensions.DependencyInjection`. Policy implementations and provider
-integrations live in their dedicated packages.
-
-## Mission
-
-Compose transport-independent invocation policies around one replaceable transport.
-Interceptors own one source of variation each: authorization, correlation, caching,
-auditing, telemetry, and resilience. HTTP transports and ASP.NET hosting belong in
-their adapter packages; this package does not host endpoints.
-
-## Stable Invocation Contracts
-
-`IProxyPipeline`, `IProxyTransport`, `IProxyInterceptor`, `ProxyDelegate<T>`,
-`ProxyContext`, and `ProxyResponse<T>` retain their signatures. Context is per-call
-mutable state, not a singleton or a concurrently shared request. An interceptor
-may replace the context passed to `next`; the transport receives that context.
-
-Interceptors execute in ascending order, preserving registration order for ties.
-`IOrderedProxyInterceptor.Order` takes precedence over `ProxyInterceptorOrder`.
-An unrelated property named Order does not override an attribute. The built-in
-pipeline is scoped so it can consume scoped interceptors without capturing them
-in a singleton. Hosts register one transport and register/use the pipeline in a
-service scope.
-
-The delegate cancellation token is forwarded through execution. The dedicated
-retry interceptor also honors the legacy context token. Cancellation and original
-exceptions propagate; retry never transforms business errors into successful
-responses. Failed `ProxyResponse<T>` results do not implicitly become exceptions.
+The Ifx runtime composes transport-independent invocation policies around one replaceable transport.
+Register policies with AddInterceptor<T>() and the scoped pipeline with AddProxyPipeline().
+The shared vc.Ifx.IInterceptor contract exposes Order. Lower values run first and the default is zero.
+Ties preserve registration order. A policy can replace the per-call ProxyContext passed to the next delegate.
+The transport receives that context. Keep scoped dependencies within a request scope.
 
 ## Policy Boundaries
 

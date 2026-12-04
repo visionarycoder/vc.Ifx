@@ -47,7 +47,7 @@ public sealed class FilteringQueryingSqliteIntegrationTests
             .Sort(SortSpec<Row>.OrderBy(x => x.Id));
         StringAssert.Contains(query.ToQueryable().ToQueryString(), "eligible");
         Assert.AreEqual(0, database.Commands.Reads);
-        CollectionAssert.AreEqual(new[] { 2, 3 }, await query.Page(new PageRequest(0, 2)).Select(x => x.Id).ToListAsync());
+        CollectionAssert.AreEqual(new[] { 2, 3 }, await query.Page(new OffsetPageRequest(0, 2)).Select(x => x.Id).ToListAsync());
         Assert.AreEqual(10, await query.SumAsync(x => x.Id));
         Assert.AreEqual(10.0 / 3, await query.AverageAsync(x => x.Id), 1e-10);
         Assert.AreEqual(2, await query.MinAsync(x => x.Id));

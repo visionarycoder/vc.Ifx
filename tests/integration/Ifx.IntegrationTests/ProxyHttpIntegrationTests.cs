@@ -211,7 +211,7 @@ public sealed class ProxyHttpIntegrationTests
         .AddSingleton(client)
         .AddProxyPipeline()
         .AddProxyTransport<HttpProxyTransport>()
-        .AddProxyInterceptor<RetryInterceptor>(ServiceLifetime.Scoped)
+        .AddInterceptor<RetryInterceptor>(ServiceLifetime.Scoped)
         .BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
 
     public sealed record Payload(int Value);

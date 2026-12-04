@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Interceptors.Authorization;
@@ -18,7 +18,7 @@ public sealed class AuthorizationBridgeContractTests
         services.AddLogging();
         services.AddProxyPipeline();
         services.AddProxyTransport<CountingTransport>();
-        services.AddProxyInterceptor<SecurityInterceptor>(ServiceLifetime.Scoped);
+        services.AddInterceptor<SecurityInterceptor>(ServiceLifetime.Scoped);
         return services;
     }
 

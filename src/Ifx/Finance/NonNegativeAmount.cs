@@ -1,6 +1,3 @@
-using System.Globalization;
-using vc.Ifx;
-
 namespace vc.Ifx.Finance;
 
 /// <summary>
@@ -15,6 +12,7 @@ public readonly struct NonNegativeAmount<TOwner> : IEquatable<NonNegativeAmount<
     /// </summary>
     /// <param name="value">The non-negative amount value.</param>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="value"/> is negative.</exception>
+    [JsonConstructor]
     public NonNegativeAmount(decimal value)
     {
         if (value < 0m)
@@ -29,9 +27,11 @@ public readonly struct NonNegativeAmount<TOwner> : IEquatable<NonNegativeAmount<
     public decimal Value { get; }
 
     /// <inheritdoc />
+    [JsonIgnore]
     public Type ValueType => typeof(decimal);
 
     /// <inheritdoc />
+    [JsonIgnore]
     public object BoxedValue => Value;
 
     /// <summary>

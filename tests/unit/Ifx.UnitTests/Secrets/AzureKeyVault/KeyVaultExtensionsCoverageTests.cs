@@ -16,7 +16,7 @@ public sealed class KeyVaultExtensionsCoverageTests
         configuration["Local:Example"] = "fixture";
         var services = new ServiceCollection();
         KeyVaultOptions? configured = null;
-        services.AddAzureKeyVaultSecrets(configuration, options =>
+        services.AddSecrets(configuration, options =>
         {
             options.UseLocalSecrets = true;
             options.LocalSecretsPrefix = "Local";

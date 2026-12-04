@@ -5,7 +5,7 @@ function Resolve-IfxTestSelection {
     [CmdletBinding()]
     param([Parameter(Mandatory)][string] $ProjectPath, [string] $SourceScope, [string] $TestPackage)
 
-    if ($TestPackage -and $TestPackage -cnotmatch '^vc\.Ifx(?:\.[A-Za-z0-9]+)*$') { throw 'Invalid TestPackage.' }
+    if ($TestPackage -and $TestPackage -cnotmatch '^Ifx(?:\.[A-Za-z0-9]+)*$') { throw 'Invalid TestPackage.' }
     if ($TestPackage -and -not $SourceScope) { throw 'TestPackage requires TestSourceScope; full tests retain all references.' }
     $scopes = [Collections.Generic.SortedSet[string]]::new([StringComparer]::Ordinal)
     $directory = [IO.Path]::GetDirectoryName([IO.Path]::GetFullPath($ProjectPath))

@@ -1,6 +1,6 @@
 using BenchmarkDotNet.Attributes;
 using vc.Ifx.Querying.Serialization;
-using SerializedFilterNode = vc.Ifx.Querying.Serialization.FilterNode;
+using SerializedFilterNode = vc.Ifx.Querying.Serialization.SerializedFilterNode;
 
 namespace vc.Ifx.Benchmarks.Filtering;
 

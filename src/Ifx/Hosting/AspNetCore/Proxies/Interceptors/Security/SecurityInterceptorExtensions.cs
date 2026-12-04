@@ -1,4 +1,3 @@
-using vc.Ifx.Proxy;
 using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Security.Web;
 using vc.Ifx.Secrets;
 using Microsoft.Extensions.DependencyInjection;
@@ -41,7 +40,7 @@ public static class SecurityInterceptorExtensions
         if (services.Any(descriptor => descriptor.ServiceType == typeof(JwtBearerInterceptor)))
             return services;
         services.TryAddScoped(factory);
-        services.AddScoped<IProxyInterceptor>(provider => provider.GetRequiredService<JwtBearerInterceptor>());
+        services.AddScoped<IInterceptor>(provider => provider.GetRequiredService<JwtBearerInterceptor>());
         return services;
     }
 }

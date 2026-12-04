@@ -1,7 +1,7 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Text.Json;
 using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
-using vc.Ifx.Proxy.Interceptors.Configuration;
+using vc.Ifx.Configuration;
 
 namespace vc.Ifx.UnitTests.Proxy;
 

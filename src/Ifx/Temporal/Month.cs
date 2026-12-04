@@ -74,6 +74,7 @@ public class Month
     {
     }
 
+    [JsonConstructor]
     public Month(int ordinal)
     {
         if (ordinal >= 0 && ordinal < longMonthNames.Count)

@@ -4,7 +4,7 @@ using vc.Ifx.Pipeline;
 using vc.Ifx.Proxy.Interceptors;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
-using vc.Ifx.Proxy.Interceptors.Configuration;
+using vc.Ifx.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using Polly;
 
@@ -23,7 +23,7 @@ public sealed class InterceptorSmallGapTests
         new AuthInterceptor(auth).Order.Should().Be(-200);
         new LoggingInterceptor(NullLogger<LoggingInterceptor>.Instance).Order.Should().Be(100);
         new MetricsInterceptor(metrics).Order.Should().Be(50);
-        new ResilienceInterceptor(ResiliencePipeline.Empty).Order.Should().Be(10);
+        new ResilienceInterceptor(ResiliencePipeline.Empty).Order.Should().Be(200);
         new TracingInterceptor(tracer).Order.Should().Be(0);
 
         (await new AuthInterceptor(auth).InvokeAsync<TestQuery, string?>(new(), _ => Task.FromResult<string?>("authorized"))).Should().Be("authorized");

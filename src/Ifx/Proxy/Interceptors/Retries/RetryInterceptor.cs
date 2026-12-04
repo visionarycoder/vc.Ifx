@@ -1,27 +1,13 @@
-using vc.Ifx;
-using vc.Ifx.Component;
-using vc.Ifx.Pipeline;
 using vc.Ifx.Proxy.Exceptions;
-using vc.Ifx.Querying;
-using vc.Ifx.Querying.Serialization;
-using vc.Ifx.Secrets;
-using Microsoft.Extensions.Caching.Memory;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
-using Microsoft.Extensions.Primitives;
 using Polly;
-using Polly.CircuitBreaker;
 using Polly.Retry;
-using System.Threading.RateLimiting;
 
 namespace vc.Ifx.Proxy.Interceptors.Retries;
 
 /// <summary>Retries explicitly classified transport failures using bounded Polly exponential backoff.</summary>
-public sealed class RetryInterceptor : IOrderedProxyInterceptor
+public sealed class RetryInterceptor : IInterceptor
 {
     private readonly ILogger<RetryInterceptor> logger;
     private readonly ResiliencePipeline pipeline;
@@ -68,10 +54,10 @@ public sealed class RetryInterceptor : IOrderedProxyInterceptor
         int attempts = 0;
         try
         {
-            ProxyResponse<T> response = await pipeline.ExecuteAsync(async token =>
+            ProxyResponse<T> response = await ResilienceExecution.ExecuteAsync(pipeline, token =>
             {
                 attempts++;
-                return await next(context, token).ConfigureAwait(false);
+                return next(context, token);
             }, linked.Token).ConfigureAwait(false);
             if (attempts > 1)
                 logger.LogInformation("Operation succeeded after {Attempt} retries", attempts - 1);

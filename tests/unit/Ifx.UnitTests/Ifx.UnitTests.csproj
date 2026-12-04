@@ -5,6 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsTestProject>true</IsTestProject>
+    <DefineConstants Condition="'$(IfxTestPackage)' == 'Ifx'">$(DefineConstants);IFX_RUNTIME_ONLY</DefineConstants>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 
     <!-- Disable Roslyn/.NET analyzers for test project -->
@@ -13,16 +14,6 @@
     <RunAnalyzersDuringLiveAnalysis>false</RunAnalyzersDuringLiveAnalysis>
     <EnableNETAnalyzers>false</EnableNETAnalyzers>
   </PropertyGroup>
-
-  <ItemGroup>
-    <Compile Remove="Configuration\**" />
-    <Compile Remove="Primitives\MonthTests.cs" />
-    <Compile Remove="Proxy\AuthenticationValueContractTests.cs" />
-    <Compile Remove="Proxy\LocalConfigurationContractTests.cs" />
-    <Compile Remove="Querying\QueryContractTests.cs" />
-    <EmbeddedResource Remove="Configuration\**" />
-    <None Remove="Configuration\**" />
-  </ItemGroup>
 
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />

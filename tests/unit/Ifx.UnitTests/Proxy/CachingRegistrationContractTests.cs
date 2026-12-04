@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using vc.Ifx.Proxy;
@@ -27,8 +27,8 @@ public sealed class CachingRegistrationContractTests
             services.AddProxyPipeline().AddProxyTransport<AuthorizationBridgeContractTests.CountingTransport>();
             using var container = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
             using var scope = container.CreateScope();
-            Assert.AreEqual(1, scope.ServiceProvider.GetServices<IProxyInterceptor>().Count());
-            Assert.AreSame(scope.ServiceProvider.GetRequiredService<IProxyInterceptor>(), scope.ServiceProvider.GetRequiredService<IOrderedProxyInterceptor>());
+            Assert.AreEqual(1, scope.ServiceProvider.GetServices<IInterceptor>().Count());
+            Assert.AreSame(scope.ServiceProvider.GetRequiredService<CachingInterceptor>(), scope.ServiceProvider.GetRequiredService<IInterceptor>());
             var pipeline = scope.ServiceProvider.GetRequiredService<IProxyPipeline>();
             var context = new ProxyContext { Method = "GET" };
             await pipeline.SendAsync<int>(context);
@@ -74,7 +74,7 @@ public sealed class CachingRegistrationContractTests
             else services.AddCachingInterceptor();
             services.AddLoggingInterceptor();
             using var container = services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true });
-            foreach (var interceptor in container.GetServices<IProxyInterceptor>())
+            foreach (var interceptor in container.GetServices<IInterceptor>())
                 Assert.IsTrue((await interceptor.InvokeAsync<int>(new() { Method = "GET" }, (context, token) => Task.FromResult(ProxyResponse<int>.Success(1)))).IsSuccess);
         }
         Assert.ThrowsExactly<ArgumentNullException>(() => CachingInterceptorExtensions.AddCachingInterceptor(null!));

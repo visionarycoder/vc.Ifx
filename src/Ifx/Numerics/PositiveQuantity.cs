@@ -1,6 +1,3 @@
-using System.Globalization;
-using vc.Ifx;
-
 namespace vc.Ifx.Numerics;
 
 /// <summary>
@@ -15,6 +12,7 @@ public readonly struct PositiveQuantity<TOwner> : IEquatable<PositiveQuantity<TO
     /// </summary>
     /// <param name="value">The positive quantity value.</param>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="value"/> is less than one.</exception>
+    [JsonConstructor]
     public PositiveQuantity(int value)
     {
         if (value < 1)
@@ -29,9 +27,11 @@ public readonly struct PositiveQuantity<TOwner> : IEquatable<PositiveQuantity<TO
     public int Value { get; }
 
     /// <inheritdoc />
+    [JsonIgnore]
     public Type ValueType => typeof(int);
 
     /// <inheritdoc />
+    [JsonIgnore]
     public object BoxedValue => Value;
 
     /// <summary>

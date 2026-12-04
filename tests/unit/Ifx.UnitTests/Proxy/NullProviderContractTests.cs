@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Logging.Abstractions;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Interceptors.Authentication;
 using vc.Ifx.Proxy.Interceptors.Authorization.Policies;
@@ -60,7 +60,7 @@ public sealed class NullProviderContractTests
         Assert.IsFalse(await cache.ExistsAsync("key"));
         await cache.RemoveAsync("key");
         await cache.ClearAsync();
-        IOrderedProxyInterceptor[] interceptors = [new NullAuditingInterceptor(), new NullAuditingInterceptor(7), new NullCorrelationInterceptor(), new NullLoggingInterceptor()];
+        IInterceptor[] interceptors = [new NullAuditingInterceptor(), new NullAuditingInterceptor(7), new NullCorrelationInterceptor(), new NullLoggingInterceptor()];
         CollectionAssert.AreEqual(new[] { 300, 7, 0, 100 }, interceptors.Select(interceptor => interceptor.Order).ToArray());
         var response = ProxyResponse<int>.Success(1);
         var context = new ProxyContext();

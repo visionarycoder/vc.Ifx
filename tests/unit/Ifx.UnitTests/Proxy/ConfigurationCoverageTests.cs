@@ -1,9 +1,9 @@
 using System.Text.Json;
-using vc.Ifx.Proxy.Interceptors.Configuration;
-using vc.Ifx.Proxy.Interceptors.Configuration.Local;
+using vc.Ifx.Configuration;
+using vc.Ifx.Configuration.Local;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
-using IfxConfigurationProvider = vc.Ifx.Proxy.Interceptors.Configuration.ConfigurationProvider;
+using IfxConfigurationProvider = vc.Ifx.Configuration.ConfigurationProvider;
 
 namespace vc.Ifx.UnitTests.Proxy;
 

@@ -227,7 +227,7 @@ public sealed class QuerySpec<T>
 
     public QuerySpec<T> Sort(SortSpec<T> sort) => ApplySort((sort ?? throw new ArgumentNullException(nameof(sort))).Clauses);
 
-    public QuerySpec<T> Page(PageRequest request)
+    public QuerySpec<T> Page(OffsetPageRequest request)
     {
         ArgumentNullException.ThrowIfNull(request);
         return Page(request.Offset, request.Size);

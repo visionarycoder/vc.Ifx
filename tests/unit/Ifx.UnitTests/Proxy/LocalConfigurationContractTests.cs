@@ -1,6 +1,6 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using Microsoft.Extensions.Logging.Abstractions;
-using vc.Ifx.Proxy.Interceptors.Configuration.Local;
+using vc.Ifx.Configuration.Local;
 
 namespace vc.Ifx.UnitTests.Proxy;
 

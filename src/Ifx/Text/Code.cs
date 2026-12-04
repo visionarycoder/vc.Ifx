@@ -1,5 +1,4 @@
 using System.Text.RegularExpressions;
-using vc.Ifx;
 
 namespace vc.Ifx.Text;
 
@@ -18,6 +17,7 @@ public readonly struct Code<TOwner> : IEquatable<Code<TOwner>>, IPrimitiveValue<
     /// </summary>
     /// <param name="value">The code value.</param>
     /// <exception cref="ArgumentException">Thrown when <paramref name="value"/> is not a valid code.</exception>
+    [JsonConstructor]
     public Code(string? value)
     {
         string normalized = Normalize(value);
@@ -33,9 +33,11 @@ public readonly struct Code<TOwner> : IEquatable<Code<TOwner>>, IPrimitiveValue<
     public string Value => value ?? string.Empty;
 
     /// <inheritdoc />
+    [JsonIgnore]
     public Type ValueType => typeof(string);
 
     /// <inheritdoc />
+    [JsonIgnore]
     public object BoxedValue => Value;
 
     /// <summary>

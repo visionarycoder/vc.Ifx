@@ -15,7 +15,7 @@ public static class IfxOpenTelemetryExtensions
     /// <param name="configureTracing">Optional additional tracing customization.</param>
     /// <param name="configureMetrics">Optional additional metrics customization.</param>
     /// <returns>The service collection.</returns>
-    public static IServiceCollection AddIfxOpenTelemetry(
+    public static IServiceCollection AddOpenTelemetry(
         this IServiceCollection services,
         string serviceName,
         Action<ResourceBuilder>? configureResource = null,

@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging.Abstractions;
 using Polly;
 using vc.Ifx.Proxy;
@@ -87,6 +87,22 @@ public sealed class AdditionalPolicyContractTests
         await Assert.ThrowsExactlyAsync<ArgumentNullException>(() => interceptor.InvokeAsync<int>(null!, (context, token) => throw new AssertFailedException()));
         await Assert.ThrowsExactlyAsync<ArgumentNullException>(() => interceptor.InvokeAsync<int>(new(), null!));
         await Assert.ThrowsAsync<OperationCanceledException>(() => interceptor.InvokeAsync<int>(new(), (context, token) => throw new AssertFailedException(), new(true)));
+    }
+
+    [TestMethod]
+    public async Task ContextCancellationStopsResilienceWithoutRecordingFailure()
+    {
+        using var cancellation = new CancellationTokenSource();
+        var context = new ProxyContext { CancellationToken = cancellation.Token };
+        var interceptor = new ResilienceInterceptor(NullLogger<ResilienceInterceptor>.Instance, Polly.ResiliencePipeline.Empty);
+        await Assert.ThrowsExactlyAsync<OperationCanceledException>(() => interceptor.InvokeAsync<int>(context, (_, token) =>
+        {
+            cancellation.Cancel();
+            token.ThrowIfCancellationRequested();
+            throw new AssertFailedException();
+        }));
+        Assert.IsFalse(context.Metadata.ContainsKey("ResilienceException"));
+        Assert.IsFalse(context.Metadata.ContainsKey("ResilienceApplied"));
     }
 
     public sealed class Row { public int Value { get; set; } }

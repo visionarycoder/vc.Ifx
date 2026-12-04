@@ -59,7 +59,7 @@ public sealed class CompatibilityContractTests
     }
 
     [TestMethod]
-    public void ConnectionRegistrationPreservesNamedIsolationAndFailsForMissingSecrets()
+    public async Task ConnectionRegistrationPreservesNamedIsolationAndFailsForMissingSecrets()
     {
         IConfiguration config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
@@ -80,13 +80,12 @@ public sealed class CompatibilityContractTests
         secret.Setup(value => value.GetAsync("secret", It.IsAny<CancellationToken>())).ReturnsAsync("resolved");
         var secretServices = new ServiceCollection();
         secretServices.AddSingleton(secret.Object);
-        secretServices.AddConnectionStringFromSecret("secret");
+        await secretServices.AddConnectionStringFromSecretAsync(secret.Object, "secret");
         using ServiceProvider secretProvider = secretServices.BuildServiceProvider();
         Assert.AreEqual("resolved", secretProvider.GetRequiredService<string>());
         var emptyServices = new ServiceCollection();
         emptyServices.AddSingleton(secret.Object);
-        emptyServices.AddConnectionStringFromSecret("missing");
-        using ServiceProvider emptyProvider = emptyServices.BuildServiceProvider();
-        Assert.ThrowsExactly<InvalidOperationException>(() => emptyProvider.GetRequiredService<string>());
+        await Assert.ThrowsExactlyAsync<InvalidOperationException>(() =>
+            emptyServices.AddConnectionStringFromSecretAsync(secret.Object, "missing"));
     }
 }

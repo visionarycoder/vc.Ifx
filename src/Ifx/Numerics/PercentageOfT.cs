@@ -1,6 +1,3 @@
-using System.Globalization;
-using vc.Ifx;
-
 namespace vc.Ifx.Numerics;
 
 /// <summary>
@@ -15,6 +12,7 @@ public readonly struct Percentage<TOwner> : IEquatable<Percentage<TOwner>>, IPri
     /// </summary>
     /// <param name="value">The percentage value.</param>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="value"/> is outside zero to one hundred.</exception>
+    [JsonConstructor]
     public Percentage(decimal value)
     {
         if (value is < 0m or > 100m)
@@ -29,9 +27,11 @@ public readonly struct Percentage<TOwner> : IEquatable<Percentage<TOwner>>, IPri
     public decimal Value { get; }
 
     /// <inheritdoc />
+    [JsonIgnore]
     public Type ValueType => typeof(decimal);
 
     /// <inheritdoc />
+    [JsonIgnore]
     public object BoxedValue => Value;
 
     /// <summary>

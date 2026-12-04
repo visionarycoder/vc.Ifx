@@ -13,7 +13,7 @@ param(
     [Parameter(ParameterSetName = 'Test')]
     [Parameter(ParameterSetName = 'Build')]
     [Parameter(ParameterSetName = 'Coverage')]
-    [ValidatePattern('^vc\.Ifx(?:\.[A-Za-z0-9]+)*$')][string] $TestPackage,
+    [ValidatePattern('^Ifx(?:\.[A-Za-z0-9]+)*$')][string] $TestPackage,
     [Parameter(Mandatory, ParameterSetName = 'Coverage')]
     [Alias('Package')][string] $CoveragePackage,
     [Parameter(Mandatory, ParameterSetName = 'FullCoverage')][switch] $FullCoverage,

@@ -3,6 +3,7 @@ using vc.Ifx;
 
 namespace vc.Ifx.Identification;
 
+/// <summary>Preserves raw storage keys during materialization. Use Create for validated application input.</summary>
 public readonly record struct EntityIdentifier<TEntity, TKey>(TKey Value) : IEntityIdentifier, IPrimitiveValue<TKey>
     where TEntity : class
     where TKey : notnull

@@ -3,7 +3,6 @@
 
 using Moq;
 using vc.Ifx.Proxy;
-using vc.Ifx.Proxy.Attributes;
 
 namespace vc.Ifx.UnitTests.Proxy;
 
@@ -14,10 +13,10 @@ public class DefaultProxyPipelineTests
     public void Constructor_WithValidInterceptorsAndTransport_ShouldCreateInstance()
     {
         // Arrange
-        var mockInterceptors = new List<IProxyInterceptor>
+        var mockInterceptors = new List<IInterceptor>
         {
-            Mock.Of<IProxyInterceptor>(),
-            Mock.Of<IProxyInterceptor>()
+            Mock.Of<IInterceptor>(),
+            Mock.Of<IInterceptor>()
         };
         IProxyTransport mockTransport = Mock.Of<IProxyTransport>();
 
@@ -32,7 +31,7 @@ public class DefaultProxyPipelineTests
     public void Constructor_WithNullTransport_ShouldThrowArgumentNullException()
     {
         // Arrange
-        var mockInterceptors = new List<IProxyInterceptor>();
+        var mockInterceptors = new List<IInterceptor>();
 
         // Act
         Action act = () => new DefaultProxyPipeline(mockInterceptors, null!);
@@ -59,7 +58,7 @@ public class DefaultProxyPipelineTests
     public void Constructor_WithEmptyInterceptors_ShouldCreateInstance()
     {
         // Arrange
-        var mockInterceptors = new List<IProxyInterceptor>();
+        var mockInterceptors = new List<IInterceptor>();
         IProxyTransport mockTransport = Mock.Of<IProxyTransport>();
 
         // Act
@@ -109,7 +108,7 @@ public class DefaultProxyPipelineTests
     public async Task SendAsync_WithSingleInterceptor_ShouldCallInterceptorAndTransport()
     {
         // Arrange
-        var mockInterceptor = new Mock<IProxyInterceptor>();
+        var mockInterceptor = new Mock<IInterceptor>();
         var mockTransport = new Mock<IProxyTransport>();
         var context = new ProxyContext { Request = "TestRequest" };
         var expectedResponse = ProxyResponse<string>.Success("TestResponse");
@@ -146,7 +145,7 @@ public class DefaultProxyPipelineTests
         var context = new ProxyContext { Request = "TestRequest" };
         var expectedResponse = ProxyResponse<string>.Success("TestResponse");
 
-        var interceptor1 = new Mock<IProxyInterceptor>();
+        var interceptor1 = new Mock<IInterceptor>();
         interceptor1.Setup(i => i.InvokeAsync<string>(
                 It.IsAny<ProxyContext>(),
                 It.IsAny<ProxyDelegate<string>>(),
@@ -160,7 +159,7 @@ public class DefaultProxyPipelineTests
                     return proxyResponse;
                 });
 
-        var interceptor2 = new Mock<IProxyInterceptor>();
+        var interceptor2 = new Mock<IInterceptor>();
         interceptor2.Setup(i => i.InvokeAsync<string>(
                 It.IsAny<ProxyContext>(),
                 It.IsAny<ProxyDelegate<string>>(),
@@ -205,7 +204,7 @@ public class DefaultProxyPipelineTests
         var context = new ProxyContext { Request = "TestRequest" };
         var expectedResponse = ProxyResponse<string>.Success("TestResponse");
 
-        var interceptorOrder100 = new Mock<IOrderedProxyInterceptor>();
+        var interceptorOrder100 = new Mock<IInterceptor>();
         interceptorOrder100.Setup(i => i.Order).Returns(100);
         interceptorOrder100.Setup(i => i.InvokeAsync<string>(
                 It.IsAny<ProxyContext>(),
@@ -218,7 +217,7 @@ public class DefaultProxyPipelineTests
                     return await next(ctx, ct);
                 });
 
-        var interceptorOrder50 = new Mock<IOrderedProxyInterceptor>();
+        var interceptorOrder50 = new Mock<IInterceptor>();
         interceptorOrder50.Setup(i => i.Order).Returns(50);
         interceptorOrder50.Setup(i => i.InvokeAsync<string>(
                 It.IsAny<ProxyContext>(),
@@ -249,15 +248,15 @@ public class DefaultProxyPipelineTests
     }
 
     [TestMethod]
-    public async Task SendAsync_WithAttributeBasedOrder_ShouldRespectOrderAttribute()
+    public async Task SendAsync_WithInheritedOrder_ShouldUseOverride()
     {
         // Arrange
         var callOrder = new List<string>();
         var context = new ProxyContext { Request = "TestRequest" };
         var expectedResponse = ProxyResponse<string>.Success("TestResponse");
 
-        var lowOrderInterceptor = new TestAttributeInterceptor("Low", callOrder);
-        var highOrderInterceptor = new HighAttributeInterceptor("High", callOrder);
+        var lowOrderInterceptor = new TestPriorityInterceptor("Low", callOrder);
+        var highOrderInterceptor = new HighPriorityInterceptor("High", callOrder);
 
         var mockTransport = new Mock<IProxyTransport>();
         mockTransport.Setup(t => t.SendCoreAsync<string>(context, It.IsAny<CancellationToken>()))
@@ -284,7 +283,7 @@ public class DefaultProxyPipelineTests
         var context = new ProxyContext { Request = "TestRequest" };
         var expectedResponse = ProxyResponse<string>.Success("TestResponse");
 
-        var interceptor1 = new Mock<IOrderedProxyInterceptor>();
+        var interceptor1 = new Mock<IInterceptor>();
         interceptor1.Setup(i => i.Order).Returns(100);
         interceptor1.Setup(i => i.InvokeAsync<string>(
                 It.IsAny<ProxyContext>(),
@@ -297,7 +296,7 @@ public class DefaultProxyPipelineTests
                     return await next(ctx, ct);
                 });
 
-        var interceptor2 = new Mock<IOrderedProxyInterceptor>();
+        var interceptor2 = new Mock<IInterceptor>();
         interceptor2.Setup(i => i.Order).Returns(100);
         interceptor2.Setup(i => i.InvokeAsync<string>(
                 It.IsAny<ProxyContext>(),
@@ -334,7 +333,7 @@ public class DefaultProxyPipelineTests
         var context = new ProxyContext { Request = "TestRequest" };
         CancellationToken capturedToken = default;
 
-        var mockInterceptor = new Mock<IProxyInterceptor>();
+        var mockInterceptor = new Mock<IInterceptor>();
         mockInterceptor.Setup(i => i.InvokeAsync<string>(
                 It.IsAny<ProxyContext>(),
                 It.IsAny<ProxyDelegate<string>>(),
@@ -367,7 +366,7 @@ public class DefaultProxyPipelineTests
         var expectedResponse = ProxyResponse<string>.Success("TestResponse");
         ProxyContext? transportContext = null;
 
-        var mockInterceptor = new Mock<IProxyInterceptor>();
+        var mockInterceptor = new Mock<IInterceptor>();
         mockInterceptor.Setup(i => i.InvokeAsync<string>(
                 It.IsAny<ProxyContext>(),
                 It.IsAny<ProxyDelegate<string>>(),
@@ -405,7 +404,7 @@ public class DefaultProxyPipelineTests
         var context = new ProxyContext { Request = "TestRequest" };
         var expectedException = new InvalidOperationException("Test exception");
 
-        var mockInterceptor = new Mock<IProxyInterceptor>();
+        var mockInterceptor = new Mock<IInterceptor>();
         mockInterceptor.Setup(i => i.InvokeAsync<string>(
                 It.IsAny<ProxyContext>(),
                 It.IsAny<ProxyDelegate<string>>(),
@@ -431,7 +430,7 @@ public class DefaultProxyPipelineTests
         var context = new ProxyContext { Request = "TestRequest" };
         var expectedResponse = ProxyResponse<string>.Success("TestResponse");
 
-        var negativeOrderInterceptor = new Mock<IOrderedProxyInterceptor>();
+        var negativeOrderInterceptor = new Mock<IInterceptor>();
         negativeOrderInterceptor.Setup(i => i.Order).Returns(-100);
         negativeOrderInterceptor.Setup(i => i.InvokeAsync<string>(
                 It.IsAny<ProxyContext>(),
@@ -444,7 +443,7 @@ public class DefaultProxyPipelineTests
                     return await next(ctx, ct);
                 });
 
-        var positiveOrderInterceptor = new Mock<IOrderedProxyInterceptor>();
+        var positiveOrderInterceptor = new Mock<IInterceptor>();
         positiveOrderInterceptor.Setup(i => i.Order).Returns(100);
         positiveOrderInterceptor.Setup(i => i.InvokeAsync<string>(
                 It.IsAny<ProxyContext>(),
@@ -475,9 +474,9 @@ public class DefaultProxyPipelineTests
     }
 
     // Test helper class with attribute-based ordering
-    [ProxyInterceptorOrderAttribute(10)]
-    private class TestAttributeInterceptor(string name, List<string> callOrder) : IProxyInterceptor
+    private class TestPriorityInterceptor(string name, List<string> callOrder) : IInterceptor
     {
+        public virtual int Order => 10;
         public Task<ProxyResponse<T>> InvokeAsync<T>(ProxyContext context, ProxyDelegate<T> next, CancellationToken cancellationToken = default)
         {
             callOrder.Add(name);
@@ -485,7 +484,9 @@ public class DefaultProxyPipelineTests
         }
     }
 
-    [ProxyInterceptorOrderAttribute(200)]
-    private sealed class HighAttributeInterceptor(string name, List<string> callOrder)
-        : TestAttributeInterceptor(name, callOrder);
+    private sealed class HighPriorityInterceptor(string name, List<string> callOrder)
+        : TestPriorityInterceptor(name, callOrder)
+    {
+        public override int Order => 200;
+    }
 }

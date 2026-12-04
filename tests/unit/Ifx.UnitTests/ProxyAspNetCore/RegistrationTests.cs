@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Logging;
@@ -136,11 +136,11 @@ public class RegistrationTests
         services.AddSingleton(transport.Object);
         using ServiceProvider provider = Build(services);
         using IServiceScope scope = provider.CreateScope();
-        IProxyInterceptor[] interceptors = scope.ServiceProvider.GetServices<IProxyInterceptor>().ToArray();
+        IInterceptor[] interceptors = scope.ServiceProvider.GetServices<IInterceptor>().ToArray();
         interceptors.Should().HaveCount(7);
         interceptors.Select(value => value.GetType()).Should().OnlyHaveUniqueItems();
         interceptors.Should().NotContain(value => value is RetryInterceptor);
-        scope.ServiceProvider.GetServices<IOrderedProxyInterceptor>().Should().HaveCount(7);
+        scope.ServiceProvider.GetServices<IInterceptor>().Should().HaveCount(7);
         scope.ServiceProvider.GetServices<IProxySecurityEnricher>().Should().HaveCount(2);
         scope.ServiceProvider.GetServices<IProxyAuthorizationPolicy>().Should().HaveCount(2);
         scope.ServiceProvider.GetServices<IAuditSink>().Should().HaveCount(2);
@@ -201,7 +201,7 @@ public class RegistrationTests
         using ServiceProvider root = Build(services);
         using IServiceScope first = root.CreateScope();
         using IServiceScope second = root.CreateScope();
-        IProxyInterceptor interceptor = first.ServiceProvider.GetServices<IProxyInterceptor>().Single();
+        IInterceptor interceptor = first.ServiceProvider.GetServices<IInterceptor>().Single();
         interceptor.Should().BeSameAs(first.ServiceProvider.GetRequiredService<JwtBearerInterceptor>());
         interceptor.Should().NotBeSameAs(second.ServiceProvider.GetRequiredService<JwtBearerInterceptor>());
         var context = new ProxyContext();
@@ -219,7 +219,7 @@ public class RegistrationTests
         services.AddJwtBearerInterceptorWithStaticToken("static-token").AddJwtBearerInterceptor(token => Task.FromResult<string?>("ignored"));
         using ServiceProvider provider = Build(services);
         using IServiceScope scope = provider.CreateScope();
-        scope.ServiceProvider.GetServices<IOrderedProxyInterceptor>().Should().HaveCount(2);
+        scope.ServiceProvider.GetServices<IInterceptor>().Should().HaveCount(3).And.ContainSingle(item => item is JwtBearerInterceptor);
         var context = new ProxyContext();
         await scope.ServiceProvider.GetRequiredService<JwtBearerInterceptor>().InvokeAsync(context,
             (value, token) => Task.FromResult(ProxyResponse<string>.Success("ok")));

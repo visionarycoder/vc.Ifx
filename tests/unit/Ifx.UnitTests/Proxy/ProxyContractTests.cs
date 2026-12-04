@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Moq;
@@ -27,7 +27,7 @@ public sealed class ProxyContractTests
         Action missing = () => new DefaultProxyPipeline(null!, transport.Object);
         missing.Should().Throw<ArgumentNullException>();
         Action missingElement = () => new DefaultProxyPipeline([null!], transport.Object);
-        missingElement.Should().Throw<ArgumentNullException>();
+        missingElement.Should().ThrowExactly<ArgumentException>().WithParameterName("interceptors");
         Func<Task> canceled = () => pipeline.SendAsync<int>(original, new CancellationToken(true));
         await canceled.Should().ThrowAsync<OperationCanceledException>();
     }
@@ -44,7 +44,7 @@ public sealed class ProxyContractTests
         using IServiceScope second = provider.CreateScope();
         first.ServiceProvider.GetRequiredService<IProxyPipeline>().Should().NotBeSameAs(second.ServiceProvider.GetRequiredService<IProxyPipeline>());
         provider.GetRequiredService<CachingOptions>().DefaultDuration.Should().Be(TimeSpan.FromMinutes(2));
-        provider.GetServices<IProxyInterceptor>().Should().ContainSingle(x => x is CachingInterceptor);
+        provider.GetServices<IInterceptor>().Should().ContainSingle(x => x is CachingInterceptor);
     }
 
     [TestMethod]
@@ -105,7 +105,7 @@ public sealed class ProxyContractTests
         return new RetryInterceptor(NullLogger<RetryInterceptor>.Instance, snapshot.Object);
     }
 
-    private sealed class ReplacingInterceptor(ProxyContext replacement) : IProxyInterceptor
+    private sealed class ReplacingInterceptor(ProxyContext replacement) : IInterceptor
     {
         public Task<ProxyResponse<T>> InvokeAsync<T>(ProxyContext context, ProxyDelegate<T> next, CancellationToken cancellationToken = default)
             => next(replacement, cancellationToken);
