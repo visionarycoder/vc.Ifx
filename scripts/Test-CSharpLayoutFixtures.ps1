@@ -29,6 +29,10 @@ try {
     Set-Content "$root/Keys/Identity.cs" 'namespace vc.Example.Keys; partial class Identity {}'
     Set-Content "$root/Keys/Identity.Serialization.cs" 'namespace vc.Example.Keys; partial class Identity {}'
     & $check -Root $root
+    Set-Content "$root/Keys/Identity.cs" 'namespace vc.Example.Keys; class Identity {}'
+    ExpectFailure 'non-partial declaration'
+    Set-Content "$root/Keys/Identity.cs" 'namespace vc.Example.keys; partial class Identity {}'
+    ExpectFailure 'requires file-scoped namespace vc.Example.Keys'
 } finally {
     [IO.Directory]::Delete($root, $true)
 }

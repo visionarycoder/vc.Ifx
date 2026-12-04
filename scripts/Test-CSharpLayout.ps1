@@ -18,10 +18,11 @@ $types = foreach ($file in Get-ChildItem -LiteralPath $Root -Filter *.cs -Recurs
         if (!$prefix) { $prefix = 'vc.' + $project[0].BaseName }
         $sub = [IO.Path]::GetRelativePath($dir.FullName, $file.DirectoryName)
         if ($sub -ne '.') { $prefix += '.' + $sub.Replace('\','.').Replace('/','.') }
-    } elseif ($path -clike 'samples/components/*') {
-        $prefix = 'vc.Agentic.Samples.Components.' + $path.Substring(19, $path.LastIndexOf('/') - 19).Replace('/','.')
+    } elseif ($path -cmatch '^samples/components/(.+)/[^/]+\.cs$') {
+        $prefix = 'vc.Agentic.Samples.Components.' + $Matches[1].Replace('/','.')
     } else { $errorsFound.Add("$path has no unique owning project"); continue }
-    $unit = [Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree]::ParseText([IO.File]::ReadAllText($file.FullName)).GetRoot()
+    $source = [IO.File]::ReadAllText($file.FullName)
+    $unit = [Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree]::ParseText($source).GetRoot()
     if (!$unit.Members.Count -and ($unit.AttributeLists.Count -or ($unit.Usings.Count -and !@($unit.Usings | Where-Object { !$_.GlobalKeyword.Text }).Count))) { continue }
     if ($unit.Members.Count -and !@($unit.Members | Where-Object { $_ -isnot [Microsoft.CodeAnalysis.CSharp.Syntax.GlobalStatementSyntax] }).Count) { continue }
     $ns = $unit.Members[0]
@@ -40,6 +41,9 @@ foreach ($group in $types | Group-Object Key -CaseSensitive) {
     $variants = @($group.Group | Group-Object Arity)
     foreach ($variant in $variants) {
         $first = $variant.Group[0]
+        if ($variant.Count -gt 1 -and @($variant.Group | Where-Object { !$_.Partial }).Count) {
+            $errorsFound.Add("$($first.Key) has a non-partial declaration in multiple files")
+        }
         $stem = $first.Name
         if ($variants.Count -gt 1 -and $first.Arity) {
             $stem += if ($first.Arity -eq 1) { 'OfT' } else { 'Of' + ($first.Parameters -join 'And') }
