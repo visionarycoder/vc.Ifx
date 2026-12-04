@@ -11,12 +11,12 @@ metadata; it never emits duplicate CA/CS diagnostics or infers application polic
 
 ## Installation Contract
 
-Install `vc.Ifx.Analyzers` separately alongside `vc.Ifx.CodeFixes` to receive IFX
+Install `Ifx.Roslyn.Analyzers` separately alongside `Ifx.Roslyn.CodeFixes` to receive IFX
 diagnostics and their available fixes. CodeFixes alone exports the supported fixes
 but does not emit IFX diagnostics or carry an implicit analyzer dependency.
 CA1062 still comes from the host's Microsoft.CodeAnalysis.NetAnalyzers installation.
 
-Only `vc.Ifx.CodeFixes.dll` and its private `vc.Ifx.Roslyn.dll` ship as compiler
+Only `Ifx.Roslyn.CodeFixes.dll` and its private `Ifx.Roslyn.Core.dll` ship as compiler
 extension binaries. The unused analyzer project reference and bundled analyzer DLL
 were removed after package consumers demonstrated duplicate IFX1000 diagnostics
 when both packages were installed. Existing CodeFixes-only users who relied on that
@@ -69,7 +69,7 @@ provider, diagnostic source, retirement reason, risk and test boundary.
 Run the serialized whole-module gate from the repository root:
 
 ```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage vc.Ifx.CodeFixes -TestSourceScope Roslyn/CodeFixes -WarningsAsErrors
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage Ifx.Roslyn.CodeFixes -TestSourceScope Roslyn/CodeFixes -WarningsAsErrors
 ```
 
 The scoped suite uses real C# compilations, stable debt diagnostics, SDK CA1062,

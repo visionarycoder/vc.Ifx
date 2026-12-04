@@ -1,4 +1,4 @@
-using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Core;
 
 namespace vc.Ifx.UnitTests.Analyzers.Abstractions;
 
@@ -26,7 +26,7 @@ public sealed class AbstractionsAssemblySmokeTests
     {
         var assembly = typeof(ProjectType).Assembly;
 
-        assembly.GetName().Name.Should().Be("Ifx.Roslyn");
+        assembly.GetName().Name.Should().Be("Ifx.Roslyn.Core");
         typeof(DiagnosticIds).Assembly.Should().BeSameAs(assembly);
         Enum.GetValues<ProjectType>().Should().Contain(ProjectType.Infrastructure);
         Enum.GetValues<Layer>().Should().Contain(Layer.Client);

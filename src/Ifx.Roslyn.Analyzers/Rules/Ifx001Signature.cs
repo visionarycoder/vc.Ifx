@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 using System.Linq;
-using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Core;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
 

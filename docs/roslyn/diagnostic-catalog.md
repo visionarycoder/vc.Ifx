@@ -19,7 +19,7 @@ caching, retry or token-validation APIs. Start with the
 [lightweight component template](../../templates/component/README.md) and add
 requirements-specific policies. This does not change mandatory proxy boundaries.
 
-Owner: vc.Ifx.Roslyn; Updated: 2026-09-10 (bounded Gate 3 documentation reconciliation)
+Owner: Ifx.Roslyn.Core; Updated: 2026-09-10 (bounded Gate 3 documentation reconciliation)
 
 This is the source of truth for shared diagnostic contracts and selected remediation support. The executable shared catalog is `DiagnosticDescriptors.All`, containing only IFX1000 and IFX1001. Upstream diagnostics remain owned and emitted by their original tools. A code fix targeting an upstream ID does not transfer diagnostic ownership.
 
@@ -281,7 +281,7 @@ proof; the plan's broader wording is reconciled to this accepted bounded scope.
 ## Consumer Handoff and Verification
 
 Package composition reconciled 2026-09-10: CodeFixes does not reference or bundle
-vc.Ifx.Analyzers; its only private Ifx dependency is vc.Ifx.Roslyn. Install the
+vc.Ifx.Analyzers; its only private Ifx dependency is Ifx.Roslyn.Core. Install the
 separate Analyzers package for IFX emission. The accepted package-owner run
 `b096e65d29104d539734b3e9247c8502` records 48 host checks, 19 validator checks,
 six compiler probes and two fresh-cache NuGet consumers; combined installation

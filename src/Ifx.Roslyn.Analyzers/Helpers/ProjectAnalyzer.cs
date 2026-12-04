@@ -1,6 +1,6 @@
 using System;
 
-using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Core;
 
 namespace vc.Ifx.Roslyn.Analyzers.Helpers;
 

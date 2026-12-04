@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
-using vc.Ifx.Roslyn;
-using vc.Ifx.Roslyn.Diagnostics;
+using vc.Ifx.Roslyn.Core;
+using vc.Ifx.Roslyn.Core.Diagnostics;
 
 namespace vc.Ifx.UnitTests.Roslyn.SharedContracts;
 

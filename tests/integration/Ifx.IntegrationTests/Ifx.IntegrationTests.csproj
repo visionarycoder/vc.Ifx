@@ -16,9 +16,9 @@
 
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <ProjectReference Include="../../../src/Ifx.Roslyn/Ifx.Roslyn.csproj" />
+    <ProjectReference Include="../../../src/Ifx.Roslyn.Core/Ifx.Roslyn.Core.csproj" />
 
-    <ProjectReference Include="../../../src/ifx/Ifx.csproj" />
+    <ProjectReference Include="../../../src/Ifx/Ifx.csproj" />
 
     <ProjectReference Include="../../../src/Ifx.Roslyn.Reporting/Ifx.Roslyn.Reporting.csproj" />
 

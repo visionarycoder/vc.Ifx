@@ -10,7 +10,7 @@ last_updated: 2026-11-11
 
 > This inventory predates provider consolidation. The integration headings below
 > describe the previous layout. Use [[architecture/root-library-consolidation]]
-> and [[../src/ifx/README]] for current paths and provider ownership.
+> and [[../src/Ifx/README]] for current paths and provider ownership.
 
 ## vc.Ifx
 ### Ifx.Integrations.Archiving.SevenZip

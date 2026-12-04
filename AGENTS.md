@@ -15,8 +15,8 @@ During a governed application assignment this repository is read-only. Follow th
 
 Require [instruction consistency](https://github.com/visionarycoder/vc.Governance/blob/1ce2b60667f7a111ee61e7453d8c6548d0e68d2b/docs/software-delivery-governance/work/work-acceptance.md#instruction-consistency) for every candidate. Run `npm run instructions:check` locally. Use `npm run instructions:check -- <path-to-vc.Agentic>` for the coordinated check against the checkout pinned in [publish.yml](.github/workflows/publish.yml). Review affected guidance against the implementation. Record the paths or no-impact rationale, candidate commit and successful CI link before acceptance. Resolve contradictions and rerun after any change.
 
-- Core runtime and provider code live under `src/ifx` by capability and compile into the single `Ifx` project, assembly, and package. `Ifx` targets `net10.0` and `net10.0-windows`. Only the Windows target includes `Messaging/Msmq` and its package dependency. Roslyn contracts, analyzers, generators, and code fixes remain separate projects. Reporting owns file I/O.
-- Roslyn child projects reference their shared parent. Verify the project inventory and references with `python scripts/Test-ProjectHierarchy.py`.
+- Core runtime and provider code live under `src/Ifx` by capability and compile into the single `Ifx` project, assembly, and package. `Ifx` targets `net10.0` and `net10.0-windows`. Only the Windows target includes `Messaging/Msmq` and its package dependency. Roslyn contracts, analyzers, generators, and code fixes remain separate projects. Reporting owns file I/O.
+- Analyzers, generators, code fixes and reporting reference the shared compiler project `Ifx.Roslyn.Core`. Verify the project inventory and references with `python scripts/Test-ProjectHierarchy.py`.
 - Place shared artifacts in their immediate owning namespace and folder. Do not introduce Abstractions folders or namespace segments in production source.
 
 - Apply Juval Lowy's Volatility-based Decomposition (VBD), modern software practices, and concise communication. Document deliberate compatibility exceptions.

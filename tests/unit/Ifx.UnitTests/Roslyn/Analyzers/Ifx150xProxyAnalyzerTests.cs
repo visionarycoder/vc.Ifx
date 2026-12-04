@@ -1,5 +1,5 @@
 using Microsoft.CodeAnalysis;
-using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Core;
 using vc.Ifx.Roslyn.Analyzers.Rules;
 
 namespace vc.Ifx.UnitTests.Roslyn.Analyzers;

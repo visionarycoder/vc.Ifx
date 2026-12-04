@@ -1,6 +1,6 @@
 using System;
 using System.Threading;
-using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Core;
 using vc.Ifx.Roslyn.Analyzers.Helpers;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;

@@ -1,4 +1,4 @@
-using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Core;
 using vc.Ifx.Roslyn.Analyzers.Helpers;
 
 namespace vc.Ifx.UnitTests.Roslyn.Analyzers.Legacy;

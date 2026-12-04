@@ -19,6 +19,7 @@ if ($SelfTest) {
         @{ Name = 'abstraction-implementation'; Projects = @{ 'src/Core.Abstractions/Core.Abstractions.csproj' = '<ProjectReference Include="../Core/Core.csproj" />'; 'src/Core/Core.csproj' = '' }; Error = 'Implementation reference in' },
         @{ Name = 'abstraction-provider'; Projects = @{ 'src/Core.Abstractions/Core.Abstractions.csproj' = '<PackageReference Include="Azure.Identity" />' }; Error = 'Provider dependency in' },
         @{ Name = 'abstraction-host'; Projects = @{ 'src/Core.Abstractions/Core.Abstractions.csproj' = '<FrameworkReference Include="Microsoft.AspNetCore.App" />' }; Error = 'Host framework in' },
+        @{ Name = 'shared-compiler-runtime'; Projects = @{ 'src/Ifx.Roslyn.Core/Ifx.Roslyn.Core.csproj' = '<ProjectReference Include="../Ifx/Ifx.csproj" />'; 'src/Ifx/Ifx.csproj' = '' }; Error = 'Compiler-host runtime reference' },
         @{ Name = 'roslyn-runtime'; Projects = @{ 'src/vc.Ifx.Generators/vc.Ifx.Generators.csproj' = '<ProjectReference Include="../Core/Core.csproj" />'; 'src/Core/Core.csproj' = '' }; Error = 'Compiler-host runtime reference' },
         @{ Name = 'runtime-roslyn'; Projects = @{ 'src/Core/Core.csproj' = '<ProjectReference Include="../vc.Ifx.Analyzers/vc.Ifx.Analyzers.csproj" />'; 'src/vc.Ifx.Analyzers/vc.Ifx.Analyzers.csproj' = '' }; Error = 'Runtime library references compiler tooling' },
         @{ Name = 'missing-solution-project'; Projects = @{ 'src/Core/Core.csproj' = '' }; Extra = 'scripts/Missing.csproj'; Error = 'Solution references missing project' },
@@ -83,13 +84,16 @@ $projects = @(foreach ($directory in $directories) {
 })
 $failures = [Collections.Generic.List[string]]::new()
 $graph = @{}
-$compilerHosts = @('vc.Ifx.Roslyn', 'vc.Ifx.Analyzers', 'vc.Ifx.CodeFixes', 'vc.Ifx.Generators')
+$compilerHosts = @('Ifx.Roslyn.Core', 'Ifx.Roslyn.Analyzers', 'Ifx.Roslyn.Generators', 'Ifx.Roslyn.CodeFixes', 'Ifx.Roslyn.Reporting', 'vc.Ifx.Roslyn', 'vc.Ifx.Analyzers', 'vc.Ifx.CodeFixes', 'vc.Ifx.Generators')
 $sourceRoot = (Join-Path $root 'src') + [IO.Path]::DirectorySeparatorChar
 $docsRoot = (Join-Path $root 'docs') + [IO.Path]::DirectorySeparatorChar
 $docsPath = Join-Path $root 'docs/docs.csproj'
 $docsProjects = @($projects | Where-Object { $_.FullName.StartsWith($docsRoot, [StringComparison]::OrdinalIgnoreCase) })
 if ($projects.Count -eq 0) { $failures.Add('No projects discovered in the audited inventory.') }
-if ($docsProjects.Count -ne 1 -or $docsProjects[0].FullName -ne $docsPath) {
+$docsFolder = $solution.SelectSingleNode('//Folder[@Name="/docs/"]')
+if ($docsProjects.Count -eq 0 -and $docsFolder) {
+    if (-not (Test-Path -LiteralPath $docsRoot -PathType Container)) { $failures.Add('Missing docs directory.') }
+} elseif ($docsProjects.Count -ne 1 -or $docsProjects[0].FullName -ne $docsPath) {
     $failures.Add('Exactly one documentation project is required, at docs/docs.csproj.')
 }
 
@@ -186,4 +190,4 @@ if ($failures.Count -gt 0) {
     throw ($failures -join [Environment]::NewLine)
 }
 $libraries = @($projects | Where-Object { $_.FullName.StartsWith($sourceRoot, [StringComparison]::OrdinalIgnoreCase) }).Count
-Write-Output "Dependency audit passed: $($projects.Count) declared projects ($libraries source libraries), including script hosts and one non-packable docs project; exact solution inventory, references present, no cycles or forbidden abstraction/compiler/aggregator edges. Static XML audit only: imported/generated references, effective packability and evaluated NuGet assets require integration verification."
+Write-Output "Dependency audit passed: $($projects.Count) declared projects ($libraries source libraries), including script hosts and documentation layout; exact solution inventory, references present, no cycles or forbidden abstraction/compiler/aggregator edges. Static XML audit only: imported/generated references, effective packability and evaluated NuGet assets require integration verification."

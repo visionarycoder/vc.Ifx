@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <ImplicitUsings>disable</ImplicitUsings>
-    <PackageId>Ifx.Roslyn</PackageId>
+    <PackageId>Ifx.Roslyn.Core</PackageId>
     <Description>Shared diagnostic contracts and architecture models for Ifx compiler tooling.</Description>
     <PackageTags>ifx;roslyn;diagnostics;contracts</PackageTags>
     <RepositoryUrl>https://github.com/visionarycoder/vc.Ifx</RepositoryUrl>

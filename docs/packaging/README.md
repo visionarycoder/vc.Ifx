@@ -19,7 +19,7 @@ Run from the repository root using PowerShell 7 and the .NET 10 SDK:
 pwsh -NoProfile -File scripts/packaging/Validate-Packages.ps1 -MetadataOnly
 
 # Targeted packing, then archive validation:
-./scripts/packaging/Validate-Packages.ps1 -Pack -PackageId vc.Ifx.Roslyn,vc.Ifx.Analyzers,vc.Ifx.CodeFixes,vc.Ifx.Generators,vc.Ifx.Filtering
+./scripts/packaging/Validate-Packages.ps1 -Pack -PackageId Ifx.Roslyn.Core,Ifx.Roslyn.Analyzers,Ifx.Roslyn.CodeFixes,Ifx.Roslyn.Generators,Ifx
 
 pwsh -NoProfile -File scripts/packaging/Test-PackageValidation.ps1
 
@@ -50,8 +50,8 @@ packability and docs checks still run. `-SkipDocsCheck` skips only docs verifica
   compiler tooling packages. Test, benchmark, and intermediate build outputs do
   not appear in packages.
 - Analyzer, generator, and code-fix assemblies live under `analyzers/dotnet/cs`,
-  with private vc.Ifx.Roslyn dependencies beside them. Code fixes also bundle
-  vc.Ifx.Analyzers. These three packages expose no runtime dependency groups or
+  with private Ifx.Roslyn.Core dependencies beside them. Code fixes exclude
+  Ifx.Roslyn.Analyzers. These three packages expose no runtime dependency groups or
   `lib`, `ref`, or `runtimes` assets, and do not bundle host Roslyn DLLs.
 - Roslyn's ordinary library package exposes Microsoft.CodeAnalysis.Common;
   Microsoft.CodeAnalysis.Analyzers is explicitly private, preventing central

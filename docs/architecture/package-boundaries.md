@@ -53,12 +53,12 @@ after adding or changing project references.
 | vc.Ifx.Pipeline.Grpc | gRPC transport and serialization adapters | Pipeline |
 | vc.Ifx.Observability | Activity and metric implementations of pipeline observation ports | Pipeline |
 | vc.Ifx.WebApi | HTTP status catalog, exception-to-problem mapping, resilience configuration | None |
-| vc.Ifx.Roslyn | Diagnostic identities and compile-time shared contracts | None |
-| vc.Ifx.Analyzers | Deterministic source diagnostics | Roslyn |
-| vc.Ifx.CodeFixes | Diagnostic remediation | Roslyn, Analyzers as currently referenced |
+| Ifx.Roslyn.Core | Diagnostic identities and compile-time shared contracts | None |
+| Ifx.Roslyn.Analyzers | Deterministic source diagnostics | Ifx.Roslyn.Core |
+| Ifx.Roslyn.CodeFixes | Diagnostic remediation | Ifx.Roslyn.Core |
 | vc.Ifx.Generators.Abstractions | Passive public generator marker attributes | None |
-| vc.Ifx.Generators | Compile-time source generation | Roslyn; attribute names resolved in consumer compilation |
-| vc.Ifx.Roslyn.Reporting | In-memory build/source/coverage evidence to versioned report facts and JSON/Markdown | None; Roslyn syntax SDK is an external package, not an analyzer implementation reference |
+| Ifx.Roslyn.Generators | Compile-time source generation | Ifx.Roslyn.Core; attribute names resolved in consumer compilation |
+| Ifx.Roslyn.Reporting | In-memory build/source/coverage evidence to versioned report facts and JSON/Markdown | Ifx.Roslyn.Core |
 | vc.Ifx | Compatibility facade and intentionally broad runtime aggregation | 21 explicitly referenced runtime packages; compiler tooling, Reporting and passive generator attributes remain opt-in |
 
 This is an ownership map, not permission to add every listed conceptual contract.
@@ -68,7 +68,7 @@ exchange explicit commands, facts, records and results; framework implementation
 objects and provider SDK objects remain behind the owning boundary.
 
 The 2026-10-14 regroup moved archive and messaging utility projects from `src/util/`
-into `src/ifx/`. The archive contracts and BCL-backed GZip, TAR, and ZIP providers
+into `src/Ifx/`. The archive contracts and BCL-backed GZip, TAR, and ZIP providers
 now share `Ifx.Archiving`; the optional SevenZip provider retains its own package so
 `SharpCompress` stays out of the root archive package. The provider-support package
 stays separate from `Messaging.Abstractions` because its shared retry policy requires

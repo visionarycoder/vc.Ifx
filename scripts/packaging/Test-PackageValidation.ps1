@@ -3,7 +3,7 @@
 param(
     [string] $RepositoryRoot = (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent),
     [string] $PackageDirectory,
-    [string[]] $PackageId = @('Ifx', 'Ifx.Roslyn', 'Ifx.Roslyn.Analyzers', 'Ifx.Roslyn.Generators', 'Ifx.Roslyn.CodeFixes')
+    [string[]] $PackageId = @('Ifx', 'Ifx.Roslyn.Core', 'Ifx.Roslyn.Analyzers', 'Ifx.Roslyn.Generators', 'Ifx.Roslyn.CodeFixes')
 )
 
 Set-StrictMode -Version Latest
@@ -51,7 +51,7 @@ function Edit-Archive {
 $cases = @(
     @{ Name='duplicate-codefix-analyzer'; PackageId='Ifx.Roslyn.CodeFixes'; Expected='Code fixes bundle Ifx.Roslyn.Analyzers'; Add='analyzers/dotnet/cs/Ifx.Roslyn.Analyzers.dll'; Text='unexpected analyzer fixture' },
     @{ Name='missing-readme'; Expected='Missing archive entry: README.md'; Remove='README.md' },
-    @{ Name='missing-private-dependency'; Expected='missing Ifx.Roslyn'; Remove='analyzers/dotnet/cs/Ifx.Roslyn.dll' },
+    @{ Name='missing-private-dependency'; Expected='missing Ifx.Roslyn.Core'; Remove='analyzers/dotnet/cs/Ifx.Roslyn.Core.dll' },
     @{ Name='missing-analyzer'; Expected='not in analyzers/dotnet/cs'; Remove='analyzers/dotnet/cs/Ifx.Roslyn.Analyzers.dll' },
     @{ Name='runtime-asset'; Expected='runtime or reference assets'; Add='lib/netstandard2.0/leaked.dll'; Text='fixture' },
     @{ Name='host-assembly'; Expected='bundles host Roslyn'; Add='analyzers/dotnet/cs/Microsoft.CodeAnalysis.dll'; Text='fixture' },

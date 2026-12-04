@@ -126,7 +126,7 @@ python scripts/Test-ProjectHierarchy.py
 pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project vc.Ifx.slnx -Configuration Release -WarningsAsErrors -NoRestore
 pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project vc.Ifx.slnx -Configuration Release -WarningsAsErrors -NoRestore -BuildOnly
 pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project scripts/packaging/CompilerHostSmoke.proj -Configuration Release -WarningsAsErrors -BuildOnly
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project src/ifx/Ifx.csproj -BuildOnly -NoRestore -WarningsAsErrors
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project src/Ifx/Ifx.csproj -BuildOnly -NoRestore -WarningsAsErrors
 pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -TestSourceScope 'Filtering;Querying;Extensions' -Filter 'FullyQualifiedName~Filtering|FullyQualifiedName~Querying|FullyQualifiedName~Extensions.Month' -WarningsAsErrors -NoRestore
 pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project tests/integration/Ifx.IntegrationTests/Ifx.IntegrationTests.csproj -NoRestore -WarningsAsErrors
 ```
@@ -661,7 +661,7 @@ Prior owner record: Owner: Agent J (Observability worker); Updated: 2026-09-09; 
 ### vc.Ifx.Proxy
 
 Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
-Owner: Copilot CLI; Updated: 2026-10-14; Notes: Merged interceptor authorization abstractions into Proxy.Abstractions and pruned unused Proxy dependencies after source audit. `pwsh -NoProfile -File scripts\Invoke-FrameworkTests.ps1 -Project src\ifx\Ifx.Proxy.Interceptor\Ifx.Proxy.Interceptor.csproj -BuildOnly -Configuration Release -WarningsAsErrors` passed with zero warnings/errors; the Filtering-scoped test run compiled Ifx.Proxy as well. Proxy tests and coverage: not measured; remain In-flight pending isolated tests and global gates.
+Owner: Copilot CLI; Updated: 2026-10-14; Notes: Merged interceptor authorization abstractions into Proxy.Abstractions and pruned unused Proxy dependencies after source audit. `pwsh -NoProfile -File scripts\Invoke-FrameworkTests.ps1 -Project src\Ifx\Ifx.Proxy.Interceptor\Ifx.Proxy.Interceptor.csproj -BuildOnly -Configuration Release -WarningsAsErrors` passed with zero warnings/errors; the Filtering-scoped test run compiled Ifx.Proxy as well. Proxy tests and coverage: not measured; remain In-flight pending isolated tests and global gates.
 Implementation handoff: 2026-09-09, Orchestrator explicitly transfers all remaining Proxy source/README/tests ownership to Kuhn. Last whole-module run: 421 passing tests, 1382/2319 lines and 395/710 branches (partial), test-results/coverage/vc.Ifx.Proxy/d0628412c8434e4187e8cc60a8930138. Subsequent local configuration (5), outbound authentication (6), and authentication value/conversion (3) tests passed. AuthenticationValueContractTests evidence: test-results/tests/vc.Ifx.UnitTests/8197bd691e654e23bef0e56f42b40959/tests.trx. No source changes after handoff by Orchestrator; worker must claim Owner below, finish whole-module correctness/coverage, and coordinate adapter contracts. Global verification remains Orchestrator.
 Prior owner record: Owner: Agent C/Kuhn; Updated: 2026-09-10; Notes: IMPLEMENTATION READY; final verification explicitly handed off to Orchestrator. Strict serialized command `pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage vc.Ifx.Proxy -TestSourceScope Proxy -TestPackage vc.Ifx.Proxy -Filter FullyQualifiedName~Tests.Proxy. -WarningsAsErrors` passed 463 tests, zero skips/warnings, entire compiled module 2294/2294 lines and 692/692 branches (100%); evidence test-results/coverage/vc.Ifx.Proxy/9dd7e51162384aa586c68073ef9dd05d/summary.json. No handwritten coverage exclusions added. Existing public signatures and Orchestrator fixes preserved. Added canonical IProxyAuthorizationPolicy bridge for every legacy authorization registration with actual DI pipeline allow/deny/cancellation tests; Jason confirms canonical/legacy adapter enforcement. Completed Azure root reload/disposal and offline factory seam, strict Azure registration validation, correlation async-flow restoration, case-insensitive headers/Cache-Control, cache DI/custom-key behavior and explicit passive/distributed compatibility semantics, telemetry/security/null-model/token/remaining policy coverage. Removed dead audit helpers and redundant expiry checks. Azure.Identity/AppConfiguration retained for approved 1.x compatibility; minimum footprint and future versioned extraction documented, no type moves/providers/domain library. Thread-safe caller-owned legacy fixture writes retain assertions/counts. Legacy invalid-options test now asserts exact ArgumentException and ParamName=options, verified `pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Filter FullyQualifiedName~AuthenticationServiceCollectionExtensionsTests -Configuration Release -WarningsAsErrors`: 8/8 pass, zero warnings, test-results/tests/vc.Ifx.UnitTests/41dc673d374949c0bfe24b837eb3a566/tests.trx. Remaining global gates owned by Orchestrator: combined legacy/full-suite rerun after handoff, adapter integration/security review, warning-free solution build/final pack. Existing excluded Proxies prototype remains documented compatibility archive, not supported compiled types. Keep In-flight pending those global criteria. No adapter or shared metadata edits by this worker.
 
@@ -798,7 +798,7 @@ Prior owner record: Owner: Aggregator worker (Nash, explicit Orchestrator handof
 ### Utility project regrouping
 
 Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
-Owner: Copilot CLI; Updated: 2026-10-14; Notes: Consolidated archive contracts and BCL GZip/TAR/ZIP providers into Ifx.Archiving; SharpCompress remains in optional Ifx.Archiving.SevenZip. Removed the empty Web.AspNetCore placeholder and the unnecessary Ifx aggregator reference from Ifx.Storage. Serialized Release builds passed with zero warnings/errors: `pwsh -NoProfile -File scripts\Invoke-FrameworkTests.ps1 -Project src\ifx\Ifx.Archiving\Ifx.Archiving.csproj -BuildOnly -Configuration Release -WarningsAsErrors`; same command with `Ifx.Proxy.Interceptor\Ifx.Proxy.Interceptor.csproj` and `Ifx.Storage\Ifx.Storage.csproj`. Archive tests passed 33/33 and SevenZip tests 19/19 using the wrapper with `tests\unit\Ifx.Archiving.GZip.UnitTests\Ifx.Archiving.GZip.UnitTests.csproj` and `tests\unit\Ifx.Archiving.SevenZip.UnitTests\Ifx.Archiving.SevenZip.UnitTests.csproj`, respectively, plus `-Configuration Release -WarningsAsErrors`. Storage tests and coverage remain unmeasured. `dotnet sln vc.Ifx.slnx list` and exact inventory comparison passed: 53/53 scoped projects listed, zero missing paths, zero unlisted projects. Dependency validator remains blocked by absent docs\docs.csproj.
+Owner: Copilot CLI; Updated: 2026-10-14; Notes: Consolidated archive contracts and BCL GZip/TAR/ZIP providers into Ifx.Archiving; SharpCompress remains in optional Ifx.Archiving.SevenZip. Removed the empty Web.AspNetCore placeholder and the unnecessary Ifx aggregator reference from Ifx.Storage. Serialized Release builds passed with zero warnings/errors: `pwsh -NoProfile -File scripts\Invoke-FrameworkTests.ps1 -Project src\Ifx\Ifx.Archiving\Ifx.Archiving.csproj -BuildOnly -Configuration Release -WarningsAsErrors`; same command with `Ifx.Proxy.Interceptor\Ifx.Proxy.Interceptor.csproj` and `Ifx.Storage\Ifx.Storage.csproj`. Archive tests passed 33/33 and SevenZip tests 19/19 using the wrapper with `tests\unit\Ifx.Archiving.GZip.UnitTests\Ifx.Archiving.GZip.UnitTests.csproj` and `tests\unit\Ifx.Archiving.SevenZip.UnitTests\Ifx.Archiving.SevenZip.UnitTests.csproj`, respectively, plus `-Configuration Release -WarningsAsErrors`. Storage tests and coverage remain unmeasured. `dotnet sln vc.Ifx.slnx list` and exact inventory comparison passed: 53/53 scoped projects listed, zero missing paths, zero unlisted projects. Dependency validator remains blocked by absent docs\docs.csproj.
 
 ### Solution project inclusion
 
@@ -894,12 +894,12 @@ This owner instruction supersedes the earlier public-namespace preservation clai
 for the affected contracts. Preserve unrelated concurrent source changes.
 
 Reporting location follow-up, 2026-11-08: the owner requested the Reporting
-executable back under src/ifx/Ifx.Roslyn.Reporting. Move its project and sources,
+executable back under src/Ifx/Ifx.Roslyn.Reporting. Move its project and sources,
 retain IsPackable=false and IsReportingHost=true, reference the shared Roslyn
 parent, and update solution, tests, package inventories, and script entrypoints.
 
 Source and benchmark follow-up assigned to Codex, 2026-11-08: remove the extra
-src/ifx path level, move all nine source projects directly under src, and align
+src/Ifx path level, move all nine source projects directly under src, and align
 benchmark projects with Ifx and Ifx.Integrations. Keep local storage and pipeline
 benchmarks with core behavior; caching-interceptor benchmarks follow Integrations.
 Preserve every existing benchmark and verify discovery plus bounded Dry execution.
@@ -908,8 +908,8 @@ Verified final follow-ups, 2026-11-08: all Abstractions source folders and names
 segments removed; shared artifacts now reside in their owning parents. Reporting
 is a non-packable executable at src/Ifx.Roslyn.Reporting and references its shared
 Roslyn parent. All nine source projects are direct children of src. On Windows the
-locked original src/ifx directory was reused as the core project folder, removing
-the nested src/ifx/Ifx level. The two benchmark projects are Ifx.Benchmarks and
+locked original src/Ifx directory was reused as the core project folder, removing
+the nested src/Ifx/Ifx level. The two benchmark projects are Ifx.Benchmarks and
 Ifx.Integrations.Benchmarks; all 31 discovered benchmark methods were retained.
 
 Final serialized Release build passed with zero warnings/errors

@@ -1,5 +1,5 @@
 ; Unshipped analyzer release
-; IFX1000 and IFX1001 descriptor releases are tracked in vc.Ifx.Roslyn, their defining assembly.
+; IFX1000 and IFX1001 descriptor releases are tracked in Ifx.Roslyn.Core, their defining assembly.
 
 ### New Rules
 Rule ID | Category | Severity | Notes

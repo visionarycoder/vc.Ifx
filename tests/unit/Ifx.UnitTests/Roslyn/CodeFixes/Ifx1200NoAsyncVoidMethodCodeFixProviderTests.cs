@@ -1,5 +1,5 @@
 using Microsoft.CodeAnalysis.CodeFixes;
-using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Core;
 using vc.Ifx.Roslyn.CodeFixes.Providers;
 
 namespace vc.Ifx.UnitTests.Roslyn.CodeFixes;

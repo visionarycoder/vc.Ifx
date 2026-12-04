@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 using System.Linq;
-using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Core;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Operations;

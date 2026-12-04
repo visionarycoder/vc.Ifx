@@ -223,6 +223,21 @@ public class MonthTests
     #region Constant Tests
 
     [TestMethod]
+    public void FullAndAbbreviatedNamesShareEachCalendarMonth()
+    {
+        Month[] full = [Month.January, Month.February, Month.March, Month.April, Month.May, Month.June, Month.July, Month.August, Month.September, Month.October, Month.November, Month.December];
+        Month[] abbreviated = [Month.Jan, Month.Feb, Month.Mar, Month.Apr, Month.May, Month.Jun, Month.Jul, Month.Aug, Month.Sep, Month.Oct, Month.Nov, Month.Dec];
+
+        for (int index = 0; index < full.Length; index++)
+        {
+            abbreviated[index].Should().BeSameAs(full[index]);
+            full[index].Ordinal.Should().Be(index + 1);
+            full[index].Abbreviation.Should().Be(full[index].Name[..3]);
+            full[index].Abbrv.Should().Be(full[index].Abbreviation);
+        }
+    }
+
+    [TestMethod]
     public void Constants_ShouldHaveCorrectValues()
     {
         // Assert - Test all month constants

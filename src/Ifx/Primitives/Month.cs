@@ -3,9 +3,6 @@ namespace vc.Ifx.Primitives;
 public class Month
 {
 
-    public static readonly Month Unknown = new(0);
-    public static readonly Month Empty = Unknown;
-    
     #region Constants
     public const string JanuaryName = "January";
     public const string FebruaryName = "February";
@@ -24,6 +21,7 @@ public class Month
     public const string FebAbbreviation = "Feb";
     public const string MarAbbreviation = "Mar";
     public const string AprAbbreviation = "Apr";
+    public const string MayAbbreviation = MayName;
     public const string JunAbbreviation = "Jun";
     public const string JulAbbreviation = "Jul";
     public const string AugAbbreviation = "Aug";
@@ -34,6 +32,11 @@ public class Month
     #endregion Constants
 
     #region Static Month Instances
+    private static readonly List<string> longMonthNames = ["Unknown", JanuaryName, FebruaryName, MarchName, AprilName, MayName, JuneName, JulyName, AugustName, SeptemberName, OctoberName, NovemberName, DecemberName];
+    private static readonly List<string> shortMonthNames = ["Unk", JanAbbreviation, FebAbbreviation, MarAbbreviation, AprAbbreviation, MayAbbreviation, JunAbbreviation, JulAbbreviation, AugAbbreviation, SepAbbreviation, OctAbbreviation, NovAbbreviation, DecAbbreviation];
+
+    public static readonly Month Unknown = new(0);
+    public static readonly Month Empty = Unknown;
     public static readonly Month January = new(JanuaryName);
     public static readonly Month February = new(FebruaryName);
     public static readonly Month March = new(MarchName);
@@ -47,7 +50,7 @@ public class Month
     public static readonly Month November = new(NovemberName);
     public static readonly Month December = new(DecemberName);
 
-    // Short name static properties for backward compatibility
+    // May is already three letters and serves as its own abbreviation.
     public static readonly Month Jan = January;
     public static readonly Month Feb = February;
     public static readonly Month Mar = March;
@@ -61,11 +64,9 @@ public class Month
     public static readonly Month Dec = December;
     #endregion Static Month Instances
 
-    private readonly List<string> longMonthNames = ["Unknown", JanuaryName, FebruaryName, MarchName, AprilName, MayName, JuneName, JulyName, AugustName, SeptemberName, OctoberName, NovemberName, DecemberName];
-    private readonly List<string> shortMonthNames = ["Unk", JanAbbreviation, FebAbbreviation, MarAbbreviation, AprAbbreviation, MayName, JunAbbreviation, JulAbbreviation, AugAbbreviation, SepAbbreviation, OctAbbreviation, NovAbbreviation, DecAbbreviation];
-
     public string Name { get; private set; }
-    public string Abbrv => Name[..3];
+    public string Abbreviation => shortMonthNames[Ordinal];
+    public string Abbrv => Abbreviation;
     public int Ordinal { get; private set; }
     public int Index => Ordinal - 1;
 

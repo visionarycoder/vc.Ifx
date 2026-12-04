@@ -8,7 +8,7 @@ using Microsoft.CodeAnalysis.CodeActions;
 using Microsoft.CodeAnalysis.CodeFixes;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Rename;
-using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Core;
 
 namespace vc.Ifx.Roslyn.CodeFixes.Providers;
 

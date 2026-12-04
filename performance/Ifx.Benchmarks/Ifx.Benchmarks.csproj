@@ -6,6 +6,6 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="BenchmarkDotNet" />
-    <ProjectReference Include="../../src/ifx/Ifx.csproj" />
+    <ProjectReference Include="../../src/Ifx/Ifx.csproj" />
   </ItemGroup>
 </Project>

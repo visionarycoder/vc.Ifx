@@ -100,7 +100,7 @@ scope decisions, not permission to restore unsafe providers.
 ## Package Composition
 
 CodeFixes has no Analyzers project reference and does not bundle its DLL. Only the
-private vc.Ifx.Roslyn helper accompanies the code-fix assembly. Install
+private Ifx.Roslyn.Core helper accompanies the code-fix assembly. Install
 vc.Ifx.Analyzers separately for IFX diagnostics; CA1062 remains host-owned.
 The unit-test harness references Analyzers independently and is not evidence of a
 transitive package dependency. No provider source or action changed in this fix.

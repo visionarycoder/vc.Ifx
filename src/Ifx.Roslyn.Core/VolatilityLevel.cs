@@ -1,4 +1,4 @@
-namespace vc.Ifx.Roslyn;
+namespace vc.Ifx.Roslyn.Core;
 
 /// <summary>
 /// Defines the volatility level of different project types

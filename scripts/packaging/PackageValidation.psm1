@@ -63,7 +63,7 @@ function Test-PackageArchive {
             Assert-PackageRule ($dependencies.Count -eq 0) 'Compiler extension exposes runtime package dependencies.'
             Assert-PackageRule (@($paths | Where-Object { $_ -match '^(lib|ref|runtimes)/' }).Count -eq 0) 'Compiler extension exposes runtime or reference assets.'
             Assert-PackageRule ($paths -contains "analyzers/dotnet/cs/$PackageId.dll") 'Compiler extension is not in analyzers/dotnet/cs.'
-            $sharedName = if ($PackageId.StartsWith('vc.')) { 'vc.Ifx.Roslyn' } else { 'Ifx.Roslyn' }
+            $sharedName = if ($PackageId.StartsWith('vc.')) { 'vc.Ifx.Roslyn' } else { 'Ifx.Roslyn.Core' }
             Assert-PackageRule ($paths -contains "analyzers/dotnet/cs/$sharedName.dll") "Compiler extension is missing $sharedName dependency."
             if ($PackageId -in @('vc.Ifx.CodeFixes', 'Ifx.Roslyn.CodeFixes')) {
                 $analyzerName = if ($PackageId.StartsWith('vc.')) { 'vc.Ifx.Analyzers.dll' } else { 'Ifx.Roslyn.Analyzers.dll' }
@@ -71,7 +71,7 @@ function Test-PackageArchive {
             }
             Assert-PackageRule (@($paths | Where-Object { $_ -match '/Microsoft\.CodeAnalysis[^/]*\.dll$' }).Count -eq 0) 'Compiler extension bundles host Roslyn assemblies.'
         } else {
-            $frameworks = if ($PackageId -eq 'Ifx') { @('net10.0', 'net10.0-windows7.0') } elseif ($PackageId -in @('vc.Ifx.Roslyn', 'Ifx.Roslyn')) { @('netstandard2.0') } else { @('net10.0') }
+            $frameworks = if ($PackageId -eq 'Ifx') { @('net10.0', 'net10.0-windows7.0') } elseif ($PackageId -in @('vc.Ifx.Roslyn', 'Ifx.Roslyn.Core')) { @('netstandard2.0') } else { @('net10.0') }
             foreach ($framework in $frameworks) {
                 Assert-PackageRule ($paths -contains "lib/$framework/$PackageId.dll") "Missing framework library assembly for $framework."
                 Assert-PackageRule ($paths -contains "lib/$framework/$PackageId.xml") "Missing XML API documentation for $framework."

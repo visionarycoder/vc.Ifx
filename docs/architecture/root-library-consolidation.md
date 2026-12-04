@@ -16,7 +16,7 @@ that assigned those provider families to separate projects and package IDs.
 | Project and package | Target | Responsibility |
 | --- | --- | --- |
 | Ifx | net10.0; net10.0-windows | Runtime, general integrations, Azure integrations, and Windows MSMQ |
-| Ifx.Roslyn | netstandard2.0 | Shared compiler contracts and architecture models |
+| Ifx.Roslyn.Core | netstandard2.0 | Shared compiler contracts and architecture models |
 | Ifx.Roslyn.Analyzers | netstandard2.0 | Compiler diagnostics |
 | Ifx.Roslyn.Generators | netstandard2.0 | Source generation |
 | Ifx.Roslyn.CodeFixes | netstandard2.0 | Workspace-based IDE code fixes |
@@ -25,7 +25,7 @@ The executable `src/Ifx.Roslyn.Reporting/Ifx.Roslyn.Reporting.csproj` targets
 net10.0 and owns report-file I/O, command-line execution, and source metrics. It
 is not a package.
 
-Provider files live under [[../../src/ifx/README|src/ifx]] in the capability
+Provider files live under [[../../src/Ifx/README|src/Ifx]] in the capability
 they implement. The SDK includes C# files directly from that project tree.
 EF Core lives in `Querying/EntityFrameworkCore`, gRPC in `Transport/Grpc`,
 and Azure providers in `Configuration`, `Messaging`, `Secrets` and `Storage`.

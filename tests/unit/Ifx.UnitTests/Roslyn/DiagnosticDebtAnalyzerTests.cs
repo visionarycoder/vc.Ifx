@@ -8,8 +8,8 @@ using Microsoft.CodeAnalysis.CodeFixes;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Text;
-using vc.Ifx.Roslyn;
-using vc.Ifx.Roslyn.Diagnostics;
+using vc.Ifx.Roslyn.Core;
+using vc.Ifx.Roslyn.Core.Diagnostics;
 
 namespace vc.Ifx.UnitTests.Roslyn;
 

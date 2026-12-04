@@ -1,4 +1,4 @@
-namespace vc.Ifx.Roslyn;
+namespace vc.Ifx.Roslyn.Core;
 
 /// <summary>
 /// Logical layer within the vc.Ifx architecture.

@@ -12,6 +12,6 @@
     <InternalsVisibleTo Include="Ifx.UnitTests" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../Ifx.Roslyn/Ifx.Roslyn.csproj" />
+    <ProjectReference Include="../Ifx.Roslyn.Core/Ifx.Roslyn.Core.csproj" />
   </ItemGroup>
 </Project>

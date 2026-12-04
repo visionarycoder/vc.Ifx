@@ -3,7 +3,7 @@ title: Copilot Instructions
 doc_type: policy
 status: active
 last_updated: 2026-12-04
-version: 1.8.0
+version: 1.8.1
 ---
 
 # GitHub Copilot Instructions
@@ -15,7 +15,7 @@ Read [AGENTS.md](../AGENTS.md) first. Its repository scope, active assignment, c
 - Work only on the authorized task. Respect host permissions and existing user edits. A directory name does not authorize commands or deployments.
 - Obtain explicit authorization for remote pushes, production configuration changes, deletion of more than ten files or expanding the assigned scope. Do not create new top-level folders without direction.
 - Keep temporary analysis in the ignored scratch area. Remove only your own temporary files.
-- Locate projects through `vc.Ifx.slnx`. Use `src/ifx` for the consolidated runtime and `src/Ifx.Roslyn*` for compiler and reporting projects. Use `tests/`, `performance/` and `scripts/` for their respective purposes.
+- Locate projects through `vc.Ifx.slnx`. Use `src/Ifx` for the consolidated runtime and `src/Ifx.Roslyn*` for compiler and reporting projects. Use `tests/`, `performance/` and `scripts/` for their respective purposes.
 - Keep guidance in `.agents/`, GitHub discovery adapters and workflows in `.github/`, and long-form documentation in `docs/`. Reference shared vc.Agentic skills without duplicating them. Follow the [front matter standard](instructions/frontmatter-standard.instructions.md) and synchronize solution Markdown membership.
 
 ## Implementation and review
