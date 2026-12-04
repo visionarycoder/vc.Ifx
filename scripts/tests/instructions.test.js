@@ -5,6 +5,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const agents = read('AGENTS.md');
+assert.ok(agents.includes('work-acceptance.md#instruction-consistency'), 'Missing acceptance rule');
 const sdk = JSON.parse(read('global.json')).sdk.version;
 const targets = read('Directory.Build.targets');
 const property = name => targets.match(new RegExp(`<${name}>([^<]+)</${name}>`))[1];
@@ -33,8 +34,12 @@ for (const name of files) {
         assert.ok(fs.existsSync(path.join(root, file)), name + ' references missing ' + file);
     }
     if (library) {
-        const list = canonical.match(/^related_skills:\r?\n((?:  - [^\r\n]+\r?\n)+)/m);
-        for (const [, skill] of (list?.[1] || '').matchAll(/^  - ([\w-]+)\s*$/gm)) {
+        const list = canonical.match(/^related_skills:[^\n]*\n((?:[ \t]+[^\n]*\n)*)/m);
+        if (!list) continue;
+        assert.ok(list[1].trim(), 'Missing skill list in ' + name);
+        for (const entry of list[1].trimEnd().split(/\r?\n/)) {
+            const skill = entry.match(/^  - ([\w-]+)\s*$/)?.[1];
+            assert.ok(skill, 'Invalid skill reference in ' + name + ': ' + entry);
             assert.ok(fs.existsSync(path.join(library, skill, 'SKILL.md')), name + ' references missing ' + skill);
             related.add(skill);
         }
@@ -44,7 +49,8 @@ if (library) {
     assert.ok(related.size > 0, 'Expected external skill references');
     console.log(`Resolved ${related.size} distinct vc.Agentic skills.`);
 }
-for (const file of ['.agents/copilot-instructions.md', dir + '/copilot-instructions.md',
+for (const file of ['AGENTS.md', 'CLAUDE.md', 'GEMINI.md', '.github/copilot-instructions.md',
+    '.agents/copilot-instructions.md', dir + '/copilot-instructions.md',
     ...files.map(name => dir + '/' + name)]) {
     assert.doesNotMatch(read(file), /C# (?:8|12|13)\b|MSTest \d+\.\d+\.\d+|AzureAPI\/|line,branch,method|^\s*dotnet (?:test|build)\b/im, file);
 }

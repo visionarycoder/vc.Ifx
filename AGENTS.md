@@ -13,7 +13,7 @@ During a governed application assignment this repository is read-only. Follow th
 
 ## Maintenance baseline
 
-For coordinated reviews run `npm run instructions:check -- <path-to-vc.Agentic>` to resolve scoped skill references against the adopted checkout. The local check runs without a sibling repository.
+Require [instruction consistency](https://github.com/visionarycoder/vc.Governance/blob/1ce2b60667f7a111ee61e7453d8c6548d0e68d2b/docs/software-delivery-governance/work/work-acceptance.md#instruction-consistency) for every candidate. Run `npm run instructions:check` locally. Use `npm run instructions:check -- <path-to-vc.Agentic>` for the coordinated check against the checkout pinned in [publish.yml](.github/workflows/publish.yml). Review affected guidance against the implementation. Record the paths or no-impact rationale, candidate commit and successful CI link before acceptance. Resolve contradictions and rerun after any change.
 
 - Core runtime and provider code live under `src/ifx` by capability and compile into the single `Ifx` project, assembly, and package. `Ifx` targets `net10.0` and `net10.0-windows`. Only the Windows target includes `Messaging/Msmq` and its package dependency. Roslyn contracts, analyzers, generators, and code fixes remain separate projects. Reporting owns file I/O.
 - Roslyn child projects reference their shared parent. Verify the project inventory and references with `python scripts/Test-ProjectHierarchy.py`.
@@ -24,4 +24,4 @@ For coordinated reviews run `npm run instructions:check -- <path-to-vc.Agentic>`
 - Root production namespaces at `vc.` and follow the owning project and capability. Use file-scoped namespaces and unprefixed identifiers. Do not use underscore-prefixed identifiers.
 - Read `docs/planning/framework-upgrade-parallel-plan.md` first. It is authoritative for assignment boundaries, claim rules and completion criteria. Claim only the assigned section's Status/Owner/Updated/Notes before implementation; do not edit another worker's claimed section without an explicit handoff.
 - Preserve concurrent/user changes. Use `apply_patch` for manual edits. Record actual commands, coverage and remaining gates; do not mark unproven work Complete.
-- Serialize builds/tests through `scripts/Invoke-FrameworkTests.ps1`; use single-node builds (`-m:1 -p:BuildInParallel=false`) and coordinate full-suite checks. A normal test pass does not establish coverage. Run `npm run instructions:check` after guidance or build configuration changes.
+- Serialize builds/tests through `scripts/Invoke-FrameworkTests.ps1`; use single-node builds (`-m:1 -p:BuildInParallel=false`) and coordinate full-suite checks. A normal test pass does not establish coverage.

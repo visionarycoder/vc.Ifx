@@ -11,6 +11,29 @@ last_updated: 2026-12-04
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
 
+### Continuous instruction acceptance, 2026-12-04
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex; Updated: 2026-12-04; Notes: Local verification of the instruction
+job and publication dependencies passed. Checked 29 scoped pairs, eight distinct
+Agentic skills and 31 package manifest regressions. Isolated fixtures rejected
+missing and malformed skill references. The optional analysis scan found no
+docs/analysis directory. Runtime code was unchanged and coverage was not measured.
+Review requires the candidate CI result. Branch rules are administered separately.
+
+```text
+npm run instructions:check
+npm run instructions:check -- ../agentic
+npm run frontmatter:test
+npm run frontmatter:validate
+npm run solution:markdown:test
+npm run solution:markdown:check
+npm run vbd:artifacts:test
+npm run vbd:analysis:validate
+python scripts/Test-ProjectHierarchy.py
+pwsh -NoProfile -File tests/infrastructure/packaging/Test-PackageArtifactManifest.ps1
+```
+
 ### Instruction consistency review, 2026-12-04
 
 Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete

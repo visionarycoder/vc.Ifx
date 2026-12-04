@@ -4,7 +4,7 @@ on:
   pull_request: {}
   merge_group: {}
   push:
-    branches: [main]
+    branches: ['**']
     tags: ['v*.*.*']
   workflow_dispatch: {}
 
@@ -16,8 +16,31 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  instructions:
+    name: Instruction consistency
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out framework candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: vc.Ifx
+          persist-credentials: false
+      - name: Check out adopted skill library
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: visionarycoder/vc.Agentic
+          ref: 6794271d91d1ecd59ee8d3862739ea070c2e85e0
+          path: vc.Agentic
+          persist-credentials: false
+      - name: Check instructions against build settings, adapters and skills
+        run: node vc.Ifx/scripts/tests/instructions.test.js vc.Agentic
+
   quality:
     name: Framework quality gate
+    needs: instructions
+    if: >-
+      github.event_name != 'push' || github.ref == 'refs/heads/main' ||
+      startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     outputs:
@@ -69,9 +92,10 @@ jobs:
 
   publish:
     name: Publish validated packages
-    needs: quality
+    needs: [instructions, quality]
     if: >-
-      github.event_name == 'push' && needs.quality.result == 'success' &&
+      github.event_name == 'push' && needs.instructions.result == 'success' &&
+      needs.quality.result == 'success' &&
       (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-24.04
     timeout-minutes: 15

@@ -25,6 +25,8 @@ looks for a consumer-defined `vc.Ifx.Attributes.RefactorAttribute`.
 
 ## Agent harnesses
 
+Every candidate must pass [instruction consistency](AGENTS.md#maintenance-baseline). CI checks the build guidance, scoped adapters and referenced Agentic skills before the framework quality and publication jobs.
+
 | Harness | Entry point |
 | --- | --- |
 | Codex | [AGENTS.md](AGENTS.md) and a startup hook in [.codex/hooks.json](.codex/hooks.json) |
