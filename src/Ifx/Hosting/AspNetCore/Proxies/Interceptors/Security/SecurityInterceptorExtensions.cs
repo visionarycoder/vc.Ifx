@@ -1,4 +1,3 @@
-using vc.Ifx.Proxy;
 using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Security.Web;
 using vc.Ifx.Secrets;
 using Microsoft.Extensions.DependencyInjection;

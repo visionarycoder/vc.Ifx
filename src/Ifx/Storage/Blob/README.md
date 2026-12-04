@@ -119,8 +119,7 @@ Nonrecursive deletion rejects any item other than that directory's exact marker,
 a single child file or a nested directory marker. It does not delete racing new children.
 Recursive deletion lists then removes observed blobs; neither operation is transactional
 or guaranteed to leave the prefix empty under concurrent writes. Missing directories are
-no-ops. Synchronous legacy methods block on asynchronous SDK operations; no `Task.Run`
-is used. Disposing the provider rejects new operations but does not cancel calls already
+no-ops. File and directory operations await the SDK directly. Disposing the provider rejects new operations but does not cancel calls already
 in progress or invalidate a caller-owned download stream.
 
 ## SDK Evidence And Verification

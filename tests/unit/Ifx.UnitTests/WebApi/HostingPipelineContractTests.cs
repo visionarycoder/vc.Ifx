@@ -141,7 +141,7 @@ public sealed class HostingPipelineContractTests
     private static RequestDelegate CreatePipeline(WebApplication host, RequestDelegate terminal)
     {
         var app = new ApplicationBuilder(host.Services);
-        app.UseIfxWebApiExceptionHandling();
+        app.UseWebApiExceptionHandling();
         app.Run(terminal);
         return app.Build();
     }

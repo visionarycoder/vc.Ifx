@@ -12,7 +12,7 @@ using vc.Ifx.WebApi.DependencyInjection;
 
 builder.Services.AddWebApi();
 var app = builder.Build();
-app.UseIfxWebApiExceptionHandling();
+app.UseWebApiExceptionHandling();
 ```
 
 Register once. Defaults map ArgumentException to 400, UnauthorizedAccessException

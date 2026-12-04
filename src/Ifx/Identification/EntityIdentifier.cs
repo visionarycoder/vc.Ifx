@@ -3,15 +3,13 @@ using vc.Ifx;
 
 namespace vc.Ifx.Identification;
 
-public readonly record struct EntityIdentifier<TEntity, TKey> : IEntityIdentifier, IPrimitiveValue<TKey>
+/// <summary>Preserves raw storage keys during materialization. Use Create for validated application input.</summary>
+public readonly record struct EntityIdentifier<TEntity, TKey>(TKey Value) : IEntityIdentifier, IPrimitiveValue<TKey>
     where TEntity : class
     where TKey : notnull
 {
     
-    public TKey Value { get; }
-
-    [JsonConstructor]
-    public EntityIdentifier(TKey value)
+    public static EntityIdentifier<TEntity, TKey> Create(TKey value)
     {
         if (EqualityComparer<TKey>.Default.Equals(value, default!))
             throw new ArgumentException("ID cannot be the default value.", nameof(value));
@@ -19,12 +17,8 @@ public readonly record struct EntityIdentifier<TEntity, TKey> : IEntityIdentifie
         if (value is string s && string.IsNullOrWhiteSpace(s))
             throw new ArgumentException("ID cannot be empty/whitespace.", nameof(value));
 
-        Value = value;
+        return new(value);
     }
-
-    public static EntityIdentifier<TEntity, TKey> Create(TKey value) => new(value);
-
-    public void Deconstruct(out TKey value) => value = Value;
     
     public override string ToString() => Convert.ToString(Value, CultureInfo.InvariantCulture) ?? string.Empty;
 

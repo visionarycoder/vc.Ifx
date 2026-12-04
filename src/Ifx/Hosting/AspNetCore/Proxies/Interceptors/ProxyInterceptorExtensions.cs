@@ -61,7 +61,7 @@ public static class ProxyInterceptorExtensions
     public static IServiceCollection AddSecurityInterceptor(this IServiceCollection services)
     {
         Infrastructure(services);
-        AddOrdered<SecurityInterceptor>(services);
+        services.AddInterceptor<SecurityInterceptor>();
         return services;
     }
     /// Adds security enrichers and authorization policies.
@@ -102,7 +102,7 @@ public static class ProxyInterceptorExtensions
     {
         services.TryAddSingleton(provider => new ActivitySource("Ifx.Proxy"));
         Infrastructure(services);
-        AddOrdered<TelemetryInterceptor>(services);
+        services.AddInterceptor<TelemetryInterceptor>();
         return services;
     }
     /// Adds the correlation interceptor with its core-defined order.
@@ -111,14 +111,14 @@ public static class ProxyInterceptorExtensions
         services.TryAddSingleton<ICorrelationContext, DefaultCorrelationContext>();
         services.TryAddSingleton<ICorrelationIdGenerator, GuidCorrelationIdGenerator>();
         Infrastructure(services);
-        AddOrdered<CorrelationInterceptor>(services);
+        services.AddInterceptor<CorrelationInterceptor>();
         return services;
     }
     /// Adds the logging interceptor with its core-defined order.
     public static IServiceCollection AddLoggingInterceptor(this IServiceCollection services)
     {
         Infrastructure(services);
-        AddOrdered<LoggingInterceptor>(services);
+        services.AddInterceptor<LoggingInterceptor>();
         return services;
     }
     /// Adds the caching interceptor with its core-defined order.
@@ -131,7 +131,7 @@ public static class ProxyInterceptorExtensions
         services.TryAddTransient(provider => new CachingInterceptor(
             provider.GetRequiredService<ILogger<CachingInterceptor>>(), provider.GetRequiredService<IProxyCache>(),
             provider.GetRequiredService<ICacheKeyProvider>(), provider.GetRequiredService<ICachePolicyProvider>()));
-        AddOrdered<CachingInterceptor>(services);
+        services.AddInterceptor<CachingInterceptor>();
         return services;
     }
     /// Adds a proxy cache implementation.
@@ -146,14 +146,14 @@ public static class ProxyInterceptorExtensions
     public static IServiceCollection AddResilienceInterceptor(this IServiceCollection services)
     {
         Infrastructure(services);
-        AddOrdered<ResilienceInterceptor>(services);
+        services.AddInterceptor<ResilienceInterceptor>();
         return services;
     }
     /// Adds the retry interceptor with its core-defined order.
     public static IServiceCollection AddRetryInterceptor(this IServiceCollection services)
     {
         Infrastructure(services);
-        AddOrdered<RetryInterceptor>(services);
+        services.AddInterceptor<RetryInterceptor>();
         return services;
     }
     /// Adds the auditing interceptor with its core-defined order.
@@ -161,7 +161,7 @@ public static class ProxyInterceptorExtensions
     {
         services.TryAddTransient<IAuditSink, LoggingAuditSink>();
         Infrastructure(services);
-        AddOrdered<AuditingInterceptor>(services);
+        services.AddInterceptor<AuditingInterceptor>();
         return services;
     }
     /// Adds an audit sink.
@@ -172,13 +172,6 @@ public static class ProxyInterceptorExtensions
         services.TryAddEnumerable(ServiceDescriptor.Transient<IAuditSink, TSink>());
         return services;
     }
-    private static void AddOrdered<T>(IServiceCollection services) where T : class, IInterceptor
-    {
-        services.TryAddTransient<T>();
-        Func<IServiceProvider, T> factory = provider => provider.GetRequiredService<T>();
-        services.TryAddEnumerable(ServiceDescriptor.Transient<IInterceptor>(factory));
-    }
-
     private static void Infrastructure(IServiceCollection services)
     {
         ArgumentNullException.ThrowIfNull(services);

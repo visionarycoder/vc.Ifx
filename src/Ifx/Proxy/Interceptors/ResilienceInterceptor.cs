@@ -1,23 +1,6 @@
-using vc.Ifx;
-using vc.Ifx.Component;
 using vc.Ifx.Pipeline;
-using vc.Ifx.Proxy.Exceptions;
-using vc.Ifx.Querying;
-using vc.Ifx.Querying.Serialization;
-using vc.Ifx.Secrets;
-using Microsoft.Extensions.Caching.Memory;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.Abstractions;
-using Microsoft.Extensions.Options;
-using Microsoft.Extensions.Primitives;
 using Polly;
-using Polly.CircuitBreaker;
 using Polly.Retry;
-using System.Threading.RateLimiting;
-
 
 namespace vc.Ifx.Proxy.Interceptors;
 
@@ -50,11 +33,7 @@ public sealed class ResilienceInterceptor : IInterceptor
     {
         PipelineGuard.Call(request, next, cancellationToken);
         if (pipeline is not null)
-            return pipeline.ExecuteAsync(token =>
-            {
-                token.ThrowIfCancellationRequested();
-                return new ValueTask<TResponse>(next(request, token));
-            }, cancellationToken).AsTask();
+            return ResilienceExecution.ExecuteAsync(pipeline, token => next(request, token), cancellationToken);
         return legacyPolicy!.ExecuteAsync(token =>
         {
             token.ThrowIfCancellationRequested();

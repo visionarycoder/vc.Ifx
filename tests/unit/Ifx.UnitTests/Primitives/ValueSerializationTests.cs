@@ -42,8 +42,9 @@ public sealed class ValueSerializationTests
         var id = RoundTrip(new EntityIdentifier<Marker, int>(42), "42");
         id.Deconstruct(out int value);
         Assert.AreEqual(42, value);
-        Assert.ThrowsExactly<ArgumentException>(() => JsonSerializer.Deserialize<EntityIdentifier<Marker, int>>("""{"Value":0}"""));
-        Assert.ThrowsExactly<ArgumentException>(() => JsonSerializer.Deserialize<EntityIdentifier<Marker, string>>("""{"Value":" "}"""));
+        Assert.AreEqual(0, JsonSerializer.Deserialize<EntityIdentifier<Marker, int>>("""{"Value":0}""").Value);
+        Assert.ThrowsExactly<ArgumentException>(() => EntityIdentifier<Marker, int>.Create(0));
+        Assert.ThrowsExactly<ArgumentException>(() => EntityIdentifier<Marker, string>.Create(" "));
     }
 
     private static T RoundTrip<T>(T instance, string expected)

@@ -121,7 +121,7 @@ public sealed class EndpointWebApiIntegrationTests
         builder.Services.AddWebApi(options => options.Map<FormatException>(
             HttpResponseCatalog.UnprocessableContent.StatusCode, HttpResponseCatalog.UnprocessableContent.DefaultTitle));
         var app = builder.Build();
-        app.UseIfxWebApiExceptionHandling();
+        app.UseWebApiExceptionHandling();
         assembly.GetType("vc.Ifx.Generated.IfxEndpointRouteBuilderExtensions")!.GetMethod("MapGeneratedIfxEndpoints")!
             .Invoke(null, [app]).Should().BeSameAs(app);
         return app;

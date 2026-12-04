@@ -8,7 +8,6 @@ using Azure.Storage;
 using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
 using Microsoft.Extensions.Logging;
-using vc.Ifx.Storage;
 
 namespace vc.Ifx.Storage.Blob;
 

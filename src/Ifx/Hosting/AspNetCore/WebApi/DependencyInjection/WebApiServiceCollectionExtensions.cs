@@ -47,7 +47,7 @@ public static class WebApiServiceCollectionExtensions
     /// Required headers for mapped errors must be supplied by trusted code after that reset.
     /// Prefer ordinary authentication challenges and routing responses when applicable.
     /// </remarks>
-    public static IApplicationBuilder UseIfxWebApiExceptionHandling(this IApplicationBuilder app)
+    public static IApplicationBuilder UseWebApiExceptionHandling(this IApplicationBuilder app)
     {
         ArgumentNullException.ThrowIfNull(app);
         return app.UseExceptionHandler();

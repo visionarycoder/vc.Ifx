@@ -1,6 +1,4 @@
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Diagnostics.HealthChecks;
-using vc.Ifx.Messaging.Kafka;
 
 namespace vc.Ifx.Hosting.AspNetCore.HealthChecks;
 

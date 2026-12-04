@@ -1,22 +1,3 @@
-using vc.Ifx.Component;
-using vc.Ifx.Proxy.Exceptions;
-using vc.Ifx.Querying;
-using vc.Ifx.Querying.Serialization;
-using vc.Ifx.Secrets;
-using Microsoft.Extensions.Caching.Memory;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.Abstractions;
-using Microsoft.Extensions.Options;
-using Microsoft.Extensions.Primitives;
-using Polly;
-using Polly.CircuitBreaker;
-using Polly.Retry;
-using System.Threading.RateLimiting;
-
-using vc.Ifx;
 using vc.Ifx.Caching;
 using vc.Ifx.Pipeline;
 
@@ -57,12 +38,9 @@ public sealed class CachingInterceptor : IInterceptor
             return await next(request, cancellationToken).ConfigureAwait(false);
         string key = keySelector(request);
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
-        var (hit, value) = await cache.TryGetAsync<TResponse>(key, cancellationToken).ConfigureAwait(false);
-        cancellationToken.ThrowIfCancellationRequested();
-        if (hit) return value;
-        TResponse response = await next(request, cancellationToken).ConfigureAwait(false);
-        cancellationToken.ThrowIfCancellationRequested();
-        await cache.SetAsync(key, response, ttl, cancellationToken).ConfigureAwait(false);
-        return response;
+        var entry = await CacheAside.GetOrCreateAsync(cache.TryGetAsync<TResponse>(key, cancellationToken),
+            token => next(request, token), (value, token) => cache.SetAsync(key, value, ttl, token),
+            cancellationToken).ConfigureAwait(false);
+        return entry.Value;
     }
 }

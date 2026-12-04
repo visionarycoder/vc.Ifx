@@ -36,7 +36,7 @@ public sealed class DependencyInjectionTests
         Assert.AreEqual(404, json.RootElement.GetProperty("status").GetInt32());
         Assert.AreEqual("Not Found", json.RootElement.GetProperty("title").GetString());
         var app = new ApplicationBuilder(provider);
-        Assert.AreSame(app, app.UseIfxWebApiExceptionHandling());
+        Assert.AreSame(app, app.UseWebApiExceptionHandling());
     }
 
     [TestMethod]
@@ -80,6 +80,6 @@ public sealed class DependencyInjectionTests
     public void RegistrationAndMiddlewareRejectNull()
     {
         Assert.ThrowsExactly<ArgumentNullException>(() => WebApiServiceCollectionExtensions.AddWebApi(null!));
-        Assert.ThrowsExactly<ArgumentNullException>(() => WebApiServiceCollectionExtensions.UseIfxWebApiExceptionHandling(null!));
+        Assert.ThrowsExactly<ArgumentNullException>(() => WebApiServiceCollectionExtensions.UseWebApiExceptionHandling(null!));
     }
 }

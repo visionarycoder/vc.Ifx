@@ -23,13 +23,12 @@ Storage contracts for .NET 10 and stable C# 14. The package has no package or
 project dependencies. Storage mechanisms stay behind Access contracts; these
 types describe infrastructure requests and facts, not shared domain entities.
 
-## Frozen contracts
+## File and object contracts
 
-`IStorageProvider` remains source-compatible with the local, FTP, blob, and
-aggregator consumers. Its `FileInfo` and `DirectoryInfo` overloads are a documented
-compatibility exception: they describe local filesystem concepts and must not be
-used as the portable model for remote object storage. No signature was removed,
-and no new member is required from existing implementations.
+`vc.Ifx.Storage.IStorageProvider` exposes asynchronous file and directory operations.
+Await reads, writes, existence checks, enumeration and deletion. Pass a cancellation token to remote calls.
+The concrete local provider also offers synchronous filesystem operations.
+Use `IObjectStorageProvider` for portable object storage.
 
 `IObjectStorageProvider` is an independent, optional contract for object storage.
 The Local, FTP and Azure Blobs providers now implement it alongside their legacy

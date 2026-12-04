@@ -1,6 +1,3 @@
-using System.Globalization;
-using vc.Ifx;
-
 namespace vc.Ifx.Finance;
 
 /// <summary>

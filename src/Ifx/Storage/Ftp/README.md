@@ -65,8 +65,7 @@ No FTP-specific request or response records are added.
 | Cancellation | Tokens go to connect, transfers, listings, deletion and input copying, with checks before/after I/O and between/following yielded items. Cancellation propagates, and owned clients/buffers are disposed. |
 
 Uploads and downloads use memory proportional to the object size; these are not constant-memory
-streaming transfers. Async methods use SDK async I/O, not `Task.Run`. Synchronous legacy methods
-block on the same async implementation. Cancellation or transfer failure may leave a partial
+streaming transfers. File and directory operations await the SDK directly. Cancellation or transfer failure may leave a partial
 or replaced remote file; there is no transaction, rollback, conditional write or snapshot guarantee.
 Concurrent calls use independent clients, but concurrent changes to the same remote key are
 server-dependent. Do not concurrently mutate an input stream or share factory clients.

@@ -7,7 +7,7 @@ additional client wrapper or live vault is required for testing.
 ## Registration
 
 ```csharp
-using vc.Ifx.Secrets.Azure.KeyVault;
+using vc.Ifx.Secrets;
 
 services.AddSecrets(configuration, options =>
 {

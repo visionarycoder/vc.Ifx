@@ -1,5 +1,3 @@
-using vc.Ifx;
-
 namespace vc.Ifx.Text;
 
 /// <summary>
