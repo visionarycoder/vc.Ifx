@@ -1,5 +1,5 @@
 using System.Reflection;
-using vc.Ifx.Providers.Framework;
+using vc.Ifx.Framework;
 
 namespace vc.Ifx.UnitTests;
 

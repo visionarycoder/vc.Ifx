@@ -75,7 +75,7 @@ public sealed class EnumerationGenerator : IIncrementalGenerator
 
             if (string.IsNullOrWhiteSpace(enumerationNamespace))
             {
-                enumerationNamespace = "vc.Ifx.Primitives";
+                enumerationNamespace = "vc.Ifx";
             }
 
             if (string.IsNullOrWhiteSpace(enumerationTypeName))

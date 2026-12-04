@@ -1,4 +1,4 @@
-using vc.Ifx.Primitives;
+using vc.Ifx.Text;
 
 namespace vc.Ifx.Errors;
 

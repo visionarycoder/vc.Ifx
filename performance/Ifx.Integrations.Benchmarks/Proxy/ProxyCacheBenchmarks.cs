@@ -2,7 +2,6 @@ using BenchmarkDotNet.Attributes;
 using Microsoft.Extensions.Caching.Memory;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Interceptors.Caching;
-using vc.Ifx.Proxy.Interceptors.Caching.Providers;
 
 namespace vc.Ifx.Integrations.Benchmarks.Proxy;
 

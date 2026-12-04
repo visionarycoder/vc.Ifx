@@ -1,3 +1,4 @@
+using vc.Ifx.Text;
 ﻿using Azure.Core.Pipeline;
 using Azure.Storage.Blobs;
 using Microsoft.Extensions.Logging.Abstractions;

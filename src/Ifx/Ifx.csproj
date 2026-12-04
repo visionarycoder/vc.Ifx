@@ -26,11 +26,6 @@
     <RepositoryType>git</RepositoryType>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="Data\Azure\NewFolder\**" />
-    <EmbeddedResource Remove="Data\Azure\NewFolder\**" />
-    <None Remove="Data\Azure\NewFolder\**" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
   <ItemGroup>

@@ -2,9 +2,9 @@
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using vc.Ifx.Proxy;
-using vc.Ifx.Proxy.Interceptors.Authentication.Interceptors;
+using vc.Ifx.Proxy.Interceptors.Authentication;
 using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
-using vc.Ifx.Providers.Secrets;
+using vc.Ifx.Secrets;
 
 namespace vc.Ifx.UnitTests.Proxy;
 

@@ -4,7 +4,7 @@ using vc.Ifx.Pipeline;
 using vc.Ifx.Proxy.Exceptions;
 using vc.Ifx.Querying;
 using vc.Ifx.Querying.Serialization;
-using vc.Ifx.Providers.Secrets;
+using vc.Ifx.Secrets;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -19,7 +19,6 @@ using System.Threading.RateLimiting;
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
-using vc.Ifx.Proxy.Interceptors.Caching.Providers;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 

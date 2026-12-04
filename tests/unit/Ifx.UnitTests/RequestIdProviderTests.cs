@@ -1,5 +1,4 @@
-using vc.Ifx.Providers.Correlation;
-using vc.Ifx.Providers.Request;
+using vc.Ifx.Observability.Correlation;
 
 namespace vc.Ifx.UnitTests;
 

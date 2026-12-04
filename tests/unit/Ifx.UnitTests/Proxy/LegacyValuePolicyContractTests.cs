@@ -3,7 +3,6 @@ using vc.Ifx.Proxy.Interceptors.Authentication;
 using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
 using vc.Ifx.Proxy.Interceptors.Authorization.Policies;
 using vc.Ifx.Proxy.Interceptors.Caching;
-using vc.Ifx.Proxy.Interceptors.Caching.Providers;
 
 namespace vc.Ifx.UnitTests.Proxy;
 

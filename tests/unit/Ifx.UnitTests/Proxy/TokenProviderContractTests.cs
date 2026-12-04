@@ -5,7 +5,7 @@ using System.Text;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.IdentityModel.Tokens;
 using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
-using vc.Ifx.Proxy.Interceptors.Authentication.Providers;
+using vc.Ifx.Proxy.Interceptors.Authentication;
 
 namespace vc.Ifx.UnitTests.Proxy;
 

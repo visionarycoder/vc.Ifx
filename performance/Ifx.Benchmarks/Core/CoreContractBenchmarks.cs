@@ -1,7 +1,6 @@
 using BenchmarkDotNet.Attributes;
 using System.Text.Json;
 using vc.Ifx.Component;
-using vc.Ifx.Primitives;
 
 namespace vc.Ifx.Benchmarks.Core;
 

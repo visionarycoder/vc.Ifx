@@ -1,8 +1,5 @@
-using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication.Providers;
 using vc.Ifx.Proxy.Interceptors.Authentication;
-using vc.Ifx.Proxy.Interceptors.Authentication.Interceptors;
 using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
-using vc.Ifx.Proxy.Interceptors.Authentication.Providers;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 

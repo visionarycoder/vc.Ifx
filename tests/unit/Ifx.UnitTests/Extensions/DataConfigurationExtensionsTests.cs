@@ -2,8 +2,8 @@ using FluentAssertions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
-using vc.Ifx.Extensions;
-using vc.Ifx.Providers.Secrets;
+using vc.Ifx.Configuration;
+using vc.Ifx.Secrets;
 
 namespace vc.Ifx.UnitTests.Extensions;
 

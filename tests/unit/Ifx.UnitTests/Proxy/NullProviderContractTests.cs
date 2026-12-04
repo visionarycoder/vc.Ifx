@@ -1,9 +1,9 @@
 ﻿using Microsoft.Extensions.Logging.Abstractions;
 using vc.Ifx.Proxy;
-using vc.Ifx.Proxy.Interceptors.Authentication.Providers;
+using vc.Ifx.Proxy.Interceptors.Authentication;
 using vc.Ifx.Proxy.Interceptors.Authorization.Policies;
 using vc.Ifx.Proxy.Interceptors.Auditing;
-using vc.Ifx.Proxy.Interceptors.Caching.Providers;
+using vc.Ifx.Proxy.Interceptors.Caching;
 using vc.Ifx.Proxy.Interceptors.Correlation;
 using vc.Ifx.Proxy.Interceptors.Logging;
 

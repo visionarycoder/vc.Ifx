@@ -15,7 +15,7 @@ public sealed class LegacyAttributeCompatibilityTests
         attribute.Name.Should().Be(attribute.ClassName);
         attribute.Namespace.Should().BeEmpty();
         attribute.DefaultName.Should().BeEmpty();
-        attribute.EnumerationNamespace.Should().Be("vc.Ifx.Primitives");
+        attribute.EnumerationNamespace.Should().Be("vc.Ifx");
         attribute.EnumerationTypeName.Should().Be("Enumeration");
     }
 

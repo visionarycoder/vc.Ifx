@@ -4,9 +4,8 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Primitives;
 using System.Net;
 using System.Security.Claims;
-using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication.Providers;
+using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication;
 using vc.Ifx.Proxy.Interceptors.Authentication;
-using vc.Ifx.Proxy.Interceptors.Authentication.Providers;
 
 namespace vc.Ifx.UnitTests.ProxyAspNetCore;
 

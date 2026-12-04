@@ -4,7 +4,6 @@ using Moq;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Exceptions;
 using vc.Ifx.Proxy.Interceptors.Caching;
-using vc.Ifx.Proxy.Interceptors.Caching.Providers;
 using vc.Ifx.Proxy.Interceptors.Resilience;
 
 namespace vc.Ifx.UnitTests.Proxy;

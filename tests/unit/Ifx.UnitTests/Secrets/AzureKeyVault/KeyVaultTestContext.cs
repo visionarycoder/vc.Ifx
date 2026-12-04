@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Moq;
-using vc.Ifx.Providers.Secrets;
+using vc.Ifx.Secrets;
 using vc.Ifx.Secrets.Azure.KeyVault;
 
 namespace vc.Ifx.UnitTests.Secrets.AzureKeyVault;

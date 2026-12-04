@@ -9,9 +9,9 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using vc.Ifx.Providers.Secrets;
+using vc.Ifx.Secrets;
 using vc.Ifx.Secrets.Azure.KeyVault;
-using vc.Ifx.Providers.Secrets.Local;
+using vc.Ifx.Secrets.Local;
 
 namespace vc.Ifx.UnitTests.Secrets.AzureKeyVault;
 

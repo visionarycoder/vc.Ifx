@@ -1,8 +1,8 @@
-using vc.Ifx.Providers.Secrets;
-using vc.Ifx.Secrets.Azure.KeyVault;
 using Microsoft.Extensions.Configuration;
-using System.Reflection;
-using System.Runtime.ExceptionServices;
+using Microsoft.Extensions.DependencyInjection;
+using vc.Ifx.Secrets;
+using vc.Ifx.Secrets.Azure.KeyVault;
+using vc.Ifx.Secrets.Local;
 
 namespace vc.Ifx.UnitTests.Secrets.AzureKeyVault;
 
@@ -10,53 +10,22 @@ namespace vc.Ifx.UnitTests.Secrets.AzureKeyVault;
 public sealed class KeyVaultExtensionsCoverageTests
 {
     [TestMethod]
-    public void LocalProviderFactoryRejectsMissingAssemblyAndWrongProviderShape()
+    public async Task LocalRegistrationUsesACopyOfTheConfiguredPrefix()
     {
         using var configuration = new ConfigurationManager();
-        var options = new KeyVaultOptions { UseLocalSecrets = true, LocalSecretsPrefix = "Secrets" };
-
-        Action missing = () => CreateLocalProvider(null, configuration, options);
-        Action wrongShape = () => CreateLocalProvider(typeof(NotASecretProvider), configuration, options);
-
-        missing.Should().Throw<InvalidOperationException>().WithMessage("*Ifx.Secrets.Local assembly*");
-        wrongShape.Should().Throw<InvalidOperationException>().WithMessage("*could not create an ISecretProvider instance*");
-    }
-
-    [TestMethod]
-    public void LocalProviderFactoryRethrowsInnerConstructionFailure()
-    {
-        using var configuration = new ConfigurationManager();
-        var options = new KeyVaultOptions { UseLocalSecrets = true, LocalSecretsPrefix = "Secrets" };
-
-        Action action = () => CreateLocalProvider(typeof(ThrowingProvider), configuration, options);
-
-        action.Should().Throw<InvalidOperationException>().WithMessage("boom");
-    }
-
-    private static object? CreateLocalProvider(Type? providerType, IConfiguration configuration, KeyVaultOptions options)
-    {
-        try
+        configuration["Local:Example"] = "fixture";
+        var services = new ServiceCollection();
+        KeyVaultOptions? configured = null;
+        services.AddAzureKeyVaultSecrets(configuration, options =>
         {
-            return typeof(KeyVaultExtensions).GetMethod("CreateLocalProvider", BindingFlags.NonPublic | BindingFlags.Static, [typeof(Type), typeof(IConfiguration), typeof(KeyVaultOptions)])!
-                .Invoke(null, [providerType, configuration, options]);
-        }
-        catch (TargetInvocationException exception) when (exception.InnerException is not null)
-        {
-            ExceptionDispatchInfo.Capture(exception.InnerException).Throw();
-            throw;
-        }
-    }
-
-    private sealed class NotASecretProvider
-    {
-        public NotASecretProvider(IConfiguration configuration, KeyVaultOptions options)
-        {
-        }
-    }
-
-    private sealed class ThrowingProvider
-    {
-        public ThrowingProvider(IConfiguration configuration, KeyVaultOptions options) =>
-            throw new InvalidOperationException("boom");
+            options.UseLocalSecrets = true;
+            options.LocalSecretsPrefix = "Local";
+            configured = options;
+        });
+        configured!.LocalSecretsPrefix = "Changed";
+        using var provider = services.BuildServiceProvider();
+        var secrets = provider.GetRequiredService<ISecretProvider>();
+        secrets.Should().BeOfType<LocalSecretProvider>();
+        (await secrets.GetAsync("Example")).Should().Be("fixture");
     }
 }

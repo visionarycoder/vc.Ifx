@@ -6,7 +6,6 @@ using System.Diagnostics;
 using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Security.Web;
 using vc.Ifx.Proxy.Interceptors.Auditing;
 using vc.Ifx.Proxy.Interceptors.Caching;
-using vc.Ifx.Proxy.Interceptors.Caching.Providers;
 using vc.Ifx.Proxy.Interceptors.Correlation;
 using vc.Ifx.Proxy.Interceptors.Logging;
 using vc.Ifx.Proxy.Interceptors.Resilience;

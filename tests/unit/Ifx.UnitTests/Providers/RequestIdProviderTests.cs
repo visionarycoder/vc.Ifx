@@ -1,7 +1,7 @@
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
-using vc.Ifx.Providers.Request;
+using vc.Ifx.Observability.Correlation;
 
 namespace vc.Ifx.UnitTests.Providers;
 
