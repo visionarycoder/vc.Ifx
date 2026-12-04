@@ -1,4 +1,4 @@
-namespace Ifx.Messaging;
+namespace vc.Ifx.Messaging;
 
 /// <summary>
 /// Marker interface for all messages.
@@ -20,19 +20,4 @@ public interface IMessage
     /// </summary>
     DateTimeOffset CreatedAt { get; }
 
-}
-
-/// <summary>
-/// Base implementation of <see cref="IMessage"/>.
-/// </summary>
-public abstract record MessageBase : IMessage
-{
-    /// <inheritdoc />
-    public string MessageId { get; init; } = Guid.NewGuid().ToString();
-
-    /// <inheritdoc />
-    public string? CorrelationId { get; init; }
-
-    /// <inheritdoc />
-    public DateTimeOffset CreatedAt { get; init; } = DateTimeOffset.UtcNow;
 }

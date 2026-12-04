@@ -1,7 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
-using System.Text.Json.Serialization;
-
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>A case-sensitive application code, independent of HTTP status and display text.</summary>
 public sealed record ResponseCode

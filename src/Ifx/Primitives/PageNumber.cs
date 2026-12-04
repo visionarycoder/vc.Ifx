@@ -1,8 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
-using System.Text.Json.Serialization;
-
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>A one-based page number.</summary>
 public sealed record PageNumber

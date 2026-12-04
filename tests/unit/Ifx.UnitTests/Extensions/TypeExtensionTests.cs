@@ -3,9 +3,9 @@ using System.Text;
 using FluentAssertions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-using Ifx.Extensions;
+using vc.Ifx.Extensions;
 
-namespace Ifx.Tests.Extensions;
+namespace vc.Ifx.UnitTests.Extensions;
 
 [TestClass]
 public sealed class TypeExtensionTests

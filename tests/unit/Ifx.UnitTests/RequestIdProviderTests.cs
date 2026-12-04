@@ -1,6 +1,7 @@
-using Ifx.Providers;
+using vc.Ifx.Providers.Correlation;
+using vc.Ifx.Providers.Request;
 
-namespace Ifx.Tests;
+namespace vc.Ifx.UnitTests;
 
 /// <summary>
 /// Unit tests for RequestIdProvider to ensure 100% code coverage.

@@ -1,9 +1,9 @@
 using Confluent.Kafka;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Options;
-using Ifx.Messaging.Kafka;
+using vc.Ifx.Messaging.Kafka;
 
-namespace Ifx.Hosting.AspNetCore.HealthChecks;
+namespace vc.Ifx.Hosting.AspNetCore.HealthChecks;
 
 /// <summary>Checks that Kafka returns broker metadata.</summary>
 public sealed class KafkaBrokerHealthCheck(IOptions<KafkaOptions> options) : IHealthCheck

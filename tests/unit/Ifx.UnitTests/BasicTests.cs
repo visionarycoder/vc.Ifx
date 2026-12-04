@@ -3,7 +3,7 @@
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Ifx.Tests;
+namespace vc.Ifx.UnitTests;
 
 /// <summary>
 /// Simple test to verify test framework is working correctly.

@@ -30,9 +30,9 @@ last_updated: 2026-09-13
 ## Usage
 
 ```csharp
-using Ifx.Messaging;
+using vc.Ifx.Messaging;
 using Microsoft.Extensions.DependencyInjection;
-using Ifx.Messaging.Msmq;
+using vc.Ifx.Messaging.Msmq;
 
 IServiceCollection services = new ServiceCollection();
 

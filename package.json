@@ -4,6 +4,7 @@
   "private": true,
   "description": "Dependency-free Node.js tooling for VBD artifact automation, markdown front matter validation, and solution/markdown synchronization.",
   "scripts": {
+    "instructions:check": "node scripts/tests/instructions.test.js",
     "vbd:artifacts:test": "node scripts/tests/vbd-artifacts.test.js",
     "vbd:analysis:validate": "node scripts/vbd-artifacts.js validate docs/analysis",
     "frontmatter:test": "node scripts/validate-frontmatter.js --self-test",

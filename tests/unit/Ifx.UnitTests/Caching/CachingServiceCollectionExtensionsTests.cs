@@ -2,14 +2,14 @@
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
 using Microsoft.Extensions.DependencyInjection;
-using Ifx.Proxy.Interceptor.Caching;
-using Ifx.Proxy.Interceptor.Caching.Providers;
-using DefaultCacheKeyProvider = Ifx.Proxy.Interceptor.Caching.Providers.DefaultCacheKeyProvider;
-using DefaultCachePolicyProvider = Ifx.Proxy.Interceptor.Caching.Providers.DefaultCachePolicyProvider;
-using ICacheKeyProvider = Ifx.Proxy.Interceptor.Caching.Providers.ICacheKeyProvider;
-using ICachePolicyProvider = Ifx.Proxy.Interceptor.Caching.Providers.ICachePolicyProvider;
+using vc.Ifx.Proxy.Interceptors.Caching;
+using vc.Ifx.Proxy.Interceptors.Caching.Providers;
+using DefaultCacheKeyProvider = vc.Ifx.Proxy.Interceptors.Caching.Providers.DefaultCacheKeyProvider;
+using DefaultCachePolicyProvider = vc.Ifx.Proxy.Interceptors.Caching.Providers.DefaultCachePolicyProvider;
+using ICacheKeyProvider = vc.Ifx.Proxy.Interceptors.Caching.Providers.ICacheKeyProvider;
+using ICachePolicyProvider = vc.Ifx.Proxy.Interceptors.Caching.Providers.ICachePolicyProvider;
 
-namespace Ifx.Tests.Caching;
+namespace vc.Ifx.UnitTests.Caching;
 
 /// <summary>
 /// Comprehensive data-driven unit tests for Caching service collection extensions with 100% code coverage.

@@ -1,4 +1,4 @@
-namespace Ifx.Validation;
+namespace vc.Ifx.Validation;
 
 /// <summary>Describes a failed validation rule without coupling callers to an evaluator.</summary>
 /// <param name="Code">Stable, machine-readable failure identifier.</param>

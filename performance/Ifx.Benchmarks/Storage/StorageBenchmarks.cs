@@ -1,9 +1,9 @@
 using BenchmarkDotNet.Attributes;
 using Microsoft.Extensions.Logging.Abstractions;
-using Ifx.Storage;
-using Ifx.Storage.Local;
+using vc.Ifx.Storage;
+using vc.Ifx.Storage.Local;
 
-namespace Ifx.Benchmarks.Storage;
+namespace vc.Ifx.Benchmarks.Storage;
 
 [MemoryDiagnoser]
 public class StorageBenchmarks

@@ -16,8 +16,8 @@ last_updated: 2026-09-13
 Wraps an `IMessage` payload with a transport-level `MessageId`, optional `CorrelationId`, and `EnqueuedAtUtc` timestamp.
 
 ```csharp
-using Ifx.Messaging;
-using Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging;
+using vc.Ifx.Messaging.ProviderSupport;
 
 public sealed record OrderPlacedMessage(string OrderNumber) : MessageBase;
 
@@ -30,7 +30,7 @@ MessageEnvelope envelope = MessageEnvelope.Create(new OrderPlacedMessage("SO-100
 Runs async work with bounded exponential backoff using the repository's existing Polly-based resilience stack.
 
 ```csharp
-using Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging.ProviderSupport;
 
 await RetryPolicy.ExecuteAsync(
     async cancellationToken => await sender.SendAsync(envelope, cancellationToken),
@@ -44,7 +44,7 @@ await RetryPolicy.ExecuteAsync(
 Provides a guard-clause helper for validating required option values inside configuration validators.
 
 ```csharp
-using Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging.ProviderSupport;
 
 public sealed class QueueOptions
 {

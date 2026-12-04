@@ -1,8 +1,8 @@
 using System.Linq.Expressions;
-using Ifx.Filtering;
-using Ifx.Filtering.Poco;
 
-namespace Ifx.Filtering;
+
+
+namespace vc.Ifx.Filtering;
 
 /// <summary>Creates provider-consumable expressions from portable filter nodes.</summary>
 public static class FilterExpression

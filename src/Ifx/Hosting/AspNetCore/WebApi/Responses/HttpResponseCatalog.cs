@@ -2,7 +2,7 @@ using System.Collections.Frozen;
 using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Http;
 
-namespace Ifx.Web.Api.Responses;
+namespace vc.Ifx.Hosting.AspNetCore.WebApi.Responses;
 
 /// <summary>Immutable standard HTTP status metadata. Reserved entries do not authorize emission.</summary>
 public static class HttpResponseCatalog

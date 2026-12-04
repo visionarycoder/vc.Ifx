@@ -1,13 +1,13 @@
 using System.Diagnostics;
 using System.Diagnostics.Metrics;
-using Ifx;
+using vc.Ifx;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Ifx.Pipeline;
-using Ifx.Proxy.Interceptor;
-using Ifx.Pipeline.Observibility;
+using vc.Ifx.Pipeline;
+using vc.Ifx.Proxy.Interceptors;
+using vc.Ifx.Pipeline.Observability;
 
-namespace Ifx.Tests.Observability;
+namespace vc.Ifx.UnitTests.Observability;
 
 [TestClass]
 public sealed class PipelineIntegrationTests

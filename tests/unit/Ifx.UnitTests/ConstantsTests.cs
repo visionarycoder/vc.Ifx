@@ -1,4 +1,4 @@
-namespace Ifx.Tests;
+namespace vc.Ifx.UnitTests;
 
 /// <summary>
 /// Data-driven unit tests for the <see cref="GlobalConstants"/> class.
@@ -13,7 +13,7 @@ public class ConstantsTests
     public void Version_ShouldHaveExpectedValue()
     {
         // Assert
-        GlobalConstants.Version.Should().Be("1.1.0");
+        GlobalConstants.Version.Should().Be("2.0.0");
     }
 
     [TestMethod]

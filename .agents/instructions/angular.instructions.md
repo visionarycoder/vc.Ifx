@@ -8,9 +8,10 @@ stability: stable
 domain: angular
 # version semantics: MAJOR / MINOR / PATCH
 title: Angular + TypeScript Instructions
+applyTo: '**/*.component.*,**/angular.json,**/angular/**'
 doc_type: instruction
 status: active
-last_updated: 2026-09-10
+last_updated: 2026-12-04
 ---
 
 # Angular + TypeScript Instructions

@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 
-namespace Ifx.Tests;
+namespace vc.Ifx.UnitTests;
 
 /// <summary>
 /// Unit tests for FrameworkResult classes to ensure 100% code coverage.

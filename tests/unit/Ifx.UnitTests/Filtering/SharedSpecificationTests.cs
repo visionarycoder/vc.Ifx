@@ -1,8 +1,8 @@
 using System.Text.Json;
-using Ifx.Filtering;
-using Ifx.Querying;
+using vc.Ifx.Filtering;
+using vc.Ifx.Querying;
 
-namespace Ifx.Tests.Filtering;
+namespace vc.Ifx.UnitTests.Filtering;
 
 [TestClass]
 public sealed class SharedSpecificationTests
@@ -38,8 +38,8 @@ public sealed class SharedSpecificationTests
     {
         Type[] exported = typeof(FilterSpec<>).Assembly.GetExportedTypes();
         exported.Should().NotContain(type => type.Namespace != null && type.Namespace.StartsWith("vc.Ifx.FilterSpec", StringComparison.Ordinal));
-        exported.Where(type => type.Name == "FilterSpec`1").Should().ContainSingle().Which.Namespace.Should().Be("Ifx.Filtering");
-        exported.Where(type => type.Name == "QuerySpec`1").Should().ContainSingle().Which.Namespace.Should().Be("Ifx.Querying");
+        exported.Where(type => type.Name == "FilterSpec`1").Should().ContainSingle().Which.Namespace.Should().Be("vc.Ifx.Filtering");
+        exported.Where(type => type.Name == "QuerySpec`1").Should().ContainSingle().Which.Namespace.Should().Be("vc.Ifx.Querying");
         exported.Should().NotContain(type => type.Name == "QueryPlan`1");
     }
 

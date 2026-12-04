@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Http;
-using Ifx.Web.Api.ExceptionHandling;
-using Ifx.Web.Api.Responses;
+using vc.Ifx.Hosting.AspNetCore.WebApi.ExceptionHandling;
+using vc.Ifx.Hosting.AspNetCore.WebApi.Responses;
 using OptionsFactory = Microsoft.Extensions.Options.Options;
 
-namespace Ifx.Tests.WebApi.ExceptionHandling;
+namespace vc.Ifx.UnitTests.WebApi.ExceptionHandling;
 
 [TestClass]
 public sealed class ExceptionContractTests

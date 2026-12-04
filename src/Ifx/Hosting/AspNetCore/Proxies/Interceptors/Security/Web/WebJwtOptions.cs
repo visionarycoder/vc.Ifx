@@ -1,7 +1,7 @@
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
-namespace Ifx.Proxy.AspNetCore.Interceptors.Security.Web;
+namespace vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Security.Web;
 
 /// <summary>
 /// Configuration options for Web JWT interceptor.

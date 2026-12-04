@@ -3,10 +3,10 @@ using Microsoft.Extensions.Configuration.AzureAppConfiguration;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Primitives;
 using Moq;
-using Ifx.Proxy.Interceptor.Configuration.Azure;
-using AzureProvider = Ifx.Proxy.Interceptor.Configuration.Azure.AzureConfigurationProvider;
+using vc.Ifx.Configuration.Azure.AppConfiguration;
+using AzureProvider = vc.Ifx.Configuration.Azure.AppConfiguration.AzureConfigurationProvider;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public sealed class AzureConfigurationContractTests

@@ -1,7 +1,7 @@
 using System.Globalization;
-using System.Text.Json.Serialization;
+using vc.Ifx;
 
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>
 /// Represents a monetary amount with an ISO 4217-style currency code.
@@ -14,7 +14,6 @@ public sealed class Money : IEquatable<Money>, IPrimitiveValue<decimal>
     /// <param name="amount">The monetary amount.</param>
     /// <param name="currency">The three-letter currency code.</param>
     /// <exception cref="ArgumentException">Thrown when <paramref name="currency"/> is not a three-letter code.</exception>
-    [JsonConstructor]
     public Money(decimal amount, string currency)
     {
         Amount = amount;
@@ -156,36 +155,6 @@ public sealed class Money : IEquatable<Money>, IPrimitiveValue<decimal>
     /// <param name="right">The right money value.</param>
     /// <returns><see langword="true"/> when both values differ; otherwise, <see langword="false"/>.</returns>
     public static bool operator !=(Money? left, Money? right) => !(left == right);
-
-    public Money(decimal amount, Currency currency) : this(amount, currency?.Code ?? throw new ArgumentNullException(nameof(currency))) { }
-
-    public static Money Zero(Currency currency) => new(0m, currency);
-
-    public Money Round(int decimalPlaces, MidpointRounding rounding) =>
-        new(decimal.Round(Amount, decimalPlaces, rounding), Currency);
-
-    public Money Apply(Percentage percentage)
-    {
-        ArgumentNullException.ThrowIfNull(percentage);
-        return new(percentage.ApplyTo(Amount), Currency);
-    }
-
-    public static Money operator +(Money left, Money right) => (left ?? throw new ArgumentNullException(nameof(left))).Add(right);
-    public static Money operator -(Money left, Money right) => (left ?? throw new ArgumentNullException(nameof(left))).Subtract(right);
-
-    public static Money operator *(Money money, decimal multiplier)
-    {
-        ArgumentNullException.ThrowIfNull(money);
-        return new(money.Amount * multiplier, money.Currency);
-    }
-
-    public static Money operator *(decimal multiplier, Money money) => money * multiplier;
-
-    public static Money operator /(Money money, decimal divisor)
-    {
-        ArgumentNullException.ThrowIfNull(money);
-        return new(money.Amount / divisor, money.Currency);
-    }
 
     private static string NormalizeCurrency(string currency)
     {

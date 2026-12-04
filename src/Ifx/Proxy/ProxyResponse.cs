@@ -1,4 +1,4 @@
-namespace Ifx.Proxy;
+namespace vc.Ifx.Proxy;
 
 /// <summary>
 /// Represents a response from a proxy operation.

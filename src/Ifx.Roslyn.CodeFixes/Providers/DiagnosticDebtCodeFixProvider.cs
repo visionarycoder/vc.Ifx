@@ -6,7 +6,8 @@ using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Ifx.Roslyn;
+using vc.Ifx.Roslyn.Core;
+using vc.Ifx.Roslyn.Core.Diagnostics;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeActions;
 using Microsoft.CodeAnalysis.CodeFixes;
@@ -14,7 +15,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 
-namespace Ifx.CodeFixes.Providers;
+namespace vc.Ifx.Roslyn.CodeFixes.Providers;
 
 /// <summary>Adds editable debt scaffolds without claiming that TODO text resolves a diagnostic.</summary>
 [ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(DiagnosticDebtCodeFixProvider))]

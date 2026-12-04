@@ -1,7 +1,7 @@
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 
-namespace Ifx.Messaging.RabbitMQ;
+namespace vc.Ifx.Messaging.RabbitMQ;
 
 internal sealed class RabbitMqChannel : IRabbitMqChannel
 {

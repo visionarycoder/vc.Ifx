@@ -1,6 +1,6 @@
-using Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging;
 
-namespace Ifx.Messaging.Msmq;
+namespace vc.Ifx.Messaging.Msmq;
 
 /// <summary>
 /// Configures MSMQ-backed messaging behavior.

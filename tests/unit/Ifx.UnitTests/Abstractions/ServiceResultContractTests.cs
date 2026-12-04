@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 
-namespace Ifx.Tests.Abstractions;
+namespace vc.Ifx.UnitTests.Abstractions;
 
 [TestClass]
 public sealed class ServiceResultContractTests

@@ -80,15 +80,22 @@ if (-not $SkipDocsCheck) {
     $docsProject = Join-Path $docs 'docs.csproj'
     $outputsBefore = @(Get-ChildItem $docs -Recurse -Directory -Force | Where-Object Name -In @('obj', 'bin', '.no-output'))
     Assert-PackageRule ($outputsBefore.Count -eq 0) 'Docs output directories already exist; inspect before validation.'
-    foreach ($command in @('restore', 'build')) { Invoke-DotNet @($command, $docsProject, '-v:minimal') | Write-Host }
-    Invoke-DotNet @('msbuild', $docsProject, '-t:Rebuild', '-v:minimal') | Write-Host
-    $items = (Invoke-DotNet @('msbuild', $docsProject, '-getItem:None') | ConvertFrom-Json).Items.None
-    Assert-PackageRule (@($items).Count -gt 0) 'Docs project exposes no files.'
-    foreach ($item in $items) {
-        Assert-PackageRule ($item.Link -eq $item.Identity -and -not [IO.Path]::IsPathRooted($item.Link)) "Docs path is not relative: $($item.Identity)"
+    if (Test-Path -LiteralPath $docsProject -PathType Leaf) {
+        foreach ($command in @('restore', 'build')) { Invoke-DotNet @($command, $docsProject, '-v:minimal') | Write-Host }
+        Invoke-DotNet @('msbuild', $docsProject, '-t:Rebuild', '-v:minimal') | Write-Host
+        $items = (Invoke-DotNet @('msbuild', $docsProject, '-getItem:None') | ConvertFrom-Json).Items.None
+        Assert-PackageRule (@($items).Count -gt 0) 'Docs project exposes no files.'
+        foreach ($item in $items) {
+            Assert-PackageRule ($item.Link -eq $item.Identity -and -not [IO.Path]::IsPathRooted($item.Link)) "Docs path is not relative: $($item.Identity)"
+        }
+        $expected = @(Get-ChildItem $docs -Recurse -File -Force | Where-Object FullName -NE $docsProject)
+        Assert-PackageRule ($expected.Count -eq @($items).Count) 'Docs recursive file inventory differs from project items.'
+    } else {
+        [xml] $solution = Get-Content -LiteralPath (Join-Path $RepositoryRoot 'vc.Ifx.slnx') -Raw
+        Assert-PackageRule ($null -ne $solution.SelectSingleNode('//Folder[@Name="/docs/"]')) 'Missing docs solution folder.'
+        Assert-PackageRule ($null -eq $solution.SelectSingleNode('//Project[@Path="docs/docs.csproj"]')) 'Stale docs project reference.'
+        Assert-PackageRule (@(Get-ChildItem $docs -Recurse -File -Filter '*.md').Count -gt 0) 'No documentation found.'
     }
-    $expected = @(Get-ChildItem $docs -Recurse -File -Force | Where-Object FullName -NE $docsProject)
-    Assert-PackageRule ($expected.Count -eq @($items).Count) 'Docs recursive file inventory differs from project items.'
     $outputsAfter = @(Get-ChildItem $docs -Recurse -Directory -Force | Where-Object Name -In @('obj', 'bin', '.no-output'))
     Assert-PackageRule ($outputsAfter.Count -eq 0) 'Docs restore/build/rebuild produced output directories.'
 }

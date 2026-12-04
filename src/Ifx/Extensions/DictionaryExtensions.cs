@@ -3,7 +3,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 
-namespace Ifx.Extensions;
+namespace vc.Ifx.Extensions;
 
 public static class DictionaryExtensions
 {

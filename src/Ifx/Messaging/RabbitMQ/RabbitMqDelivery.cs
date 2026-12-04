@@ -1,4 +1,4 @@
-namespace Ifx.Messaging.RabbitMQ;
+namespace vc.Ifx.Messaging.RabbitMQ;
 
 internal sealed record RabbitMqDelivery(
     ulong DeliveryTag,

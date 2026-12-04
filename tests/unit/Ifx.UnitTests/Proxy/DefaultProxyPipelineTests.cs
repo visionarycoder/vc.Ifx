@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
 using Moq;
-using Ifx.Proxy;
-using Ifx.Proxy.Attributes;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Attributes;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public class DefaultProxyPipelineTests

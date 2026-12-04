@@ -1,4 +1,4 @@
-namespace Ifx.Providers;
+namespace vc.Ifx.Providers.Request;
 /// <summary>
 /// Default implementation of <see cref="IRequestIdProvider"/>.
 /// </summary>

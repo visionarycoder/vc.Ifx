@@ -1,4 +1,4 @@
-namespace Ifx.Archiving;
+namespace vc.Ifx.Archiving;
 
 /// <summary>
 /// Configures archive extraction behavior.

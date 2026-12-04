@@ -7,7 +7,7 @@
 Request dispatch and policy interception for .NET 10 / C# 14. This package owns
 its request, handler, routing, cache, authorization, tracing, and metrics contracts.
 No application domain-object library or dependency on WebApi/proxy is introduced.
-Logging and resilience implementations live in `Ifx.Proxy.Interceptor`; this
+Logging and resilience implementations live in `vc.Ifx.Proxy.Interceptor`; this
 contract package has no direct logging or Polly NuGet dependencies.
 
 ## Stable Adapter Contract
@@ -125,7 +125,7 @@ vc.Ifx.Observability passed unchanged with zero warnings/errors. These builds
 prove source compatibility, not full consumer behavior or binary compatibility.
 
 These initial scoped results are superseded by
-[final local acceptance](../../docs/planning/local-verification-20260910.md), which
+[final local acceptance](../../../docs/planning/local-verification-20260910.md), which
 passed the full solution, suite, strict package coverage, reporting, and packaging.
 Hosted execution, publication, and hands-on IDE acceptance remain external checks.
 Primary references: [Polly retry](https://www.pollydocs.org/strategies/retry.html)

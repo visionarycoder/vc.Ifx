@@ -1,6 +1,6 @@
-using Ifx.Proxy;
+using vc.Ifx.Proxy;
 
-namespace Example;
+namespace vc.Example;
 
 public sealed record Request(string Id);
 public sealed record Response(string Value);

@@ -1,4 +1,4 @@
-namespace Ifx.Validation;
+namespace vc.Ifx.Validation;
 
 /// <summary>Validates a value without prescribing domain-specific rules.</summary>
 /// <typeparam name="T">The value type being validated.</typeparam>

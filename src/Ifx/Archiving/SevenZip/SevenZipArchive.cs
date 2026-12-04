@@ -1,7 +1,7 @@
 using SharpCompress.Archives;
 using SharpCompressSevenZipArchive = SharpCompress.Archives.SevenZip.SevenZipArchive;
 
-namespace Ifx.Archiving.SevenZip;
+namespace vc.Ifx.Archiving.SevenZip;
 
 /// <summary>
 /// Provides 7z archive listing and extraction operations.

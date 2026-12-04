@@ -1,4 +1,4 @@
-namespace Ifx.Component;
+namespace vc.Ifx.Component;
 
 /// <summary>
 /// Result for operations that don't return a value.

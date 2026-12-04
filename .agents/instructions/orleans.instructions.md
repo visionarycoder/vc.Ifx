@@ -4,20 +4,20 @@ applyTo: '**/orleans/**,**/*grain*,**/*silo*,**/*orleans*'
 title: Orleans Instructions
 doc_type: instruction
 status: active
-last_updated: 2026-09-10
+last_updated: 2026-12-04
 ---
 
 # Orleans Instructions
 
 ## Scope
-Applies to Microsoft Orleans 9.2.1 actor model development, grain implementation, and distributed system architecture.
+Applies to the approved Microsoft Orleans version for actor model development, grain implementation, and distributed system architecture.
 
 ## Project-Specific Patterns
 - **Grain hierarchy**: Individual component grains → Group grains → System orchestrator grain
 - **Grain interfaces**: All inherit from `IGrainWithGuidKey` for consistent identity management
 - **Group grains**: Use `Guid.Empty` for singleton group grain instances
 - **Grain communication**: Use `GrainFactory.GetGrain<T>(id)` for grain-to-grain calls
-- **Testing**: Use `Orleans.TestingHost 9.2.1` with TestCluster for grain integration tests
+- **Testing**: Use `Orleans.TestingHost` with TestCluster for grain integration tests
 
 ## Grain Development
 - Design grains with clear state boundaries and responsibilities.
@@ -70,8 +70,8 @@ Applies to Microsoft Orleans 9.2.1 actor model development, grain implementation
 - Follow pattern: `public static bool IsHealthy(this TModel model) => condition;`
 
 ## Testing Strategies
-- Use `Orleans.TestingHost 9.2.1` for grain testing with TestCluster.
-- Use MSTest 4.0.1 with FluentAssertions 8.8.0 for assertions.
+- Use `Orleans.TestingHost` for grain testing with TestCluster.
+- Use centrally versioned MSTest and FluentAssertions for assertions.
 - Test grain interface contracts separately from implementations.
 - Integration test grain interactions and workflows.
 - Test failure scenarios and recovery mechanisms.

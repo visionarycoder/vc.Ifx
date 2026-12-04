@@ -1,7 +1,6 @@
-using Ifx.Messaging;
-using Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging;
 
-namespace Ifx.Messaging.RabbitMQ;
+namespace vc.Ifx.Messaging.RabbitMQ;
 
 internal sealed record RabbitMqTopology(
     string QueueName,

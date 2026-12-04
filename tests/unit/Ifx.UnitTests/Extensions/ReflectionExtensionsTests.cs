@@ -4,9 +4,9 @@ using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using Moq;
-using Ifx.Extensions;
+using vc.Ifx.Extensions;
 
-namespace Ifx.Tests.Extensions;
+namespace vc.Ifx.UnitTests.Extensions;
 
 public class ReflectionExtensionsTests
 {

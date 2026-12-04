@@ -36,9 +36,9 @@ Consumers bind a durable queue named `<QueueName>.<subscriptionName>.<messageTyp
 ## Usage
 
 ```csharp
-using Ifx.Messaging;
+using vc.Ifx.Messaging;
 using Microsoft.Extensions.DependencyInjection;
-using Ifx.Messaging.RabbitMQ;
+using vc.Ifx.Messaging.RabbitMQ;
 
 var services = new ServiceCollection();
 

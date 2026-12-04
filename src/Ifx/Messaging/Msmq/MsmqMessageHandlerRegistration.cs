@@ -1,7 +1,7 @@
-using Ifx.Messaging;
+using vc.Ifx.Messaging;
 using Microsoft.Extensions.Hosting;
 
-namespace Ifx.Messaging.Msmq;
+namespace vc.Ifx.Messaging.Msmq;
 
 internal sealed class MsmqMessageHandlerRegistration<THandler, TMessage>(
     MsmqMessageBus bus,

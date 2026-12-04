@@ -1,4 +1,4 @@
-namespace Ifx.Tests;
+namespace vc.Ifx.UnitTests;
 
 /// <summary>
 /// Unit tests for Options to ensure 100% code coverage.

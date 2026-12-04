@@ -1,4 +1,4 @@
-namespace Ifx.Roslyn;
+namespace vc.Ifx.Roslyn.Core;
 
 /// <summary>
 /// Diagnostic IDs for architecture analyzers

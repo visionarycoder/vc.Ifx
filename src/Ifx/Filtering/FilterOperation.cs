@@ -1,4 +1,4 @@
-namespace Ifx.Filtering;
+namespace vc.Ifx.Filtering;
 
 /// <summary>
 /// Represents an operation used in filter conditions.
@@ -29,5 +29,6 @@ public enum FilterOperation
     HasElements,
 
     // Membership
-    In
+    In,
+    IsNullOrWhiteSpace
 }

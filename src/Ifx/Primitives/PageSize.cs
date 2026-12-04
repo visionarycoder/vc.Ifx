@@ -1,8 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
-using System.Text.Json.Serialization;
-
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>A positive page size. Application-specific limits belong at the boundary.</summary>
 public sealed record PageSize

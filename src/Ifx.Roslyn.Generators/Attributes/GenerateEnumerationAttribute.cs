@@ -1,6 +1,6 @@
 using System;
 
-namespace Ifx.Generators.Attributes;
+namespace vc.Ifx.Roslyn.Generators.Attributes;
 
 /// <summary>Declares an enum for enumeration-class generation.</summary>
 /// <remarks>Values are stored verbatim; generation owns validation and fallback behavior.</remarks>
@@ -16,7 +16,7 @@ public sealed class GenerateEnumerationAttribute : Attribute
     public string Namespace { get; set; }
     /// <summary>Gets or sets the default member name; empty delegates selection to the generator.</summary>
     public string DefaultName { get; set; }
-    /// <summary>Gets or sets the base-type namespace; defaults to Ifx.Primitives.</summary>
+    /// <summary>Gets or sets the base-type namespace; defaults to vc.Ifx.Primitives.</summary>
     public string EnumerationNamespace { get; set; }
     /// <summary>Gets or sets the base-type name; defaults to Enumeration.</summary>
     public string EnumerationTypeName { get; set; }
@@ -28,7 +28,7 @@ public sealed class GenerateEnumerationAttribute : Attribute
         ClassName = name;
         DefaultName = string.Empty;
         Namespace = string.Empty;
-        EnumerationNamespace = "Ifx.Primitives";
+        EnumerationNamespace = "vc.Ifx.Primitives";
         EnumerationTypeName = "Enumeration";
     }
 

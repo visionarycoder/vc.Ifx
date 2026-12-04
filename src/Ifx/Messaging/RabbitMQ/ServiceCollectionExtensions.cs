@@ -1,10 +1,9 @@
-using Ifx.Messaging;
-using Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
-namespace Ifx.Messaging.RabbitMQ;
+namespace vc.Ifx.Messaging.RabbitMQ;
 
 /// <summary>
 /// Registers RabbitMQ messaging services and typed message handlers.

@@ -3,18 +3,17 @@ title: Controller Pattern Instruction
 description: Controller versus router pattern selection and implementation guidance
 doc_type: instruction
 status: active
-last_updated: 2026-08-31
+last_updated: 2026-12-04
 target_audience: ai
 complexity: medium
 estimated_tokens: 980
 prerequisites:
-  - .agents/instructions/ste-agent-writing-standard.instructions.md
   - .agents/instructions/frontmatter-standard.instructions.md
 related_skills:
   - skill-lifecycle-controller
-  - create-skill
+  - skill-authoring
   - skill-suite-optimization
-appliesTo: '.agents/skills/**/*.md'
+applyTo: '.agents/skills/**/*.md'
 tags:
   - controller
   - architecture

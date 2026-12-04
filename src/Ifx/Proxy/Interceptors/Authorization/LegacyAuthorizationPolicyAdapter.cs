@@ -1,10 +1,10 @@
-using Ifx;
-using Ifx.Component;
-using Ifx.Pipeline;
-using Ifx.Proxy.Exceptions;
-using Ifx.Querying;
-using Ifx.Querying.Serialization;
-using Ifx.Secrets;
+using vc.Ifx;
+using vc.Ifx.Component;
+using vc.Ifx.Pipeline;
+using vc.Ifx.Proxy.Exceptions;
+using vc.Ifx.Querying;
+using vc.Ifx.Querying.Serialization;
+using vc.Ifx.Providers.Secrets;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -18,10 +18,10 @@ using Polly.CircuitBreaker;
 using Polly.Retry;
 using System.Threading.RateLimiting;
 
-using Ifx.Proxy.Interceptor.Authorization.Policies;
-using Ifx.Proxy.Interceptor.Security;
+using vc.Ifx.Proxy.Interceptors.Authorization.Policies;
+using vc.Ifx.Proxy.Interceptors.Security;
 
-namespace Ifx.Proxy.Interceptor.Authorization;
+namespace vc.Ifx.Proxy.Interceptors.Authorization;
 
 /// <summary>Enforces all legacy policies through the canonical authorization port in the current DI scope.</summary>
 internal sealed class LegacyAuthorizationPolicyAdapter(IEnumerable<IAuthorizationPolicy> policies) : IProxyAuthorizationPolicy

@@ -3,7 +3,7 @@ using System.Linq;
 
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace Ifx.Analyzers.Helpers;
+namespace vc.Ifx.Roslyn.Analyzers.Helpers;
 
 /// <summary>
 /// Tracks tainted (untrusted) parameters through method execution to detect

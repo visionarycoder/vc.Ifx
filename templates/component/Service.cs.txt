@@ -1,4 +1,4 @@
-namespace Example;
+namespace vc.Example;
 
 // Implement application work here. Register the approved typed proxy at the composition root.
 public sealed class Component : IComponent

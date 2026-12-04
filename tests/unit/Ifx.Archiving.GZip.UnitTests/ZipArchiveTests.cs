@@ -2,9 +2,9 @@ using System.Text;
 using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 using SystemZipArchive = System.IO.Compression.ZipArchive;
-using Ifx.Archiving.Zip;
+using vc.Ifx.Archiving.Zip;
 
-namespace Ifx.Archiving.GZip.UnitTests;
+namespace vc.Ifx.Archiving.GZip.UnitTests;
 
 [TestClass]
 public sealed class ZipArchiveTests

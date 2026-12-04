@@ -1,7 +1,4 @@
-using System.Globalization;
-using System.Text.Json.Serialization;
-
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>A closed range of calendar dates; both endpoints are included.</summary>
 public sealed record DateRange

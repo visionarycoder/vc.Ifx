@@ -1,7 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
-using System.Text.Json.Serialization;
-
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>An absolute HTTP(S) URL with a host and no embedded credentials.</summary>
 public sealed record HttpUrl

@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Ifx.Archiving.Zip;
+namespace vc.Ifx.Archiving.Zip;
 
 /// <summary>
 /// Adds ZIP archive services to a dependency injection container.

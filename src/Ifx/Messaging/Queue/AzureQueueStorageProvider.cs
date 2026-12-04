@@ -6,7 +6,7 @@ using Azure.Storage.Queues;
 using Azure.Storage.Queues.Models;
 using Microsoft.Extensions.Logging;
 
-namespace Ifx.Messaging.Azure.Queues;
+namespace vc.Ifx.Messaging.Queue;
 
 /// <summary>Queue transport over the virtual Azure SDK client, without application-level retries or acknowledgements.</summary>
 public sealed class AzureQueueStorageProvider : IQueueStorageProvider, IDisposable

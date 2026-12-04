@@ -341,21 +341,24 @@
     <Project Path="src/Ifx/Ifx.csproj" />
   </Folder>
   <Folder Name="/tests/" />
-  <Folder Name="/scripts/" />
+  <Folder Name="/scripts/">
+    <File Path="scripts/Test-CSharpLayout.ps1" />
+    <File Path="scripts/Test-CSharpLayoutFixtures.ps1" />
+  </Folder>
   <Folder Name="/tests/integration/" />
-  <Folder Name="/tests/integration/Ifx/">
+  <Folder Name="/tests/integration/ifx/">
     <Project Path="tests/integration/Ifx.IntegrationTests/Ifx.IntegrationTests.csproj" />
   </Folder>
   <Folder Name="/tests/integration/util/" />
   <Folder Name="/tests/unit/" />
-  <Folder Name="/tests/unit/Ifx/">
+  <Folder Name="/tests/unit/ifx/">
     <Project Path="tests/unit/Ifx.UnitTests/Ifx.UnitTests.csproj" />
   </Folder>
-  <Folder Name="/tests/unit/Ifx/archiving/">
+  <Folder Name="/tests/unit/ifx/archiving/">
     <Project Path="tests/unit/Ifx.Archiving.GZip.UnitTests/Ifx.Archiving.GZip.UnitTests.csproj" />
     <Project Path="tests/unit/Ifx.Archiving.SevenZip.UnitTests/Ifx.Archiving.SevenZip.UnitTests.csproj" />
   </Folder>
-  <Folder Name="/tests/unit/Ifx/messaging/">
+  <Folder Name="/tests/unit/ifx/messaging/">
     <Project Path="tests/unit/Ifx.Messaging.ProviderSupport.UnitTests/Ifx.Messaging.ProviderSupport.UnitTests.csproj" />
     <Project Path="tests/unit/Ifx.Messaging.Azure.ServiceBus.UnitTests/Ifx.Messaging.Azure.ServiceBus.UnitTests.csproj" />
     <Project Path="tests/unit/Ifx.Messaging.Msmq.UnitTests/Ifx.Messaging.Msmq.UnitTests.csproj" />

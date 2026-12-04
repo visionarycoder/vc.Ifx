@@ -1,9 +1,9 @@
 using Azure.Core;
 using Azure.Storage.Queues;
 using Microsoft.Extensions.Logging.Abstractions;
-using Ifx.Messaging.Azure.Queues;
+using vc.Ifx.Messaging.Queue;
 
-namespace Ifx.Tests.Messaging.AzureQueues;
+namespace vc.Ifx.UnitTests.Messaging.AzureQueues;
 
 [TestClass]
 public sealed class OptionsTests

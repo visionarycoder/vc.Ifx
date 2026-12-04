@@ -9,8 +9,11 @@ the build/test/coverage/pack definition without a second pipeline implementation
 
 ## Events And Permissions
 
+The **Instruction consistency** job checks every branch push, pull request, merge group, release tag and manual run. It resolves skill references against the vc.Agentic commit pinned in the workflow. Review that commit when adopting a new skill baseline. The quality gate depends on this check. Publication requires both jobs to succeed on the same candidate.
+
 | Event | Quality gate | Publishing |
 | --- | --- | --- |
+| Other branch push | Instruction consistency only | Never |
 | Pull request, including forks | All changes | Never |
 | Merge queue | Same complete quality job | Never |
 | Push to main | Same complete quality job | GitHub Packages after success |
@@ -96,7 +99,7 @@ Set the intended package version in repository configuration before creating a
 matching stable tag. Reusing a package version retains the existing
 `--skip-duplicate` publishing behavior and will not overwrite a published package.
 
-Repository administrators must configure the **Framework quality gate** check as
+Repository administrators must configure **Instruction consistency** and **Framework quality gate** as
 required in branch protection/rulesets. Merely committing a workflow does not
 change those settings. Configure `NUGET_API_KEY` for NuGet.org releases and ensure
 GitHub Packages permits this repository's token to publish. Hosted runner access,

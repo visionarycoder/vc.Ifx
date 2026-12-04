@@ -1,4 +1,4 @@
-namespace Ifx.Storage.S3;
+namespace vc.Ifx.Storage.S3;
 
 /// <summary>Defines the bucket and object-key namespace for an S3 provider.</summary>
 public sealed class S3StorageOptions

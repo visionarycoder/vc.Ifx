@@ -2,9 +2,9 @@ using Confluent.Kafka;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Ifx.Messaging;
+using vc.Ifx.Messaging;
 
-namespace Ifx.Messaging.Kafka;
+namespace vc.Ifx.Messaging.Kafka;
 
 /// <summary>Registers Kafka messaging and typed hosted consumers.</summary>
 public static class KafkaServiceCollectionExtensions

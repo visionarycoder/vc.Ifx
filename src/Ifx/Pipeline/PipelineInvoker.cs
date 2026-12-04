@@ -1,6 +1,6 @@
-using Ifx.Pipeline;
 
-namespace Ifx.Pipeline;
+
+namespace vc.Ifx.Pipeline;
 
 /// <summary>Invokes policies in registration order around local or remote dispatch.</summary>
 public sealed class PipelineInvoker : IInvoker

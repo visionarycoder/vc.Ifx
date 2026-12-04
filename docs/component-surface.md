@@ -8,6 +8,10 @@ last_updated: 2026-11-11
 
 # Component Surface Area
 
+> This inventory predates provider consolidation. The integration headings below
+> describe the previous layout. Use [[architecture/root-library-consolidation]]
+> and [[../src/Ifx/README]] for current paths and provider ownership.
+
 ## vc.Ifx
 ### Ifx.Integrations.Archiving.SevenZip
 | Method | Intent |

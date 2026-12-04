@@ -2,10 +2,9 @@ using System.Diagnostics;
 using System.Net;
 using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
-using Ifx.Pipeline;
-using Ifx.Pipeline.Routing;
+using vc.Ifx.Pipeline;
 
-namespace Ifx.Tests.Pipeline;
+namespace vc.Ifx.UnitTests.Pipeline;
 
 [TestClass]
 public sealed class RoutingAndDispatchTests

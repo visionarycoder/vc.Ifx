@@ -1,3 +1,4 @@
+using vc.Ifx.Providers.Secrets;
 using System.Collections.Concurrent;
 using Azure;
 using Azure.Security.KeyVault.Secrets;
@@ -5,7 +6,7 @@ using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace Ifx.Secrets.Azure.KeyVault;
+namespace vc.Ifx.Secrets.Azure.KeyVault;
 
 /// <summary>Retrieves secrets using an injected Azure SDK client and an isolated memory cache.</summary>
 public sealed class KeyVaultSecretProvider : ISecretProvider

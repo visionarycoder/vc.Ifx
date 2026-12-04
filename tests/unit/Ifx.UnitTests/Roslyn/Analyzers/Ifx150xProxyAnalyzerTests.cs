@@ -1,8 +1,8 @@
 using Microsoft.CodeAnalysis;
-using Ifx.Roslyn;
-using Ifx.Analyzers.Rules;
+using vc.Ifx.Roslyn.Core;
+using vc.Ifx.Roslyn.Analyzers.Rules;
 
-namespace Ifx.Tests.Roslyn.Analyzers;
+namespace vc.Ifx.UnitTests.Roslyn.Analyzers;
 
 [TestClass]
 public sealed class Ifx150xProxyAnalyzerTests
@@ -83,7 +83,7 @@ public sealed class Ifx150xProxyAnalyzerTests
             }
         }
 
-        namespace vc.App.VisionaryCoder.Ifx.Caching
+        namespace vc.Ifx.Caching
         {
             class Orders
             {
@@ -343,7 +343,7 @@ public sealed class Ifx150xProxyAnalyzerTests
         """)]
     [DataRow("""
         using System.Threading.Tasks;
-        namespace vc.App.VisionaryCoder.Ifx.Caching
+        namespace vc.Ifx.Caching
         {
             class Orders
             {
@@ -484,7 +484,7 @@ public sealed class Ifx150xProxyAnalyzerTests
             }
         }
 
-        namespace vc.App.VisionaryCoder.Ifx.Security
+        namespace vc.Ifx.Security
         {
             class Orders
             {

@@ -1,4 +1,4 @@
-namespace Ifx.Proxy;
+namespace vc.Ifx.Proxy;
 
 /// <summary>Application authorization boundary; denial is expressed by an exception.</summary>
 public interface IAuthorizationService

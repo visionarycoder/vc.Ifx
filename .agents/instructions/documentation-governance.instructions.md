@@ -3,19 +3,17 @@ title: Documentation Governance Instruction
 description: Documentation governance and remediation workflow
 doc_type: instruction
 status: active
-last_updated: 2026-11-11
+last_updated: 2026-12-04
 target_audience: ai
 complexity: low
 estimated_tokens: 691
-prerequisites:
-  - .agents/instructions/ste-agent-writing-standard.instructions.md
+prerequisites: []
 related_skills:
   - documentation-governance
   - documentation-link-repair
-  - documentation-frontmatter
   - documentation-file-placement
   - documentation-style-collaboration
-appliesTo: '**/*.md'
+applyTo: '**/*.md'
 tags:
   - instructions
   - documentation
@@ -53,4 +51,4 @@ Agent uses collaborative language without commanding tone.
 
 ## Skill Orchestration
 
-Shared documentation skills are maintained in vc.Agentic. Agent starts with `documentation-governance` and loads `documentation-link-repair`, `documentation-frontmatter`, `documentation-file-placement`, or `documentation-style-collaboration` as needed. Do not recreate these packages under `.agents/skills`.
+Shared documentation skills are maintained in vc.Agentic. Agent starts with `documentation-governance` and loads `documentation-link-repair`, `documentation-file-placement`, or `documentation-style-collaboration` as needed. Do not recreate these packages under `.agents/skills`.

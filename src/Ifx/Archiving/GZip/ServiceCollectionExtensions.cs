@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Ifx.Archiving.GZip;
+namespace vc.Ifx.Archiving.GZip;
 
 /// <summary>
 /// Adds GZip archive services to a dependency injection container.

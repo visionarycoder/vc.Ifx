@@ -1,6 +1,6 @@
-using Ifx.Secrets;
+using vc.Ifx.Providers.Secrets;
 
-namespace Ifx.Tests.Secrets;
+namespace vc.Ifx.UnitTests.Secrets;
 
 [TestClass]
 public class NullSecretProviderTests

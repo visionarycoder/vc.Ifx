@@ -1,4 +1,4 @@
-namespace Ifx.Storage;
+namespace vc.Ifx.Storage;
 
 /// <summary>Identifies one object using a provider-defined, opaque path.</summary>
 public sealed record StorageObjectRequest

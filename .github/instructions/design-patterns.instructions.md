@@ -1,9 +1,9 @@
 ---
-applyTo: '**/*'
+applyTo: '**/*.cs'
 title: GitHub adapter - Copilot Instructions: C# Design Patterns
 doc_type: instruction-adapter
 status: active
-last_updated: 2026-12-01
+last_updated: 2026-12-04
 ---
 
 # Copilot Instructions: C# Design Patterns

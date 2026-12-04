@@ -1,6 +1,6 @@
-﻿using Ifx.Proxy.Interceptor.Authentication;
+﻿using vc.Ifx.Proxy.Interceptors.Authentication;
 
-namespace Ifx.Tests.Proxy.Interceptors.Security;
+namespace vc.Ifx.UnitTests.Proxy.Interceptors.Security;
 
 [TestClass]
 public class TenantContextTests

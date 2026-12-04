@@ -1,11 +1,11 @@
 using Azure.Identity;
 using Azure.Messaging.ServiceBus;
-using Ifx.Messaging;
+using vc.Ifx.Messaging;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
-namespace Ifx.Messaging.Azure.ServiceBus;
+namespace vc.Ifx.Messaging.ServiceBus;
 
 /// <summary>
 /// Registers Azure Service Bus messaging services.

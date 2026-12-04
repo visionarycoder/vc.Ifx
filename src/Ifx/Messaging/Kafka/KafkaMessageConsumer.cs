@@ -1,8 +1,8 @@
 using Confluent.Kafka;
 using Microsoft.Extensions.Logging;
-using Ifx.Messaging;
+using vc.Ifx.Messaging;
 
-namespace Ifx.Messaging.Kafka;
+namespace vc.Ifx.Messaging.Kafka;
 
 /// <summary>Consumes Kafka records and commits offsets only after successful handling.</summary>
 public sealed class KafkaMessageConsumer<TMessage> : IMessageConsumer, IAsyncDisposable

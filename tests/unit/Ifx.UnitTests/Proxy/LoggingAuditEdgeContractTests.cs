@@ -1,11 +1,11 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using Ifx.Proxy;
-using Ifx.Proxy.Interceptor.Auditing;
-using Ifx.Proxy.Interceptor.Logging;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Interceptors.Auditing;
+using vc.Ifx.Proxy.Interceptors.Logging;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public sealed class LoggingAuditEdgeContractTests

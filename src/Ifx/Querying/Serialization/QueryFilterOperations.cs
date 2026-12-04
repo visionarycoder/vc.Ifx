@@ -1,7 +1,7 @@
 using System.Collections.Frozen;
-using Ifx.Filtering;
+using vc.Ifx.Filtering;
 
-namespace Ifx.Querying.Serialization;
+namespace vc.Ifx.Querying.Serialization;
 
 internal static class QueryFilterOperations
 {

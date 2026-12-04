@@ -1,6 +1,6 @@
 using System.Collections.ObjectModel;
 
-namespace Ifx.Storage;
+namespace vc.Ifx.Storage;
 
 /// <summary>
 /// Configuration options for the storage factory.

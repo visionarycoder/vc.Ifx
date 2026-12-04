@@ -1,6 +1,6 @@
-using Ifx.Providers;
+using vc.Ifx.Providers.Framework;
 
-namespace Ifx.Tests.Providers;
+namespace vc.Ifx.UnitTests.Providers;
 
 [TestClass]
 public class FrameworkInfoProviderTests

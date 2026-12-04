@@ -1,12 +1,12 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Moq;
-using Ifx.Proxy;
+using vc.Ifx.Proxy;
 
-using Ifx.Proxy.Exceptions;
-using Ifx.Proxy.Interceptor.Retries;
+using vc.Ifx.Proxy.Exceptions;
+using vc.Ifx.Proxy.Interceptors.Retries;
 
-namespace Ifx.Tests.Proxy.Interceptors.Retries;
+namespace vc.Ifx.UnitTests.Proxy.Interceptors.Retries;
 
 [TestClass]
 public class RetryInterceptorTests

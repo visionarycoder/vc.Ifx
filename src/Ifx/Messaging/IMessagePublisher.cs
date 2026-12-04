@@ -1,4 +1,4 @@
-namespace Ifx.Messaging;
+namespace vc.Ifx.Messaging;
 
 /// <summary>
 /// Interface for publishing messages to a message bus.

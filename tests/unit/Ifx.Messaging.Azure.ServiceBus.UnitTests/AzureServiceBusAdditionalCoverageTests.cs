@@ -1,14 +1,14 @@
+using vc.Ifx.Messaging.ServiceBus;
 using System.Reflection;
 using System.Text.Json;
 using Azure.Messaging.ServiceBus;
 using FluentAssertions;
-using Ifx.Messaging;
+using vc.Ifx.Messaging;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Ifx.Messaging.ProviderSupport;
 
-namespace Ifx.Messaging.Azure.ServiceBus.UnitTests;
+namespace vc.Ifx.Messaging.Azure.ServiceBus.UnitTests;
 
 [TestClass]
 public sealed class AzureServiceBusAdditionalCoverageTests

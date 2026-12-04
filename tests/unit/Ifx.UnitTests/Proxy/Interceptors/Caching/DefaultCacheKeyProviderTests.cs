@@ -1,7 +1,7 @@
-﻿using Ifx.Proxy;
-using Ifx.Proxy.Interceptor.Caching.Providers;
+﻿using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Interceptors.Caching.Providers;
 
-namespace Ifx.Tests.Proxy.Interceptors.Caching;
+namespace vc.Ifx.UnitTests.Proxy.Interceptors.Caching;
 
 [TestClass]
 public class DefaultCacheKeyProviderTests

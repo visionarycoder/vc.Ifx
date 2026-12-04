@@ -1,7 +1,7 @@
-using Ifx.Messaging;
+using vc.Ifx.Messaging;
 using Microsoft.Extensions.Hosting;
 
-namespace Ifx.Messaging.RabbitMQ;
+namespace vc.Ifx.Messaging.RabbitMQ;
 
 internal sealed class RabbitMqMessageHandlerRegistration<THandler, TMessage> : IHostedService
     where THandler : IMessageHandler<TMessage>

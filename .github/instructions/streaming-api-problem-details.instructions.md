@@ -1,9 +1,9 @@
 ---
-applyTo: '**/*'
+applyTo: '**/*ProblemDetails*.cs,**/WebApi/**/*.cs'
 title: GitHub adapter - Streaming API Problem Details Instruction
 doc_type: instruction-adapter
 status: active
-last_updated: 2026-12-01
+last_updated: 2026-12-04
 ---
 
 # Streaming API Problem Details Instruction

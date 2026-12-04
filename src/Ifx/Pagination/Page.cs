@@ -1,4 +1,4 @@
-namespace Ifx.Pagination;
+namespace vc.Ifx.Pagination;
 
 public sealed class Page<T>(IReadOnlyList<T> items, int count, int pageNumber, int pageSize, string? nextToken = null)
 {

@@ -1,12 +1,13 @@
+using vc.Ifx.Messaging.ServiceBus;
 using Azure.Messaging.ServiceBus;
 using FluentAssertions;
-using Ifx.Messaging;
+using vc.Ifx.Messaging;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace Ifx.Messaging.Azure.ServiceBus.UnitTests;
+namespace vc.Ifx.Messaging.Azure.ServiceBus.UnitTests;
 
 [TestClass]
 public sealed class ServiceCollectionExtensionsTests

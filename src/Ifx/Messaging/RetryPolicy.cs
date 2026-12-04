@@ -1,7 +1,7 @@
 using Polly;
 using Polly.Retry;
 
-namespace Ifx.Messaging.ProviderSupport;
+namespace vc.Ifx.Messaging;
 
 /// <summary>
 /// Executes transient operations with bounded exponential backoff.

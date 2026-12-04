@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
 
-namespace Ifx.Messaging.RabbitMQ;
+namespace vc.Ifx.Messaging.RabbitMQ;
 
 public sealed class RabbitMqChannelFactory : IRabbitMqChannelFactory, IDisposable, IAsyncDisposable
 {

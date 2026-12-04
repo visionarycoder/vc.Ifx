@@ -7,7 +7,7 @@
 Compose reusable predicates and portable filters without coupling applications to
 a database provider. Database query shape and execution belong to QuerySpec/access
 packages; EF-specific translation belongs to vc.Ifx.Filtering.EntityFrameworkCore.
-The filter AST and operators ship in this package under `Ifx.Filtering`.
+The filter AST and operators ship in this package under `vc.Ifx.Filtering`.
 
 ## Predicate Specifications
 
@@ -18,10 +18,11 @@ IQueryable<Customer> matching = activeAdults.Apply(customers);
 FilterNode snapshot = activeAdults.ToFilterNode();
 ```
 
-Where, And, Or and Not return new specifications. Expressions are combined by
-parameter substitution, without Invoke or premature compilation for IQueryable.
-The legacy Filter.For<T>().Where(...).Build() API remains supported and snapshots
-its builder state.
+Where, And, Or and Not return new specifications. The portable tree
+is the immutable snapshot. The expression and compiled delegate are cached per filter.
+Use `FilterSpec<T>.Create()` or `Filter.For<T>()` for fluent composition.
+`Build()` returns a typed specification and `BuildNode()` returns a raw portable node.
+See [[../../../docs/filterspec/README|FilterSpec and QuerySpec]] for nested examples.
 
 ## Portable Execution
 
@@ -37,14 +38,13 @@ none. Null comparisons are preserved. Null dereferences follow CLR behavior and
 need explicit guards. Nullable comparisons and floating-point negation retain
 their original Boolean semantics.
 
-Groups hold read-only snapshots. Polymorphic JSON uses a $type discriminator;
-leaf field names and existing numeric operator values are unchanged. Capture
-values are snapshotted only when translating and use invariant formatting.
+Groups hold read-only snapshots. Typed JSON uses version 1 and named operators.
+Legacy FilterNode JSON remains readable. Captures are frozen at construction.
 TimeOnly membership values preserve seconds and fractional ticks during portable
 and JSON round trips.
-See [the contract](../../docs/filtering/filter-contract.md) for supported syntax,
+See [the contract](../../../docs/filtering/filter-contract.md) for supported syntax,
 scalar collection paths, serialization, compatibility and application validation.
-See [the application-stack usage guide](../../docs/filtering/application-stack-usage.md)
+See [the application-stack usage guide](../../../docs/filtering/application-stack-usage.md)
 for layered Client/Manager/Access usage with QuerySpec and EF Core.
 
 ## Verification

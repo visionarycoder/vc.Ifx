@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace Ifx.Extensions;
+namespace vc.Ifx.Extensions;
 /// <summary>
 /// Provides extension methods for divide-by-zero validation and safe division operations.
 /// </summary>

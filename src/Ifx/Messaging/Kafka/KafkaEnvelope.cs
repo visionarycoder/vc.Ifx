@@ -1,8 +1,7 @@
 using System.Text.Json;
-using Ifx.Messaging;
-using Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging;
 
-namespace Ifx.Messaging.Kafka;
+namespace vc.Ifx.Messaging.Kafka;
 
 internal sealed class KafkaEnvelope<TMessage>
     where TMessage : IMessage

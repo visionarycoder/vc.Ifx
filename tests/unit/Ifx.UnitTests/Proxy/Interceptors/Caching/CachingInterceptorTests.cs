@@ -1,10 +1,10 @@
 ﻿using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 using Moq;
-using Ifx.Proxy;
-using Ifx.Proxy.Interceptor.Caching;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Interceptors.Caching;
 
-namespace Ifx.Tests.Proxy.Interceptors.Caching;
+namespace vc.Ifx.UnitTests.Proxy.Interceptors.Caching;
 
 [TestClass]
 public class CachingInterceptorTests

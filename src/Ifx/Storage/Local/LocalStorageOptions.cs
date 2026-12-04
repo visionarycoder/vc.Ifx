@@ -1,4 +1,4 @@
-namespace Ifx.Storage.Local;
+namespace vc.Ifx.Storage.Local;
 
 /// <summary>Configures the root used by object storage operations.</summary>
 /// <remarks>The legacy file/directory API does not use this root. This is not a security sandbox.</remarks>

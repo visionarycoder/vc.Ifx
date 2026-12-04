@@ -1,4 +1,4 @@
-namespace Ifx.Messaging;
+namespace vc.Ifx.Messaging;
 
 /// <summary>
 /// Unified interface for message bus operations.

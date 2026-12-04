@@ -1,10 +1,9 @@
 using System.Text.Json;
 using Azure.Messaging.ServiceBus;
-using Ifx.Messaging;
-using Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging;
 using Microsoft.Extensions.Options;
 
-namespace Ifx.Messaging.Azure.ServiceBus;
+namespace vc.Ifx.Messaging.ServiceBus;
 
 /// <summary>
 /// Publishes messages to Azure Service Bus and creates consumers for configured entities.

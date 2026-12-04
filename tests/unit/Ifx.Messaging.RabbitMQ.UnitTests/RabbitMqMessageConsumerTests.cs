@@ -1,7 +1,7 @@
 using FluentAssertions;
-using Ifx.Messaging;
+using vc.Ifx.Messaging;
 
-namespace Ifx.Messaging.RabbitMQ.UnitTests;
+namespace vc.Ifx.Messaging.RabbitMQ.UnitTests;
 
 [TestClass]
 public sealed class RabbitMqMessageConsumerTests

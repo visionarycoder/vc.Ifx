@@ -1,6 +1,6 @@
-using Ifx.Analyzers.Rules;
+using vc.Ifx.Roslyn.Analyzers.Rules;
 
-namespace Ifx.Tests.Roslyn.Analyzers.Legacy;
+namespace vc.Ifx.UnitTests.Roslyn.Analyzers.Legacy;
 
 [TestClass]
 public sealed class StateAndSignatureTests
@@ -33,23 +33,23 @@ public sealed class StateAndSignatureTests
     }
 
     [TestMethod]
-    [DataRow("System.Threading.Tasks.Task Run(Ifx.ServiceRequest request, System.Threading.CancellationToken token);", 0)]
-    [DataRow("System.Threading.Tasks.Task<int> Run(Ifx.ServiceRequest request, System.Threading.CancellationToken token);", 0)]
-    [DataRow("System.Threading.Tasks.TaskFactory Run(Ifx.ServiceRequest request, System.Threading.CancellationToken token);", 1)]
-    [DataRow("void Run(Ifx.ServiceRequest request, System.Threading.CancellationToken token);", 1)]
+    [DataRow("System.Threading.Tasks.Task Run(vc.Ifx.ServiceRequest request, System.Threading.CancellationToken token);", 0)]
+    [DataRow("System.Threading.Tasks.Task<int> Run(vc.Ifx.ServiceRequest request, System.Threading.CancellationToken token);", 0)]
+    [DataRow("System.Threading.Tasks.TaskFactory Run(vc.Ifx.ServiceRequest request, System.Threading.CancellationToken token);", 1)]
+    [DataRow("void Run(vc.Ifx.ServiceRequest request, System.Threading.CancellationToken token);", 1)]
     [DataRow("System.Threading.Tasks.Task Run(Other.ServiceRequest request, System.Threading.CancellationToken token);", 0)]
     [DataRow("System.Threading.Tasks.ValueTask Run(Other.ServiceRequest request, System.Threading.CancellationToken token);", 0)]
     [DataRow("System.Threading.Tasks.ValueTask<int> Run(Other.ServiceRequest request, System.Threading.CancellationToken token);", 0)]
-    [DataRow("System.Threading.Tasks.Task Run(Ifx.ServiceRequest request, int token);", 1)]
+    [DataRow("System.Threading.Tasks.Task Run(vc.Ifx.ServiceRequest request, int token);", 1)]
     [DataRow("System.Threading.Tasks.Task Run();", 1)]
     [DataRow("int Value { get; }", 0)]
     public async Task ProxySignatureUsesExactTypeIdentities(string member, int expected)
     {
         string source = """
-            namespace Ifx.Proxy { public class ProxyContractAttribute : System.Attribute {} }
-            namespace Ifx { public class ServiceRequest {} }
+            namespace vc.Ifx.Proxy { public class ProxyContractAttribute : System.Attribute {} }
+            namespace vc.Ifx { public class ServiceRequest {} }
             namespace Other { public class ServiceRequest {} }
-            [Ifx.Proxy.ProxyContract] interface I { MEMBER }
+            [vc.Ifx.Proxy.ProxyContract] interface I { MEMBER }
             class Ordinary { public void Run() {} }
             """.Replace("MEMBER", member, StringComparison.Ordinal);
         var diagnostics = await AnalyzerHarness.RunAsync(source, new Ifx001Signature());

@@ -1,9 +1,9 @@
 ---
-applyTo: '**/*'
+applyTo: '**/*.spec.ts,**/*.test.ts,**/playwright.config.ts'
 title: GitHub adapter - Playwright Test Instructions
 doc_type: instruction-adapter
 status: active
-last_updated: 2026-12-01
+last_updated: 2026-12-04
 ---
 
 # Playwright Test Instructions

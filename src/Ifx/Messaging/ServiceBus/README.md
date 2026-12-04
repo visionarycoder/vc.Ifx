@@ -22,8 +22,8 @@ Configure `AzureServiceBusOptions` through `IOptions<AzureServiceBusOptions>`.
 ## Usage
 
 ```csharp
-using Ifx.Messaging;
-using Ifx.Messaging.Azure.ServiceBus;
+using vc.Ifx.Messaging;
+using vc.Ifx.Messaging.Azure.ServiceBus;
 
 builder.Services.AddAzureServiceBusMessaging(options =>
 {

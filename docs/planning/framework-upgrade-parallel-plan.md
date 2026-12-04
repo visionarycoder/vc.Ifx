@@ -2,17 +2,134 @@
 title: vc.Ifx Parallel Upgrade Plan
 doc_type: plan
 status: active
-last_updated: 2026-11-28
+last_updated: 2026-12-04
 ---
 
 # vc.Ifx Parallel Upgrade Plan
 
 ## Goal
 
-### Integration source move and compiler project rename
+Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
 
-Status: [x] In-flight
-Owner: Codex; Updated: 2026-12-02; Notes: Consolidated sources under src/Ifx and renamed the shared compiler project to Ifx.Roslyn.Core. The project hierarchy check and Invoke-FrameworkTests.ps1 -BuildOnly -Project vc.Ifx.slnx -WarningsAsErrors passed using cached packages with NuGet audit disabled. Direct invocation passed 254 cases, including 102 month cases. VSTest could not connect to its host locally. Full-suite and coverage verification remain open.
+### C# source layout, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex; Updated: 2026-12-04; Notes: Apply path-derived namespaces and collision-only generic filenames. Verify with scripts/Test-CSharpLayout.ps1 and its fixtures. Release solution build with warnings as errors passed locally. Full verification belongs to the branch CI run.
+
+### Continuous instruction acceptance, 2026-12-04
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex; Updated: 2026-12-04; Notes: Local verification of the instruction
+job and publication dependencies passed. Checked 29 scoped pairs, eight distinct
+Agentic skills and 31 package manifest regressions. Isolated fixtures rejected
+missing and malformed skill references. The optional analysis scan found no
+docs/analysis directory. Runtime code was unchanged and coverage was not measured.
+Review requires the candidate CI result. Branch rules are administered separately.
+
+```text
+npm run instructions:check
+npm run instructions:check -- ../agentic
+npm run frontmatter:test
+npm run frontmatter:validate
+npm run solution:markdown:test
+npm run solution:markdown:check
+npm run vbd:artifacts:test
+npm run vbd:analysis:validate
+python scripts/Test-ProjectHierarchy.py
+pwsh -NoProfile -File tests/infrastructure/packaging/Test-PackageArtifactManifest.ps1
+```
+
+### Instruction consistency review, 2026-12-04
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex; Updated: 2026-12-04; Notes: Reconciled instruction scope, active
+build settings and historical guidance. The following instruction and tooling
+checks passed. The optional analysis scan found no docs/analysis directory.
+No runtime code changed. Runtime tests and coverage were outside this review.
+
+```text
+npm run instructions:check
+npm run instructions:check -- ../agentic
+npm run frontmatter:test
+npm run frontmatter:validate
+npm run solution:markdown:test
+npm run solution:markdown:check
+npm run vbd:artifacts:test
+npm run vbd:analysis:validate
+python scripts/Test-ProjectHierarchy.py
+```
+
+### Revision storage for delivery records, 2026-12-03
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex. Updated: 2026-12-03. Notes: SQLite revision journal, conditional
+writes, request retry receipts and ordered publication. Release build passed,
+4,115 tests passed without skips, five package pairs verified. No coverage
+percentage measured. The caller supplies the SQLite provider and owns access.
+
+```powershell
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project scripts/packaging/CompilerHostSmoke.proj
+```
+
+### Portable filters and query execution, 2026-12-03
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex. Updated: 2026-12-03. Notes: Versioned FilterSpec JSON, contract
+mapping, policy checks, query composition and cursor validation. The legacy
+QueryFilter API keeps local predicate support. See [[../filterspec/README|migration]].
+Release build passed with zero warnings and errors. All 4,113 tests passed with
+zero skips, including 19 integration tests. Five package pairs passed verification.
+All 18 dry benchmark cases ran. No coverage percentage or performance baseline
+was measured. Relational execution was verified on SQLite only.
+
+```powershell
+npm run frontmatter:validate
+npm run solution:markdown:check
+python scripts/Test-ProjectHierarchy.py
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project scripts/packaging/CompilerHostSmoke.proj
+pwsh -NoProfile -File scripts/Invoke-FrameworkBenchmarks.ps1 -Project Ifx -Job Dry -Filter '*FilteringBenchmarks*'
+```
+
+### Framework namespace migration, 2026-12-03
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex; Updated: 2026-12-03; Notes: Version 2.0.0 moves runtime, compiler
+and test namespaces to vc.Ifx. Package and assembly names are unchanged.
+The Release build passed without warnings. All 4,103 tests passed with no skips,
+including an exported namespace check. No coverage measurement.
+
+```powershell
+python scripts/Test-ProjectHierarchy.py
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project scripts/packaging/CompilerHostSmoke.proj
+```
+
+### Portable FilterSpec and provider QuerySpec, 2026-12-03
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex; Updated: 2026-12-03; Notes: Implemented fluent composition, typed
+JSON transport and provider parameterization. Both runtime targets built with
+zero warnings. 314 scoped unit cases and all 16 integration cases passed.
+Recovered the displaced framework primitives and configuration section while
+preserving the other public contracts. The unrestricted Release run passed
+4,102 tests with zero failures or skips. The solution build had zero warnings
+and errors. Package checks passed for all five package and symbol pairs.
+No coverage measurement.
+
+```powershell
+python scripts/Test-ProjectHierarchy.py
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project vc.Ifx.slnx -Configuration Release -WarningsAsErrors -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project vc.Ifx.slnx -Configuration Release -WarningsAsErrors -NoRestore -BuildOnly
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project scripts/packaging/CompilerHostSmoke.proj -Configuration Release -WarningsAsErrors -BuildOnly
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project src/Ifx/Ifx.csproj -BuildOnly -NoRestore -WarningsAsErrors
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -TestSourceScope 'Filtering;Querying;Extensions' -Filter 'FullyQualifiedName~Filtering|FullyQualifiedName~Querying|FullyQualifiedName~Extensions.Month' -WarningsAsErrors -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project tests/integration/Ifx.IntegrationTests/Ifx.IntegrationTests.csproj -NoRestore -WarningsAsErrors
+```
 
 ### LSI build and test evidence integration, 2026-11-28
 
@@ -162,7 +279,7 @@ Upgrade and expand the `vc.Ifx` framework packages so each project is production
 
 This plan is optimized for multiple agents working in parallel. Agents should claim one project or one dependency-gate workstream at a time, update the status checkboxes before editing, and avoid changing another agent's project unless the dependency contract requires it.
 
-## Current Acceptance
+## Historical acceptance before consolidation
 
 As of 2026-09-10, all 28 libraries and local Gates 1, 2, 3 and 5 are accepted:
 31 of 32 workstream statuses are Complete. Gate 4 is Blocked on authorized review/
@@ -213,18 +330,14 @@ Every project is complete only when all of these are true:
 - [ ] Nullable warnings, analyzer warnings, and XML documentation warnings are resolved or deliberately documented.
 - [ ] Unit tests cover all public behavior, edge cases, failures, cancellation paths, and DI registration paths.
 - [ ] Coverage is 100% line and branch for the project, excluding generated code by explicit rule.
-- [ ] `dotnet build vc.Ifx.slnx --no-restore -v:minimal` passes with 0 warnings.
+- [ ] The serialized Release build of `vc.Ifx.slnx` passes with 0 warnings.
 - [ ] Targeted test run for the project passes.
 - [ ] Full suite passes or any unrelated failure is recorded with evidence.
 
 ## Target Framework and Language Version Standard
 
-- Every project targets `net10.0` except the Roslyn family.
-- Roslyn family (`vc.Ifx.Roslyn`, `vc.Ifx.Analyzers`, `vc.Ifx.CodeFixes`, `vc.Ifx.Generators`) targets `netstandard2.0` for Roslyn SDK compatibility.
-- Use the latest stable .NET SDK and its current stable C# language version, never preview language features. The verified baseline is SDK `10.0.401` and C# `14.0`, as of 2026-09-09.
-- `global.json` selects SDK `10.0.401`, permits stable patch roll-forward, and disables prerelease SDK selection. `Directory.Build.props` and `Directory.Build.targets` set the effective `LangVersion` to `14.0` for every C# project, including the Roslyn family; the targets assignment overrides remaining project-local `preview` declarations.
-- `vc.Ifx.Generators.Abstractions` targets `net10.0` and follows the default (non-Roslyn) standard.
-- Agents verify the evaluated `TargetFramework` and `LangVersion` for any new or modified project against this standard before marking a project `Complete`. Future SDK/language upgrades must update the shared settings and this standard together after confirming a stable release.
+- The consolidated runtime targets `net10.0` and `net10.0-windows`. The Roslyn core, analyzers, generators and code fixes target `netstandard2.0`. Reporting targets `net10.0`. Read other targets from the projects in the current solution.
+- Follow [AGENTS.md](../../AGENTS.md) for the SDK and language baseline. Verify evaluated properties for any changed project. Framework compatibility and language version are separate concerns.
 
 ## Dependency Order
 
@@ -548,7 +661,7 @@ Prior owner record: Owner: Agent J (Observability worker); Updated: 2026-09-09; 
 ### vc.Ifx.Proxy
 
 Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
-Owner: Copilot CLI; Updated: 2026-10-14; Notes: Merged interceptor authorization abstractions into Proxy.Abstractions and pruned unused Proxy dependencies after source audit. `pwsh -NoProfile -File scripts\Invoke-FrameworkTests.ps1 -Project src\ifx\Ifx.Proxy.Interceptor\Ifx.Proxy.Interceptor.csproj -BuildOnly -Configuration Release -WarningsAsErrors` passed with zero warnings/errors; the Filtering-scoped test run compiled Ifx.Proxy as well. Proxy tests and coverage: not measured; remain In-flight pending isolated tests and global gates.
+Owner: Copilot CLI; Updated: 2026-10-14; Notes: Merged interceptor authorization abstractions into Proxy.Abstractions and pruned unused Proxy dependencies after source audit. `pwsh -NoProfile -File scripts\Invoke-FrameworkTests.ps1 -Project src\Ifx\Ifx.Proxy.Interceptor\Ifx.Proxy.Interceptor.csproj -BuildOnly -Configuration Release -WarningsAsErrors` passed with zero warnings/errors; the Filtering-scoped test run compiled Ifx.Proxy as well. Proxy tests and coverage: not measured; remain In-flight pending isolated tests and global gates.
 Implementation handoff: 2026-09-09, Orchestrator explicitly transfers all remaining Proxy source/README/tests ownership to Kuhn. Last whole-module run: 421 passing tests, 1382/2319 lines and 395/710 branches (partial), test-results/coverage/vc.Ifx.Proxy/d0628412c8434e4187e8cc60a8930138. Subsequent local configuration (5), outbound authentication (6), and authentication value/conversion (3) tests passed. AuthenticationValueContractTests evidence: test-results/tests/vc.Ifx.UnitTests/8197bd691e654e23bef0e56f42b40959/tests.trx. No source changes after handoff by Orchestrator; worker must claim Owner below, finish whole-module correctness/coverage, and coordinate adapter contracts. Global verification remains Orchestrator.
 Prior owner record: Owner: Agent C/Kuhn; Updated: 2026-09-10; Notes: IMPLEMENTATION READY; final verification explicitly handed off to Orchestrator. Strict serialized command `pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage vc.Ifx.Proxy -TestSourceScope Proxy -TestPackage vc.Ifx.Proxy -Filter FullyQualifiedName~Tests.Proxy. -WarningsAsErrors` passed 463 tests, zero skips/warnings, entire compiled module 2294/2294 lines and 692/692 branches (100%); evidence test-results/coverage/vc.Ifx.Proxy/9dd7e51162384aa586c68073ef9dd05d/summary.json. No handwritten coverage exclusions added. Existing public signatures and Orchestrator fixes preserved. Added canonical IProxyAuthorizationPolicy bridge for every legacy authorization registration with actual DI pipeline allow/deny/cancellation tests; Jason confirms canonical/legacy adapter enforcement. Completed Azure root reload/disposal and offline factory seam, strict Azure registration validation, correlation async-flow restoration, case-insensitive headers/Cache-Control, cache DI/custom-key behavior and explicit passive/distributed compatibility semantics, telemetry/security/null-model/token/remaining policy coverage. Removed dead audit helpers and redundant expiry checks. Azure.Identity/AppConfiguration retained for approved 1.x compatibility; minimum footprint and future versioned extraction documented, no type moves/providers/domain library. Thread-safe caller-owned legacy fixture writes retain assertions/counts. Legacy invalid-options test now asserts exact ArgumentException and ParamName=options, verified `pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Filter FullyQualifiedName~AuthenticationServiceCollectionExtensionsTests -Configuration Release -WarningsAsErrors`: 8/8 pass, zero warnings, test-results/tests/vc.Ifx.UnitTests/41dc673d374949c0bfe24b837eb3a566/tests.trx. Remaining global gates owned by Orchestrator: combined legacy/full-suite rerun after handoff, adapter integration/security review, warning-free solution build/final pack. Existing excluded Proxies prototype remains documented compatibility archive, not supported compiled types. Keep In-flight pending those global criteria. No adapter or shared metadata edits by this worker.
 
@@ -685,7 +798,7 @@ Prior owner record: Owner: Aggregator worker (Nash, explicit Orchestrator handof
 ### Utility project regrouping
 
 Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
-Owner: Copilot CLI; Updated: 2026-10-14; Notes: Consolidated archive contracts and BCL GZip/TAR/ZIP providers into Ifx.Archiving; SharpCompress remains in optional Ifx.Archiving.SevenZip. Removed the empty Web.AspNetCore placeholder and the unnecessary Ifx aggregator reference from Ifx.Storage. Serialized Release builds passed with zero warnings/errors: `pwsh -NoProfile -File scripts\Invoke-FrameworkTests.ps1 -Project src\ifx\Ifx.Archiving\Ifx.Archiving.csproj -BuildOnly -Configuration Release -WarningsAsErrors`; same command with `Ifx.Proxy.Interceptor\Ifx.Proxy.Interceptor.csproj` and `Ifx.Storage\Ifx.Storage.csproj`. Archive tests passed 33/33 and SevenZip tests 19/19 using the wrapper with `tests\unit\Ifx.Archiving.GZip.UnitTests\Ifx.Archiving.GZip.UnitTests.csproj` and `tests\unit\Ifx.Archiving.SevenZip.UnitTests\Ifx.Archiving.SevenZip.UnitTests.csproj`, respectively, plus `-Configuration Release -WarningsAsErrors`. Storage tests and coverage remain unmeasured. `dotnet sln vc.Ifx.slnx list` and exact inventory comparison passed: 53/53 scoped projects listed, zero missing paths, zero unlisted projects. Dependency validator remains blocked by absent docs\docs.csproj.
+Owner: Copilot CLI; Updated: 2026-10-14; Notes: Consolidated archive contracts and BCL GZip/TAR/ZIP providers into Ifx.Archiving; SharpCompress remains in optional Ifx.Archiving.SevenZip. Removed the empty Web.AspNetCore placeholder and the unnecessary Ifx aggregator reference from Ifx.Storage. Serialized Release builds passed with zero warnings/errors: `pwsh -NoProfile -File scripts\Invoke-FrameworkTests.ps1 -Project src\Ifx\Ifx.Archiving\Ifx.Archiving.csproj -BuildOnly -Configuration Release -WarningsAsErrors`; same command with `Ifx.Proxy.Interceptor\Ifx.Proxy.Interceptor.csproj` and `Ifx.Storage\Ifx.Storage.csproj`. Archive tests passed 33/33 and SevenZip tests 19/19 using the wrapper with `tests\unit\Ifx.Archiving.GZip.UnitTests\Ifx.Archiving.GZip.UnitTests.csproj` and `tests\unit\Ifx.Archiving.SevenZip.UnitTests\Ifx.Archiving.SevenZip.UnitTests.csproj`, respectively, plus `-Configuration Release -WarningsAsErrors`. Storage tests and coverage remain unmeasured. `dotnet sln vc.Ifx.slnx list` and exact inventory comparison passed: 53/53 scoped projects listed, zero missing paths, zero unlisted projects. Dependency validator remains blocked by absent docs\docs.csproj.
 
 ### Solution project inclusion
 
@@ -781,12 +894,12 @@ This owner instruction supersedes the earlier public-namespace preservation clai
 for the affected contracts. Preserve unrelated concurrent source changes.
 
 Reporting location follow-up, 2026-11-08: the owner requested the Reporting
-executable back under src/ifx/Ifx.Roslyn.Reporting. Move its project and sources,
+executable back under src/Ifx/Ifx.Roslyn.Reporting. Move its project and sources,
 retain IsPackable=false and IsReportingHost=true, reference the shared Roslyn
 parent, and update solution, tests, package inventories, and script entrypoints.
 
 Source and benchmark follow-up assigned to Codex, 2026-11-08: remove the extra
-src/ifx path level, move all nine source projects directly under src, and align
+src/Ifx path level, move all nine source projects directly under src, and align
 benchmark projects with Ifx and Ifx.Integrations. Keep local storage and pipeline
 benchmarks with core behavior; caching-interceptor benchmarks follow Integrations.
 Preserve every existing benchmark and verify discovery plus bounded Dry execution.
@@ -795,8 +908,8 @@ Verified final follow-ups, 2026-11-08: all Abstractions source folders and names
 segments removed; shared artifacts now reside in their owning parents. Reporting
 is a non-packable executable at src/Ifx.Roslyn.Reporting and references its shared
 Roslyn parent. All nine source projects are direct children of src. On Windows the
-locked original src/ifx directory was reused as the core project folder, removing
-the nested src/ifx/Ifx level. The two benchmark projects are Ifx.Benchmarks and
+locked original src/Ifx directory was reused as the core project folder, removing
+the nested src/Ifx/Ifx level. The two benchmark projects are Ifx.Benchmarks and
 Ifx.Integrations.Benchmarks; all 31 discovered benchmark methods were retained.
 
 Final serialized Release build passed with zero warnings/errors

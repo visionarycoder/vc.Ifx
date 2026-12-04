@@ -1,8 +1,7 @@
-using Ifx.Messaging;
-using Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging;
 using Microsoft.Extensions.Options;
 
-namespace Ifx.Messaging.RabbitMQ;
+namespace vc.Ifx.Messaging.RabbitMQ;
 
 /// <summary>
 /// Consumes RabbitMQ deliveries for a specific message type.

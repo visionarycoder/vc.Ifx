@@ -7,9 +7,9 @@ using System.Runtime.CompilerServices;
 using System.Security.Authentication;
 using System.Text;
 using System.Text.RegularExpressions;
-using Ifx.Storage;
+using vc.Ifx.Storage;
 
-namespace Ifx.Storage.Ftp;
+namespace vc.Ifx.Storage.Ftp;
 
 /// <summary>FTP access with operation-owned clients and no provider-level retries.</summary>
 /// <remarks>Object transfers are buffered in memory. The root is lexical scope, not a server sandbox.</remarks>

@@ -1,10 +1,10 @@
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
-using Ifx.Component;
+using vc.Ifx.Component;
 using Microsoft.Extensions.Logging;
 
-namespace Ifx.Storage;
+namespace vc.Ifx.Storage;
 
 /// <summary>
 /// Provides storage operations for files and data.

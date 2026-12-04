@@ -1,5 +1,5 @@
-using Ifx.Primitives;
+using vc.Ifx.Primitives;
 
-namespace Ifx.Errors;
+namespace vc.Ifx.Errors;
 
 public record Error(string Name, Code<Error> Code, string Description, IsRecoverableError IsRecoverableError);

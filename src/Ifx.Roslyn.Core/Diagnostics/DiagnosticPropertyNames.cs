@@ -1,4 +1,4 @@
-namespace Ifx.Roslyn;
+namespace vc.Ifx.Roslyn.Core.Diagnostics;
 
 /// <summary>Property keys exchanged by diagnostic producers and remediation consumers.</summary>
 public static class DiagnosticPropertyNames

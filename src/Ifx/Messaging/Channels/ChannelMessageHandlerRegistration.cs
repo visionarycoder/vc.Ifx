@@ -1,8 +1,8 @@
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.DependencyInjection;
-using Ifx.Messaging;
+using vc.Ifx.Messaging;
 
-namespace Ifx.Messaging.Channels;
+namespace vc.Ifx.Messaging.Channels;
 
 internal sealed class ChannelMessageHandlerRegistration<THandler, TMessage>(
     ChannelMessageBus bus,

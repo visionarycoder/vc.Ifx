@@ -1,4 +1,4 @@
-namespace Ifx.Storage;
+namespace vc.Ifx.Storage;
 
 /// <summary>Provider-neutral facts about a stored object. Null facts are unavailable, not zero.</summary>
 public sealed record StorageObjectMetadata

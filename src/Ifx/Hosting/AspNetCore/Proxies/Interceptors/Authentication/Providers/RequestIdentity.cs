@@ -1,7 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 
-namespace Ifx.Proxy.AspNetCore.Interceptors.Authentication.Providers;
+namespace vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication.Providers;
 
 internal static class RequestIdentity
 {

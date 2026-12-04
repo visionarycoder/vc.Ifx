@@ -1,9 +1,9 @@
 ---
-applyTo: '**/*'
+applyTo: '**/*.md'
 title: GitHub adapter - Front Matter Standard
 doc_type: instruction-adapter
 status: active
-last_updated: 2026-12-01
+last_updated: 2026-12-04
 ---
 
 # Front Matter Standard

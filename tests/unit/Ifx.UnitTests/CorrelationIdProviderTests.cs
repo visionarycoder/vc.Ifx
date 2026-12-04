@@ -1,6 +1,6 @@
-using Ifx.Providers;
+using vc.Ifx.Providers.Correlation;
 
-namespace Ifx.Tests;
+namespace vc.Ifx.UnitTests;
 
 /// <summary>
 /// Unit tests for CorrelationIdProvider to ensure 100% code coverage.

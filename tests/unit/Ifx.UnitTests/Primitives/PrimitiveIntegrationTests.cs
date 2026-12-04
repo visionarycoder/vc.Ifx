@@ -4,10 +4,10 @@ using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Ifx.Data.EntityFrameworkCore;
-using Ifx.Web.AspNetCore;
+using vc.Ifx.Querying.EntityFrameworkCore.Filtering.Primitives;
+using vc.Ifx.Hosting.AspNetCore.Proxies.Primitives;
 
-namespace Ifx.Tests.Primitives;
+namespace vc.Ifx.UnitTests.Primitives;
 
 [TestClass]
 public sealed class PrimitiveIntegrationTests

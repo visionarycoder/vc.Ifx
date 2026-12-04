@@ -1,11 +1,11 @@
-using Ifx.Roslyn;
-using Ifx.Analyzers.Helpers;
+using vc.Ifx.Roslyn.Core;
+using vc.Ifx.Roslyn.Analyzers.Helpers;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
 
-namespace Ifx.Analyzers.Rules;
+namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
 public static class Cq103TooManyLocalVariables
 {

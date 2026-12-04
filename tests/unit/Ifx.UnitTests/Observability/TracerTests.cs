@@ -1,7 +1,7 @@
 using System.Diagnostics;
-using Ifx.Pipeline.Observibility;
+using vc.Ifx.Pipeline.Observability;
 
-namespace Ifx.Tests.Observability;
+namespace vc.Ifx.UnitTests.Observability;
 
 [TestClass]
 public sealed class TracerTests

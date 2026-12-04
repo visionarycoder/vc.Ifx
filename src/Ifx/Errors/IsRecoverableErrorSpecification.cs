@@ -1,4 +1,4 @@
-namespace Ifx.Errors;
+namespace vc.Ifx.Errors;
 
 public enum IsRecoverableErrorSpecification
 {

@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Hosting;
-using Ifx.Messaging;
+using vc.Ifx.Messaging;
 
-namespace Ifx.Messaging.Kafka;
+namespace vc.Ifx.Messaging.Kafka;
 
 internal sealed class KafkaMessageHandlerRegistration<THandler, TMessage>(
     KafkaMessageBus messageBus,

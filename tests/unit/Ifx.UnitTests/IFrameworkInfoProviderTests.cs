@@ -3,9 +3,9 @@
 
 using Moq;
 using System.Reflection;
-using Ifx.Providers;
+using vc.Ifx.Providers.Framework;
 
-namespace Ifx.Tests;
+namespace vc.Ifx.UnitTests;
 
 [TestClass]
 public sealed class IFrameworkInfoProviderTests

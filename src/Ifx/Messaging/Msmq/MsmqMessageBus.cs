@@ -1,9 +1,8 @@
 using System.Collections.Concurrent;
-using Ifx.Messaging;
-using Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging;
 using Microsoft.Extensions.Options;
 
-namespace Ifx.Messaging.Msmq;
+namespace vc.Ifx.Messaging.Msmq;
 
 /// <summary>
 /// Publishes messages to MSMQ queues and creates MSMQ-backed consumers.

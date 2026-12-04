@@ -1,9 +1,9 @@
-using Ifx.Messaging;
+using vc.Ifx.Messaging;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
-namespace Ifx.Messaging.Msmq;
+namespace vc.Ifx.Messaging.Msmq;
 
 /// <summary>
 /// Registers MSMQ-backed messaging services.

@@ -2,9 +2,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 
-namespace Ifx.Storage;
+namespace vc.Ifx.Storage;
 
-using Ifx.Storage.Local;
+using vc.Ifx.Storage.Local;
 
 public sealed class StorageRegistrationBuilder(IServiceCollection services)
 {

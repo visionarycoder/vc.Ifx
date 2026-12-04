@@ -1,10 +1,10 @@
 using System.Collections.Immutable;
-using Ifx.Roslyn;
+using vc.Ifx.Roslyn.Core;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Operations;
 
-namespace Ifx.Analyzers.Rules;
+namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
 /// <summary>
 /// Reports direct calls to <c>JwtSecurityTokenHandler.ValidateToken</c> or

@@ -1,8 +1,8 @@
 using System.Linq.Expressions;
-using Ifx.Filtering;
-using Core = Ifx.Filtering;
+using vc.Ifx.Filtering;
+using Core = vc.Ifx.Filtering;
 
-namespace Ifx.Querying.Serialization;
+namespace vc.Ifx.Querying.Serialization;
 
 /// <summary>Adapts legacy serialized filters to validated provider expressions.</summary>
 public static class QueryFilterRehydrator

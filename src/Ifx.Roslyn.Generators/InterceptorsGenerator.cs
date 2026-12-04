@@ -10,7 +10,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 
-namespace Ifx.Generators;
+namespace vc.Ifx.Roslyn.Generators;
 
 [Generator(LanguageNames.CSharp)]
 public sealed class InterceptorsGenerator : IIncrementalGenerator

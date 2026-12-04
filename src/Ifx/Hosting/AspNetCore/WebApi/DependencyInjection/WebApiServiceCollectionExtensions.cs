@@ -1,10 +1,10 @@
-using Ifx.Web.Api.ExceptionHandling;
-using Ifx.Web.Api.Resilience;
+using vc.Ifx.Hosting.AspNetCore.WebApi.ExceptionHandling;
+using vc.Ifx.Hosting.AspNetCore.WebApi.Resilience;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace Ifx.Web.Api.DependencyInjection;
+namespace vc.Ifx.Hosting.AspNetCore.WebApi.DependencyInjection;
 
 /// <summary>Registers replaceable Web API hosting infrastructure.</summary>
 public static class WebApiServiceCollectionExtensions

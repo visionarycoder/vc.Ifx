@@ -10,13 +10,13 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 
-namespace Ifx.Generators;
+namespace vc.Ifx.Roslyn.Generators;
 
 [Generator(LanguageNames.CSharp)]
 public sealed class EnumerationGenerator : IIncrementalGenerator
 {
-    private const string GeneratedAttributeNamespace = "Ifx.Generators";
-    private const string AttributeNamespace = "Ifx.Generators.Attributes";
+    private const string GeneratedAttributeNamespace = "vc.Ifx.Roslyn.Generators";
+    private const string AttributeNamespace = "vc.Ifx.Roslyn.Generators.Attributes";
     private const string AttributeName = "GenerateEnumerationAttribute";
     private const string GeneratedAttributeFullName = GeneratedAttributeNamespace + "." + AttributeName;
     private const string AttributeFullName = AttributeNamespace + "." + AttributeName;
@@ -75,7 +75,7 @@ public sealed class EnumerationGenerator : IIncrementalGenerator
 
             if (string.IsNullOrWhiteSpace(enumerationNamespace))
             {
-                enumerationNamespace = "Ifx.Primitives";
+                enumerationNamespace = "vc.Ifx.Primitives";
             }
 
             if (string.IsNullOrWhiteSpace(enumerationTypeName))

@@ -1,8 +1,7 @@
 using System.Text.Json;
-using Ifx.Messaging;
-using Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging;
 
-namespace Ifx.Messaging.Msmq;
+namespace vc.Ifx.Messaging.Msmq;
 
 internal static class MsmqEnvelopeSerializer
 {
@@ -63,7 +62,3 @@ internal static class MsmqEnvelopeSerializer
         string MessageType,
         JsonElement Message);
 }
-
-internal sealed record SerializedMsmqMessage(string Body, string? CorrelationId, string Label);
-
-internal sealed record ReceivedMsmqMessage(string Body, string? CorrelationId, string Label);

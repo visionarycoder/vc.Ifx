@@ -1,7 +1,7 @@
-using Ifx.Component;
+using vc.Ifx.Component;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace Ifx.Tests.Abstractions;
+namespace vc.Ifx.UnitTests.Abstractions;
 
 [TestClass]
 public sealed class ComponentRequestContractTests

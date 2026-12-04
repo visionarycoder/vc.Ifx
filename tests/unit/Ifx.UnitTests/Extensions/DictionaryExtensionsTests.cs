@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
 using System.Collections.ObjectModel;
-using Ifx.Extensions;
+using vc.Ifx.Extensions;
 
-namespace Ifx.Tests.Extensions;
+namespace vc.Ifx.UnitTests.Extensions;
 
 [TestClass]
 public class DictionaryExtensionsTests

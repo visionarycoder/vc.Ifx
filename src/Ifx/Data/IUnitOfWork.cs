@@ -1,4 +1,4 @@
-namespace Ifx.Data;
+namespace vc.Ifx.Data;
 
 /// <summary>
 /// Defines the contract for a Unit of Work pattern implementation following Microsoft Entity Framework patterns.

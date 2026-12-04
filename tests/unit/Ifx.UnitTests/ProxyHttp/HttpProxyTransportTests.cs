@@ -3,11 +3,11 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.DependencyInjection;
-using Ifx.Proxy;
-using Ifx.Proxy.Exceptions;
-using Ifx.Proxy.Http.Transports;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Exceptions;
+using vc.Ifx.Proxy.Http.Transports;
 
-namespace Ifx.Tests.ProxyHttp;
+namespace vc.Ifx.UnitTests.ProxyHttp;
 
 [TestClass]
 public sealed class HttpProxyTransportTests

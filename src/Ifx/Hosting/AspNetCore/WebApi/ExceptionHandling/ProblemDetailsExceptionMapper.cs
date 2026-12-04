@@ -1,10 +1,10 @@
 using System.Runtime.ExceptionServices;
-using Ifx.Web.Api.Responses;
+using vc.Ifx.Hosting.AspNetCore.WebApi.Responses;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 
-namespace Ifx.Web.Api.ExceptionHandling;
+namespace vc.Ifx.Hosting.AspNetCore.WebApi.ExceptionHandling;
 
 /// <summary>Maps known exceptions to safe catalog details; cancellation propagates from direct calls.</summary>
 /// <remarks>Built-in hosting middleware can short-circuit aborted requests before invoking this mapper.</remarks>

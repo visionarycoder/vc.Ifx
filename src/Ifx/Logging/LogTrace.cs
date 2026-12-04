@@ -1,4 +1,4 @@
-namespace Ifx.Logging;
+namespace vc.Ifx.Logging;
 
 /// <summary>
 /// Delegate for logging trace messages.

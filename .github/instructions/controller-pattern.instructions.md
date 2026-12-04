@@ -1,9 +1,9 @@
 ---
-applyTo: '**/*'
+applyTo: '.agents/skills/**/*.md'
 title: GitHub adapter - Controller Pattern Instruction
 doc_type: instruction-adapter
 status: active
-last_updated: 2026-12-01
+last_updated: 2026-12-04
 ---
 
 # Controller Pattern Instruction

@@ -1,6 +1,6 @@
-using Ifx.Primitives;
+using vc.Ifx.Primitives;
 
-namespace Ifx.Extensions;
+namespace vc.Ifx.Extensions;
 public static class MonthExtensions
 {
     /// <summary>

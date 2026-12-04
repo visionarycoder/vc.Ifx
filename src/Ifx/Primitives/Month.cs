@@ -1,4 +1,4 @@
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 public class Month
 {
@@ -83,7 +83,7 @@ public class Month
         }
         else
         {
-            throw new ArgumentOutOfRangeException(nameof(ordinal), "Ordinal must be between 0 and " + longMonthNames.Count);
+            throw new ArgumentOutOfRangeException(nameof(ordinal), "Ordinal must be between 0 and 12.");
         }
     }
 

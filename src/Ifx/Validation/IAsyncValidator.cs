@@ -1,4 +1,4 @@
-namespace Ifx.Validation;
+namespace vc.Ifx.Validation;
 
 /// <summary>Evaluates a value using an asynchronous, domain-neutral validation contract.</summary>
 /// <typeparam name="T">The input type.</typeparam>

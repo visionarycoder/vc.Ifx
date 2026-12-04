@@ -11,8 +11,8 @@ an optional dependency of this package and is not added to `Ifx.Archiving`.
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
-using Ifx.Archiving;
-using Ifx.Archiving.SevenZip;
+using vc.Ifx.Archiving;
+using vc.Ifx.Archiving.SevenZip;
 
 ServiceCollection services = new();
 services.AddSevenZipArchiving();

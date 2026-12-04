@@ -2,15 +2,15 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace Ifx.Tests.Roslyn.Analyzers;
+namespace vc.Ifx.UnitTests.Roslyn.Analyzers;
 
 [TestClass]
 public sealed class IfxFrameworkNamespaceTests
 {
     [TestMethod]
-    [DataRow("namespace vc.App.VisionaryCoder.Ifx { class C { } }", "vc.App.VisionaryCoder.Ifx.C", true)]
-    [DataRow("namespace vc.App.VisionaryCoder.Ifx.Security { class C { } }", "vc.App.VisionaryCoder.Ifx.Security.C", true)]
-    [DataRow("namespace vc.App.VisionaryCoder.Ifxness { class C { } }", "vc.App.VisionaryCoder.Ifxness.C", false)]
+    [DataRow("namespace vc.Ifx { class C { } }", "vc.Ifx.C", true)]
+    [DataRow("namespace vc.Ifx.Security { class C { } }", "vc.Ifx.Security.C", true)]
+    [DataRow("namespace vc.Ifxness { class C { } }", "vc.Ifxness.C", false)]
     [DataRow("namespace Other.Root { class C { } }", "Other.Root.C", false)]
     [DataRow("class C { }", "C", false)]
     public void ContainsMatchesOnlyTheFrameworkRootAndNestedNamespaces(string source, string metadataName, bool expected)
@@ -24,12 +24,12 @@ public sealed class IfxFrameworkNamespaceTests
         symbol.Should().NotBeNull();
         symbol!.ToDisplayString().Should().Be(metadataName);
 
-        Ifx.Analyzers.Rules.IfxFrameworkNamespace.Contains(symbol).Should().Be(expected);
+        vc.Ifx.Roslyn.Analyzers.Rules.IfxFrameworkNamespace.Contains(symbol).Should().Be(expected);
     }
 
     [TestMethod]
     public void ContainsReturnsFalseForNull()
     {
-        Ifx.Analyzers.Rules.IfxFrameworkNamespace.Contains(null).Should().BeFalse();
+        vc.Ifx.Roslyn.Analyzers.Rules.IfxFrameworkNamespace.Contains(null).Should().BeFalse();
     }
 }

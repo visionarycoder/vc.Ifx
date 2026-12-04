@@ -1,6 +1,6 @@
-using Ifx.Secrets;
+using vc.Ifx.Providers.Secrets;
 
-namespace Ifx.Tests.Secrets.Abstractions;
+namespace vc.Ifx.UnitTests.Secrets.Abstractions;
 
 [TestClass]
 public sealed class NullSecretProviderContractTests

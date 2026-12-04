@@ -2,14 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using Experimental.System.Messaging;
 using System.Text;
 
-namespace Ifx.Messaging.Msmq;
-
-internal interface IMsmqQueueClient
-{
-    Task SendAsync(string queuePath, SerializedMsmqMessage message, CancellationToken cancellationToken);
-
-    Task<ReceivedMsmqMessage?> ReceiveAsync(string queuePath, TimeSpan receiveTimeout, CancellationToken cancellationToken);
-}
+namespace vc.Ifx.Messaging.Msmq;
 
 /// <summary>
 /// Wraps direct MSMQ transport operations backed by <c>Experimental.System.Messaging</c>.

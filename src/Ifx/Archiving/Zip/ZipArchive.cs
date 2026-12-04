@@ -1,7 +1,7 @@
 using System.IO.Compression;
 using SystemZipArchive = System.IO.Compression.ZipArchive;
 
-namespace Ifx.Archiving.Zip;
+namespace vc.Ifx.Archiving.Zip;
 
 /// <summary>
 /// Provides ZIP archive listing and extraction operations.

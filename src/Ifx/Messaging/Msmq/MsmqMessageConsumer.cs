@@ -1,8 +1,7 @@
-using Ifx.Messaging;
-using Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging;
 using Microsoft.Extensions.Options;
 
-namespace Ifx.Messaging.Msmq;
+namespace vc.Ifx.Messaging.Msmq;
 
 /// <summary>
 /// Receives MSMQ messages for a single subscription and dispatches them to a handler.

@@ -1,6 +1,6 @@
 using System;
 
-namespace Ifx.Messaging;
+namespace vc.Ifx.Proxy;
 
 public enum Mode
 {

@@ -1,6 +1,6 @@
 using System.Formats.Tar;
 
-namespace Ifx.Archiving.Tar;
+namespace vc.Ifx.Archiving.Tar;
 
 /// <summary>
 /// Provides TAR archive listing and extraction operations.

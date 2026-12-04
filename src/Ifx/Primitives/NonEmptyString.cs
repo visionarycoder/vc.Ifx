@@ -1,7 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
-using System.Text.Json.Serialization;
-
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>Nonblank text; preserves original whitespace, case, and Unicode.</summary>
 public sealed record NonEmptyString

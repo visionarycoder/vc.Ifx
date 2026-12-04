@@ -1,6 +1,6 @@
 # Ifx.Roslyn.Analyzers
 
-> Current project ownership: Ifx.Roslyn.Analyzers. Public namespaces are retained.
+> Current project ownership: Ifx.Roslyn.Analyzers. Public namespaces use the `vc.Ifx` root beginning with version 2.0.
 > Earlier project paths and packaging commands below are historical; see
 > [current ownership](../../docs/architecture/root-library-consolidation.md).
 
@@ -42,7 +42,7 @@ The boolean options default to true. The depth limit accepts invariant integers 
 
 ## Registered Scope and Validation
 
-The exported analyzers are `DiagnosticDebtAnalyzer`, `MethodNestingAnalyzer`, and `Ifx001Signature`. Legacy VBD/SEC/CQ/framework helper rules retain their opt-in Initialize APIs; this update tests and repairs them without automatically activating upstream-overlapping rules. Tests lock the exact export set. Debt descriptor release metadata lives in the defining `vc.Ifx.Roslyn` assembly; analyzer-local metadata lives here. Targets remain netstandard2.0 with stable C# 14.
+The exported analyzers are `DiagnosticDebtAnalyzer`, `MethodNestingAnalyzer`, and `Ifx001Signature`. Legacy VBD/SEC/CQ/framework helper rules retain their opt-in Initialize APIs; this update tests and repairs them without automatically activating upstream-overlapping rules. Tests lock the exact export set. Debt descriptor release metadata lives in the defining `Ifx.Roslyn.Core` assembly; analyzer-local metadata lives here. Targets remain netstandard2.0 with stable C# 14.
 
 Legacy fixes include exact Task identities in proxy signatures, generic member/type usage normalization, source-order dependency traversal, compilation-reference support, correct nested namespace class counts, sibling-independent nesting, complete SQL concatenation operands, raw SQL interpolation detection and corrected security remediation text. Cancellation checks cover callback entry and growing semantic/dependency/report loops. The [catalog](https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy) documents each retained policy and its limitations; syntax-level security and immutability rules are not whole-program safety proofs.
 
@@ -50,13 +50,13 @@ Tests use Roslyn compilations with explicit references and per-tree options. The
 
 ```powershell
 pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Filter FullyQualifiedName~Roslyn.Analyzers
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage vc.Ifx.Analyzers -Filter 'FullyQualifiedName~Roslyn.Analyzers|FullyQualifiedName~Roslyn.DiagnosticDebtAnalyzerTests|FullyQualifiedName~Roslyn.SharedContracts'
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -BuildOnly -Project src/vc.Ifx.Analyzers/vc.Ifx.Analyzers.csproj -WarningsAsErrors
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage Ifx.Roslyn.Analyzers -Filter 'FullyQualifiedName~Roslyn.Analyzers|FullyQualifiedName~Roslyn.DiagnosticDebtAnalyzerTests|FullyQualifiedName~Roslyn.SharedContracts'
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -BuildOnly -Project src/Ifx.Roslyn.Analyzers/Ifx.Roslyn.Analyzers.csproj -WarningsAsErrors
 ```
 
 The strict report includes the entire analyzer assembly, including all retained legacy helpers and Ifx001Signature. No blanket rule removal or new coverage exclusion is used to reach the threshold.
 
-Verification on 2026-09-09: 506 tests passed, including 46 original debt/shared-contract regression cases. Whole analyzer module coverage: 100% lines (2024/2024), 100% branches (1090/1090), 100% methods. Strict evidence: `test-results/coverage/vc.Ifx.Analyzers/4803bd0e0a104e059b89cc2595043c1c/vc.Ifx.UnitTests/coverage.opencover.xml`. Serialized analyzer build passed with 0 warnings and 0 errors. This scoped result is historical. [Final local acceptance](../../docs/planning/local-verification-20260910.md) subsequently passed the full solution, suite, coverage, report, and package checks. Hosted execution and hands-on IDE checks remain external acceptance items.
+Verification on 2026-09-09: 506 tests passed, including 46 original debt/shared-contract regression cases. Whole analyzer module coverage: 100% lines (2024/2024), 100% branches (1090/1090), 100% methods. Strict evidence: `test-results/coverage/Ifx.Roslyn.Analyzers/4803bd0e0a104e059b89cc2595043c1c/vc.Ifx.UnitTests/coverage.opencover.xml`. Serialized analyzer build passed with 0 warnings and 0 errors. This scoped result is historical. [Final local acceptance](../../docs/planning/local-verification-20260910.md) subsequently passed the full solution, suite, coverage, report, and package checks. Hosted execution and hands-on IDE checks remain external acceptance items.
 
 ## Why It Does Not Emit CA#### or CS####
 

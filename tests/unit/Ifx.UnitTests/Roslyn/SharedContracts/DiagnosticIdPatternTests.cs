@@ -1,7 +1,8 @@
 using System.Text.RegularExpressions;
-using Ifx.Roslyn;
+using vc.Ifx.Roslyn.Core;
+using vc.Ifx.Roslyn.Core.Diagnostics;
 
-namespace Ifx.Tests.Roslyn.SharedContracts;
+namespace vc.Ifx.UnitTests.Roslyn.SharedContracts;
 
 [TestClass]
 public sealed class DiagnosticIdPatternTests

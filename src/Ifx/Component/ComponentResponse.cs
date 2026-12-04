@@ -1,6 +1,6 @@
-using Ifx.Errors;
+using vc.Ifx.Errors;
 
-namespace Ifx.Component;
+namespace vc.Ifx.Component;
 
 /// <summary>
 /// Represents the outcome of a component operation.

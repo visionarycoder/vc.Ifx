@@ -1,4 +1,4 @@
-namespace Ifx.Filtering;
+namespace vc.Ifx.Filtering;
 
 /// <summary>
 /// String-specific operators.

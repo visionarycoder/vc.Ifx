@@ -53,6 +53,8 @@ expected = {'Ifx', 'Ifx.Roslyn.Core', 'Ifx.Roslyn.Analyzers', 'Ifx.Roslyn.Genera
 libraries = {name for name, path in source.items() if projects[path].findtext('.//IsPackable') != 'false'}
 if libraries != expected:
     raise SystemExit(f'Production library set differs from the adopted layout: {libraries ^ expected}')
+if any(path.parent.name != path.stem for path in source.values()):
+    raise SystemExit('Source folder names must match their project names, including case.')
 if any(path.parent.parent != root / 'src' for path in source.values()):
     raise SystemExit('Source projects must reside directly under src, without an extra grouping directory.')
 benchmarks = {path.stem: path for path in projects if path.is_relative_to(root / 'performance')}

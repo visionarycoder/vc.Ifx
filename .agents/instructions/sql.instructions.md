@@ -4,7 +4,7 @@ applyTo: '**/*.sql'
 title: SQL Instructions
 doc_type: instruction
 status: active
-last_updated: 2026-09-10
+last_updated: 2026-12-04
 ---
 
 # SQL Instructions
@@ -15,8 +15,7 @@ Applies to `.sql` files and SQL database development.
 ## Naming Conventions
 - Use `snake_case` for table names, column names, and variables.
 - Use descriptive names that clearly indicate purpose.
-- Prefix stored procedures with `sp_` or use schema prefixes.
-- Use `v_` prefix for views or organize in view schema.
+- Use the [database naming conventions](database.instructions.md) for stored procedures and views.
 - Use singular nouns for table names (user, not users).
 
 ## Query Structure

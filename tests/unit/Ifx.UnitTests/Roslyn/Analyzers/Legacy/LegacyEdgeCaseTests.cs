@@ -4,10 +4,10 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
-using Ifx.Analyzers.Helpers;
-using Ifx.Analyzers.Rules;
+using vc.Ifx.Roslyn.Analyzers.Helpers;
+using vc.Ifx.Roslyn.Analyzers.Rules;
 
-namespace Ifx.Tests.Roslyn.Analyzers.Legacy;
+namespace vc.Ifx.UnitTests.Roslyn.Analyzers.Legacy;
 
 [TestClass]
 public sealed class LegacyEdgeCaseTests
@@ -48,14 +48,14 @@ public sealed class LegacyEdgeCaseTests
     [TestMethod]
     public async Task AnnotatedNonProxyInterfaceIsIgnored()
     {
-        const string source = "namespace Ifx.Proxy { class ProxyContractAttribute : System.Attribute {} } [System.Obsolete] interface I { void Run(); }";
+        const string source = "namespace vc.Ifx.Proxy { class ProxyContractAttribute : System.Attribute {} } [System.Obsolete] interface I { void Run(); }";
         Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx001Signature"))).Length);
     }
 
     [TestMethod]
     public async Task NonRefactorAttributeDoesNotMatchByShape()
     {
-        const string source = "namespace Wsdot.Idl.Ifx.Attributes { class RefactorAttribute : System.Attribute {} } [System.Obsolete] class C {}";
+        const string source = "namespace vc.Ifx.Attributes { class RefactorAttribute : System.Attribute {} } [System.Obsolete] class C {}";
         Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx002Refactor"))).Length);
     }
 
@@ -119,7 +119,7 @@ public sealed class LegacyEdgeCaseTests
     [TestMethod]
     public async Task DynamicIsNotAnExactTaskReturnType()
     {
-        const string source = "namespace Ifx.Proxy { class ProxyContractAttribute : System.Attribute {} } [Ifx.Proxy.ProxyContract] interface I { dynamic Run(); }";
+        const string source = "namespace vc.Ifx.Proxy { class ProxyContractAttribute : System.Attribute {} } [vc.Ifx.Proxy.ProxyContract] interface I { dynamic Run(); }";
         Assert.AreEqual(1, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx001Signature"), additionalReferences: [MetadataReference.CreateFromFile(typeof(System.Runtime.CompilerServices.DynamicAttribute).Assembly.Location)])).Length);
     }
 

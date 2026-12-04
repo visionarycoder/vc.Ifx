@@ -1,4 +1,4 @@
-namespace Ifx.Storage;
+namespace vc.Ifx.Storage;
 
 /// <summary>Requests a write from a caller-owned stream at its current position.</summary>
 /// <remarks>Record equality compares stream identity, not stream contents.</remarks>

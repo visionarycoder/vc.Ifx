@@ -1,6 +1,6 @@
 using Confluent.Kafka;
 
-namespace Ifx.Messaging.Kafka;
+namespace vc.Ifx.Messaging.Kafka;
 
 /// <summary>Defines Kafka broker, topic, consumer-group, and client settings.</summary>
 public sealed class KafkaOptions

@@ -1,8 +1,8 @@
 using Microsoft.Extensions.Configuration;
-using Ifx.Secrets;
-using Ifx.Secrets.Azure.KeyVault;
+using vc.Ifx.Providers.Secrets;
+using vc.Ifx.Secrets.Azure.KeyVault;
 
-namespace Ifx.Secrets.Local;
+namespace vc.Ifx.Providers.Secrets.Local;
 
 /// <summary>
 /// Retrieves secrets from live configuration with process-environment fallback.

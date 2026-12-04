@@ -1,4 +1,4 @@
-namespace Ifx.Web.Api.Resilience;
+namespace vc.Ifx.Hosting.AspNetCore.WebApi.Resilience;
 
 /// <summary>Classifies failures independently of operation replay safety.</summary>
 public interface IWebApiTransientFailureClassifier

@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Ifx.Archiving.SevenZip;
+namespace vc.Ifx.Archiving.SevenZip;
 
 /// <summary>
 /// Adds 7z archive services to a dependency injection container.

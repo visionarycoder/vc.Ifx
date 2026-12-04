@@ -2,13 +2,13 @@ using System;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Threading;
-using Ifx.Roslyn;
+using vc.Ifx.Roslyn.Core;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
 
-namespace Ifx.Analyzers.Rules;
+namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
 /// <summary>
 /// Reports hand-rolled retry loops (a <c>for</c>, <c>while</c>, or <c>do</c> loop containing

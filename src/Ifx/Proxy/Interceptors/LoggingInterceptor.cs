@@ -1,10 +1,10 @@
-using Ifx;
-using Ifx.Component;
-using Ifx.Pipeline;
-using Ifx.Proxy.Exceptions;
-using Ifx.Querying;
-using Ifx.Querying.Serialization;
-using Ifx.Secrets;
+using vc.Ifx;
+using vc.Ifx.Component;
+using vc.Ifx.Pipeline;
+using vc.Ifx.Proxy.Exceptions;
+using vc.Ifx.Querying;
+using vc.Ifx.Querying.Serialization;
+using vc.Ifx.Providers.Secrets;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -19,7 +19,7 @@ using Polly.Retry;
 using System.Threading.RateLimiting;
 
 
-namespace Ifx.Proxy.Interceptor;
+namespace vc.Ifx.Proxy.Interceptors;
 
 /// <summary>Records scoped lifecycle diagnostics without logging request payloads.</summary>
 public sealed class LoggingInterceptor : IInterceptor
@@ -52,7 +52,7 @@ public sealed class LoggingInterceptor : IInterceptor
         using var scope = logger.BeginScope(new Dictionary<string, object>
         {
             ["RequestType"] = name,
-            ["CorrelationId"] = Ifx.Pipeline.Correlation.CurrentId ?? Guid.NewGuid().ToString("N")
+            ["CorrelationId"] = vc.Ifx.Pipeline.Correlation.CurrentId ?? Guid.NewGuid().ToString("N")
         });
         logger.LogInformation("Handling {RequestType}", name);
         long start = clock.GetTimestamp();

@@ -1,7 +1,7 @@
-// Ifx.Extensions.Querying
+// vc.Ifx.Extensions.Querying
 
 using System.Linq.Expressions;
-namespace Ifx.Querying;
+namespace vc.Ifx.Querying;
 
 /// <summary>
 /// Represents a reusable predicate for querying <typeparamref name="T"/> with LINQ.

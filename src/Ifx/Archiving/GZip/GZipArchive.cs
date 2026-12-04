@@ -1,7 +1,7 @@
 using System.IO.Compression;
-using Ifx.Archiving;
+using vc.Ifx.Archiving;
 
-namespace Ifx.Archiving.GZip;
+namespace vc.Ifx.Archiving.GZip;
 
 /// <summary>
 /// Provides GZip archive listing and extraction operations.

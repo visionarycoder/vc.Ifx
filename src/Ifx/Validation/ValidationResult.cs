@@ -1,6 +1,6 @@
 using System.Collections.ObjectModel;
 
-namespace Ifx.Validation;
+namespace vc.Ifx.Validation;
 
 /// <summary>An immutable snapshot of validation failures.</summary>
 public sealed class ValidationResult

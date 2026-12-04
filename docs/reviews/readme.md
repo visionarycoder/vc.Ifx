@@ -2,7 +2,7 @@
 title: Architecture Governance Reviews
 doc_type: readme
 status: active
-last_updated: 2026-09-10
+last_updated: 2026-12-04
 ---
 
 # Architecture Governance Reviews
@@ -23,7 +23,7 @@ This folder contains the **governance playbooks and review guides** that keep ou
 ## 🔗 Related Artifacts
 
 - [📡 Radar](quarterly-radar-review.md)
-- [📦 Skills](../../.github/skills-index.md)
+- [📦 Skills](../../.agents/skills-index.md)
 - [📜 ADR Index](../adr/index.md)
 - [👩‍💻 Onboarding Guide](../onboarding/readme.md)
 

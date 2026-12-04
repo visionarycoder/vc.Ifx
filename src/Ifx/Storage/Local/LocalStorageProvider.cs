@@ -1,8 +1,8 @@
-using Ifx.Storage;
+using vc.Ifx.Storage;
 using Microsoft.Extensions.Logging;
 using System.Runtime.CompilerServices;
 
-namespace Ifx.Storage.Local;
+namespace vc.Ifx.Storage.Local;
 
 /// <summary>Provides native file operations and rooted object storage.</summary>
 /// <remarks>

@@ -3,7 +3,7 @@ using FluentAssertions;
 using Moq;
 using RabbitMQ.Client;
 
-namespace Ifx.Messaging.RabbitMQ.UnitTests;
+namespace vc.Ifx.Messaging.RabbitMQ.UnitTests;
 
 [TestClass]
 public sealed class RabbitMqChannelFactoryTests

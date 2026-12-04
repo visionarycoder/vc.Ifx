@@ -6,10 +6,10 @@ using System.Net.Sockets;
 using System.Reflection;
 using System.Security.Authentication;
 using System.Text;
-using Ifx.Storage;
-using Ifx.Storage.Ftp;
+using vc.Ifx.Storage;
+using vc.Ifx.Storage.Ftp;
 
-namespace Ifx.Tests.Storage.Ftp;
+namespace vc.Ifx.UnitTests.Storage.Ftp;
 
 [TestClass]
 public sealed class FtpStorageProviderTests

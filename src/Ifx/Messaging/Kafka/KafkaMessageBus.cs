@@ -2,10 +2,9 @@ using Confluent.Kafka;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
-using Ifx.Messaging;
-using Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging;
 
-namespace Ifx.Messaging.Kafka;
+namespace vc.Ifx.Messaging.Kafka;
 
 /// <summary>Publishes messages to Kafka and creates typed Kafka consumers.</summary>
 public sealed class KafkaMessageBus : IMessageBus, IMessagePublisher, IDisposable

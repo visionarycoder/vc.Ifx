@@ -1,9 +1,9 @@
 using System.Linq;
-using Ifx.Roslyn;
+using vc.Ifx.Roslyn.Core;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
 
-namespace Ifx.Analyzers.Rules;
+namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
 internal class Ifx002Refactor
 {
@@ -28,7 +28,7 @@ internal class Ifx002Refactor
     {
         context.CancellationToken.ThrowIfCancellationRequested();
         var symbol = context.Symbol;
-        var refactorAttribute = context.Compilation.GetTypeByMetadataName("Wsdot.Idl.Ifx.Attributes.RefactorAttribute");
+        var refactorAttribute = context.Compilation.GetTypeByMetadataName("vc.Ifx.Attributes.RefactorAttribute");
         if (refactorAttribute is null)
             return;
 

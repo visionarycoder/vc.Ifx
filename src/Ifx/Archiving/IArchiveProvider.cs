@@ -1,4 +1,4 @@
-namespace Ifx.Archiving;
+namespace vc.Ifx.Archiving;
 
 /// <summary>
 /// Provides archive listing and extraction operations for a supported archive format.

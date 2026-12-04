@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
-using Ifx.Pipeline;
 
-namespace Ifx.Pipeline.Routing;
+
+namespace vc.Ifx.Pipeline;
 
 /// <summary>Concurrent exact-type registration with replacement semantics.</summary>
 public sealed class InMemoryServiceRegistry : IServiceRegistry

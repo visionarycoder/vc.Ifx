@@ -1,4 +1,4 @@
-namespace Ifx.Tests.Primitives;
+namespace vc.Ifx.UnitTests.Primitives;
 
 [TestClass]
 public sealed class EnumerationTests

@@ -1,10 +1,10 @@
 using System.Collections.Concurrent;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Ifx.Messaging;
-using Ifx.Messaging.Channels;
+using vc.Ifx.Messaging;
+using vc.Ifx.Messaging.Channels;
 
-namespace Ifx.Tests.Messaging;
+namespace vc.Ifx.UnitTests.Messaging;
 
 [TestClass]
 public sealed class ChannelScopeTests

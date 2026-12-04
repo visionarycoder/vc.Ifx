@@ -1,7 +1,7 @@
-using Ifx.Messaging;
+using vc.Ifx.Messaging;
 using Microsoft.Extensions.Hosting;
 
-namespace Ifx.Messaging.Azure.ServiceBus;
+namespace vc.Ifx.Messaging.ServiceBus;
 
 internal sealed class AzureServiceBusMessageHandlerRegistration<THandler, TMessage>(
     AzureServiceBusMessageBus bus,

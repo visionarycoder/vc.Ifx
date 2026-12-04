@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Threading;
 using Microsoft.CodeAnalysis;
 
-namespace Ifx.Analyzers.Helpers;
+namespace vc.Ifx.Roslyn.Analyzers.Helpers;
 
 /// <summary>Traverses declared dependency surfaces for the legacy VBD policies.</summary>
 internal static class TypeDependencies

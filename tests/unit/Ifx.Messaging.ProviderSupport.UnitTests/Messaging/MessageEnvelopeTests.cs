@@ -1,9 +1,8 @@
 using FluentAssertions;
-using Ifx.Messaging;
+using vc.Ifx.Messaging;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Ifx.Messaging.ProviderSupport;
 
-namespace Ifx.Messaging.ProviderSupport.UnitTests.Messaging;
+namespace vc.Ifx.Messaging.ProviderSupport.UnitTests.Messaging;
 
 [TestClass]
 public sealed class MessageEnvelopeTests

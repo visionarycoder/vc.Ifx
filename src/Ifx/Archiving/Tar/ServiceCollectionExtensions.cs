@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Ifx.Archiving.Tar;
+namespace vc.Ifx.Archiving.Tar;
 
 /// <summary>
 /// Adds TAR archive services to a dependency injection container.

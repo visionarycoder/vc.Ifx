@@ -24,8 +24,8 @@ reject extraction paths that resolve outside the destination directory.
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
-using Ifx.Archiving;
-using Ifx.Archiving.Zip;
+using vc.Ifx.Archiving;
+using vc.Ifx.Archiving.Zip;
 
 ServiceCollection services = new();
 services.AddZipArchiveProvider();

@@ -2,7 +2,7 @@
 title: Copilot-Guided Development
 doc_type: guide
 status: active
-last_updated: 2026-12-02
+last_updated: 2026-12-04
 ---
 
 # Copilot-Guided Development
@@ -23,18 +23,18 @@ Language-specific guidance is stored in `.agents/instructions/`:
 | `playwright.instructions.md` | Playwright testing for UI layers |
 | `testing.instructions.md` | Data-driven unit and integration test setup |
 
-Global behavior is defined in `.agents/copilot-instructions.md`.
+[AGENTS.md](../AGENTS.md) governs repository maintenance. Apply the Copilot adapter within that scope.
 
 ## Testing Standards
 
-- C# unit and integration tests use xUnit or MSTest, as specified by the project.
+- C# unit and integration tests use MSTest at the centrally managed version.
 - UI testing uses Playwright.
 - Data-driven testing is encouraged across domains.
 
 ## Security Practices
 
 - Do not commit secrets or credentials.
-- Use environment variables prefixed with `APP_`.
+- Use the configuration names specified by the consuming host.
 - Do not hardcode connection strings or API keys.
 
 ## Copilot Behavior

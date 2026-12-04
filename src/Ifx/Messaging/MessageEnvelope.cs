@@ -1,6 +1,6 @@
-using Ifx.Messaging;
 
-namespace Ifx.Messaging.ProviderSupport;
+
+namespace vc.Ifx.Messaging;
 
 /// <summary>
 /// Wraps a message with transport-oriented metadata that providers can stamp at enqueue time.

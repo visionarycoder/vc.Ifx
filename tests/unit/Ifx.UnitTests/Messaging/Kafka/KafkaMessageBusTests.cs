@@ -2,11 +2,10 @@ using Confluent.Kafka;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Moq;
-using Ifx.Messaging;
-using Ifx.Messaging.Kafka;
-using Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging;
+using vc.Ifx.Messaging.Kafka;
 
-namespace Ifx.Tests.Messaging.Kafka;
+namespace vc.Ifx.UnitTests.Messaging.Kafka;
 
 [TestClass]
 public sealed class KafkaMessageBusTests

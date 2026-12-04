@@ -1,9 +1,9 @@
 ﻿using Microsoft.Extensions.Logging;
 using Moq;
-using Ifx.Proxy;
-using Ifx.Proxy.Interceptor.Auditing;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Interceptors.Auditing;
 
-namespace Ifx.Tests.Proxy.Interceptors.Auditing;
+namespace vc.Ifx.UnitTests.Proxy.Interceptors.Auditing;
 
 [TestClass]
 public class AuditingInterceptorTests

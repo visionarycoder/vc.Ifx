@@ -1,4 +1,4 @@
-namespace Ifx.Messaging;
+namespace vc.Ifx.Messaging;
 
 public interface IMessageConsumer
 {

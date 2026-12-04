@@ -1,9 +1,9 @@
 ---
-applyTo: '**/*'
+applyTo: '**/*.component.*,**/angular.json,**/angular/**'
 title: GitHub adapter - Angular + TypeScript Instructions
 doc_type: instruction-adapter
 status: active
-last_updated: 2026-12-01
+last_updated: 2026-12-04
 ---
 
 # Angular + TypeScript Instructions

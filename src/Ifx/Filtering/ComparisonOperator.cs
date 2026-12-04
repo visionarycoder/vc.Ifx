@@ -1,4 +1,4 @@
-namespace Ifx.Filtering;
+namespace vc.Ifx.Filtering;
 
 /// <summary>
 /// Specific comparison operators. Provided for consumers that prefer a strongly-typed category.

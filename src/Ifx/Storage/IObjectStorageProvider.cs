@@ -1,4 +1,4 @@
-namespace Ifx.Storage;
+namespace vc.Ifx.Storage;
 
 /// <summary>Isolates object storage mechanisms behind provider-neutral commands and facts.</summary>
 /// <remarks>

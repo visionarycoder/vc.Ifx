@@ -1,7 +1,7 @@
-using Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging;
 using RabbitMQ.Client;
 
-namespace Ifx.Messaging.RabbitMQ;
+namespace vc.Ifx.Messaging.RabbitMQ;
 
 /// <summary>
 /// Defines RabbitMQ transport settings for the reusable message-bus provider.

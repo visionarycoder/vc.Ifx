@@ -1,7 +1,7 @@
 using System.Threading.Channels;
-using Ifx.Messaging;
+using vc.Ifx.Messaging;
 
-namespace Ifx.Messaging.Channels;
+namespace vc.Ifx.Messaging.Channels;
 
 public sealed class ChannelMessageConsumer<TMessage> : IMessageConsumer, IDisposable
     where TMessage : IMessage

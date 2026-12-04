@@ -1,4 +1,4 @@
-namespace Ifx.Proxy.Exceptions;
+namespace vc.Ifx.Proxy.Exceptions;
 
 /// <summary>
 /// Base exception for proxy operations.

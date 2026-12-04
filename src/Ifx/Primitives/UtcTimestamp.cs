@@ -1,7 +1,4 @@
-using System.Globalization;
-using System.Text.Json.Serialization;
-
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>An instant normalized to UTC, independent of the original offset.</summary>
 public sealed record UtcTimestamp

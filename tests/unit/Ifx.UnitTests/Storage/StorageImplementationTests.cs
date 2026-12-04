@@ -1,6 +1,6 @@
-using Ifx.Storage;
+using vc.Ifx.Storage;
 
-namespace Ifx.Tests.Storage;
+namespace vc.Ifx.UnitTests.Storage;
 
 /// <summary>
 /// Data-driven unit tests for the <see cref="StorageImplementation"/> record.

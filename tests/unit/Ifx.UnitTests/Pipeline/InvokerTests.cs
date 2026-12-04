@@ -1,8 +1,8 @@
 using Polly;
-using Ifx.Pipeline;
-using Ifx.Proxy.Interceptor;
+using vc.Ifx.Pipeline;
+using vc.Ifx.Proxy.Interceptors;
 
-namespace Ifx.Tests.Pipeline;
+namespace vc.Ifx.UnitTests.Pipeline;
 
 [TestClass]
 public sealed class InvokerTests
@@ -13,7 +13,7 @@ public sealed class InvokerTests
         var events = new List<string>();
         var resolver = new ResolverFake();
         var local = new LocalFake { Call = (request, token) => { events.Add("dispatch"); return Task.FromResult<object?>("answer"); } };
-        var interceptors = new List<Ifx.Pipeline.IInterceptor> { new Ordered("a", events), new Ordered("b", events) };
+        var interceptors = new List<vc.Ifx.Pipeline.IInterceptor> { new Ordered("a", events), new Ordered("b", events) };
         var invoker = new PipelineInvoker(interceptors, resolver, local, new LegacyRemote());
         interceptors.Clear();
         Assert.AreEqual("answer", await invoker.InvokeAsync<ReadQuery, string?>(new()));
@@ -91,7 +91,7 @@ public sealed class InvokerTests
         Assert.ThrowsExactly<ArgumentException>(() => new PipelineInvoker([resilience, resilience], new ResolverFake(), new LocalFake(), new LegacyRemote()));
     }
 
-    private sealed class Ordered(string name, List<string> events) : Ifx.Pipeline.IInterceptor
+    private sealed class Ordered(string name, List<string> events) : vc.Ifx.Pipeline.IInterceptor
     {
         public async Task<TResponse> InvokeAsync<TRequest, TResponse>(TRequest request, Func<TRequest, Task<TResponse>> next) where TRequest : IRequest<TResponse>
         {

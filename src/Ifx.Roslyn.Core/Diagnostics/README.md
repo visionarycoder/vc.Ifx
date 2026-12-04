@@ -1,4 +1,4 @@
-# vc.Ifx.Roslyn
+# Ifx.Roslyn.Core
 
 Shared support library for vc.Ifx Roslyn analyzers, code fixes, and generators.
 
@@ -32,7 +32,7 @@ Targets `netstandard2.0` for Roslyn host compatibility with stable C# 14. The re
 Focused tests live under `tests/unit/Ifx.UnitTests/Roslyn/SharedContracts`:
 
 ```powershell
-dotnet test tests/unit/Ifx.UnitTests/Ifx.UnitTests.csproj --filter FullyQualifiedName~Roslyn.SharedContracts -m:1 -p:BuildInParallel=false -p:GeneratePackageOnBuild=false -p:CollectCoverage=true -p:IfxCoveragePackage=vc.Ifx.Roslyn
+dotnet test tests/unit/Ifx.UnitTests/Ifx.UnitTests.csproj --filter FullyQualifiedName~Roslyn.SharedContracts -m:1 -p:BuildInParallel=false -p:GeneratePackageOnBuild=false -p:CollectCoverage=true -p:IfxCoveragePackage=Ifx.Roslyn.Core
 ```
 
 Coverage measures executable descriptors and matchers; constants are inlined by the compiler. There are no syntax/semantic helpers, DI registrations, asynchronous operations, or source-metric/report models in this package to test.
