@@ -18,7 +18,7 @@ using Polly.CircuitBreaker;
 using Polly.Retry;
 using System.Threading.RateLimiting;
 
-namespace vc.Ifx.Proxy.Interceptors.Configuration.Local;
+namespace vc.Ifx.Configuration.Local;
 
 /// <summary>
 /// Configuration options for Local (file-based) App Configuration provider.

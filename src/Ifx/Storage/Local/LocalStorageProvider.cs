@@ -12,6 +12,36 @@ namespace vc.Ifx.Storage.Local;
 /// </remarks>
 public class LocalStorageProvider : IStorageProvider, IObjectStorageProvider
 {
+    public Task<bool> FileExistsAsync(string path, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(FileExists(path));
+    }
+
+    public Task<bool> FileExistsAsync(FileInfo fileInfo, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(FileExists(fileInfo));
+    }
+
+    public Task<bool> DirectoryExistsAsync(string path, CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(DirectoryExists(path));
+    }
+
+    public Task<string[]> GetFilesAsync(string path, string searchPattern = "*", CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(GetFiles(path, searchPattern));
+    }
+
+    public Task<string[]> GetDirectoriesAsync(string path, string searchPattern = "*", CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(GetDirectories(path, searchPattern));
+    }
+
     private readonly ILogger<LocalStorageProvider> logger;
     private readonly string rootPath;
 

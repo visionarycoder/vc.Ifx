@@ -219,7 +219,7 @@ public class RegistrationTests
         services.AddJwtBearerInterceptorWithStaticToken("static-token").AddJwtBearerInterceptor(token => Task.FromResult<string?>("ignored"));
         using ServiceProvider provider = Build(services);
         using IServiceScope scope = provider.CreateScope();
-        scope.ServiceProvider.GetServices<IInterceptor>().Should().HaveCount(2);
+        scope.ServiceProvider.GetServices<IInterceptor>().Should().HaveCount(3).And.ContainSingle(item => item is JwtBearerInterceptor);
         var context = new ProxyContext();
         await scope.ServiceProvider.GetRequiredService<JwtBearerInterceptor>().InvokeAsync(context,
             (value, token) => Task.FromResult(ProxyResponse<string>.Success("ok")));

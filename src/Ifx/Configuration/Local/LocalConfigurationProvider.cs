@@ -18,7 +18,7 @@ using Polly.CircuitBreaker;
 using Polly.Retry;
 using System.Threading.RateLimiting;
 
-namespace vc.Ifx.Proxy.Interceptors.Configuration.Local;
+namespace vc.Ifx.Configuration.Local;
 
 /// <summary>Read-only JSON configuration with owned reload notifications and explicit refresh.</summary>
 public sealed class LocalConfigurationProvider : ConfigurationProvider, IConfigurationProvider

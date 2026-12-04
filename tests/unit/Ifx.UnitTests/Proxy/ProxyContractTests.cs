@@ -27,7 +27,7 @@ public sealed class ProxyContractTests
         Action missing = () => new DefaultProxyPipeline(null!, transport.Object);
         missing.Should().Throw<ArgumentNullException>();
         Action missingElement = () => new DefaultProxyPipeline([null!], transport.Object);
-        missingElement.Should().Throw<ArgumentNullException>();
+        missingElement.Should().ThrowExactly<ArgumentException>().WithParameterName("interceptors");
         Func<Task> canceled = () => pipeline.SendAsync<int>(original, new CancellationToken(true));
         await canceled.Should().ThrowAsync<OperationCanceledException>();
     }

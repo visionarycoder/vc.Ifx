@@ -109,6 +109,7 @@ public sealed class CachingInterceptor : IInterceptor
         }
 
         ProxyResponse<T>? cachedResponse = await proxyCache.GetAsync<T>(cacheKey, cancellationToken);
+        cancellationToken.ThrowIfCancellationRequested();
         if (cachedResponse != null)
         {
             logger.LogDebug("Cache hit for operation '{OperationName}' with key '{CacheKey}'. Correlation ID: '{CorrelationId}'",
@@ -122,6 +123,7 @@ public sealed class CachingInterceptor : IInterceptor
             operationName, cacheKey, correlationId);
 
         ProxyResponse<T> response = await next(context, cancellationToken);
+        cancellationToken.ThrowIfCancellationRequested();
         if (ShouldCacheResponse(response, cachePolicy))
         {
             TimeSpan expiration = GetExpiration(context, cachePolicy);

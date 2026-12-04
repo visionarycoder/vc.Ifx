@@ -1,4 +1,4 @@
-﻿using Azure;
+using Azure;
 using Azure.Core;
 using Azure.Identity;
 using Azure.Storage.Blobs;
@@ -119,14 +119,14 @@ public sealed class AzureBlobStorageProviderTests
         await Assert.ThrowsAsync<ArgumentNullException>(() => provider.GetMetadataAsync(null!));
         await Assert.ThrowsAsync<ArgumentNullException>(() => provider.DeleteAsync(null!));
         await Assert.ThrowsAsync<ArgumentNullException>(async () => { await foreach (var item in provider.ListAsync(null!)) { } });
-        Assert.Throws<ArgumentNullException>(() => provider.FileExists((FileInfo)null!));
-        Assert.Throws<ArgumentNullException>(() => provider.WriteAllText("file", null!));
+        await Assert.ThrowsAsync<ArgumentNullException>(() => provider.FileExistsAsync((FileInfo)null!));
+        await Assert.ThrowsAsync<ArgumentNullException>(() => provider.WriteAllTextAsync("file", null!));
         await Assert.ThrowsAsync<ArgumentNullException>(() => provider.WriteAllBytesAsync("file", null!));
         foreach (string path in new[] { "/file", "a\\b", "a\r\n", "a/../b", "a/./b", new string('a', 1025) })
             await Assert.ThrowsAsync<ArgumentException>(() => provider.OpenReadAsync(new(path)));
         Assert.Throws<ArgumentException>(() => provider.GetFullPath("/"));
         Assert.Throws<ArgumentException>(() => provider.GetFullPath(" "));
-        Assert.Throws<ArgumentException>(() => provider.GetFiles("dir", ""));
+        await Assert.ThrowsAsync<ArgumentException>(() => provider.GetFilesAsync("dir", ""));
         await Assert.ThrowsAsync<ArgumentException>(async () => { await foreach (var item in provider.EnumerateFilesAsync("dir", "")) { } });
         container.Verify(value => value.GetBlobClient(It.IsAny<string>()), Times.Never);
     }
@@ -148,8 +148,8 @@ public sealed class AzureBlobStorageProviderTests
         Properties();
         Assert.AreEqual(new StorageObjectMetadata("folder//File", 0, modified, "application/json", tag.ToString()), await provider.GetMetadataAsync(new("folder//File")));
         container.Verify(value => value.GetBlobClient("folder//File"), Times.Once);
-        Assert.IsTrue(provider.FileExists("file"));
-        Assert.IsTrue(provider.FileExists(new FileInfo("file")));
+        Assert.IsTrue(await provider.FileExistsAsync("file"));
+        Assert.IsTrue(await provider.FileExistsAsync(new FileInfo("file")));
         container.Verify(value => value.CreateIfNotExistsAsync(It.IsAny<PublicAccessType>(), null, null, It.IsAny<CancellationToken>()), Times.Never);
     }
 
@@ -163,7 +163,7 @@ public sealed class AzureBlobStorageProviderTests
         blob.Setup(value => value.DownloadStreamingAsync(null, It.IsAny<CancellationToken>())).ThrowsAsync(error);
         blob.Setup(value => value.DeleteIfExistsAsync(DeleteSnapshotsOption.None, null, It.IsAny<CancellationToken>())).ThrowsAsync(error);
         Assert.IsNull(await provider.GetMetadataAsync(new("file")));
-        Assert.IsFalse(provider.FileExists("file"));
+        Assert.IsFalse(await provider.FileExistsAsync("file"));
         Assert.AreSame(error, (await Assert.ThrowsAsync<FileNotFoundException>(() => provider.OpenReadAsync(new("file")))).InnerException);
         await provider.DeleteAsync(new("file"));
     }
@@ -221,10 +221,10 @@ public sealed class AzureBlobStorageProviderTests
     {
         Stream? latest = null;
         Download(() => latest = new MemoryStream(Encoding.UTF8.GetBytes("hello")));
-        Assert.AreEqual("hello", provider.ReadAllText("file"));
+        Assert.AreEqual("hello", await provider.ReadAllTextAsync("file"));
         Assert.IsFalse(latest!.CanRead);
         Assert.AreEqual("hello", await provider.ReadAllTextAsync("file"));
-        CollectionAssert.AreEqual(Encoding.UTF8.GetBytes("hello"), provider.ReadAllBytes("file"));
+        CollectionAssert.AreEqual(Encoding.UTF8.GetBytes("hello"), await provider.ReadAllBytesAsync("file"));
         CollectionAssert.AreEqual(Encoding.UTF8.GetBytes("hello"), await provider.ReadAllBytesAsync("file"));
     }
 
@@ -255,10 +255,10 @@ public sealed class AzureBlobStorageProviderTests
         using var withoutCreate = CreateProvider(false);
         Stream? captured = null;
         blob.Setup(value => value.UploadAsync(It.IsAny<Stream>(), It.IsAny<BlobUploadOptions>(), default)).Callback((Stream stream, BlobUploadOptions upload, CancellationToken token) => captured = stream).ReturnsAsync(UploadResponse());
-        withoutCreate.WriteAllText("file", "text");
+        await withoutCreate.WriteAllTextAsync("file", "text");
         Assert.IsFalse(captured!.CanRead);
         await withoutCreate.WriteAllTextAsync("file", "text");
-        withoutCreate.WriteAllBytes("file", [1]);
+        await withoutCreate.WriteAllBytesAsync("file", [1]);
         await withoutCreate.WriteAllBytesAsync("file", []);
         container.Verify(value => value.CreateIfNotExistsAsync(It.IsAny<PublicAccessType>(), null, null, It.IsAny<CancellationToken>()), Times.Never);
     }
@@ -279,7 +279,7 @@ public sealed class AzureBlobStorageProviderTests
     [TestMethod]
     public async Task DeleteIsIdempotentWithoutSilentlyRemovingSnapshots()
     {
-        provider.DeleteFile("file");
+        await provider.DeleteFileAsync("file");
         await provider.DeleteFileAsync("file");
         blob.Setup(value => value.DeleteIfExistsAsync(DeleteSnapshotsOption.None, null, default)).ReturnsAsync(Response.FromValue(false, Mock.Of<Response>()));
         await provider.DeleteAsync(new("missing"));
@@ -315,14 +315,14 @@ public sealed class AzureBlobStorageProviderTests
     public async Task LegacyVirtualDirectoriesRetainMarkerBehavior()
     {
         Listings();
-        Assert.IsFalse(provider.DirectoryExists("dir"));
+        Assert.IsFalse(await provider.DirectoryExistsAsync("dir"));
         Listings(Item("dir/.directory"));
-        Assert.IsTrue(provider.DirectoryExists("dir"));
-        Assert.AreEqual("dir", provider.CreateDirectory("dir").Name);
+        Assert.IsTrue(await provider.DirectoryExistsAsync("dir"));
         Assert.AreEqual("dir", (await provider.CreateDirectoryAsync("dir")).Name);
+        Assert.AreEqual("dir", ((await provider.CreateDirectoryAsync("dir"))).Name);
         container.Verify(value => value.GetBlobClient("dir/.directory"), Times.Exactly(2));
         await provider.DeleteDirectoryAsync("dir", false);
-        provider.DeleteDirectory("dir");
+        await provider.DeleteDirectoryAsync("dir");
         Listings(Item("dir/single-file"));
         await Assert.ThrowsAsync<IOException>(() => provider.DeleteDirectoryAsync("dir", false));
         Listings(Item("dir/sub/.directory"));
@@ -337,10 +337,10 @@ public sealed class AzureBlobStorageProviderTests
     public async Task LegacyFilesAndImmediateDirectoriesHandleLiteralRegexCharacters()
     {
         Listings(Item("dir/a.txt"), Item("dir/b.bin"), Item("dir/file[1].txt"), Item("dir/.directory"), Item("dir/sub/.directory"), Item("dir/sub/nested.txt"), Item("dir/sub/other"), Item("dir/skip/file"));
-        CollectionAssert.AreEqual(new[] { "dir/file[1].txt" }, provider.GetFiles("dir", "file[1].txt"));
-        Assert.AreEqual(6, provider.GetFiles("dir").Length);
-        CollectionAssert.AreEqual(new[] { "dir/sub" }, provider.GetDirectories("dir", "su?"));
-        Assert.AreEqual(2, provider.GetDirectories("dir").Length);
+        CollectionAssert.AreEqual(new[] { "dir/file[1].txt" }, await provider.GetFilesAsync("dir", "file[1].txt"));
+        Assert.AreEqual(6, (await provider.GetFilesAsync("dir")).Length);
+        CollectionAssert.AreEqual(new[] { "dir/sub" }, await provider.GetDirectoriesAsync("dir", "su?"));
+        Assert.AreEqual(2, (await provider.GetDirectoriesAsync("dir")).Length);
         var actual = new List<string>();
         await foreach (string name in provider.EnumerateFilesAsync("dir", "*.txt")) actual.Add(name);
         CollectionAssert.AreEqual(new[] { "dir/a.txt", "dir/file[1].txt", "dir/sub/nested.txt" }, actual);

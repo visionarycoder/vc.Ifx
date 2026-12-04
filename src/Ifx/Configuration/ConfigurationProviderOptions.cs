@@ -18,7 +18,7 @@ using Polly.CircuitBreaker;
 using Polly.Retry;
 using System.Threading.RateLimiting;
 
-namespace vc.Ifx.Proxy.Interceptors.Configuration;
+namespace vc.Ifx.Configuration;
 
 /// <summary>
 /// Base configuration options shared by provider options.

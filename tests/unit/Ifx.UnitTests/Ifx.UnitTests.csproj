@@ -15,16 +15,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Configuration\**" />
-    <Compile Remove="Primitives\MonthTests.cs" />
-    <Compile Remove="Proxy\AuthenticationValueContractTests.cs" />
-    <Compile Remove="Proxy\LocalConfigurationContractTests.cs" />
-    <Compile Remove="Querying\QueryContractTests.cs" />
-    <EmbeddedResource Remove="Configuration\**" />
-    <None Remove="Configuration\**" />
-  </ItemGroup>
-
-  <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="../../../src/Ifx.Roslyn.Core/Ifx.Roslyn.Core.csproj" />
     <ProjectReference Include="../../../src/Ifx.Roslyn.Reporting/Ifx.Roslyn.Reporting.csproj" />

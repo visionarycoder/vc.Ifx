@@ -1,4 +1,4 @@
-using vc.Ifx.Proxy.Interceptors.Configuration;
+using vc.Ifx.Configuration;
 using Azure.Identity;
 using vc.Ifx;
 using vc.Ifx.Component;

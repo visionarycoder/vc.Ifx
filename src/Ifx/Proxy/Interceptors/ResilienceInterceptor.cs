@@ -28,7 +28,7 @@ public sealed class ResilienceInterceptor : IInterceptor
     private readonly AsyncPolicy? legacyPolicy;
 
     /// <inheritdoc />
-    public int Order => 10;
+    public int Order => 200;
 
     public bool HandlesRequestResilience => true;
 

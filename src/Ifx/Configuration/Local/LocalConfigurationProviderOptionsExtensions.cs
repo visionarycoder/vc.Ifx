@@ -18,7 +18,7 @@ using Polly.CircuitBreaker;
 using Polly.Retry;
 using System.Threading.RateLimiting;
 
-namespace vc.Ifx.Proxy.Interceptors.Configuration.Local;
+namespace vc.Ifx.Configuration.Local;
 
 /// <summary>
 /// Local provider-specific validation extensions.

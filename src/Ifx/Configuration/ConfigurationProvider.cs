@@ -20,7 +20,7 @@ using System.Threading.RateLimiting;
 
 using System.Collections.Concurrent;
 
-namespace vc.Ifx.Proxy.Interceptors.Configuration;
+namespace vc.Ifx.Configuration;
 
 public abstract class ConfigurationProvider
     : ComponentBase<ConfigurationProvider>, IConfigurationProvider

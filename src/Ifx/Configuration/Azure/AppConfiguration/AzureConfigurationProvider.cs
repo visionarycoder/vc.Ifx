@@ -1,6 +1,6 @@
-using vc.Ifx.Proxy.Interceptors.Configuration;
-using ConfigurationProvider = vc.Ifx.Proxy.Interceptors.Configuration.ConfigurationProvider;
-using IConfigurationProvider = vc.Ifx.Proxy.Interceptors.Configuration.IConfigurationProvider;
+using vc.Ifx.Configuration;
+using ConfigurationProvider = vc.Ifx.Configuration.ConfigurationProvider;
+using IConfigurationProvider = vc.Ifx.Configuration.IConfigurationProvider;
 using Azure.Identity;
 using vc.Ifx;
 using vc.Ifx.Component;

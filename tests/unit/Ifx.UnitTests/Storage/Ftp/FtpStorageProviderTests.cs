@@ -108,14 +108,14 @@ public sealed class FtpStorageProviderTests
     [TestMethod]
     public async Task InvalidArgumentsDoNotCreateClients()
     {
-        Assert.Throws<ArgumentNullException>(() => provider.FileExists((FileInfo)null!));
-        Assert.Throws<ArgumentException>(() => provider.FileExists(new FileInfo(@"C:\file")));
+        await Assert.ThrowsAsync<ArgumentNullException>(() => provider.FileExistsAsync((FileInfo)null!));
+        await Assert.ThrowsAsync<ArgumentException>(() => provider.FileExistsAsync(new FileInfo(@"C:\file")));
         Assert.Throws<ArgumentNullException>(() => provider.OpenReadAsync(null!));
         Assert.Throws<ArgumentNullException>(() => provider.GetMetadataAsync(null!));
         Assert.Throws<ArgumentNullException>(() => provider.DeleteAsync(null!));
         await Assert.ThrowsAsync<ArgumentNullException>(() => provider.WriteAsync(null!));
         await Assert.ThrowsAsync<ArgumentNullException>(async () => { await foreach (var item in provider.ListAsync(null!)) { } });
-        Assert.Throws<ArgumentNullException>(() => provider.WriteAllText("file", null!));
+        await Assert.ThrowsAsync<ArgumentNullException>(() => provider.WriteAllTextAsync("file", null!));
         await Assert.ThrowsAsync<ArgumentNullException>(() => provider.WriteAllBytesAsync("file", null!));
         foreach (string path in new[] { "", " ", "a\r\nDELE b", "a//b", "a/./b", "a/../b", "ftp://host/a", "C:\\a" })
             Assert.Throws<ArgumentException>(() => provider.GetFullPath(path));
@@ -123,7 +123,7 @@ public sealed class FtpStorageProviderTests
             Assert.Throws<ArgumentException>(() => provider.OpenReadAsync(new(key)));
         using var content = new MemoryStream([1]);
         await Assert.ThrowsAsync<NotSupportedException>(() => provider.WriteAsync(new("file", content, overwrite: false)));
-        Assert.Throws<ArgumentException>(() => provider.DeleteDirectory("/"));
+        await Assert.ThrowsAsync<ArgumentException>(() => provider.DeleteDirectoryAsync("/"));
         Assert.AreEqual(0, created);
     }
 
@@ -158,11 +158,11 @@ public sealed class FtpStorageProviderTests
         Assert.IsNull((await provider.GetMetadataAsync(new("file")))!.Length);
         listing = [Item("/other"), Item("/directory", FtpObjectType.Directory)];
         Assert.IsNull(await provider.GetMetadataAsync(new("missing")));
-        Assert.IsFalse(provider.FileExists("missing"));
+        Assert.IsFalse(await provider.FileExistsAsync("missing"));
         listing = [Item("/file")];
-        Assert.IsTrue(provider.FileExists("file"));
+        Assert.IsTrue(await provider.FileExistsAsync("file"));
         listing = [Item("/server/share/file")];
-        Assert.IsTrue(provider.FileExists(new FileInfo(OperatingSystem.IsWindows() ? @"\\server\share\file" : "/server/share/file")));
+        Assert.IsTrue(await provider.FileExistsAsync(new FileInfo(OperatingSystem.IsWindows() ? @"\\server\share\file" : "/server/share/file")));
     }
 
     private void Download(byte[] bytes, bool success = true)
@@ -182,9 +182,9 @@ public sealed class FtpStorageProviderTests
         Assert.AreEqual(FtpDataType.Binary, config.DownloadDataType);
         client.Verify(value => value.Dispose(), Times.Once);
         Assert.IsTrue(stream.CanRead);
-        Assert.AreEqual("hello", provider.ReadAllText("file"));
         Assert.AreEqual("hello", await provider.ReadAllTextAsync("file"));
-        CollectionAssert.AreEqual(Encoding.UTF8.GetBytes("hello"), provider.ReadAllBytes("file"));
+        Assert.AreEqual("hello", await provider.ReadAllTextAsync("file"));
+        CollectionAssert.AreEqual(Encoding.UTF8.GetBytes("hello"), await provider.ReadAllBytesAsync("file"));
         CollectionAssert.AreEqual(Encoding.UTF8.GetBytes("hello"), await provider.ReadAllBytesAsync("file"));
         listing = [];
         await Assert.ThrowsAsync<FileNotFoundException>(() => provider.OpenReadAsync(new("missing")));
@@ -226,9 +226,9 @@ public sealed class FtpStorageProviderTests
         Upload();
         using var empty = new MemoryStream();
         await provider.WriteAsync(new("empty", empty));
-        provider.WriteAllText("file", "text");
         await provider.WriteAllTextAsync("file", "text");
-        provider.WriteAllBytes("file", [1]);
+        await provider.WriteAllTextAsync("file", "text");
+        await provider.WriteAllBytesAsync("file", [1]);
         await provider.WriteAllBytesAsync("file", [1]);
     }
 
@@ -253,7 +253,7 @@ public sealed class FtpStorageProviderTests
         listing = [Item("/file")];
         client.Setup(value => value.DeleteFile("/file", It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
         await provider.DeleteAsync(new("file"));
-        provider.DeleteFile("file");
+        await provider.DeleteFileAsync("file");
         await provider.DeleteFileAsync("file");
         client.Verify(value => value.DeleteFile("/file", It.IsAny<CancellationToken>()), Times.Exactly(3));
     }
@@ -262,12 +262,12 @@ public sealed class FtpStorageProviderTests
     public async Task LegacyDirectoriesUseSdkAndNonrecursiveUsesRmd()
     {
         client.Setup(value => value.DirectoryExists("/dir", default)).ReturnsAsync(true);
-        Assert.IsTrue(provider.DirectoryExists("dir"));
+        Assert.IsTrue(await provider.DirectoryExistsAsync("dir"));
         client.Setup(value => value.CreateDirectory("/dir", true, It.IsAny<CancellationToken>())).ReturnsAsync(true);
-        Assert.AreEqual("dir", provider.CreateDirectory("dir").Name);
         Assert.AreEqual("dir", (await provider.CreateDirectoryAsync("dir")).Name);
+        Assert.AreEqual("dir", ((await provider.CreateDirectoryAsync("dir"))).Name);
         client.Setup(value => value.DeleteDirectory("/dir", It.IsAny<CancellationToken>())).Returns(Task.CompletedTask);
-        provider.DeleteDirectory("dir");
+        await provider.DeleteDirectoryAsync("dir");
         await provider.DeleteDirectoryAsync("dir");
         client.Setup(value => value.Execute("RMD /dir", It.IsAny<CancellationToken>())).ReturnsAsync(new FtpReply { Code = "250" });
         await provider.DeleteDirectoryAsync("dir", false);
@@ -280,10 +280,10 @@ public sealed class FtpStorageProviderTests
     public async Task LegacyListsFilterWildcardsAndTypes()
     {
         listing = [Item("/a.txt"), Item("/B.TXT"), Item("/c.bin"), Item("/folder", FtpObjectType.Directory), Item("/link", FtpObjectType.Link)];
-        CollectionAssert.AreEqual(new[] { "/a.txt", "/B.TXT" }, provider.GetFiles("/", "?.txt"));
-        Assert.AreEqual(3, provider.GetFiles("/").Length);
-        Assert.AreEqual(3, provider.GetFiles("/", " ").Length);
-        CollectionAssert.AreEqual(new[] { "/folder" }, provider.GetDirectories("/", "fold*"));
+        CollectionAssert.AreEqual(new[] { "/a.txt", "/B.TXT" }, await provider.GetFilesAsync("/", "?.txt"));
+        Assert.AreEqual(3, (await provider.GetFilesAsync("/")).Length);
+        Assert.AreEqual(3, (await provider.GetFilesAsync("/", " ")).Length);
+        CollectionAssert.AreEqual(new[] { "/folder" }, await provider.GetDirectoriesAsync("/", "fold*"));
         var actual = new List<string>();
         await foreach (string path in provider.EnumerateFilesAsync("/", "*.txt")) actual.Add(path);
         CollectionAssert.AreEqual(new[] { "/a.txt", "/B.TXT" }, actual);

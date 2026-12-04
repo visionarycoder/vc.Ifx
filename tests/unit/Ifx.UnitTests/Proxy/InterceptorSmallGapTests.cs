@@ -4,7 +4,7 @@ using vc.Ifx.Pipeline;
 using vc.Ifx.Proxy.Interceptors;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
-using vc.Ifx.Proxy.Interceptors.Configuration;
+using vc.Ifx.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using Polly;
 
