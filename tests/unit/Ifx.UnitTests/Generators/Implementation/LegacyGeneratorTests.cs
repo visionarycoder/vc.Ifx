@@ -263,7 +263,7 @@ public sealed class LegacyGeneratorTests
         namespace vc.Ifx { public class ServiceRequest { public string CorrelationId => "correlation"; public string MessageId => "message"; } }
         namespace Example
         {
-            public class Request : vc.Ifx.UnitTests.Abstractions.ServiceRequest { }
+            public class Request : vc.Ifx.ServiceRequest { }
             public interface IService<T> { T Read(Request request); }
             [GenerateInterceptors("Example", typeof(IService<int>), typeof(IService<int>))] public class Marker { }
         }
