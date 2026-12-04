@@ -2,11 +2,12 @@ using Polly;
 using Polly.Retry;
 
 using vc.Ifx.Pipeline;
-using vc.Ifx.Proxy.Interceptor;
+using vc.Ifx.Proxy.Interceptors;
 using vc.Ifx.Proxy;
 using vc.Ifx;
+using vc.Ifx.Caching;
 
-namespace vc.Ifx.Tests.Pipeline;
+namespace vc.Ifx.UnitTests.Pipeline;
 
 [TestClass]
 public sealed class CompositionTests

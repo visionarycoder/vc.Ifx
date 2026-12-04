@@ -6,11 +6,11 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Moq;
-using vc.Ifx.Web.Api.DependencyInjection;
-using vc.Ifx.Web.Api.ExceptionHandling;
-using vc.Ifx.Web.Api.Resilience;
+using vc.Ifx.Hosting.AspNetCore.WebApi.DependencyInjection;
+using vc.Ifx.Hosting.AspNetCore.WebApi.ExceptionHandling;
+using vc.Ifx.Hosting.AspNetCore.WebApi.Resilience;
 
-namespace vc.Ifx.Tests.WebApi;
+namespace vc.Ifx.UnitTests.WebApi;
 
 [TestClass]
 public sealed class DependencyInjectionTests

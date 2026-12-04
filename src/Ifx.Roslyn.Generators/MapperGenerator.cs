@@ -9,7 +9,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 
-namespace vc.Ifx.Generators;
+namespace vc.Ifx.Roslyn.Generators;
 
 /// <summary>
 /// Generates reflection-free, AutoMapper-style property mappers for classes decorated with
@@ -18,7 +18,7 @@ namespace vc.Ifx.Generators;
 [Generator(LanguageNames.CSharp)]
 public sealed class MapperGenerator : IIncrementalGenerator
 {
-    private const string AttributeNamespace = "vc.Ifx.Generators.Attributes";
+    private const string AttributeNamespace = "vc.Ifx.Roslyn.Generators.Attributes";
     private const string GenerateMapperAttributeFullName = AttributeNamespace + ".GenerateMapperAttribute";
     private const string MapFromAttributeFullName = AttributeNamespace + ".MapFromAttribute";
     private const string MapIgnoreAttributeFullName = AttributeNamespace + ".MapIgnoreAttribute";

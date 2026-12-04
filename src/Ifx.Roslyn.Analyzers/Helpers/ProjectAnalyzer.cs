@@ -2,7 +2,7 @@ using System;
 
 using vc.Ifx.Roslyn;
 
-namespace vc.Ifx.Analyzers.Helpers;
+namespace vc.Ifx.Roslyn.Analyzers.Helpers;
 
 /// <summary>
 /// Helper class to analyze project names and determine their architectural characteristics.

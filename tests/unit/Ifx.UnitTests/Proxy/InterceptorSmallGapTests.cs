@@ -1,14 +1,14 @@
 using System.ComponentModel;
 using vc.Ifx;
 using vc.Ifx.Pipeline;
-using vc.Ifx.Proxy.Interceptor;
+using vc.Ifx.Proxy.Interceptors;
 using vc.Ifx.Proxy;
-using vc.Ifx.Proxy.Interceptor.Authentication.Jwt;
-using vc.Ifx.Proxy.Interceptor.Configuration;
+using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
+using vc.Ifx.Proxy.Interceptors.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using Polly;
 
-namespace vc.Ifx.Tests.Proxy;
+namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public sealed class InterceptorSmallGapTests

@@ -1,6 +1,6 @@
 using Azure.Storage.Queues.Models;
 
-namespace vc.Ifx.Messaging.Azure.Queues;
+namespace vc.Ifx.Messaging.Queue;
 
 /// <summary>
 /// Defines queue-oriented storage operations (enqueue, dequeue, peek, ack, etc.).

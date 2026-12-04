@@ -1,4 +1,4 @@
-namespace vc.Ifx.Tests;
+namespace vc.Ifx.UnitTests;
 
 /// <summary>
 /// Data-driven unit tests for the <see cref="GlobalConstants"/> class.

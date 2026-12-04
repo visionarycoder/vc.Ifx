@@ -1,6 +1,7 @@
 using vc.Ifx;
+using vc.Ifx.Time;
 
-namespace vc.Ifx.Tests.Abstractions;
+namespace vc.Ifx.UnitTests.Abstractions;
 
 [TestClass]
 public sealed class RequestContractTests

@@ -1,9 +1,9 @@
 using System.Runtime.CompilerServices;
-using vc.Ifx.Analyzers.Rules;
+using vc.Ifx.Roslyn.Analyzers.Rules;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
-namespace vc.Ifx.Tests.Roslyn.Analyzers;
+namespace vc.Ifx.UnitTests.Roslyn.Analyzers;
 
 [TestClass]
 public sealed class ProxyContractTemplateTests

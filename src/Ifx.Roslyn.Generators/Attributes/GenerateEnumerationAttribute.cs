@@ -1,6 +1,6 @@
 using System;
 
-namespace vc.Ifx.Generators.Attributes;
+namespace vc.Ifx.Roslyn.Generators.Attributes;
 
 /// <summary>Declares an enum for enumeration-class generation.</summary>
 /// <remarks>Values are stored verbatim; generation owns validation and fallback behavior.</remarks>

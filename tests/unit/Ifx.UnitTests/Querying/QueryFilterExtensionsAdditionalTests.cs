@@ -1,6 +1,6 @@
 using vc.Ifx.Querying;
 
-namespace vc.Ifx.Tests.Querying;
+namespace vc.Ifx.UnitTests.Querying;
 
 [TestClass]
 public sealed class QueryFilterExtensionsAdditionalTests

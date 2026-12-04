@@ -2,7 +2,7 @@ using Microsoft.Extensions.Logging;
 using Moq;
 using vc.Ifx.Storage;
 
-namespace vc.Ifx.Tests.Storage;
+namespace vc.Ifx.UnitTests.Storage;
 
 /// <summary>
 /// Comprehensive data-driven unit tests for StorageComponent to ensure 100% code coverage.

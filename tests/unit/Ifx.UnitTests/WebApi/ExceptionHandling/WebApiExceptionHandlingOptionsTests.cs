@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
-using vc.Ifx.Web.Api.ExceptionHandling;
+using vc.Ifx.Hosting.AspNetCore.WebApi.ExceptionHandling;
 
-namespace vc.Ifx.Tests.WebApi.ExceptionHandling;
+namespace vc.Ifx.UnitTests.WebApi.ExceptionHandling;
 
 [TestClass]
 public sealed class WebApiExceptionHandlingOptionsTests

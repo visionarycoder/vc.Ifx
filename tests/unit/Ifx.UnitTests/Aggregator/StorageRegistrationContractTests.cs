@@ -2,7 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using vc.Ifx.Storage;
 using vc.Ifx.Storage.Local;
 
-namespace vc.Ifx.Tests.Aggregator;
+namespace vc.Ifx.UnitTests.Aggregator;
 
 [TestClass]
 public sealed class StorageRegistrationContractTests

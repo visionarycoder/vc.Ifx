@@ -1,3 +1,4 @@
+using vc.Ifx.Messaging.ServiceBus;
 using System.Reflection;
 using System.Text.Json;
 using Azure.Messaging.ServiceBus;
@@ -6,7 +7,6 @@ using vc.Ifx.Messaging;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using vc.Ifx.Messaging.ProviderSupport;
 
 namespace vc.Ifx.Messaging.Azure.ServiceBus.UnitTests;
 

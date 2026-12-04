@@ -3,7 +3,7 @@ using System.Text.Json;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using vc.Ifx.Roslyn.Reporting;
 
-namespace vc.Ifx.Tests.Reporting;
+namespace vc.Ifx.UnitTests.Reporting;
 
 [TestClass]
 public sealed class ReportEngineTests

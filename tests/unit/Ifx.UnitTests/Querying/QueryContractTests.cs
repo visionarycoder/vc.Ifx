@@ -6,7 +6,7 @@ using vc.Ifx.Filtering;
 using vc.Ifx.Querying;
 using vc.Ifx.Querying.Serialization;
 
-namespace vc.Ifx.Tests.Querying;
+namespace vc.Ifx.UnitTests.Querying;
 
 [TestClass]
 public sealed class QueryContractTests

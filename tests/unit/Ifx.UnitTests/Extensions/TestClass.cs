@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using Moq;
 using vc.Ifx.Extensions;
 
-namespace vc.Ifx.Tests.Extensions;
+namespace vc.Ifx.UnitTests.Extensions;
 
 public class TestClass : IDisposable
 {

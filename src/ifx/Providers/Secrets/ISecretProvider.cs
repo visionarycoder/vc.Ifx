@@ -1,4 +1,4 @@
-namespace vc.Ifx.Secrets;
+namespace vc.Ifx.Providers.Secrets;
 
 /// <summary>
 /// Defines the contract for secret retrieval from various sources.

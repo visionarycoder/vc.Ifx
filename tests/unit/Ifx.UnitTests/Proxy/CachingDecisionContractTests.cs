@@ -2,10 +2,10 @@
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using vc.Ifx.Proxy;
-using vc.Ifx.Proxy.Interceptor.Caching;
-using vc.Ifx.Proxy.Interceptor.Caching.Providers;
+using vc.Ifx.Proxy.Interceptors.Caching;
+using vc.Ifx.Proxy.Interceptors.Caching.Providers;
 
-namespace vc.Ifx.Tests.Proxy;
+namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public sealed class CachingDecisionContractTests

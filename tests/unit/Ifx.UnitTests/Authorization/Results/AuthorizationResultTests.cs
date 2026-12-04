@@ -1,9 +1,9 @@
 ﻿// Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
-using vc.Ifx.Proxy.Interceptor.Authorization.Results;
+using vc.Ifx.Proxy.Interceptors.Authorization.Results;
 
-namespace vc.Ifx.Tests.Authorization.Results;
+namespace vc.Ifx.UnitTests.Authorization.Results;
 
 /// <summary>
 /// Comprehensive data-driven unit tests for AuthorizationResult with 100% code coverage.

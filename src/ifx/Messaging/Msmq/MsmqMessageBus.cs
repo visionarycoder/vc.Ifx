@@ -1,6 +1,5 @@
 using System.Collections.Concurrent;
 using vc.Ifx.Messaging;
-using vc.Ifx.Messaging.ProviderSupport;
 using Microsoft.Extensions.Options;
 
 namespace vc.Ifx.Messaging.Msmq;

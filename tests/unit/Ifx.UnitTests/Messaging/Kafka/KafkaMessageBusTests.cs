@@ -4,9 +4,8 @@ using Microsoft.Extensions.Hosting;
 using Moq;
 using vc.Ifx.Messaging;
 using vc.Ifx.Messaging.Kafka;
-using vc.Ifx.Messaging.ProviderSupport;
 
-namespace vc.Ifx.Tests.Messaging.Kafka;
+namespace vc.Ifx.UnitTests.Messaging.Kafka;
 
 [TestClass]
 public sealed class KafkaMessageBusTests

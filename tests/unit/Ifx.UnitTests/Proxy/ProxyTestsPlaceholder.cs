@@ -1,4 +1,4 @@
-namespace vc.Ifx.Tests.Proxy;
+namespace vc.Ifx.UnitTests.Proxy;
 
 /// <summary>
 /// Placeholder test class for vc.Ifx.Proxy tests.

@@ -1,7 +1,7 @@
 using System.Collections;
-using vc.Ifx.Secrets;
+using vc.Ifx.Providers.Secrets;
 
-namespace vc.Ifx.Tests.Secrets.Abstractions;
+namespace vc.Ifx.UnitTests.Secrets.Abstractions;
 
 [TestClass]
 public sealed class SecretProviderContractTests

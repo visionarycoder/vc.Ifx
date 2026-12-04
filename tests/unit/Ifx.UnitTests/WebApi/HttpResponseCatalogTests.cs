@@ -1,8 +1,8 @@
 ﻿using System.Reflection;
 using Microsoft.AspNetCore.Http;
-using vc.Ifx.Web.Api.Responses;
+using vc.Ifx.Hosting.AspNetCore.WebApi.Responses;
 
-namespace vc.Ifx.Tests.WebApi;
+namespace vc.Ifx.UnitTests.WebApi;
 
 [TestClass]
 public sealed class HttpResponseCatalogTests

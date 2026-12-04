@@ -1,6 +1,6 @@
 using StackExchange.Redis;
 
-namespace vc.Ifx.Proxy.Interceptor.Caching.Providers;
+namespace vc.Ifx.Proxy.Interceptors.Caching.Providers;
 
 internal sealed class RedisProxyCacheInvalidationChannel(
     ISubscriber subscriber,

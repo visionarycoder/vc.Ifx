@@ -5,7 +5,7 @@ using vc.Ifx.Storage.S3;
 using Moq;
 using System.Net;
 
-namespace vc.Ifx.Tests.Storage.S3;
+namespace vc.Ifx.UnitTests.Storage.S3;
 
 [TestClass]
 public sealed class S3StorageProviderTests

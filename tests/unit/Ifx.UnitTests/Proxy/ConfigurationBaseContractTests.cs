@@ -1,13 +1,14 @@
+using vc.Ifx.Configuration;
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using vc.Ifx.Proxy.Interceptor.Configuration;
-using ConfigExtensions = vc.Ifx.Proxy.Interceptor.Configuration.ConfigurationExtensions;
-using ProviderBase = vc.Ifx.Proxy.Interceptor.Configuration.ConfigurationProvider;
+using vc.Ifx.Proxy.Interceptors.Configuration;
+using ConfigExtensions = vc.Ifx.Configuration.ConfigurationExtensions;
+using ProviderBase = vc.Ifx.Proxy.Interceptors.Configuration.ConfigurationProvider;
 
-namespace vc.Ifx.Tests.Proxy;
+namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public sealed class ConfigurationBaseContractTests
@@ -15,10 +16,10 @@ public sealed class ConfigurationBaseContractTests
     [TestMethod]
     public void OptionalLocalConfigurationUsesWorkingDirectoryWhenBasePathIsAbsent()
     {
-        using var provider = new vc.Ifx.Proxy.Interceptor.Configuration.Local.LocalConfigurationProvider(
-            new vc.Ifx.Proxy.Interceptor.Configuration.Local.LocalConfigurationProviderOptions
+        using var provider = new vc.Ifx.Proxy.Interceptors.Configuration.Local.LocalConfigurationProvider(
+            new vc.Ifx.Proxy.Interceptors.Configuration.Local.LocalConfigurationProviderOptions
             { BasePath = null, FilePath = $"missing-{Guid.NewGuid():N}.json", Optional = true, ReloadOnChange = false },
-            NullLogger<vc.Ifx.Proxy.Interceptor.Configuration.Local.LocalConfigurationProvider>.Instance);
+            NullLogger<vc.Ifx.Proxy.Interceptors.Configuration.Local.LocalConfigurationProvider>.Instance);
         Assert.IsTrue(provider.IsAvailable);
         var fallback = new Box();
         Assert.AreSame(fallback, provider.GetValue("missing", fallback));

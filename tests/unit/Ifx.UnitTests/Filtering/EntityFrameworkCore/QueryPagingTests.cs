@@ -3,9 +3,9 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using vc.Ifx.Querying;
-using vc.Ifx.Querying.EntityFrameworkCore;
+using vc.Ifx.Querying.EntityFrameworkCore.Specifications;
 
-namespace vc.Ifx.Tests.Filtering.EntityFrameworkCore;
+namespace vc.Ifx.UnitTests.Filtering.EntityFrameworkCore;
 
 [TestClass]
 public sealed class QueryPagingTests

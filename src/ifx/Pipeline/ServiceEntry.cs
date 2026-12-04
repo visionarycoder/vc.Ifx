@@ -1,4 +1,4 @@
-namespace vc.Ifx.Pipeline.Routing;
+namespace vc.Ifx.Pipeline;
 
 /// <summary>Immutable service routing metadata.</summary>
 public sealed class ServiceEntry

@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
 using vc.Ifx;
 
-namespace vc.Ifx.Tests.Primitives;
+namespace vc.Ifx.UnitTests.Primitives;
 
 [TestClass]
 public sealed class IdentifierTests

@@ -2,9 +2,8 @@ using System.Globalization;
 using System.Linq.Expressions;
 using System.Text.Json;
 using vc.Ifx.Filtering;
-using vc.Ifx.Filtering.Poco;
 
-namespace vc.Ifx.Tests.Filtering;
+namespace vc.Ifx.UnitTests.Filtering;
 
 [TestClass]
 public sealed class FilterContractTests

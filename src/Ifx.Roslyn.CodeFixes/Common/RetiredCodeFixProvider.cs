@@ -2,7 +2,7 @@ using System.Collections.Immutable;
 using System.Threading.Tasks;
 using Microsoft.CodeAnalysis.CodeFixes;
 
-namespace vc.Ifx.CodeFixes.Common;
+namespace vc.Ifx.Roslyn.CodeFixes.Common;
 
 /// <summary>Preserves construction of withdrawn providers without advertising unsafe edits.</summary>
 public abstract class RetiredCodeFixProvider : CodeFixProvider

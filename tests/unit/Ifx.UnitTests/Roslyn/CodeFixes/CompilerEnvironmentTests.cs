@@ -5,9 +5,9 @@ using System.Text.Json;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
-using vc.Ifx.CodeFixes.Providers;
+using vc.Ifx.Roslyn.CodeFixes.Providers;
 
-namespace vc.Ifx.Tests.Roslyn.CodeFixes;
+namespace vc.Ifx.UnitTests.Roslyn.CodeFixes;
 
 [TestClass]
 public sealed class CompilerEnvironmentTests

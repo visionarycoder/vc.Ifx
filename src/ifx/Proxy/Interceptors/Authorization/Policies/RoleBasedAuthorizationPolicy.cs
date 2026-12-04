@@ -4,7 +4,7 @@ using vc.Ifx.Pipeline;
 using vc.Ifx.Proxy.Exceptions;
 using vc.Ifx.Querying;
 using vc.Ifx.Querying.Serialization;
-using vc.Ifx.Secrets;
+using vc.Ifx.Providers.Secrets;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -21,9 +21,9 @@ using System.Threading.RateLimiting;
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
-using vc.Ifx.Proxy.Interceptor.Authorization.Results;
+using vc.Ifx.Proxy.Interceptors.Authorization.Results;
 
-namespace vc.Ifx.Proxy.Interceptor.Authorization.Policies;
+namespace vc.Ifx.Proxy.Interceptors.Authorization.Policies;
 
 /// <summary>
 /// Role-based authorization policy that validates user access based on required roles.

@@ -1,8 +1,9 @@
+using vc.Ifx.Proxy;
 using System.Text.RegularExpressions;
 using Azure.Core;
 using Azure.Storage.Queues;
 
-namespace vc.Ifx.Messaging.Azure.Queues;
+namespace vc.Ifx.Messaging.Queue;
 
 /// <summary>Configuration for the queue transport; business retry and poison policies belong to the caller.</summary>
 public sealed class AzureQueueStorageOptions

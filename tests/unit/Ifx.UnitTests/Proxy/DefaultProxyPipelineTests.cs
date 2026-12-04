@@ -5,7 +5,7 @@ using Moq;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Attributes;
 
-namespace vc.Ifx.Tests.Proxy;
+namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public class DefaultProxyPipelineTests

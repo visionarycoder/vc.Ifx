@@ -7,7 +7,7 @@ using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Exceptions;
 using vc.Ifx.Proxy.Http.Transports;
 
-namespace vc.Ifx.Tests.ProxyHttp;
+namespace vc.Ifx.UnitTests.ProxyHttp;
 
 [TestClass]
 public sealed class HttpProxyTransportTests

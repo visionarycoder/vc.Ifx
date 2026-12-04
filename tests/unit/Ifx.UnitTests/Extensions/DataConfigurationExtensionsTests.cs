@@ -3,9 +3,9 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
 using vc.Ifx.Extensions;
-using vc.Ifx.Secrets;
+using vc.Ifx.Providers.Secrets;
 
-namespace vc.Ifx.Tests.Extensions;
+namespace vc.Ifx.UnitTests.Extensions;
 
 /// <summary>
 /// Unit tests for <see cref="DataConfigurationExtensions" />.

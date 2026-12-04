@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
 using Microsoft.Extensions.DependencyInjection;
-using vc.Ifx.Proxy.Interceptor.Authorization.Policies;
+using vc.Ifx.Proxy.Interceptors.Authorization.Policies;
 
-namespace vc.Ifx.Tests.Authorization;
+namespace vc.Ifx.UnitTests.Authorization;
 
 /// <summary>
 /// Comprehensive data-driven unit tests for Authorization service collection extensions with 100% code coverage.

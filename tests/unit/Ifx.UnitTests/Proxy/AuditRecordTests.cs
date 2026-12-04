@@ -1,6 +1,6 @@
-﻿using vc.Ifx.Proxy.Interceptor.Auditing;
+﻿using vc.Ifx.Proxy.Interceptors.Auditing;
 
-namespace vc.Ifx.Tests.Proxy;
+namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public class AuditRecordTests

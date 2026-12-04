@@ -1,7 +1,7 @@
 using System.Text.Json;
-using vc.Ifx;
 
-namespace vc.Ifx.Helpers;
+
+namespace vc.Ifx;
 
 /// <summary>Default JSON serializer for non-null response documents.</summary>
 public sealed class SystemTextJsonSerializer : ISerializer

@@ -7,7 +7,7 @@ using vc.Ifx.Querying.Serialization;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
-namespace vc.Ifx.Tests.Querying;
+namespace vc.Ifx.UnitTests.Querying;
 
 [TestClass]
 public sealed class QueryContractCoverageTests

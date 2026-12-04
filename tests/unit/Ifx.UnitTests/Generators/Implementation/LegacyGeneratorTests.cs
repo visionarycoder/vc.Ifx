@@ -1,11 +1,11 @@
-using vc.Ifx.Generators;
+using vc.Ifx.Roslyn.Generators;
 
-namespace vc.Ifx.Tests.Generators.Implementation;
+namespace vc.Ifx.UnitTests.Generators.Implementation;
 
 [TestClass]
 public sealed class LegacyGeneratorTests
 {
-    private const string Header = "using System; using System.Threading.Tasks; using vc.Ifx.Generators.Attributes; ";
+    private const string Header = "using System; using System.Threading.Tasks; using vc.Ifx.Roslyn.Generators.Attributes; ";
     private const string EnumerationBase = "namespace vc.Ifx.Primitives { public abstract class Enumeration(int id, string name) { public int Id { get; } = id; public string Name { get; } = name; } }";
 
     [TestMethod]
@@ -46,8 +46,8 @@ public sealed class LegacyGeneratorTests
 
     [TestMethod]
     public void LegacyEnumerationAttributeNamespaceStillWorks() => GeneratorHarness.Run("""
-        namespace vc.Ifx.Generators { public sealed class GenerateEnumerationAttribute(string name) : System.Attribute { } }
-        [vc.Ifx.Generators.GenerateEnumeration("Status")] public enum Code { Ready }
+        namespace vc.Ifx.Roslyn.Generators { public sealed class GenerateEnumerationAttribute(string name) : System.Attribute { } }
+        [vc.Ifx.Roslyn.Generators.GenerateEnumeration("Status")] public enum Code { Ready }
         """ + EnumerationBase, new EnumerationGenerator()).AssertCompiles();
 
     [TestMethod]
@@ -66,7 +66,7 @@ public sealed class LegacyGeneratorTests
 
     [TestMethod]
     public void InterceptorIgnoresIncompatibleServiceArrayMetadata() => GeneratorHarness.Run(Header + """
-        namespace vc.Ifx.Generators.Attributes { public sealed class GenerateInterceptorsAttribute(string source, string services) : Attribute { } }
+        namespace vc.Ifx.Roslyn.Generators.Attributes { public sealed class GenerateInterceptorsAttribute(string source, string services) : Attribute { } }
         [GenerateInterceptors("source", "not an array")] public class Marker { }
         """, new InterceptorsGenerator(), includeAttributes: false).Source.Should().BeEmpty();
 

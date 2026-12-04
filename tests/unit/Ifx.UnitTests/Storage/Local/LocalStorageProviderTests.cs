@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using vc.Ifx.Storage;
 using vc.Ifx.Storage.Local;
 
-namespace vc.Ifx.Tests.Storage.Local;
+namespace vc.Ifx.UnitTests.Storage.Local;
 
 [TestClass]
 public sealed class LocalStorageProviderTests

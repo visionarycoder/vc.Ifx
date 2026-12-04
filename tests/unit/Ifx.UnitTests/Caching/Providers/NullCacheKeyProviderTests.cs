@@ -2,9 +2,9 @@
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
 using vc.Ifx.Proxy;
-using vc.Ifx.Proxy.Interceptor.Caching.Providers;
+using vc.Ifx.Proxy.Interceptors.Caching.Providers;
 
-namespace vc.Ifx.Tests.Caching.Providers;
+namespace vc.Ifx.UnitTests.Caching.Providers;
 
 /// <summary>
 /// Comprehensive data-driven unit tests for NullCacheKeyProvider with 100% code coverage.

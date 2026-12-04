@@ -1,3 +1,4 @@
+using vc.Ifx.Providers.Secrets;
 using Azure.Core;
 using Azure.Security.KeyVault.Secrets;
 

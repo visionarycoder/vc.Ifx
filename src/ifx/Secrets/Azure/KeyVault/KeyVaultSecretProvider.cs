@@ -1,3 +1,4 @@
+using vc.Ifx.Providers.Secrets;
 using System.Collections.Concurrent;
 using Azure;
 using Azure.Security.KeyVault.Secrets;

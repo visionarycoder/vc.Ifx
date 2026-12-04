@@ -2,7 +2,7 @@ using vc.Ifx.Filtering;
 using vc.Ifx.Querying;
 using vc.Ifx.Validation.RulesEngine;
 
-namespace vc.Ifx.Tests.Validation;
+namespace vc.Ifx.UnitTests.Validation;
 
 [TestClass]
 public sealed class JsonRuleSpecificationTests

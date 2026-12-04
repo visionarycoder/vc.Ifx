@@ -5,11 +5,11 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using vc.Ifx.Generators;
-using vc.Ifx.Web.Api.DependencyInjection;
-using vc.Ifx.Web.Api.Responses;
+using vc.Ifx.Roslyn.Generators;
+using vc.Ifx.Hosting.AspNetCore.WebApi.DependencyInjection;
+using vc.Ifx.Hosting.AspNetCore.WebApi.Responses;
 
-namespace vc.Ifx.Tests.Generators.Implementation;
+namespace vc.Ifx.UnitTests.Generators.Implementation;
 
 [TestClass]
 public sealed class EndpointWebApiIntegrationTests
@@ -18,8 +18,8 @@ public sealed class EndpointWebApiIntegrationTests
         using System;
         using System.Collections.Generic;
         using Microsoft.AspNetCore.Http;
-        using vc.Ifx.Generators.Attributes;
-        using vc.Ifx.Web.Api.Responses;
+        using vc.Ifx.Roslyn.Generators.Attributes;
+        using vc.Ifx.Hosting.AspNetCore.WebApi.Responses;
         public static class Handlers
         {
             [GenerateEndpoint("/bad", "GET")]
@@ -84,7 +84,7 @@ public sealed class EndpointWebApiIntegrationTests
         const string source = """
             using System; using System.Threading; using System.Threading.Tasks;
             using Microsoft.AspNetCore.Mvc;
-            using vc.Ifx.Generators.Attributes;
+            using vc.Ifx.Roslyn.Generators.Attributes;
             public static class Handlers
             {
                 [GenerateEndpoint("/wait", "GET")]

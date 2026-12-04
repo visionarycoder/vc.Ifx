@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 
-namespace vc.Ifx.Web.AspNetCore;
+namespace vc.Ifx.Hosting.AspNetCore.Proxies.Primitives;
 
 /// <summary>Selects the typed entity identifier model binder.</summary>
 public sealed class EntityIdModelBinderProvider : IModelBinderProvider

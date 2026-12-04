@@ -1,6 +1,6 @@
 using Polly;
 
-namespace vc.Ifx.Web.Api.Resilience;
+namespace vc.Ifx.Hosting.AspNetCore.WebApi.Resilience;
 
 /// <summary>Replaceable policy boundary for resilience around volatile operations.</summary>
 public interface IWebApiResiliencePipelineFactory

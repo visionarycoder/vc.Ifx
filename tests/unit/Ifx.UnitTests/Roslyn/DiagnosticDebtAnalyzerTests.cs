@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using System.Text;
-using vc.Ifx.Analyzers.Rules;
-using vc.Ifx.CodeFixes.Providers;
+using vc.Ifx.Roslyn.Analyzers.Rules;
+using vc.Ifx.Roslyn.CodeFixes.Providers;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeActions;
 using Microsoft.CodeAnalysis.CodeFixes;
@@ -9,8 +9,9 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Text;
 using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Diagnostics;
 
-namespace vc.Ifx.Tests.Roslyn;
+namespace vc.Ifx.UnitTests.Roslyn;
 
 [TestClass]
 public sealed class DiagnosticDebtAnalyzerTests

@@ -1,6 +1,6 @@
 using vc.Ifx.Roslyn;
 
-namespace vc.Ifx.Tests.Analyzers.Abstractions;
+namespace vc.Ifx.UnitTests.Analyzers.Abstractions;
 
 [TestClass]
 public sealed class AbstractionsAssemblySmokeTests
@@ -11,8 +11,8 @@ public sealed class AbstractionsAssemblySmokeTests
         Type[] markers =
         [
             typeof(GlobalConstants), typeof(ProjectType), typeof(MinimalEndpointGenerator),
-            typeof(vc.Ifx.Analyzers.Rules.AvoidManualCachingAnalyzer),
-            typeof(vc.Ifx.CodeFixes.Providers.Ifx1200NoAsyncVoidMethodCodeFixProvider)
+            typeof(vc.Ifx.Roslyn.Analyzers.Rules.AvoidManualCachingAnalyzer),
+            typeof(vc.Ifx.Roslyn.CodeFixes.Providers.Ifx1200NoAsyncVoidMethodCodeFixProvider)
         ];
         foreach (Type marker in markers)
         {

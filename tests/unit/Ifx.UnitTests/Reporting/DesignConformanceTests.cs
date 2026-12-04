@@ -2,8 +2,8 @@ using vc.Ifx.Roslyn.Reporting;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using vc.Ifx.Generators;
-using vc.Ifx.Tests.Generators.Implementation;
+using vc.Ifx.Roslyn.Generators;
+using vc.Ifx.UnitTests.Generators.Implementation;
 
 namespace vc.Ifx.UnitTests.Reporting;
 
@@ -76,7 +76,7 @@ public sealed class DesignConformanceTests
         using MemoryStream image = new();
         Assert.IsTrue(target.Emit(image).Success);
         CSharpCompilation input = GeneratorHarness.Compilation("""
-            using vc.Ifx.Generators.Attributes;
+            using vc.Ifx.Roslyn.Generators.Attributes;
             [GenerateInterceptors("Fixture", typeof(Pricing.IPrice))]
             public class Marker { }
             """, name: "Manager").AddReferences(MetadataReference.CreateFromImage(image.ToArray()));

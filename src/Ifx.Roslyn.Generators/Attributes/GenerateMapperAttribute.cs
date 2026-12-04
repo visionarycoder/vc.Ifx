@@ -1,6 +1,6 @@
 using System;
 
-namespace vc.Ifx.Generators.Attributes;
+namespace vc.Ifx.Roslyn.Generators.Attributes;
 
 /// <summary>Declares a class as the source of a generated, reflection-free property mapper.</summary>
 /// <remarks>Values are stored verbatim; generation owns validation and fallback behavior.</remarks>

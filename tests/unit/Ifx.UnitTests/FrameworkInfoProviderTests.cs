@@ -1,7 +1,7 @@
 using System.Reflection;
-using vc.Ifx.Providers;
+using vc.Ifx.Providers.Framework;
 
-namespace vc.Ifx.Tests;
+namespace vc.Ifx.UnitTests;
 
 /// <summary>
 /// Unit tests for FrameworkInfoProvider to ensure 100% code coverage.

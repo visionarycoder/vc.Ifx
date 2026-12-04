@@ -17,10 +17,10 @@ using Polly.Retry;
 using System.Threading.RateLimiting;
 
 using System.IdentityModel.Tokens.Jwt;
-using vc.Ifx.Secrets;
+using vc.Ifx.Providers.Secrets;
 using Microsoft.Extensions.Logging;
 
-namespace vc.Ifx.Proxy.Interceptor.Authentication.Interceptors;
+namespace vc.Ifx.Proxy.Interceptors.Authentication.Interceptors;
 
 /// <summary>Attaches outbound tokens from a trusted secret provider with explicit failure policy.</summary>
 public class KeyVaultJwtInterceptor : IProxyInterceptor

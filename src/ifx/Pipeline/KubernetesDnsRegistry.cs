@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
-using vc.Ifx.Pipeline;
 
-namespace vc.Ifx.Pipeline.Routing;
+
+namespace vc.Ifx.Pipeline;
 
 /// <summary>Conventional DNS discovery in the default Kubernetes namespace.</summary>
 public sealed class KubernetesDnsRegistry : IServiceRegistry

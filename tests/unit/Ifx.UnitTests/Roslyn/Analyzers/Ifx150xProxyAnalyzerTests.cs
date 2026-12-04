@@ -1,8 +1,8 @@
 using Microsoft.CodeAnalysis;
 using vc.Ifx.Roslyn;
-using vc.Ifx.Analyzers.Rules;
+using vc.Ifx.Roslyn.Analyzers.Rules;
 
-namespace vc.Ifx.Tests.Roslyn.Analyzers;
+namespace vc.Ifx.UnitTests.Roslyn.Analyzers;
 
 [TestClass]
 public sealed class Ifx150xProxyAnalyzerTests

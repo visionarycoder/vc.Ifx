@@ -1,7 +1,7 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 
-namespace vc.Ifx.Querying.EntityFrameworkCore;
+namespace vc.Ifx.Querying.EntityFrameworkCore.Specifications;
 
 /// <summary>Typed provider aggregates over the composed query, including any page.</summary>
 public static class QuerySpecAggregates

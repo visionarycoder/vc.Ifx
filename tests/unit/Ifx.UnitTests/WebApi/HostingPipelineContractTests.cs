@@ -6,11 +6,11 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using vc.Ifx.Web.Api.DependencyInjection;
-using vc.Ifx.Web.Api.ExceptionHandling;
-using vc.Ifx.Web.Api.Responses;
+using vc.Ifx.Hosting.AspNetCore.WebApi.DependencyInjection;
+using vc.Ifx.Hosting.AspNetCore.WebApi.ExceptionHandling;
+using vc.Ifx.Hosting.AspNetCore.WebApi.Responses;
 
-namespace vc.Ifx.Tests.WebApi;
+namespace vc.Ifx.UnitTests.WebApi;
 
 [TestClass]
 public sealed class HostingPipelineContractTests

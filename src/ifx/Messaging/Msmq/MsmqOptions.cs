@@ -1,4 +1,4 @@
-using vc.Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging;
 
 namespace vc.Ifx.Messaging.Msmq;
 

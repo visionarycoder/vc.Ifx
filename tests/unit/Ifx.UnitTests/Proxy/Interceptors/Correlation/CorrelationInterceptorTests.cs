@@ -1,12 +1,12 @@
 ﻿using Microsoft.Extensions.Logging;
 using Moq;
 using vc.Ifx.Proxy;
-using vc.Ifx.Proxy.Interceptor.Correlation;
+using vc.Ifx.Proxy.Interceptors.Correlation;
 
-using ICorrelationContext = vc.Ifx.Proxy.Interceptor.Correlation.ICorrelationContext;
-using ICorrelationIdGenerator = vc.Ifx.Proxy.Interceptor.Correlation.ICorrelationIdGenerator;
+using ICorrelationContext = vc.Ifx.Proxy.Interceptors.Correlation.ICorrelationContext;
+using ICorrelationIdGenerator = vc.Ifx.Proxy.Interceptors.Correlation.ICorrelationIdGenerator;
 
-namespace vc.Ifx.Tests.Proxy.Interceptors.Correlation;
+namespace vc.Ifx.UnitTests.Proxy.Interceptors.Correlation;
 
 [TestClass]
 public class CorrelationInterceptorTests

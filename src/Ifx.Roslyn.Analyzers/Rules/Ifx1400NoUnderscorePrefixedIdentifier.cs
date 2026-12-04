@@ -1,11 +1,12 @@
 using System.Collections.Immutable;
 using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Diagnostics;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
 
-namespace vc.Ifx.Analyzers.Rules;
+namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
 /// <summary>Flags private fields, parameters, and locals that use a leading underscore prefix.</summary>
 [DiagnosticAnalyzer(LanguageNames.CSharp)]

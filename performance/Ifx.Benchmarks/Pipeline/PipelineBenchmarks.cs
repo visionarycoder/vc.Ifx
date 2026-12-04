@@ -1,7 +1,7 @@
 using System.Net;
 using BenchmarkDotNet.Attributes;
 using Microsoft.Extensions.DependencyInjection;
-using vc.Ifx.Helpers;
+using vc.Ifx;
 using vc.Ifx.Pipeline;
 using vc.Ifx.Pipeline.Dispatch;
 

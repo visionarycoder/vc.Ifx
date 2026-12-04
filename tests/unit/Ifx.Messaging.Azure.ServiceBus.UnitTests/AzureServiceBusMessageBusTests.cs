@@ -1,3 +1,4 @@
+using vc.Ifx.Messaging.ServiceBus;
 using System.Text.Json;
 using Azure.Messaging.ServiceBus;
 using FluentAssertions;

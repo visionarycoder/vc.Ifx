@@ -1,7 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using vc.Ifx.Pagination;
+using vc.Ifx.Querying.EntityFrameworkCore.Filtering.Pagination;
 
-namespace vc.Ifx.Tests.Pagination;
+namespace vc.Ifx.UnitTests.Pagination;
 
 /// <summary>
 /// Data-driven unit tests for <see cref="PageExtensions"/> static class.
