@@ -6,7 +6,9 @@ namespace vc.Ifx.UnitTests.Querying;
 public sealed class CursorRegressionTests
 {
     private sealed record Row(int Id, string Name, TimeOnly Time);
+
     private static readonly Row[] Rows = [new(1, "A", new(123456789L)), new(2, "B", new(123456790L))];
+
     private static QuerySpec<Row> Query => QuerySpec<Row>.For(Rows.AsQueryable()).UseKey(x => x.Id);
 
     [TestMethod]

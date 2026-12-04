@@ -33,12 +33,14 @@ internal sealed class TableFake : TableClient
         if (Failure is not null) throw Failure;
         return TableFixture.Raw;
     }
+
     public override Response<TableItem> CreateIfNotExists(CancellationToken cancellationToken = default)
     {
         Creates++;
         Record("create", cancellationToken);
         return Response.FromValue(TableModelFactory.TableItem("Entities"), TableFixture.Raw);
     }
+
     public override async Task<Response<TableItem>> CreateIfNotExistsAsync(CancellationToken cancellationToken = default)
     {
         Creates++;
@@ -46,40 +48,52 @@ internal sealed class TableFake : TableClient
         if (Initialize is not null) await Initialize(cancellationToken);
         return Response.FromValue(TableModelFactory.TableItem("Entities"), TableFixture.Raw);
     }
+
     public override Response AddEntity<T>(T entity, CancellationToken cancellationToken = default) => Record("add", cancellationToken, entity);
+
     public override Task<Response> AddEntityAsync<T>(T entity, CancellationToken cancellationToken = default) => Task.FromResult(Record("addAsync", cancellationToken, entity));
+
     public override Response UpdateEntity<T>(T entity, ETag ifMatch, TableUpdateMode mode = TableUpdateMode.Merge, CancellationToken cancellationToken = default) => Record("update", cancellationToken, entity, ifMatch, mode);
+
     public override Task<Response> UpdateEntityAsync<T>(T entity, ETag ifMatch, TableUpdateMode mode = TableUpdateMode.Merge, CancellationToken cancellationToken = default) => Task.FromResult(Record("updateAsync", cancellationToken, entity, ifMatch, mode));
+
     public override Response UpsertEntity<T>(T entity, TableUpdateMode mode = TableUpdateMode.Merge, CancellationToken cancellationToken = default) => Record("upsert", cancellationToken, entity, mode: mode);
+
     public override Task<Response> UpsertEntityAsync<T>(T entity, TableUpdateMode mode = TableUpdateMode.Merge, CancellationToken cancellationToken = default) => Task.FromResult(Record("upsertAsync", cancellationToken, entity, mode: mode));
+
     public override Response DeleteEntity(string partitionKey, string rowKey, ETag ifMatch = default, CancellationToken cancellationToken = default)
     {
         Partition = partitionKey; Row = rowKey;
         return Record("delete", cancellationToken, tag: ifMatch);
     }
+
     public override Task<Response> DeleteEntityAsync(string partitionKey, string rowKey, ETag ifMatch = default, CancellationToken cancellationToken = default)
     {
         Partition = partitionKey; Row = rowKey;
         return Task.FromResult(Record("deleteAsync", cancellationToken, tag: ifMatch));
     }
+
     public override Response<T> GetEntity<T>(string partitionKey, string rowKey, IEnumerable<string>? select = null, CancellationToken cancellationToken = default)
     {
         Partition = partitionKey; Row = rowKey;
         Record("get", cancellationToken);
         return Response.FromValue((T)Result, TableFixture.Raw);
     }
+
     public override Task<Response<T>> GetEntityAsync<T>(string partitionKey, string rowKey, IEnumerable<string>? select = null, CancellationToken cancellationToken = default)
     {
         Partition = partitionKey; Row = rowKey;
         Record("getAsync", cancellationToken);
         return Task.FromResult(Response.FromValue((T)Result, TableFixture.Raw));
     }
+
     public override Pageable<T> Query<T>(string? filter = null, int? maxPerPage = null, IEnumerable<string>? select = null, CancellationToken cancellationToken = default)
     {
         Filter = filter; PageSize = maxPerPage;
         Record("query", cancellationToken);
         return (Pageable<T>)(object)Pageable<TableEntity>.FromPages(Pages);
     }
+
     public override AsyncPageable<T> QueryAsync<T>(string? filter = null, int? maxPerPage = null, IEnumerable<string>? select = null, CancellationToken cancellationToken = default)
     {
         Filter = filter; PageSize = maxPerPage;
@@ -87,12 +101,14 @@ internal sealed class TableFake : TableClient
         AsyncPages = new TestPages<TableEntity>(Pages) { OnYield = OnYield, OnComplete = OnComplete };
         return (AsyncPageable<T>)(object)AsyncPages;
     }
+
     public override Response<IReadOnlyList<Response>> SubmitTransaction(IEnumerable<TableTransactionAction> transactionActions, CancellationToken cancellationToken = default)
     {
         Batch = transactionActions.ToList();
         Record("batch", cancellationToken);
         return Response.FromValue<IReadOnlyList<Response>>([], TableFixture.Raw);
     }
+
     public override Task<Response<IReadOnlyList<Response>>> SubmitTransactionAsync(IEnumerable<TableTransactionAction> transactionActions, CancellationToken cancellationToken = default)
     {
         Batch = transactionActions.ToList();

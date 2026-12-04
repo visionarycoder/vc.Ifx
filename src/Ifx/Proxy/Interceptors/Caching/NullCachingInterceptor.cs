@@ -8,6 +8,7 @@ public sealed class NullCachingInterceptor : IInterceptor
 {
     /// <inheritdoc />
     public int Order => 150;
+
     public Task<ProxyResponse<T>> InvokeAsync<T>(ProxyContext context, ProxyDelegate<T> next, CancellationToken cancellationToken = default)
     {
         // Pass through without any caching

@@ -7,6 +7,9 @@ namespace vc.Ifx.Proxy.Interceptors.Authentication;
 /// <summary>Attaches outbound tokens from a trusted secret provider with explicit failure policy.</summary>
 public class KeyVaultJwtInterceptor : IInterceptor
 {
+    /// <inheritdoc />
+    public int Order => 0;
+
     private readonly ISecretProvider secretProvider;
     private readonly ILogger<KeyVaultJwtInterceptor> logger;
     private readonly KeyVaultJwtOptions options;

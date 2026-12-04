@@ -35,18 +35,25 @@ public sealed class AzureBlobStorageProviderTests
     }
 
     private AzureBlobStorageProvider CreateProvider(bool create = true) => new(new AzureBlobStorageOptions { ContainerName = "container", CreateContainerIfNotExists = create }, NullLogger<AzureBlobStorageProvider>.Instance, container.Object);
+
     private static Response<BlobContentInfo> UploadResponse() => Response.FromValue(BlobsModelFactory.BlobContentInfo(tag, modified, null, null, null, null, 0), Mock.Of<Response>());
+
     private static RequestFailedException Failure(int status, string? code) => new(status, "service failure", code, null);
+
     private static AzureBlobStorageOptions ConnectionOptions() => new() { ContainerName = "container", ConnectionString = "UseDevelopmentStorage=true" };
+
     private static BlobItem Item(string name, bool known = true) => BlobsModelFactory.BlobItem(name: name,
         properties: BlobsModelFactory.BlobItemProperties(false, contentType: known ? "application/json" : null, contentLength: known ? 0 : null, lastModified: known ? modified : null, eTag: known ? tag : null));
+
     private void Listings(params BlobItem[] items)
     {
         AsyncPageable<BlobItem> pages = AsyncPageable<BlobItem>.FromPages([Page<BlobItem>.FromValues(items, null, Mock.Of<Response>())]);
         container.Setup(value => value.GetBlobsAsync(BlobTraits.None, BlobStates.None, It.IsAny<string>(), It.IsAny<CancellationToken>())).Returns(pages);
     }
+
     private void Properties() => blob.Setup(value => value.GetPropertiesAsync(null, It.IsAny<CancellationToken>())).ReturnsAsync(Response.FromValue(
         BlobsModelFactory.BlobProperties(contentLength: 0, contentType: "application/json", lastModified: modified, eTag: tag), Mock.Of<Response>()));
+
     private void Download(Func<Stream> content) => blob.Setup(value => value.DownloadStreamingAsync(null, It.IsAny<CancellationToken>())).Returns(() => Task.FromResult(Response.FromValue(
         BlobsModelFactory.BlobDownloadStreamingResult(content(), BlobsModelFactory.BlobDownloadDetails()), Mock.Of<Response>())));
 
@@ -411,24 +418,35 @@ public sealed class AzureBlobStorageProviderTests
     private sealed class ThrowingPageable(Exception failure) : AsyncPageable<BlobItem>
     {
         public override IAsyncEnumerable<Page<BlobItem>> AsPages(string? continuationToken = null, int? pageSizeHint = null) => throw new NotSupportedException();
+
         public override IAsyncEnumerator<BlobItem> GetAsyncEnumerator(CancellationToken cancellationToken = default) => new FailingEnumerator(failure);
+
         private sealed class FailingEnumerator(Exception failure) : IAsyncEnumerator<BlobItem>
         {
             public BlobItem Current => throw new InvalidOperationException();
+
             public ValueTask<bool> MoveNextAsync() => ValueTask.FromException<bool>(failure);
+
             public ValueTask DisposeAsync() => ValueTask.CompletedTask;
         }
     }
+
     private sealed class TrackingPageable(BlobItem[] items) : AsyncPageable<BlobItem>
     {
         public bool Disposed { get; private set; }
+
         public override IAsyncEnumerable<Page<BlobItem>> AsPages(string? continuationToken = null, int? pageSizeHint = null) => throw new NotSupportedException();
+
         public override IAsyncEnumerator<BlobItem> GetAsyncEnumerator(CancellationToken cancellationToken = default) => new TrackingEnumerator(this, items);
+
         private sealed class TrackingEnumerator(TrackingPageable owner, BlobItem[] items) : IAsyncEnumerator<BlobItem>
         {
             private int index = -1;
+
             public BlobItem Current => items[index];
+
             public ValueTask<bool> MoveNextAsync() => ValueTask.FromResult(++index < items.Length);
+
             public ValueTask DisposeAsync() { owner.Disposed = true; return ValueTask.CompletedTask; }
         }
     }

@@ -124,35 +124,46 @@ public sealed class AuthorizationBridgeContractTests
     public sealed class CountingTransport : IProxyTransport
     {
         public int Calls { get; private set; }
+
         public Task<ProxyResponse<T>> SendCoreAsync<T>(ProxyContext context, CancellationToken cancellationToken = default)
         {
             Calls++;
             return Task.FromResult(ProxyResponse<T>.Success(default!));
         }
     }
+
     public sealed class AllowedPolicy : IAuthorizationPolicy
     {
         public string PolicyName => "allowed";
+
         public bool Evaluate(object context) => context is ProxyContext proxy && proxy.Metadata.GetValueOrDefault("Allow") is true;
+
         public Task<AuthorizationResult> EvaluateAsync(object context, CancellationToken cancellationToken = default)
             => Task.FromResult(Evaluate(context) ? AuthorizationResult.Success() : AuthorizationResult.Failure("denied"));
     }
+
     public sealed class NullResultPolicy : IAuthorizationPolicy
     {
         public string PolicyName => "null";
+
         public bool Evaluate(object context) => false;
+
         public Task<AuthorizationResult> EvaluateAsync(object context, CancellationToken cancellationToken = default) => Task.FromResult<AuthorizationResult>(null!);
     }
+
     public sealed class CanonicalDeny : IProxyAuthorizationPolicy
     {
         public Task<bool> IsAuthorizedAsync(ProxyContext context, CancellationToken cancellationToken = default) => Task.FromResult(false);
     }
+
     private sealed class CancelPolicy(CancellationTokenSource cancellation) : IAuthorizationPolicy
     {
         public int Calls { get; private set; }
         public CancellationToken Token { get; private set; }
         public string PolicyName => "cancellation";
+
         public bool Evaluate(object context) => throw new AssertFailedException();
+
         public Task<AuthorizationResult> EvaluateAsync(object context, CancellationToken cancellationToken = default)
         {
             Calls++; Token = cancellationToken; cancellation.Cancel();

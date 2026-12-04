@@ -1,13 +1,8 @@
 # Ifx.Roslyn.Generators
 
-> Current project ownership: Ifx.Roslyn.Generators. Public namespaces use the `vc.Ifx` root beginning with version 2.0.
-> Earlier project paths and packaging commands below are historical; see
-> [current ownership](../../docs/architecture/root-library-consolidation.md).
-
-
 `Ifx.Roslyn.Generators` contains source generators that turn explicit framework annotations into compile-time artifacts. The package keeps generated code deterministic and discoverable while avoiding runtime reflection for repetitive framework plumbing.
 
-The implementation is organized by generator under `Generators/`. Public marker attributes are defined in the `Ifx` runtime package under the `vc.Ifx.Generators.Attributes` namespace. Application projects reference `Ifx` for those attributes; the generator package supplies only compiler-time generation.
+The [endpoint generator](Endpoints/MinimalEndpointGenerator.cs) lives under `Endpoints/`. The runtime project links the marker sources from `Attributes/`. Public marker attributes are defined in the `Ifx` runtime package under the `vc.Ifx.Roslyn.Generators.Attributes` namespace. Application projects reference `Ifx` for those attributes; the generator package supplies only compiler-time generation.
 
 ## Minimal endpoints
 
@@ -15,7 +10,7 @@ Reference the `Ifx` package normally for runtime types and marker attributes. Ad
 
 ```csharp
 using vc.Ifx.Generated;
-using vc.Ifx.Generators.Attributes;
+using vc.Ifx.Roslyn.Generators.Attributes;
 
 var app = WebApplication.CreateBuilder(args).Build();
 app.MapGeneratedIfxEndpoints();
@@ -47,11 +42,4 @@ The [v1 contract](../../docs/roslyn/minimal-api-generator-contract.md) defines s
 
 ## Verification
 
-```powershell
-pwsh -NoProfile -File src/vc.Ifx.Generators/Verification/Test-WebApiIntegration.ps1
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -BuildOnly -Project src/vc.Ifx.Generators/Verification/PackageSmoke.proj
-```
-
-The strict scoped run passed 134 tests with 1,437/1,437 executable lines and 516/516 branches across the entire generator DLL. In-memory hosts cover binding, DI, typed results, authorization, group overrides, metadata and cancellation. Generated endpoints also exercise the actual vc.Ifx.WebApi middleware and response catalog: safe default/custom ProblemDetails mappings, HEAD body suppression, direct catalog results and cancellation. The verification wrapper adds WebApi only to the scoped test reference set; it does not change generator dependencies or shared targets. One explicitly labeled mocked metadata-reader test covers an unresolved Roslyn attribute class; it is not compiler-output evidence.
-
-The package verifier packs local artifacts with warnings as errors, checks compiler-only contents, and invokes the installed C# compiler against extracted NuGet DLLs and .NET 10 reference assemblies. This is separate compiler-loading evidence, not a Native AOT or full-solution guarantee. Exact artifacts and remaining gates are recorded in the [contract handoff](../../docs/roslyn/minimal-api-generator-contract.md#local-verification-and-handoff).
+Run the [framework tests](../../tests/README.md) to verify generator output, diagnostics and endpoint integration.

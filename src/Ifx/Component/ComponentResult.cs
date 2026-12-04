@@ -70,5 +70,3 @@ public sealed class ComponentResult : ComponentResultBase
             onFailure(ErrorMessage ?? "Unknown error", Exception);
     }
 }
-
-

@@ -1,7 +1,14 @@
+---
+title: "vc.Ifx.Proxy"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
+
 # vc.Ifx.Proxy
 
 The Ifx runtime composes transport-independent invocation policies around one replaceable transport.
-Register policies with AddInterceptor<T>() and the scoped pipeline with AddProxyPipeline().
+Register policies with `AddInterceptor<T>()` and the scoped pipeline with `AddProxyPipeline()`.
 The shared vc.Ifx.IInterceptor contract exposes Order. Lower values run first and the default is zero.
 Ties preserve registration order. A policy can replace the per-call ProxyContext passed to the next delegate.
 The transport receives that context. Keep scoped dependencies within a request scope.
@@ -99,30 +106,6 @@ The transport receives that context. Keep scoped dependencies within a request s
   the public dictionary comparer. Cache-Control directives are matched by name,
   not by substrings inside unrelated directive names.
 
-The source under `Proxies/` is a pre-existing, excluded prototype, not a second
-supported compiled API. Active interceptor implementations live in the separate
-`vc.Ifx.Proxy.Interceptor` package. Azure identity, configuration, Polly, and token
-validation dependencies remain with the implementation packages that use them.
-The core `Ifx.Proxy` package does not expose those providers or depend on Querying.
+## Policy selection
 
-## Verification Status
-
-Initial scoped evidence: on 2026-09-10, the serialized
-strict package gate passed 463 tests, 2294/2294 lines and 692/692 branches (100%),
-with warnings treated as errors. Coverage measures the entire compiled Proxy
-module; test sources were scoped to `Proxy`, not the full solution suite.
-
-```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage vc.Ifx.Proxy -TestSourceScope Proxy -TestPackage vc.Ifx.Proxy -Filter FullyQualifiedName~Tests.Proxy. -WarningsAsErrors
-```
-
-Evidence: `test-results/coverage/vc.Ifx.Proxy/9dd7e51162384aa586c68073ef9dd05d/summary.json`.
-The corrected legacy authentication registration contract also passed all eight
-targeted tests in Release with warnings as errors, artifact
-`test-results/tests/vc.Ifx.UnitTests/41dc673d374949c0bfe24b837eb3a566/tests.trx`.
-No handwritten source was excluded to achieve coverage.
-[Final local acceptance](../../../docs/planning/local-verification-20260910.md)
-subsequently passed the full suite, warning-free solution build, strict coverage,
-reporting, and package validation. The package is locally complete; hosted
-execution, publication, and hands-on IDE acceptance remain external checks.
-Retry implementation follows the [Polly retry contract](https://www.pollydocs.org/strategies/retry.html).
+See the [interceptor inventory](Interceptors/README.md) for typed and transport paths, default orders and recommended ownership. [ASP.NET Core registration](../Hosting/AspNetCore/Proxies/README.md) composes the default proxy policies. [HTTP transport](Http/README.md) supplies the outbound adapter.

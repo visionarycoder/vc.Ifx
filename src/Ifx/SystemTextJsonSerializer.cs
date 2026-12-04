@@ -1,6 +1,5 @@
 using System.Text.Json;
 
-
 namespace vc.Ifx;
 
 /// <summary>Default JSON serializer for non-null response documents.</summary>

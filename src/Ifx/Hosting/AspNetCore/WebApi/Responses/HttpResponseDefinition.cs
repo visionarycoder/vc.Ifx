@@ -13,19 +13,26 @@ public sealed class HttpResponseDefinition
 
     /// <summary>Gets the numeric status.</summary>
     public int StatusCode { get; }
+
     /// <summary>Gets the registered reason phrase.</summary>
     public string ReasonPhrase { get; }
+
     /// <summary>Gets the default problem title.</summary>
     public string DefaultTitle => ReasonPhrase;
+
     /// <summary>Gets a client-safe description without diagnostic data.</summary>
     public string SafeDetail { get; }
+
     /// <summary>Gets the absolute RFC reference URI.</summary>
     public string Type { get; }
+
     /// <summary>Gets the default transience classification, never a replay-safety guarantee.</summary>
     public HttpRetryability Retryability => StatusCode is 408 or 429 or 502 or 503 or 504
         ? HttpRetryability.PotentiallyTransient : HttpRetryability.NeverByDefault;
+
     /// <summary>Gets whether the catalog detail is safe to expose.</summary>
     public bool IsDetailSafeForClients => true;
+
     /// <summary>Gets whether this status permits content, independent of request method.</summary>
     public bool AllowsBody => StatusCode >= 200 && StatusCode is not (204 or 205 or 304);
 }

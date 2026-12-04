@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using vc.Ifx.Proxy;
@@ -115,11 +115,13 @@ public sealed class CacheAndRateLimitContractTests
         using var limiter = new RateLimitingInterceptor(NullLogger<RateLimitingInterceptor>.Instance,
             new RateLimiterConfig { MaxRequests = 3, TimeWindow = TimeSpan.FromMinutes(10) });
         int admitted = 0;
+
         Task<ProxyResponse<int>> Next(ProxyContext context, CancellationToken token)
         {
             Interlocked.Increment(ref admitted);
             return Task.FromResult(ProxyResponse<int>.Success(1));
         }
+
         await Task.WhenAll(Enumerable.Range(0, 50).Select(i => Task.Run(async () =>
         {
             var context = new ProxyContext { OperationName = "read" };
@@ -148,7 +150,9 @@ public sealed class CacheAndRateLimitContractTests
         Action invalidWindow = () => new RateLimitingInterceptor(NullLogger<RateLimitingInterceptor>.Instance, new RateLimiterConfig { TimeWindow = TimeSpan.Zero });
         invalidWindow.Should().Throw<ArgumentOutOfRangeException>();
         using var limiter = new RateLimitingInterceptor(NullLogger<RateLimitingInterceptor>.Instance);
+
         Task<ProxyResponse<int>> Next(ProxyContext context, CancellationToken token) => Task.FromResult(ProxyResponse<int>.Success(1));
+
         Func<Task> missingContext = () => limiter.InvokeAsync<int>(null!, Next);
         await missingContext.Should().ThrowAsync<ArgumentNullException>();
         Func<Task> missingNext = () => limiter.InvokeAsync<int>(new ProxyContext(), null!);

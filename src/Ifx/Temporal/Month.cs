@@ -2,7 +2,6 @@ namespace vc.Ifx.Temporal;
 
 public class Month
 {
-
     #region Constants
     public const string JanuaryName = "January";
     public const string FebruaryName = "February";

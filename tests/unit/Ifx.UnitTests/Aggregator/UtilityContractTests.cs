@@ -42,6 +42,7 @@ public sealed class UtilityContractTests
     public void DuplicateDetectionStopsAtFirstDuplicate()
     {
         Assert.IsTrue(Source().ContainsDuplicates());
+
         static IEnumerable<int> Source()
         {
             yield return 1;
@@ -53,7 +54,9 @@ public sealed class UtilityContractTests
     private sealed class PropertyFixture
     {
         public string Name => "visible";
+
         public string this[int index] => "indexed";
+
         public string WriteOnly { set { } }
         public string PrivateGetter { private get; set; } = "hidden";
     }

@@ -8,6 +8,7 @@ namespace vc.Ifx.UnitTests.Filtering;
 public sealed class PortableSpecificationTests
 {
     private sealed record Row(int Id, int Limit, string? Name, bool Active, int[] Scores);
+
     private static readonly Row[] Rows = [new(1, 2, null, false, []), new(2, 4, "Blue", true, [1, 2]), new(3, 2, " ", true, [3])];
 
     private static FilterSpec<Row> RoundTrip(FilterSpec<Row> filter) =>

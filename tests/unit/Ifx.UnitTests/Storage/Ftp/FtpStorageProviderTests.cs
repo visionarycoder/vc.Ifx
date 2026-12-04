@@ -36,6 +36,7 @@ public sealed class FtpStorageProviderTests
     }
 
     private static FtpStorageOptions Options(string root = "/") => new() { Host = "ftp.example.test", Username = "user", Password = "secret", RootPath = root };
+
     private static FtpListItem Item(string path, FtpObjectType type = FtpObjectType.File, long size = 5, DateTime modified = default)
         => new() { FullName = path, Name = path[(path.LastIndexOf('/') + 1)..], Type = type, Size = size, Modified = modified };
 

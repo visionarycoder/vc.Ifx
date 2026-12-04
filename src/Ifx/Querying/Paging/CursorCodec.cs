@@ -7,6 +7,7 @@ namespace vc.Ifx.Querying.Paging;
 internal sealed class CursorCodec<T>
 {
     private sealed record Token(int Version, string[] Order, string[] Values);
+
     private readonly string[] order;
     private readonly Lazy<Func<T, object?>[]> getters;
     private readonly Type[] types;

@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using vc.Ifx.Proxy;
 using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Security.Web;
@@ -10,7 +10,9 @@ namespace vc.Ifx.UnitTests.ProxyAspNetCore;
 public class BearerTests
 {
     private static readonly ProxyDelegate<string> Success = (context, token) => Task.FromResult(ProxyResponse<string>.Success("ok"));
+
     private static JwtBearerEnricher Enricher(string? token) => new(NullLogger<JwtBearerEnricher>.Instance, () => Task.FromResult(token));
+
     private static JwtBearerInterceptor Interceptor(string? token) => new(NullLogger<JwtBearerInterceptor>.Instance, cancellation => Task.FromResult(token));
 
     [TestMethod]
@@ -84,8 +86,14 @@ public class BearerTests
         var provider = new Mock<ITokenProvider>(MockBehavior.Strict);
         var options = new WebJwtOptions
         {
-            Authority = "https://issuer.example", Audience = "api", Issuer = "issuer", SigningKey = "legacy",
-            RequireHttpsMetadata = false, Scopes = ["read"], RefreshIfExpired = false, HeaderName = "X-Api-Token"
+            Authority = "https://issuer.example",
+            Audience = "api",
+            Issuer = "issuer",
+            SigningKey = "legacy",
+            RequireHttpsMetadata = false,
+            Scopes = ["read"],
+            RefreshIfExpired = false,
+            HeaderName = "X-Api-Token"
         };
         options.Authority.Should().Be("https://issuer.example");
         options.Issuer.Should().Be("issuer");

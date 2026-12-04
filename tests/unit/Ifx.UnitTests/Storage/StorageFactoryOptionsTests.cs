@@ -319,7 +319,9 @@ public class StorageFactoryOptionsTests
     #region Test Helper Classes
 
     private class TestStorageProvider { }
+
     private class AnotherTestProvider { }
+
     private class TestOptions
     {
         public string Setting { get; set; } = string.Empty;

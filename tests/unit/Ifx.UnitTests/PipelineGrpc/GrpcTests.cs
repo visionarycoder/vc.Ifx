@@ -18,12 +18,15 @@ public sealed class GrpcTests
     {
         using var source = new CancellationTokenSource();
         var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var generated = new ClientFake { Response = async token =>
+        var generated = new ClientFake
+        {
+            Response = async token =>
         {
             entered.SetResult();
             await Task.Delay(Timeout.InfiniteTimeSpan, token);
             return new InvokeResponse { Payload = "unreachable" };
-        } };
+        }
+        };
         var serializer = new SerializerFake();
         IRemoteDispatcher dispatcher = new GrpcRemoteDispatcher(serializer, uri => generated);
         var invoker = new PipelineInvoker([], new RemoteResolver(), new UnusedLocal(), dispatcher);
@@ -258,7 +261,9 @@ public sealed class GrpcTests
         public int Deserializations { get; private set; }
         public Action? OnSerialize { get; set; }
         public Action? OnDeserialize { get; set; }
+
         public string Serialize<T>(T value) { Serializations++; Request = value; OnSerialize?.Invoke(); return "encoded"; }
+
         public T Deserialize<T>(string json) { Deserializations++; Payload = json; OnDeserialize?.Invoke(); return (T)(object)"decoded"; }
     }
 
@@ -269,6 +274,7 @@ public sealed class GrpcTests
         public int Calls { get; private set; }
         public int Disposals { get; private set; }
         public Func<CancellationToken, Task<InvokeResponse>> Response { get; set; } = token => Task.FromResult(new InvokeResponse { Payload = "result" });
+
         public override AsyncUnaryCall<InvokeResponse> InvokeAsync(InvokeRequest request, Metadata? headers = null, DateTime? deadline = null, CancellationToken cancellationToken = default)
         {
             Request = request; Token = cancellationToken; Calls++;
@@ -283,6 +289,7 @@ public sealed class GrpcTests
         public bool Disposed { get; private set; }
         public int Calls { get; private set; }
         public string RpcStatus { get; set; } = "0";
+
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             Calls++;
@@ -300,6 +307,7 @@ public sealed class GrpcTests
             response.TrailingHeaders.Add("grpc-status", RpcStatus);
             return response;
         }
+
         protected override void Dispose(bool disposing) { Disposed = true; base.Dispose(disposing); }
     }
 }

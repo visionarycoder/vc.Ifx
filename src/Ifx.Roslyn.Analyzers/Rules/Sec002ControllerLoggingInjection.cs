@@ -13,7 +13,6 @@ namespace vc.Ifx.Roslyn.Analyzers.Rules;
 /// </summary>
 internal static class Sec002ControllerLoggingInjection
 {
-
     public static readonly DiagnosticDescriptor Rule = new(
         DiagnosticIds.Sec002LoggingSqlInjectionVector,
         title: "Unreviewed controller input in logging",

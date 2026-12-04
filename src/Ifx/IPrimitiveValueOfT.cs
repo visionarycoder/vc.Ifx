@@ -12,4 +12,3 @@ public interface IPrimitiveValue<out TValue> : IPrimitiveValue
     /// </summary>
     TValue Value { get; }
 }
-

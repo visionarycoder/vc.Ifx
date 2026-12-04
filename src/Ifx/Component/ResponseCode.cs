@@ -25,6 +25,8 @@ public sealed record ResponseCode
     }
 
     public override string ToString() => Value;
+
     public static explicit operator string(ResponseCode value) => value.Value;
+
     public static explicit operator ResponseCode(string value) => new(value);
 }

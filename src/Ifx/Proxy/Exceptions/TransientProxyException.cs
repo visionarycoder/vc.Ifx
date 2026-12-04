@@ -5,7 +5,6 @@ namespace vc.Ifx.Proxy.Exceptions;
 /// </summary>
 public class TransientProxyException : ProxyException
 {
-
     /// <summary>
     /// Initializes a new instance of the <see cref="TransientProxyException"/> class.
     /// </summary>
@@ -29,5 +28,4 @@ public class TransientProxyException : ProxyException
     public TransientProxyException(string message, Exception innerException) : base(message, innerException)
     {
     }
-
 }

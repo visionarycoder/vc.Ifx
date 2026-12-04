@@ -136,6 +136,7 @@ public sealed class PrimitiveIntegrationTests
     private sealed class SuppliedValue(string? text) : IValueProvider
     {
         public bool ContainsPrefix(string prefix) => prefix == "id";
+
         public ValueProviderResult GetValue(string key) => text is null ? ValueProviderResult.None : new ValueProviderResult(text);
     }
 
@@ -144,6 +145,7 @@ public sealed class PrimitiveIntegrationTests
         public override ModelMetadata Metadata => MetadataProvider.GetMetadataForType(type);
         public override IModelMetadataProvider MetadataProvider { get; } = new EmptyModelMetadataProvider();
         public override BindingInfo BindingInfo { get; } = new();
+
         public override IModelBinder CreateBinder(ModelMetadata metadata) => throw new NotSupportedException();
     }
 

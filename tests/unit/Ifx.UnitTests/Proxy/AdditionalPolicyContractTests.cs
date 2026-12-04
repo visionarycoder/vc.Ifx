@@ -74,7 +74,9 @@ public sealed class AdditionalPolicyContractTests
         {
             var context = new ProxyContext { Method = "GET", Headers = new() { ["cAcHe-CoNtRoL"] = value! } };
             int calls = 0;
+
             Task<ProxyResponse<int>> Next(ProxyContext current, CancellationToken token) => Task.FromResult(ProxyResponse<int>.Success(++calls));
+
             await interceptor.InvokeAsync<int>(context, Next);
             await interceptor.InvokeAsync<int>(context, Next);
             Assert.AreEqual(value is "NO-CACHE=\"name\"" or "public, No-Store" ? 2 : 1, calls);

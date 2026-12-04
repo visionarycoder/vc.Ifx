@@ -38,7 +38,7 @@ public sealed class FrameworkInfoProvider : IFrameworkInfoProvider
     /// Short description of the framework's purpose.
     /// </summary>
     public string Description => "A comprehensive framework for building enterprise-grade applications with proxy interceptor architecture.";
-    
+
     /// <inheritdoc />
     /// <remarks>
     /// The compilation timestamp is derived from the executing assembly file's
@@ -71,5 +71,4 @@ public sealed class FrameworkInfoProvider : IFrameworkInfoProvider
         if (string.IsNullOrEmpty(location) || !File.Exists(location)) return DateTimeOffset.MinValue;
         return new DateTimeOffset(File.GetCreationTimeUtc(location)).ToLocalTime();
     }
-    
 }

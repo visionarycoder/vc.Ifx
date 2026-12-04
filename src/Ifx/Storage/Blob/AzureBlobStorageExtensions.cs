@@ -4,7 +4,6 @@ using Microsoft.Extensions.Logging;
 
 namespace vc.Ifx.Storage.Blob;
 
-
 public static class AzureBlobStorageExtensions
 {
     /// <summary>

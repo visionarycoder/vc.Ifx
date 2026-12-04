@@ -5,6 +5,9 @@ namespace vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Security.Web;
 
 public sealed class JwtBearerInterceptor : IInterceptor
 {
+    /// <inheritdoc />
+    public int Order => 0;
+
     private readonly Func<CancellationToken, Task<string?>> tokenProvider;
 
     public JwtBearerInterceptor(ILogger<JwtBearerInterceptor> logger, Func<CancellationToken, Task<string?>> tokenProvider)

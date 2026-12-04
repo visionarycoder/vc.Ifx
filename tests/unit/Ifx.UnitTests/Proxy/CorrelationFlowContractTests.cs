@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Interceptors.Correlation;
@@ -14,6 +14,7 @@ public sealed class CorrelationFlowContractTests
         var ambient = new DefaultCorrelationContext { CorrelationId = "parent", Data = new() { ["parent"] = "retained" } };
         Dictionary<string, string> original = ambient.Data;
         var interceptor = new CorrelationInterceptor(NullLogger<CorrelationInterceptor>.Instance, ambient, new GuidCorrelationIdGenerator());
+
         async Task Run(string child)
         {
             var context = new ProxyContext();
@@ -38,6 +39,7 @@ public sealed class CorrelationFlowContractTests
             Assert.AreEqual("parent", ambient.CorrelationId);
             Assert.AreSame(original, ambient.Data);
         }
+
         await Task.WhenAll(Run("first"), Run("second"));
         Assert.AreEqual(1, original.Count);
         Assert.AreEqual("parent", ambient.CorrelationId);

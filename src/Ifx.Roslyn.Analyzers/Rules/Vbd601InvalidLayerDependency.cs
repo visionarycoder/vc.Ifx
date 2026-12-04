@@ -12,7 +12,6 @@ namespace vc.Ifx.Roslyn.Analyzers.Rules;
 /// </summary>
 public static class Vbd601InvalidLayerDependency
 {
-
     public static readonly DiagnosticDescriptor Rule = new(id: DiagnosticIds.Vbd601InvalidLayerDependency, title: "Invalid layer dependency detected", messageFormat: "{0} layer project '{1}' cannot depend on {2} layer project '{3}'. Dependencies should flow: Client -> Manager -> Engine -> Access.", category: "Architecture.Layers", defaultSeverity: DiagnosticSeverity.Warning, isEnabledByDefault: true, description: "Layer dependencies must follow the architectural flow: Access (data) -> Engine (logic) -> Manager (orchestration) -> Client (presentation). This ensures proper separation of concerns.", helpLinkUri: "https://github.com/visionarycoder/Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy", customTags: WellKnownDiagnosticTags.CompilationEnd);
 
     /// <summary>

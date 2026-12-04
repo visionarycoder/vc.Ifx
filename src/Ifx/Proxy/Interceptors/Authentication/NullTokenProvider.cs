@@ -21,14 +21,11 @@ using System.Threading.RateLimiting;
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
-
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
-
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
-
 
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
@@ -64,7 +61,7 @@ public sealed class NullTokenProvider : ITokenProvider
     public Task<TokenResult> GetTokenAsync(TokenRequest request, CancellationToken cancellationToken = default)
     {
         return Task.FromResult(TokenResult.Failure(
-            "no_provider", 
+            "no_provider",
             "No token provider is configured. Register an explicit ITokenProvider implementation."));
     }
 

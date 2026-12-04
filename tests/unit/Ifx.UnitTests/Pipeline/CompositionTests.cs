@@ -43,15 +43,20 @@ public sealed class CompositionTests
         var tracer = new TracerFake();
         var clock = new ManualClock();
         int attempts = 0;
-        var local = new LocalFake { Call = (request, token) =>
+        var local = new LocalFake
+        {
+            Call = (request, token) =>
         {
             clock.Ticks += 10;
             if (++attempts < 4) throw new HttpRequestException();
             return Task.FromResult<object?>("ok");
-        } };
+        }
+        };
         var policy = new ResiliencePipelineBuilder().AddRetry(new RetryStrategyOptions
         {
-            MaxRetryAttempts = 3, Delay = TimeSpan.Zero, ShouldHandle = new PredicateBuilder().Handle<HttpRequestException>()
+            MaxRetryAttempts = 3,
+            Delay = TimeSpan.Zero,
+            ShouldHandle = new PredicateBuilder().Handle<HttpRequestException>()
         }).Build();
         var invoker = new PipelineInvoker([new TracingInterceptor(tracer), new MetricsInterceptor(metrics, clock), new ResilienceInterceptor(policy)], new ResolverFake(), local, new LegacyRemote());
         Assert.AreEqual("ok", await invoker.InvokeAsync<ReadQuery, string?>(new()));
@@ -69,13 +74,16 @@ public sealed class CompositionTests
         Correlation.CurrentId = null;
         string? outerId = null;
         var inner = new PipelineInvoker([], new ResolverFake(), new LocalFake { Call = (request, token) => Task.FromResult<object?>(Correlation.CurrentId) }, new LegacyRemote());
-        var outer = new PipelineInvoker([], new ResolverFake(), new LocalFake { Call = async (request, token) =>
+        var outer = new PipelineInvoker([], new ResolverFake(), new LocalFake
+        {
+            Call = async (request, token) =>
         {
             outerId = Correlation.CurrentId;
             Assert.AreEqual(outerId, await inner.InvokeAsync<ReadQuery, string?>(new(), token));
             Assert.AreEqual(outerId, Correlation.CurrentId);
             return "ok";
-        } }, new LegacyRemote());
+        }
+        }, new LegacyRemote());
         await outer.InvokeAsync<ReadQuery, string?>(new());
         Assert.IsNotNull(outerId);
         Assert.IsNull(Correlation.CurrentId);
@@ -85,7 +93,9 @@ public sealed class CompositionTests
     {
         public int Calls { get; private set; }
         public bool Deny { get; set; }
+
         public Task AuthorizeAsync(object request) => throw new AssertFailedException("The token overload is required.");
+
         public Task AuthorizeAsync(object request, CancellationToken cancellationToken)
         {
             Assert.AreEqual(expected, cancellationToken);
@@ -99,8 +109,11 @@ public sealed class CompositionTests
     {
         public int Reads { get; private set; }
         public int Writes { get; private set; }
+
         public Task<(bool Hit, T value)> TryGetAsync<T>(string key) => throw new AssertFailedException("The token overload is required.");
+
         public Task SetAsync<T>(string key, T value, TimeSpan ttl) => throw new AssertFailedException("The token overload is required.");
+
         public Task<(bool Hit, T value)> TryGetAsync<T>(string key, CancellationToken cancellationToken)
         {
             Assert.AreEqual(expected, cancellationToken);
@@ -108,6 +121,7 @@ public sealed class CompositionTests
             Reads++;
             return Task.FromResult((Writes != 0, default(T)!));
         }
+
         public Task SetAsync<T>(string key, T value, TimeSpan ttl, CancellationToken cancellationToken)
         {
             Assert.AreEqual(expected, cancellationToken);

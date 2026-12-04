@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 
 namespace vc.Ifx.UnitTests.Abstractions;
 
@@ -41,7 +41,7 @@ public sealed class ServiceResultContractTests
     [TestMethod]
     public void FailureFactoriesValidateExplicitArguments()
     {
-        foreach (string? message in new[] {null, "", " ", "\t"})
+        foreach (string? message in new[] { null, "", " ", "\t" })
         {
             Assert.Throws<ArgumentException>(() => ComponentResult.Failure(message!));
             Assert.Throws<ArgumentException>(() => ComponentResult<int>.Failure(message!));
@@ -85,12 +85,12 @@ public sealed class ServiceResultContractTests
     [TestMethod]
     public void MatchValidatesBothDelegatesRegardlessOfState()
     {
-        foreach (var result in new[] {ComponentResult.Success(), ComponentResult.Failure("error")})
+        foreach (var result in new[] { ComponentResult.Success(), ComponentResult.Failure("error") })
         {
             Assert.ThrowsExactly<ArgumentNullException>(() => result.Match(null!, (message, exception) => { }));
             Assert.ThrowsExactly<ArgumentNullException>(() => result.Match(() => { }, null!));
         }
-        foreach (var result in new[] {ComponentResult<string?>.Success(null), ComponentResult<string?>.Failure("error")})
+        foreach (var result in new[] { ComponentResult<string?>.Success(null), ComponentResult<string?>.Failure("error") })
         {
             Assert.ThrowsExactly<ArgumentNullException>(() => result.Match(null!, (message, exception) => { }));
             Assert.ThrowsExactly<ArgumentNullException>(() => result.Match(value => { }, null!));
@@ -100,7 +100,7 @@ public sealed class ServiceResultContractTests
     [TestMethod]
     public void MatchDelegateExceptionsPropagate()
     {
-        foreach (Exception failure in new Exception[] {new InvalidOperationException(), new OperationCanceledException()})
+        foreach (Exception failure in new Exception[] { new InvalidOperationException(), new OperationCanceledException() })
         {
             Assert.AreSame(failure, Assert.Throws<Exception>(() => ComponentResult.Success().Match(() => throw failure, (message, exception) => { })));
             Assert.AreSame(failure, Assert.Throws<Exception>(() => ComponentResult.Failure("error").Match(() => { }, (message, exception) => throw failure)));
@@ -148,7 +148,7 @@ public sealed class ServiceResultContractTests
     [TestMethod]
     public async Task MappingValidatesDelegatesBeforeShortCircuiting()
     {
-        foreach (var result in new[] {ComponentResult<int>.Success(1), ComponentResult<int>.Failure("error")})
+        foreach (var result in new[] { ComponentResult<int>.Success(1), ComponentResult<int>.Failure("error") })
         {
             Assert.ThrowsExactly<ArgumentNullException>(() => result.Map<string>(null!));
             await Assert.ThrowsExactlyAsync<ArgumentNullException>(() => result.MapAsync<string>(null!));

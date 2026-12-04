@@ -230,9 +230,13 @@ public sealed class FilterContractTests
         public short Small { get; init; }
         public long Large { get; init; }
         public float Single { get; init; }
+
         public bool Flag;
+
         public object? Untyped { get; init; }
+
         public string this[int index] => index.ToString(CultureInfo.InvariantCulture);
+
         public IQueryable<int> Query { get; init; } = new[] { 1, 2 }.AsQueryable();
         public List<int> List { get; init; } = [1, 2];
         public Custom Number { get; init; }
@@ -246,9 +250,14 @@ public sealed class FilterContractTests
             Id = Guid.Parse("aa36af90-4c17-46b7-9686-9d4d55eb09da"),
             Timestamp = new DateTime(2026, 9, 9, 10, 30, 0, DateTimeKind.Utc),
             Offset = new DateTimeOffset(2026, 9, 9, 10, 30, 0, TimeSpan.FromHours(2)),
-            Date = new DateOnly(2026, 9, 9), Time = new TimeOnly(10, 30),
-            Duration = TimeSpan.FromMinutes(5), Day = DayOfWeek.Wednesday,
-            Small = 3, Large = 12345678900, Single = 1.25f, Flag = true
+            Date = new DateOnly(2026, 9, 9),
+            Time = new TimeOnly(10, 30),
+            Duration = TimeSpan.FromMinutes(5),
+            Day = DayOfWeek.Wednesday,
+            Small = 3,
+            Large = 12345678900,
+            Single = 1.25f,
+            Flag = true
         };
         (string path, string text)[] comparisons =
         [
@@ -303,12 +312,14 @@ public sealed class FilterContractTests
     public readonly record struct Custom(int Value)
     {
         public static bool operator >(Custom left, Custom right) => left.Value > right.Value;
+
         public static bool operator <(Custom left, Custom right) => left.Value < right.Value;
     }
 
     private sealed record UnknownFilter : FilterNode;
 
     public static int StaticMinimum => 15;
+
     public static readonly bool StaticFlag = true;
 
     [TestMethod]

@@ -103,6 +103,7 @@ internal static class EndpointValidation
             Error(EndpointDiagnostics.Declaration, NamedLocation(key), key + " must be a nonblank string or null.");
             return null;
         }
+
         bool Flag(string key)
         {
             if (!named.TryGetValue(key, out var value)) { return false; }
@@ -110,9 +111,13 @@ internal static class EndpointValidation
             Error(EndpointDiagnostics.Declaration, NamedLocation(key), key + " must be a boolean.");
             return false;
         }
+
         Location Argument(int index) => attributeSyntax.ArgumentList!.Arguments[index].GetLocation();
+
         Location NamedLocation(string key) => attributeSyntax.ArgumentList!.Arguments.FirstOrDefault(argument => argument.NameEquals?.Name.Identifier.ValueText == key)?.GetLocation() ?? location;
+
         void Error(DiagnosticDescriptor descriptor, Location at, string message) => diagnostics.Add(Diagnostic.Create(descriptor, at, message));
+
         void Metadata(string extension, string? value)
         {
             if (value != null) { registration.Append("            ").Append(extension).Append("(endpoint, ").Append(Literal(value)).Append(");\n"); }
@@ -198,9 +203,14 @@ internal static class EndpointValidation
     private static bool InvalidType(ITypeSymbol type) => type.IsRefLikeType || type.TypeKind is TypeKind.Pointer or TypeKind.FunctionPointer or TypeKind.TypeParameter or TypeKind.Error
         || (type is IArrayTypeSymbol array && InvalidType(array.ElementType))
         || (type is INamedTypeSymbol named && named.TypeArguments.Any(InvalidType));
+
     private static bool IsTask(ITypeSymbol type) => type is INamedTypeSymbol named && named.ContainingNamespace.ToDisplayString() == "System.Threading.Tasks" && named.Name is "Task" or "ValueTask";
+
     private static ITypeSymbol UnwrapTask(ITypeSymbol type) => IsTask(type) && ((INamedTypeSymbol)type).TypeArguments.Length == 1 ? ((INamedTypeSymbol)type).TypeArguments[0] : type;
+
     private static bool IsDelegatePayload(ITypeSymbol type) => type.TypeKind == TypeKind.Delegate || (type is IArrayTypeSymbol array && IsDelegatePayload(array.ElementType));
+
     private static string Escape(string identifier) => SyntaxFacts.GetKeywordKind(identifier) == SyntaxKind.None ? identifier : "@" + identifier;
+
     private static string Literal(string value) => SymbolDisplay.FormatLiteral(value, true);
 }

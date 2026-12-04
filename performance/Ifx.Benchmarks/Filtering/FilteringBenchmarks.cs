@@ -46,12 +46,17 @@ public class FilteringBenchmarks
     }
 
     [Benchmark] public Expression<Func<BenchmarkCustomer, bool>> TranslatePortableFilter() => FilterExpression.Create<BenchmarkCustomer>(node);
+
     [Benchmark] public string SerializePortableFilter() => JsonSerializer.Serialize(node);
+
     [Benchmark] public FilterNode? DeserializePortableFilter() => JsonSerializer.Deserialize<FilterNode>(json);
 
     [Benchmark] public string SerializeTypedFilter() => JsonSerializer.Serialize(typed);
+
     [Benchmark] public FilterSpec<BenchmarkCustomer>? ReadTypedFilter() => JsonSerializer.Deserialize<FilterSpec<BenchmarkCustomer>>(typedJson);
+
     [Benchmark] public Expression<Func<BenchmarkCustomer, bool>> ReusePredicate() => typed.Predicate;
+
     [Benchmark] public Expression ComposeBoundQuery() => query.ToQueryable().Expression;
 
     public sealed class BenchmarkCustomer

@@ -22,9 +22,12 @@ public sealed record Ratio
     }
 
     public Percentage ToPercentage() => new(Value * 100m);
+
     public decimal ApplyTo(decimal value) => value * Value;
 
     public override string ToString() => Value.ToString(CultureInfo.InvariantCulture);
+
     public static explicit operator decimal(Ratio value) => value.Value;
+
     public static explicit operator Ratio(decimal value) => new(value);
 }

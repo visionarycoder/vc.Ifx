@@ -1,5 +1,3 @@
-
-
 namespace vc.Ifx.Pipeline;
 
 public interface IServiceRegistry

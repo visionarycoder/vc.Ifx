@@ -5,26 +5,37 @@ public sealed class FtpStorageOptions
 {
     /// <summary>DNS name or IP address, without scheme, path or credentials.</summary>
     public required string Host { get; init; }
+
     /// <summary>Explicit endpoint port; defaults to 21, including explicit FTPS.</summary>
     public int Port { get; init; } = 21;
+
     /// <summary>FTP login name.</summary>
     public required string Username { get; init; }
+
     /// <summary>FTP password. Obtain secrets from an external secret store.</summary>
     public required string Password { get; init; }
+
     /// <summary>Require explicit TLS with normal certificate validation.</summary>
     public bool UseSsl { get; init; }
+
     /// <summary>Use passive rather than active data connections.</summary>
     public bool UsePassive { get; init; } = true;
+
     /// <summary>Positive timeout for each connection and read, not an overall deadline.</summary>
     public int TimeoutMilliseconds { get; init; } = 30000;
+
     /// <summary>Enable TCP socket keep-alive.</summary>
     public bool KeepAlive { get; init; }
+
     /// <summary>Legacy transfer mode. Object operations always use binary.</summary>
     public bool UseBinary { get; init; } = true;
+
     /// <summary>Positive copy buffer and SDK transfer chunk size in bytes.</summary>
     public int BufferSize { get; init; } = 8192;
+
     /// <summary>Absolute server directory for object keys only; not a security boundary.</summary>
     public string RootPath { get; init; } = "/";
+
     /// <summary>Credential-free endpoint URI, including IPv6 bracket notation.</summary>
     public string ServerUri => new UriBuilder(UseSsl ? "ftps" : "ftp", Host, Port).Uri.GetLeftPart(UriPartial.Authority);
 

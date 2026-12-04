@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Primitives;
@@ -21,6 +21,7 @@ public class IdentityTests
         Context(new Claim("sub", id), new Claim("tenant_id", tenant));
 
     private static UserProbe User(HttpContext? context) => new(new HttpContextAccessor { HttpContext = context });
+
     private static TenantProbe Tenant(HttpContext? context) => new(new HttpContextAccessor { HttpContext = context });
 
     [TestMethod]
@@ -265,6 +266,7 @@ public class IdentityTests
     private sealed class UserProbe(IHttpContextAccessor accessor) : DefaultUserContextProvider(accessor, NullLogger<DefaultUserContextProvider>.Instance)
     {
         internal Func<UserContext, CancellationToken, Task>? Enrichment { get; set; }
+
         protected override Task EnrichUserContextAsync(UserContext userContext, CancellationToken cancellationToken) =>
             Enrichment is null ? base.EnrichUserContextAsync(userContext, cancellationToken) : Enrichment(userContext, cancellationToken);
     }
@@ -272,10 +274,15 @@ public class IdentityTests
     private sealed class TenantProbe(IHttpContextAccessor accessor) : DefaultTenantContextProvider(accessor, NullLogger<DefaultTenantContextProvider>.Instance)
     {
         internal Func<TenantContext, CancellationToken, Task>? Enrichment { get; set; }
+
         internal TenantContext? Header(HttpContext context) => ExtractTenantFromHeaders(context);
+
         internal TenantContext? Path(HttpContext context) => ExtractTenantFromPath(context);
+
         internal TenantContext? Host(HttpContext context) => ExtractTenantFromSubdomain(context);
+
         internal bool Potential(string value) => IsPotentialTenantId(value);
+
         protected override Task EnrichTenantContextAsync(TenantContext tenantContext, CancellationToken cancellationToken) =>
             Enrichment is null ? base.EnrichTenantContextAsync(tenantContext, cancellationToken) : Enrichment(tenantContext, cancellationToken);
     }

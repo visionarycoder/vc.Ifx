@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
 namespace vc.Ifx.Proxy.Interceptors.Correlation;
+
 /// <summary>
 /// Correlation interceptor that manages correlation IDs for proxy operations.
 /// Order: 0 (executes in the middle of the pipeline).
@@ -13,8 +14,10 @@ public sealed class CorrelationInterceptor : IInterceptor
     private readonly ILogger<CorrelationInterceptor> logger;
     private readonly ICorrelationContext correlationContext;
     private readonly ICorrelationIdGenerator idGenerator;
+
     /// <inheritdoc />
     public int Order => 0;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="CorrelationInterceptor"/> class.
     /// </summary>
@@ -30,6 +33,7 @@ public sealed class CorrelationInterceptor : IInterceptor
         this.correlationContext = correlationContext ?? throw new ArgumentNullException(nameof(correlationContext));
         this.idGenerator = idGenerator ?? throw new ArgumentNullException(nameof(idGenerator));
     }
+
     public async Task<ProxyResponse<T>> InvokeAsync<T>(
         ProxyContext context,
         ProxyDelegate<T> next,

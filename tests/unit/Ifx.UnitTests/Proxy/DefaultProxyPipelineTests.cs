@@ -477,6 +477,7 @@ public class DefaultProxyPipelineTests
     private class TestPriorityInterceptor(string name, List<string> callOrder) : IInterceptor
     {
         public virtual int Order => 10;
+
         public Task<ProxyResponse<T>> InvokeAsync<T>(ProxyContext context, ProxyDelegate<T> next, CancellationToken cancellationToken = default)
         {
             callOrder.Add(name);

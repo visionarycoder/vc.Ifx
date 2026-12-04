@@ -32,7 +32,10 @@ public sealed record HttpUrl
     }
 
     public Uri ToUri() => new(Value, UriKind.Absolute);
+
     public override string ToString() => Value;
+
     public static explicit operator string(HttpUrl value) => value.Value;
+
     public static explicit operator HttpUrl(string value) => new(value);
 }

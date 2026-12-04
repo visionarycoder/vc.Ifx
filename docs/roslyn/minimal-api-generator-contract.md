@@ -2,32 +2,16 @@
 title: Minimal API generator contract v1
 doc_type: reference
 status: active
-last_updated: 2026-09-10
+last_updated: 2026-12-04
 ---
 # Minimal API generator contract v1
 
-Status: attribute contract frozen and endpoint generator implemented locally on
-2026-09-09. Marker constructors, members and defaults remain unchanged. Local
-verification does not close the global framework upgrade gates.
-
-Attribute handoff: STABLE. The abstractions implementation passed 31 package-scoped
-tests with 43/43 executable lines covered and no branch points, plus a zero-warning
-package build in the preceding attribute-only stage. The sequential generator
-stage adds endpoint generation, IFX2000-IFX2007 catalog entries, compiler-package
-checks and ASP.NET in-memory hosting tests.
-
 ## Ownership and compatibility
 
-`vc.Ifx.Generators.Abstractions` targets net10.0/C# 14 and contains passive
-attributes with no package, ASP.NET Core, Roslyn, or service-domain dependencies.
-`vc.Ifx.Generators` remains a netstandard2.0 compiler component. It reads Roslyn
-attribute data by metadata name without loading the abstractions assembly. The
-consumer supplies ASP.NET Core 10 and calls generated registration explicitly.
-WebApi exception handling is optional consumer composition, never a generator
-or marker-package dependency. No shared domain-object library is introduced.
+`Ifx` compiles the passive marker attributes from the [shared sources](../../src/Ifx.Roslyn.Generators/Attributes). `Ifx.Roslyn.Generators` targets netstandard2.0 and reads these attributes by metadata name. Consumers supply ASP.NET Core and register generated routes explicitly. Web API exception handling is optional.
 
 The endpoint marker is the sealed public type
-`vc.Ifx.Generators.Abstractions.Attributes.GenerateEndpointAttribute`, with
+`vc.Ifx.Roslyn.Generators.Attributes.GenerateEndpointAttribute`, with
 `AttributeUsage(Method, AllowMultiple=false, Inherited=false)`.
 
 | Member | Type/default | Meaning |
@@ -121,7 +105,7 @@ acceptance adds no diagnostic, marker member, or serialization API.
 
 Generated registration does not catch handler exceptions, wrap IResult values,
 force status codes, retry handlers, or invent ProblemDetails. Consumers can compose
-vc.Ifx.WebApi's exception middleware/catalog without a hard dependency cycle;
+vc.Ifx.Hosting.AspNetCore.WebApi's exception middleware/catalog without a hard dependency cycle;
 standard ASP.NET binding failures are not promised to flow through that middleware.
 Request cancellation is not reclassified as an internal server failure.
 
@@ -219,7 +203,7 @@ the entire registry from being emitted. No report files are written by the gener
 Consumer shape:
 
 ```csharp
-using vc.Ifx.Generators.Abstractions.Attributes;
+using vc.Ifx.Roslyn.Generators.Attributes;
 using vc.Ifx.Generated;
 
 internal static class HealthEndpoints
@@ -247,54 +231,9 @@ for routes, DI, body/query binding, cancellation, typed results, OpenAPI metadat
 authorization, and optional WebApi exception handling. Attribute tests alone do
 not establish these generator/runtime guarantees or Native AOT compatibility.
 
-## Local verification and handoff
+## Verification
 
-Verified on 2026-09-09 using the existing repository mutex runner:
-
-```powershell
-pwsh -NoProfile -File src/vc.Ifx.Generators/Verification/Test-WebApiIntegration.ps1
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -BuildOnly -Project src/vc.Ifx.Generators/Verification/PackageSmoke.proj
-```
-
-- Strict coverage gate: 134 passed, zero failed/skipped; 1,437/1,437 executable
-  lines and 516/516 branches (100% each), measured across the entire generator DLL.
-  Artifacts: `test-results/coverage/vc.Ifx.Generators/8c69b8bfb566437b8adb8a449ea31009`.
-- Three ASP.NET in-memory host tests verify route constraints, route/query/header/
-  body binding, DI, typed results, default/named authorization, authorized groups
-  with explicit anonymous override, OpenAPI endpoint metadata, exception pass-through
-  and request cancellation. Source fixtures compile the frozen marker source files;
-  package-based marker loading is proved separately below. Six additional integration
-  cases use real AddIfxWebApi/middleware/catalog with generated endpoints: catalog-backed
-  400/404/500 mappings, application-mapped 422, safe details/type/title/traceId,
-  query-free instance paths, HEAD body suppression, explicit catalog results and
-  request cancellation. A local targets wrapper adds WebApi only to this scoped test
-  build after importing the unchanged shared targets; the generator itself acquires
-  no WebApi runtime dependency.
-- One test deliberately mocks an unresolved Roslyn attribute class to exercise the
-  defensive metadata boundary. Its coverage is not evidence that a compiler emitted
-  or accepted that metadata shape. Compiler-invalid declarations are tested without
-  claiming successful consumer compilation.
-- Release package verification: zero warnings/errors, no NU5104 suppression.
-  Artifacts: `test-results/generator-package/7307d7d14af848a6bb93da33263037b5`.
-  The verifier checks extracted compiler-only contents and private dependency
-  placement, then invokes the installed C# compiler using the actual packed marker
-  DLL, analyzer DLLs and .NET 10 reference assemblies. Positive fixtures include
-  double catch-all, optional constrained, and escaped-literal templates.
-- Existing generator regressions cover unmanaged constraints, null interceptor
-  service arrays, a hidden base property, namespace-qualified hint names, keyword
-  enum fields, overflow (`GEN002`), and duplicate partial Crosswalk declarations.
-  `GEN002` is documented in the generator README/release file and now in the shared
-  catalog's legacy generator inventory. Its existing prefix is a compatibility
-  exception, not a new ID allocation or renumbering.
-
-Reconciled 2026-09-10: `Microsoft.AspNetCore.Routing` 2.3.12 is centrally managed;
-the generator's private PackageReference has no temporary `VersionOverride`.
-TestHost 10.0.0 is supplied by infrastructure. Keep global plan gates In-flight.
-The generator has no runtime reference to the net10 abstractions package. The
-WebApi-specific integration is verified; final combined release acceptance remains
-with Orchestrator. Arbitrary serializer behavior, overlaps beyond the stated route
-key, other compiler/IDE hosts, Native AOT and broader legacy unsupported shapes
-remain unproven. Passing measured coverage does not certify these behaviors.
+Run the [framework tests](../../tests/README.md) for compiler diagnostics, generated source and ASP.NET Core hosting behavior.
 
 ## Platform references
 

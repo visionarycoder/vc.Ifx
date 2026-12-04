@@ -18,7 +18,6 @@ using Polly.CircuitBreaker;
 using Polly.Retry;
 using System.Threading.RateLimiting;
 
-
 namespace vc.Ifx.Proxy.Interceptors;
 
 /// <summary>Counts all completions and records one duration per operation.</summary>
@@ -32,12 +31,14 @@ public sealed class MetricsInterceptor : IInterceptor
 
     /// <summary>Creates metrics using the system clock.</summary>
     public MetricsInterceptor(IMetrics metrics) : this(metrics, TimeProvider.System) { }
+
     /// <summary>Creates metrics using an explicit clock.</summary>
     public MetricsInterceptor(IMetrics metrics, TimeProvider timeProvider)
     {
         this.metrics = metrics ?? throw new ArgumentNullException(nameof(metrics));
         clock = timeProvider ?? throw new ArgumentNullException(nameof(timeProvider));
     }
+
     /// <inheritdoc />
     public Task<TResponse> InvokeAsync<TRequest, TResponse>(TRequest request, Func<TRequest, Task<TResponse>> next)
         where TRequest : IRequest<TResponse> => InvokeAsync(request, PipelineGuard.Adapt(next), CancellationToken.None);

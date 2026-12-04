@@ -64,14 +64,17 @@ public sealed class InvokerTests
         Correlation.CurrentId = null;
         var arrived = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         int count = 0;
-        var local = new LocalFake { Call = async (request, token) =>
+        var local = new LocalFake
+        {
+            Call = async (request, token) =>
         {
             var id = Correlation.CurrentId;
             if (Interlocked.Increment(ref count) == 2) arrived.SetResult();
             await arrived.Task;
             Assert.AreEqual(id, Correlation.CurrentId);
             return id;
-        } };
+        }
+        };
         var invoker = new PipelineInvoker([], new ResolverFake(), local, new LegacyRemote());
         var first = invoker.InvokeAsync<ReadQuery, string?>(new());
         var second = invoker.InvokeAsync<ReadQuery, string?>(new());

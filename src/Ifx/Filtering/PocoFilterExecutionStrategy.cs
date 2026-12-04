@@ -1,6 +1,5 @@
 using System.Linq.Expressions;
 
-
 namespace vc.Ifx.Filtering;
 
 public sealed class PocoFilterExecutionStrategy : IFilterExecutionStrategy

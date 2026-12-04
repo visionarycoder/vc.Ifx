@@ -14,7 +14,6 @@ namespace vc.Ifx.Roslyn.Analyzers.Rules;
 /// </summary>
 internal static class Sec001SqlInjection
 {
-
     public static readonly DiagnosticDescriptor Rule = new(
         DiagnosticIds.Sec001SqlInjectionVector,
         title: "SQL Injection Vector Detected",

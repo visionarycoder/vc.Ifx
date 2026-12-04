@@ -4,6 +4,7 @@
 using Microsoft.Extensions.Logging;
 
 namespace vc.Ifx.Proxy.Interceptors.Auditing;
+
 /// <summary>
 /// Auditing interceptor that emits audit records for proxy operations.
 /// Order: 300 (executes last in the pipeline).
@@ -14,8 +15,10 @@ public sealed class AuditingInterceptor(ILogger<AuditingInterceptor> logger, IEn
 {
     private readonly ILogger<AuditingInterceptor> logger = logger ?? throw new ArgumentNullException(nameof(logger));
     private readonly IEnumerable<IAuditSink> auditSinks = auditSinks ?? throw new ArgumentNullException(nameof(auditSinks));
+
     /// <inheritdoc />
     public int Order => 300;
+
     public async Task<ProxyResponse<T>> InvokeAsync<T>(ProxyContext context, ProxyDelegate<T> next, CancellationToken cancellationToken = default)
     {
         string requestType = context.Request?.GetType().Name ?? "Unknown";
@@ -72,6 +75,7 @@ public sealed class AuditingInterceptor(ILogger<AuditingInterceptor> logger, IEn
             throw;
         }
     }
+
     private async Task EmitAuditRecord(AuditRecord auditRecord, CancellationToken cancellationToken = default)
     {
         foreach (IAuditSink sink in auditSinks)

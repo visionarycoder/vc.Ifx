@@ -13,14 +13,18 @@ public sealed class AzureQueueStorageOptions
     public required string QueueName { get; init; }
     public bool UseManagedIdentity { get; init; }
     public bool CreateQueueIfNotExists { get; init; } = true;
+
     /// <summary>Per-network-operation timeout, not a total workflow deadline.</summary>
     public int TimeoutMilliseconds { get; init; } = 30000;
+
     /// <summary>Positive lifetime in seconds, or -1 for no expiration.</summary>
     public int MessageTimeToLiveSeconds { get; init; } = 604800;
+
     /// <summary>Receive invisibility, between one second and seven days.</summary>
     public int VisibilityTimeoutSeconds { get; init; } = 30;
     public int MaxMessagesToRetrieve { get; init; } = 32;
     public bool EncodeMessages { get; init; } = true;
+
     /// <summary>Additional SDK retry attempts, from zero to ten.</summary>
     public int MaxRetryAttempts { get; init; } = 3;
     public int RetryDelayMilliseconds { get; init; } = 1000;

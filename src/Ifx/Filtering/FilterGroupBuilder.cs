@@ -17,7 +17,9 @@ public sealed class FilterGroupBuilder<T>
     internal FilterGroupBuilder() { }
 
     public FilterGroupBuilder<T> Where(Expression<Func<T, bool>> predicate) => And(predicate);
+
     public FilterGroupBuilder<T> And(Expression<Func<T, bool>> predicate) => Add(predicate, Expression.AndAlso);
+
     public FilterGroupBuilder<T> Or(Expression<Func<T, bool>> predicate) => Add(predicate, Expression.OrElse);
 
     public FilterGroupBuilder<T> Not(Expression<Func<T, bool>> predicate)

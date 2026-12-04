@@ -7,8 +7,10 @@ namespace vc.Ifx.UnitTests.Observability;
 internal sealed class TraceCapture : IDisposable
 {
     private readonly ActivityListener listener;
+
     public ConcurrentQueue<Activity> Started { get; } = new();
     public ConcurrentQueue<Activity> Stopped { get; } = new();
+
     public TraceCapture(ActivitySource source, ActivitySamplingResult sampling = ActivitySamplingResult.AllDataAndRecorded)
     {
         listener = new ActivityListener
@@ -21,5 +23,6 @@ internal sealed class TraceCapture : IDisposable
         };
         ActivitySource.AddActivityListener(listener);
     }
+
     public void Dispose() => listener.Dispose();
 }

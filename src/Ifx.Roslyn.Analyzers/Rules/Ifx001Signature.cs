@@ -6,11 +6,9 @@ using Microsoft.CodeAnalysis.Diagnostics;
 
 namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
-
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public sealed class Ifx001Signature : DiagnosticAnalyzer
 {
-
     public static readonly DiagnosticDescriptor Rule = new(
         id: DiagnosticIds.Ifx001ProxyContractSignature,
         title: "Proxy contract method signature",
@@ -25,7 +23,6 @@ public sealed class Ifx001Signature : DiagnosticAnalyzer
 
     public override void Initialize(AnalysisContext ctx)
     {
-
         ctx.EnableConcurrentExecution();
         ctx.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
         ctx.RegisterSymbolAction(c =>

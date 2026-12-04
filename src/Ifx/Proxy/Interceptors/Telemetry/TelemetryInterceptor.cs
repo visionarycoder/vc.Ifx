@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using System.Diagnostics;
 
 namespace vc.Ifx.Proxy.Interceptors.Telemetry;
+
 /// <summary>
 /// Telemetry interceptor that creates activities and tracks proxy operations.
 /// Order: -50 (executes early in the pipeline after security).
@@ -15,8 +16,10 @@ public sealed class TelemetryInterceptor : IInterceptor
     private static readonly ActivitySource defaultActivitySource = new("Ifx.Proxy");
     private readonly ILogger<TelemetryInterceptor> logger;
     private readonly ActivitySource activitySource;
+
     /// <inheritdoc />
     public int Order => -50;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="TelemetryInterceptor"/> class.
     /// </summary>
@@ -27,6 +30,7 @@ public sealed class TelemetryInterceptor : IInterceptor
         this.logger = logger ?? throw new ArgumentNullException(nameof(logger));
         this.activitySource = activitySource ?? defaultActivitySource;
     }
+
     public async Task<ProxyResponse<T>> InvokeAsync<T>(
         ProxyContext context,
         ProxyDelegate<T> next,

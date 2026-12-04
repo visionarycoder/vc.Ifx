@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text;
 
 namespace vc.Ifx.Conversion;
+
 /// <summary>
 /// Provides extension methods for type conversion operations.
 /// </summary>
@@ -36,6 +37,7 @@ public static class TypeExtensions
             _ => false
         };
     }
+
     /// <summary>
     /// Converts the value to an integer.
     /// </summary>
@@ -63,6 +65,7 @@ public static class TypeExtensions
             _ => defaultValue
         };
     }
+
     /// <summary>
     /// Converts the value to a long.
     /// </summary>
@@ -87,6 +90,7 @@ public static class TypeExtensions
             _ => defaultValue
         };
     }
+
     /// <summary>
     /// Converts the value to a double.
     /// </summary>
@@ -111,6 +115,7 @@ public static class TypeExtensions
             _ => defaultValue
         };
     }
+
     /// <summary>
     /// Converts the value to a decimal.
     /// </summary>
@@ -142,6 +147,7 @@ public static class TypeExtensions
             return defaultValue;
         }
     }
+
     /// <summary>
     /// Converts the value to a float.
     /// </summary>
@@ -166,6 +172,7 @@ public static class TypeExtensions
             _ => defaultValue
         };
     }
+
     /// <summary>
     /// Converts the value to a string.
     /// </summary>
@@ -174,6 +181,7 @@ public static class TypeExtensions
     {
         return value?.ToString() ?? defaultValue;
     }
+
     /// <summary>
     /// Converts the value to a DateTime.
     /// </summary>
@@ -193,6 +201,7 @@ public static class TypeExtensions
             _ => defaultValue
         };
     }
+
     /// <summary>
     /// Converts the value to a DateTimeOffset.
     /// </summary>
@@ -212,6 +221,7 @@ public static class TypeExtensions
             _ => defaultValue
         };
     }
+
     /// <summary>
     /// Converts the value to a Guid.
     /// </summary>
@@ -228,6 +238,7 @@ public static class TypeExtensions
             _ => defaultValue
         };
     }
+
     /// <summary>
     /// Converts the value to a byte.
     /// </summary>
@@ -251,6 +262,7 @@ public static class TypeExtensions
             _ => defaultValue
         };
     }
+
     /// <summary>
     /// Converts the value to a short.
     /// </summary>
@@ -274,6 +286,7 @@ public static class TypeExtensions
             _ => defaultValue
         };
     }
+
     /// <summary>
     /// Converts the value to a char.
     /// </summary>
@@ -291,6 +304,7 @@ public static class TypeExtensions
             _ => defaultValue
         };
     }
+
     /// <summary>
     /// Converts the value to a byte array.
     /// </summary>
@@ -307,6 +321,7 @@ public static class TypeExtensions
             _ => null
         };
     }
+
     /// <summary>
     /// Converts the value to an enum of type TEnum.
     /// </summary>
@@ -329,6 +344,7 @@ public static class TypeExtensions
             _ => defaultValue
         };
     }
+
     /// <summary>
     /// Converts the value to a TimeSpan.
     /// </summary>
@@ -347,6 +363,7 @@ public static class TypeExtensions
             _ => defaultValue
         };
     }
+
     /// <summary>
     /// Converts the value to an array of T where T is the type of the array elements.
     /// </summary>
@@ -372,6 +389,7 @@ public static class TypeExtensions
     /// Converts the value to a nullable boolean, similar to the 'as' operator.
     /// </summary>
     /// <returns>The boolean value, or null if conversion fails.</returns>
+
     public static bool? AsBooleanOrNull<T>(this T? value)
     {
         if (value == null)
@@ -392,6 +410,7 @@ public static class TypeExtensions
             _ => null
         };
     }
+
     /// <summary>
     /// Converts the value to a nullable integer, similar to the 'as' operator.
     /// </summary>
@@ -416,6 +435,7 @@ public static class TypeExtensions
             _ => null
         };
     }
+
     /// <summary>
     /// Converts the value to a nullable long, similar to the 'as' operator.
     /// </summary>
@@ -440,6 +460,7 @@ public static class TypeExtensions
             _ => null
         };
     }
+
     /// <summary>
     /// Converts the value to a nullable double, similar to the 'as' operator.
     /// </summary>
@@ -464,6 +485,7 @@ public static class TypeExtensions
             _ => null
         };
     }
+
     /// <summary>
     /// Converts the value to a nullable decimal, similar to the 'as' operator.
     /// </summary>
@@ -495,6 +517,7 @@ public static class TypeExtensions
             return null;
         }
     }
+
     /// <summary>
     /// Converts the value to a nullable float, similar to the 'as' operator.
     /// </summary>
@@ -519,6 +542,7 @@ public static class TypeExtensions
             _ => null
         };
     }
+
     /// <summary>
     /// Converts the value to a string, similar to the 'as' operator.
     /// </summary>
@@ -529,6 +553,7 @@ public static class TypeExtensions
             return null;
         return value is string stringValue ? stringValue : value.ToString();
     }
+
     /// <summary>
     /// Converts the value to a nullable DateTime, similar to the 'as' operator.
     /// </summary>
@@ -548,6 +573,7 @@ public static class TypeExtensions
             _ => null
         };
     }
+
     /// <summary>
     /// Converts the value to a nullable DateTimeOffset, similar to the 'as' operator.
     /// </summary>
@@ -567,6 +593,7 @@ public static class TypeExtensions
             _ => null
         };
     }
+
     /// <summary>
     /// Converts the value to a nullable Guid, similar to the 'as' operator.
     /// </summary>
@@ -583,6 +610,7 @@ public static class TypeExtensions
             _ => null
         };
     }
+
     /// <summary>
     /// Converts the value to a nullable byte, similar to the 'as' operator.
     /// </summary>
@@ -606,6 +634,7 @@ public static class TypeExtensions
             _ => null
         };
     }
+
     /// <summary>
     /// Converts the value to a nullable short, similar to the 'as' operator.
     /// </summary>
@@ -629,6 +658,7 @@ public static class TypeExtensions
             _ => null
         };
     }
+
     /// <summary>
     /// Converts the value to a nullable char, similar to the 'as' operator.
     /// </summary>
@@ -646,6 +676,7 @@ public static class TypeExtensions
             _ => null
         };
     }
+
     /// <summary>
     /// Converts the value to a nullable TimeSpan, similar to the 'as' operator.
     /// </summary>
@@ -664,6 +695,7 @@ public static class TypeExtensions
             _ => null
         };
     }
+
     /// <summary>
     /// Converts the value to an enum of type TEnum, similar to the 'as' operator.
     /// </summary>

@@ -18,7 +18,6 @@ using Polly.CircuitBreaker;
 using Polly.Retry;
 using System.Threading.RateLimiting;
 
-
 namespace vc.Ifx.Proxy.Interceptors;
 
 /// <summary>Records scoped lifecycle diagnostics without logging request payloads.</summary>
@@ -32,12 +31,14 @@ public sealed class LoggingInterceptor : IInterceptor
 
     /// <summary>Creates a logger using the system clock.</summary>
     public LoggingInterceptor(ILogger<LoggingInterceptor> logger) : this(logger, TimeProvider.System) { }
+
     /// <summary>Creates a logger using an explicit clock.</summary>
     public LoggingInterceptor(ILogger<LoggingInterceptor> logger, TimeProvider timeProvider)
     {
         this.logger = logger ?? throw new ArgumentNullException(nameof(logger));
         clock = timeProvider ?? throw new ArgumentNullException(nameof(timeProvider));
     }
+
     /// <inheritdoc />
     public Task<TResponse> InvokeAsync<TRequest, TResponse>(TRequest request, Func<TRequest, Task<TResponse>> next)
         where TRequest : IRequest<TResponse> => InvokeAsync(request, PipelineGuard.Adapt(next), CancellationToken.None);

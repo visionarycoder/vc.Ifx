@@ -35,7 +35,6 @@ public static class Vbd200ManagerNoBusinessLogic
         if (ProjectAnalyzer.GetLayer(assemblyName!) != Layer.Manager)
             return;
 
-
         var nodes = GetBodyNodes(methodDeclaration).ToList();
         if (nodes.Count == 0)
             return;

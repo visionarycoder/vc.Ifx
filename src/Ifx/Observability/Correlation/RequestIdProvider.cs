@@ -1,4 +1,5 @@
 namespace vc.Ifx.Observability.Correlation;
+
 /// <summary>
 /// Default implementation of <see cref="IRequestIdProvider"/>.
 /// </summary>

@@ -22,6 +22,8 @@ public sealed record PortNumber
     }
 
     public override string ToString() => Value.ToString(CultureInfo.InvariantCulture);
+
     public static explicit operator int(PortNumber value) => value.Value;
+
     public static explicit operator PortNumber(int value) => new(value);
 }

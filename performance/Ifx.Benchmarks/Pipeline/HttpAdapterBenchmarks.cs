@@ -25,12 +25,16 @@ public class HttpAdapterBenchmarks
         if ((await SerializeDispatchDeserialize()).Value != 42) throw new InvalidOperationException("Unexpected HTTP adapter result.");
     }
 
-    [Benchmark] public Task<PayloadResponse> SerializeDispatchDeserialize() =>
+    [Benchmark]
+    public Task<PayloadResponse> SerializeDispatchDeserialize() =>
         dispatcher.DispatchAsync<PayloadRequest, PayloadResponse>(request, endpoint, CancellationToken.None);
+
     [GlobalCleanup] public void Cleanup() => client.Dispose();
 
     public sealed record PayloadRequest(string Content) : IRequest<PayloadResponse>;
+
     public sealed record PayloadResponse(int Value);
+
     private sealed class InMemoryHandler : HttpMessageHandler
     {
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)

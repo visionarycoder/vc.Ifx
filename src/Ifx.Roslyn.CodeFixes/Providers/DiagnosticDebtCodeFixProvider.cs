@@ -127,7 +127,7 @@ public sealed class DiagnosticDebtCodeFixProvider : CodeFixProvider
             if (change.HasValue)
                 changes[change.Value.Span] = change.Value;
         }
-        return [..changes.Values.OrderBy(change => change.Span.Start)];
+        return [.. changes.Values.OrderBy(change => change.Span.Start)];
     }
 
     private static string NormalizePragmaId(string value) => int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var number)

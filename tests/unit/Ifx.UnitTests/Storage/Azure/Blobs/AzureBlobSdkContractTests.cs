@@ -99,6 +99,7 @@ public sealed class AzureBlobSdkContractTests
         response.Headers.TryAddWithoutValidation("x-ms-request-id", "test-request");
         return response;
     }
+
     private static HttpResponseMessage Conflict()
     {
         var response = new HttpResponseMessage(HttpStatusCode.PreconditionFailed)
@@ -108,10 +109,12 @@ public sealed class AzureBlobSdkContractTests
         response.Headers.TryAddWithoutValidation("x-ms-error-code", "ConditionNotMet");
         return response;
     }
+
     private sealed class CallbackHandler(Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> callback) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) => callback(request, cancellationToken);
     }
+
     private sealed class NonseekableStream(byte[] content) : MemoryStream(content)
     {
         public override bool CanSeek => false;

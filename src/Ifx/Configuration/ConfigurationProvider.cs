@@ -9,7 +9,6 @@ namespace vc.Ifx.Configuration;
 public abstract class ConfigurationProvider
     : ComponentBase<ConfigurationProvider>, IConfigurationProvider
 {
-
     protected internal IConfiguration configuration = null!;
     private protected readonly ConcurrentDictionary<string, (object? Value, DateTimeOffset CachedAt)> cache = new();
     private protected readonly SemaphoreSlim refreshSemaphore = new(1, 1);
@@ -182,5 +181,4 @@ public abstract class ConfigurationProvider
     {
         cache.Clear();
     }
-
 }

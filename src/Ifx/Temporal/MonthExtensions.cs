@@ -1,5 +1,5 @@
-
 namespace vc.Ifx.Temporal;
+
 public static class MonthExtensions
 {
     /// <summary>
@@ -7,9 +7,9 @@ public static class MonthExtensions
     /// </summary>
     public static Month Next(this Month month)
     {
-        if(month.Ordinal == 0)
+        if (month.Ordinal == 0)
             return Month.Unknown;
-        if(month.Ordinal == 12)
+        if (month.Ordinal == 12)
             return Month.January;
         return new Month((month.Ordinal + 1) % 13);
     }

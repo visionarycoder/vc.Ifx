@@ -21,6 +21,7 @@ using System.Threading.RateLimiting;
 using vc.Ifx.Proxy.Interceptors.Authentication;
 
 namespace vc.Ifx.Proxy.Interceptors.Security;
+
 /// <summary>
 /// Security enricher that adds user information to the proxy context.
 /// </summary>
@@ -28,10 +29,12 @@ namespace vc.Ifx.Proxy.Interceptors.Security;
 public class UserContextEnricher(IUserContextProvider userProvider) : IProxySecurityEnricher
 {
     private readonly IUserContextProvider userProvider = userProvider ?? throw new ArgumentNullException(nameof(userProvider));
+
     /// <summary>
     /// Gets the execution order for this enricher.
     /// </summary>
     public int Order => 100;
+
     /// <summary>
     /// Enriches the context with current user information.
     /// </summary>

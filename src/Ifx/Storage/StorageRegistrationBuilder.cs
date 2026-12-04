@@ -9,6 +9,7 @@ using vc.Ifx.Storage.Local;
 public sealed class StorageRegistrationBuilder(IServiceCollection services)
 {
     public IServiceCollection Services { get; } = services ?? throw new ArgumentNullException(nameof(services));
+
     /// <summary>
     /// Adds a local file system storage implementation to the factory.
     /// </summary>

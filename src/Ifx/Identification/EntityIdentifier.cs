@@ -8,7 +8,6 @@ public readonly record struct EntityIdentifier<TEntity, TKey>(TKey Value) : IEnt
     where TEntity : class
     where TKey : notnull
 {
-    
     public static EntityIdentifier<TEntity, TKey> Create(TKey value)
     {
         if (EqualityComparer<TKey>.Default.Equals(value, default!))
@@ -19,7 +18,7 @@ public readonly record struct EntityIdentifier<TEntity, TKey>(TKey Value) : IEnt
 
         return new(value);
     }
-    
+
     public override string ToString() => Convert.ToString(Value, CultureInfo.InvariantCulture) ?? string.Empty;
 
     // Boxing for infra (single implementation satisfies both IEntityIdentifier and IPrimitiveValue,
@@ -30,15 +29,15 @@ public readonly record struct EntityIdentifier<TEntity, TKey>(TKey Value) : IEnt
 
     // Conversions
     public static implicit operator EntityIdentifier<TEntity, TKey>(TKey value) => Create(value);
+
     public static explicit operator TKey(EntityIdentifier<TEntity, TKey> identifier) => identifier.Value;
 
-    public static EntityIdentifier<TEntity, TKey> Parse(string text) => TryParse(text, out EntityIdentifier<TEntity, TKey> id) 
-        ? id 
+    public static EntityIdentifier<TEntity, TKey> Parse(string text) => TryParse(text, out EntityIdentifier<TEntity, TKey> id)
+        ? id
         : throw new FormatException($"Invalid {typeof(TKey).Name}.");
 
     public static bool TryParse(string text, out EntityIdentifier<TEntity, TKey> identifier)
     {
-
         identifier = default;
         if (typeof(TKey) == typeof(Guid) && Guid.TryParse(text, out Guid g))
         {
@@ -71,7 +70,5 @@ public readonly record struct EntityIdentifier<TEntity, TKey>(TKey Value) : IEnt
             return true;
         }
         return false;
-
     }
-    
 }

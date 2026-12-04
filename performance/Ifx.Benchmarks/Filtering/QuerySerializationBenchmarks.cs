@@ -23,5 +23,6 @@ public class QuerySerializationBenchmarks
     }
 
     [Benchmark] public string Serialize() => QueryFilterSerializer.Serialize(query);
+
     [Benchmark] public SerializedFilterNode? Deserialize() => QueryFilterSerializer.Deserialize(json);
 }

@@ -13,6 +13,7 @@ namespace vc.Ifx.UnitTests.ProxyHttp;
 public sealed class HttpProxyTransportTests
 {
     private static ProxyContext Context(string? method = null, object? body = null) => new() { Url = "resource", Method = method, Body = body };
+
     private static HttpResponseMessage Response(string body = "{\"value\":7}", HttpStatusCode status = HttpStatusCode.OK)
         => new(status) { Content = new TrackingContent(Encoding.UTF8.GetBytes(body)) };
 
@@ -431,28 +432,37 @@ public sealed class HttpProxyTransportTests
     }
 
     public sealed record Payload(int Value);
+
     private sealed class Cycle { public Cycle? Next { get; set; } }
+
     private sealed class TrackingContent(byte[] bytes) : ByteArrayContent(bytes)
     {
         public bool Disposed { get; private set; }
+
         protected override void Dispose(bool disposing) { Disposed = true; base.Dispose(disposing); }
     }
+
     private sealed class NonseekableStream(byte[] bytes) : MemoryStream(bytes)
     {
         public override bool CanSeek => false;
         public override long Length => throw new NotSupportedException();
         public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
     }
+
     private sealed class CallbackStream(Func<Memory<byte>, CancellationToken, Task<int>> read) : MemoryStream
     {
         public bool Disposed { get; private set; }
+
         public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default) => new(read(buffer, cancellationToken));
+
         protected override void Dispose(bool disposing) { Disposed = true; base.Dispose(disposing); }
     }
+
     private sealed class Handler(Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> send) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) => send(request, cancellationToken);
     }
+
     private sealed class Fixture : IDisposable
     {
         public Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> Callback { get; set; }
@@ -460,6 +470,7 @@ public sealed class HttpProxyTransportTests
         public HttpProxyTransport Transport { get; }
         public int Calls { get; private set; }
         public HttpRequestMessage? LastRequest { get; private set; }
+
         public Fixture(Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>>? callback = null, HttpProxyTransportOptions? options = null)
         {
             Callback = callback ?? ((request, token) => Task.FromResult(Response()));
@@ -467,6 +478,7 @@ public sealed class HttpProxyTransportTests
             { BaseAddress = new Uri("https://unit-test.invalid/api/"), Timeout = Timeout.InfiniteTimeSpan };
             Transport = options is null ? new HttpProxyTransport(Client) : new HttpProxyTransport(Client, options);
         }
+
         public void Dispose() => Client.Dispose();
     }
 }

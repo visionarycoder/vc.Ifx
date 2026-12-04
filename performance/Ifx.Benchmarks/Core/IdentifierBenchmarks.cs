@@ -26,10 +26,15 @@ public class IdentifierBenchmarks
     }
 
     [Benchmark] public EntityIdentifier<Customer, Guid> Construct() => EntityIdentifier<Customer, Guid>.Create(key);
+
     [Benchmark] public bool TryParseValid() => EntityIdentifier<Customer, Guid>.TryParse(text, out var parsed);
+
     [Benchmark] public bool TryParseInvalid() => EntityIdentifier<Customer, Guid>.TryParse("not-a-guid", out var parsed);
+
     [Benchmark] public bool EqualIdentifiers() => identifier == equal;
+
     [Benchmark] public string Serialize() => JsonSerializer.Serialize(identifier, options);
+
     [Benchmark] public EntityIdentifier<Customer, Guid> Deserialize() => JsonSerializer.Deserialize<EntityIdentifier<Customer, Guid>>(json, options);
 
     public sealed class Customer;

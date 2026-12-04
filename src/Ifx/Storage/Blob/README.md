@@ -1,9 +1,13 @@
-# vc.Ifx.Storage.Azure.Blobs
+---
+title: "vc.Ifx.Storage.Blob"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
 
-Azure block blob storage for .NET 10 and C# 14, implementing both `IStorageProvider`
-and `IObjectStorageProvider`. Namespace: `vc.Ifx.Storage.Azure.Blob`.
-The provider owns Azure protocol/configuration volatility; requests and facts stay in
-the inward-only storage abstractions package. There is no duplicate SDK adapter interface.
+# vc.Ifx.Storage.Blob
+
+[AzureBlobStorageProvider](AzureBlobStorageProvider.cs) implements `IStorageProvider` and `IObjectStorageProvider`. Register it with `AddAzureBlobStorage` or `AddNamedAzureBlobStorage`. Import `vc.Ifx.Storage.Blob` for the provider and `vc.Ifx.Storage` for contracts.
 
 ## Construction And Authentication
 
@@ -44,7 +48,7 @@ options are still validated. Client transport/retry settings are not overwritten
 clients are reusable and not disposable; the provider does not own their transport.
 An application-created `HttpClient`/transport remains application-owned.
 
-## Frozen Object Semantics
+## Object Semantics
 
 | Concern | Behavior |
 | --- | --- |
@@ -96,10 +100,9 @@ There is no Polly policy, provider retry loop or stacked retry budget. The SDK a
 transfer partitioning and recovery. Independently wrapping writes in retries requires
 accounting for conditional conflicts and ambiguous outcomes.
 
-## Legacy Compatibility
+## File and directory API
 
-All `IStorageProvider` signatures remain, including filesystem-shaped `FileInfo` and
-`DirectoryInfo` compatibility tokens. They do not describe remote filesystem metadata.
+The asynchronous file API retains `FileInfo` and `DirectoryInfo` compatibility tokens. They do not describe remote filesystem metadata.
 `FileInfo.FullName` is interpreted as a blob name, including drive segments, not as a
 local file to open. Prefer strings and the object interface for portable callers.
 
@@ -121,29 +124,3 @@ Recursive deletion lists then removes observed blobs; neither operation is trans
 or guaranteed to leave the prefix empty under concurrent writes. Missing directories are
 no-ops. File and directory operations await the SDK directly. Disposing the provider rejects new operations but does not cancel calls already
 in progress or invalidate a caller-owned download stream.
-
-## SDK Evidence And Verification
-
-Verified Azure.Storage.Blobs 12.26.0 virtual `BlobClient`/`BlobContainerClient` APIs and
-model-factory signatures with dotnet-inspect, plus the matching official SDK source:
-
-- [BlobClient upload implementation](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Storage.Blobs_12.26.0/sdk/storage/Azure.Storage.Blobs/src/BlobClient.cs) supplies conditional-create semantics.
-- [PartitionedUploader](https://github.com/Azure/azure-sdk-for-net/blob/Azure.Storage.Blobs_12.26.0/sdk/storage/Azure.Storage.Common/src/Shared/PartitionedUploader.cs) handles stream windows at the current position and buffers nonseekable partitions.
-- [Azure naming rules](https://learn.microsoft.com/en-us/rest/api/storageservices/naming-and-referencing-containers--blobs--and-metadata) define service-side naming constraints; this provider intentionally supports a documented subset.
-
-```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -TestSourceScope Storage/Azure/Blobs -TestPackage vc.Ifx.Storage.Azure.Blobs -CoveragePackage vc.Ifx.Storage.Azure.Blobs -Filter FullyQualifiedName~Storage.Azure.Blobs
-```
-
-The serialized source/package-scoped run passed 32 tests with 262/262 lines, 114/114
-branches and 100% methods. Evidence:
-`test-results/coverage/vc.Ifx.Storage.Azure.Blobs/ebbf9f25fcd041cca1846a3814126445/summary.json`.
-Tests mock SDK virtual methods or use the real SDK with an in-memory HTTP handler;
-none contact Azure or an emulator. The transport tests verify the actual conditional
-header, one winner under simulated concurrent create, seekable/nonseekable stream
-ownership and pending-I/O cancellation. They are not evidence of a live Azure deployment.
-Default-client tests inspect construction and URI/configuration only.
-
-The Orchestrator owns final full-suite, zero-warning solution/Release, repack, global
-coverage/security and live-environment integration gates. This scoped result does not
-prove those gates. No aggregator registration or shared build configuration was changed.

@@ -31,7 +31,7 @@ public sealed class RoutingAndDispatchTests
         Assert.AreEqual(remote.EndpointUri, uri);
         Assert.AreEqual(resolution, resolution with { });
         Assert.AreEqual(resolution.GetHashCode(), (resolution with { }).GetHashCode());
-        Assert.AreNotEqual(resolution, resolution with {IsLocal = true});
+        Assert.AreNotEqual(resolution, resolution with { IsLocal = true });
         Assert.IsTrue(resolution.ToString().Contains("remote", StringComparison.Ordinal));
         Assert.ThrowsExactly<ArgumentNullException>(() => new RegistryBasedResolver(null!));
         Assert.ThrowsExactly<ArgumentNullException>(() => resolver.Resolve(null!));
@@ -156,25 +156,32 @@ public sealed class RoutingAndDispatchTests
     public async Task CancellationDuringHttpSendReachesTransport()
     {
         using var source = new CancellationTokenSource();
-        using var handler = new HttpFake {OnSend = token => {source.Cancel(); token.ThrowIfCancellationRequested();}};
+        using var handler = new HttpFake { OnSend = token => { source.Cancel(); token.ThrowIfCancellationRequested(); } };
         using var client = new HttpClient(handler);
         var dispatcher = new HttpRemoteDispatcher(client, new SystemTextJsonSerializer());
         await Assert.ThrowsAsync<OperationCanceledException>(() => dispatcher.DispatchAsync<ReadQuery, string?>(new(), Remote, source.Token));
     }
 
     private static EndpointResolution Remote => new(false, "remote", new Uri("https://service/api"));
+
     private sealed class Request;
+
     private sealed class RequestMiddleRequest;
+
     private sealed class Handler : IRequestHandler<ReadQuery, string?>
     {
         public CancellationToken Token { get; private set; }
-        public Task<string?> HandleAsync(ReadQuery request, CancellationToken ct) {Token = ct; return Task.FromResult<string?>("value");}
+
+        public Task<string?> HandleAsync(ReadQuery request, CancellationToken ct) { Token = ct; return Task.FromResult<string?>("value"); }
     }
+
     private sealed class TrackedContent(string content) : StringContent(content)
     {
         public bool Disposed { get; private set; }
-        protected override void Dispose(bool disposing) {Disposed = true; base.Dispose(disposing);}
+
+        protected override void Dispose(bool disposing) { Disposed = true; base.Dispose(disposing); }
     }
+
     private sealed class HttpFake : HttpMessageHandler
     {
         public HttpRequestMessage? Request { get; private set; }
@@ -186,6 +193,7 @@ public sealed class RoutingAndDispatchTests
         public Exception? Failure { get; set; }
         public Action<CancellationToken>? OnSend { get; set; }
         public TrackedContent ResponseContent { get; private set; } = new("");
+
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             Request = request;
@@ -194,8 +202,9 @@ public sealed class RoutingAndDispatchTests
             OnSend?.Invoke(cancellationToken);
             if (Failure is not null) throw Failure;
             ResponseContent = new(Body);
-            return new HttpResponseMessage(Status) {Content = ResponseContent};
+            return new HttpResponseMessage(Status) { Content = ResponseContent };
         }
-        protected override void Dispose(bool disposing) {Disposed = true; base.Dispose(disposing);}
+
+        protected override void Dispose(bool disposing) { Disposed = true; base.Dispose(disposing); }
     }
 }

@@ -19,6 +19,7 @@ internal sealed class CodeFixHarness : IDisposable
         .Split(Path.PathSeparator).Distinct(StringComparer.OrdinalIgnoreCase)
         .Select(path => MetadataReference.CreateFromFile(path))
     ];
+
     private readonly AdhocWorkspace workspace = new();
 
     internal Document Document(string source, string name = "Fixture.cs", ProjectId? projectId = null)
@@ -83,8 +84,10 @@ internal sealed class CodeFixHarness : IDisposable
             var tree = await document.GetSyntaxTreeAsync(cancellationToken);
             return (await DebtAsync(document)).Where(diagnostic => diagnostic.Location.SourceTree == tree);
         }
+
         public override Task<IEnumerable<Diagnostic>> GetProjectDiagnosticsAsync(Project project, CancellationToken cancellationToken) =>
             Task.FromResult(Enumerable.Empty<Diagnostic>());
+
         public override async Task<IEnumerable<Diagnostic>> GetAllDiagnosticsAsync(Project project, CancellationToken cancellationToken) =>
             await (await project.GetCompilationAsync(cancellationToken))!.WithAnalyzers([new DiagnosticDebtAnalyzer()]).GetAnalyzerDiagnosticsAsync(cancellationToken);
     }

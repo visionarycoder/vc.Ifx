@@ -27,25 +27,32 @@ public class PipelineBenchmarks
     }
 
     [Benchmark(Baseline = true)] public Task<int> DirectDispatch() => dispatcher.DispatchAsync<WorkRequest, int>(request, CancellationToken.None);
+
     [Benchmark] public Task<int> ThroughInterceptors() => invoker.InvokeAsync<WorkRequest, int>(request, CancellationToken.None);
+
     [GlobalCleanup] public void Cleanup() => services.Dispose();
 
     public sealed record WorkRequest : IRequest<int>;
+
     public sealed class Handler : IRequestHandler<WorkRequest, int>
     {
         public Task<int> HandleAsync(WorkRequest request, CancellationToken ct) => Task.FromResult(42);
     }
+
     private sealed class Resolver : IEndpointResolver
     {
         public EndpointResolution Resolve(Type requestType) => new(true);
     }
+
     private sealed class PassThrough : IInterceptor
     {
         public Task<TResponse> InvokeAsync<TRequest, TResponse>(TRequest request, Func<TRequest, Task<TResponse>> next)
             where TRequest : IRequest<TResponse> => next(request);
+
         public Task<TResponse> InvokeAsync<TRequest, TResponse>(TRequest request, Func<TRequest, CancellationToken, Task<TResponse>> next, CancellationToken cancellationToken)
             where TRequest : IRequest<TResponse> => next(request, cancellationToken);
     }
+
     private sealed class UnusedRemote : IRemoteDispatcher
     {
         public Task<TResponse> DispatchAsync<TRequest, TResponse>(TRequest request, EndpointResolution endpoint)

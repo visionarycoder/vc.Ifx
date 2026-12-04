@@ -4,7 +4,6 @@ namespace vc.Ifx.Logging;
 
 public static class LogWriter
 {
-
     // Synchronous Methods
     public static void LogTraceMessage(ILogger logger, string logMessage, Exception? exception = null)
     {

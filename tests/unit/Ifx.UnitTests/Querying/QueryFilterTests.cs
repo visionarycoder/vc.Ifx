@@ -363,6 +363,7 @@ public class QueryFilterTests
     #region Test Helper Classes
 
     private record TestUser(string Name, int Age, bool IsDeleted = false);
+
     private record TestProduct(string Name, decimal Price);
 
     #endregion

@@ -1,6 +1,13 @@
-# Validation
+---
+title: "vc.Ifx.Validation"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
 
-The `Ifx.Validation` namespace provides domain-neutral validation contracts,
+# vc.Ifx.Validation
+
+The `vc.Ifx.Validation` namespace provides domain-neutral validation contracts,
 ordered composition, and immutable structured results in the existing `Ifx` package.
 
 - `IValidator<T>` evaluates a value.
@@ -20,3 +27,5 @@ This capability does not modify Governance LSI gates or replace the existing
 source- and test-revision-pinned CI evidence pipeline.
 
 Tests: `tests/unit/Ifx.UnitTests/Validation/ValidationTests.cs`.
+
+Use [JSON rules](RulesEngine/README.md) for versioned business rules evaluated through `IAsyncValidator<T>`.

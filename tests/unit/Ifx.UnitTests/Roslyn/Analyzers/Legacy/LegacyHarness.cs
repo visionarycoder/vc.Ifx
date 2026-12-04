@@ -34,6 +34,7 @@ internal static class LegacyHarness
     private sealed class RuleAdapter(DiagnosticDescriptor descriptor, Action<AnalysisContext> initialize) : DiagnosticAnalyzer
     {
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [descriptor];
+
         public override void Initialize(AnalysisContext context) => initialize(context);
     }
 }

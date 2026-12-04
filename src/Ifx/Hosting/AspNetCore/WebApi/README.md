@@ -1,14 +1,18 @@
-# vc.Ifx.WebApi
+---
+title: "vc.Ifx.Hosting.AspNetCore.WebApi"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
 
-ASP.NET Core hosting infrastructure for .NET 10: immutable HTTP status metadata,
-safe Problem Details mapping, and replaceable Polly resilience policies.
-Dependencies are Microsoft.AspNetCore.App and Polly.Core; this package has no
-dependency on proxy infrastructure or application domain objects.
+# vc.Ifx.Hosting.AspNetCore.WebApi
+
+Register the ASP.NET Core exception middleware, HTTP status catalog and configurable Polly policies from `Ifx`. Use [proxy hosting](../Proxies/README.md) for outbound proxy policies.
 
 ## Hosting
 
 ```csharp
-using vc.Ifx.WebApi.DependencyInjection;
+using vc.Ifx.Hosting.AspNetCore.WebApi.DependencyInjection;
 
 builder.Services.AddWebApi();
 var app = builder.Build();
@@ -66,7 +70,7 @@ middleware behavior. Caller/request cancellation is linked during writing.
 ## Catalog
 
 ```csharp
-using vc.Ifx.WebApi.Responses;
+using vc.Ifx.Hosting.AspNetCore.WebApi.Responses;
 
 var missing = HttpResponseCatalog.NotFound;
 var status = HttpResponseCatalog.Get(422); // Unprocessable Content
@@ -125,18 +129,3 @@ IWebApiTransientFailureClassifier, IWebApiResiliencePipelineFactory, or
 TimeProvider before AddWebApi to replace defaults. For direct construction,
 the factory accepts an optional classifier and TimeProvider. Test clocks can
 advance retries/timeouts without sleeping.
-
-## Verification
-
-Tests live under tests/unit/Ifx.UnitTests/WebApi and use deterministic fakes.
-Hosting regressions also build and invoke the real built-in exception-handler
-pipeline using a Production WebApplication service provider, without a listener.
-On 2026-09-10, strict Release verification passed 109/109 tests, 280/280 lines and
-116/116 branches (100%), with zero skips/build/test warnings. Evidence:
-`test-results/coverage/vc.Ifx.WebApi/aa310c6abd184df4b7fed25be48871a1/summary.json`.
-All eleven new hosting regressions additionally passed after full-source Release
-test compilation, artifact `test-results/tests/vc.Ifx.UnitTests/723f918ac5ba4b0bb68da8600e2da0b7/tests.trx`.
-The catalog retains prior Debug evidence and exact verification commands.
-Package coverage and solution-wide gates are recorded in the planning section.
-The package is not declared complete until measured line/branch coverage and
-the orchestrator's global verification both pass.

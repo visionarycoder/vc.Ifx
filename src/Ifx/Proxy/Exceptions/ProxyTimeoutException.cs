@@ -5,7 +5,6 @@ namespace vc.Ifx.Proxy.Exceptions;
 /// </summary>
 public class ProxyTimeoutException : ProxyException
 {
-
     /// <summary>
     /// Initializes a new instance of the <see cref="ProxyTimeoutException"/> class.
     /// </summary>
@@ -37,5 +36,4 @@ public class ProxyTimeoutException : ProxyException
     public ProxyTimeoutException(string message, Exception innerException) : base(message, innerException)
     {
     }
-
 }

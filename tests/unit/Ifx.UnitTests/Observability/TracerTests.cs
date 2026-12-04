@@ -162,6 +162,7 @@ public sealed class TracerTests
         caller.Start();
         var gate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         int entered = 0;
+
         async Task<Activity?> Run(string name)
         {
             using var span = tracer.StartSpan(name);
@@ -172,6 +173,7 @@ public sealed class TracerTests
             Assert.AreSame(caller, current!.Parent);
             return current;
         }
+
         var results = await Task.WhenAll(Run("one"), Run("two"));
         Assert.AreNotSame(results[0], results[1]);
         Assert.AreEqual(2, capture.Stopped.Count);

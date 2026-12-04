@@ -9,7 +9,6 @@ namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
 public static class Cq100MethodTooLong
 {
-
     private const int MaxStatements = 80;
 
     public static readonly DiagnosticDescriptor Rule = new(

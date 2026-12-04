@@ -287,6 +287,7 @@ public sealed class MinimalEndpointGeneratorTests
     }
 
     private static GeneratorHarness.Result Run(string source) => GeneratorHarness.Run(Header + source, new MinimalEndpointGenerator());
+
     private static void AssertDiagnostic(GeneratorHarness.Result result, string id)
     {
         result.Diagnostics.Should().Contain(d => d.Id == id && d.Severity == DiagnosticSeverity.Error && d.Location.IsInSource);

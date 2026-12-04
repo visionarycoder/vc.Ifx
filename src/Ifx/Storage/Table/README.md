@@ -1,4 +1,13 @@
-# vc.Ifx.Storage.Azure.Tables
+---
+title: "vc.Ifx.Storage.Table"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
+
+# vc.Ifx.Storage.Table
+
+Register `AddAzureTableStorage` or `AddNamedAzureTableStorage` from `vc.Ifx.Storage.Table`. Resolve `ITableStorageProvider` for table-specific operations.
 
 Azure Table Storage boundary for .NET 10 / C# 14. Existing
 `ITableStorageProvider` signatures and SDK entity types remain compatible.
@@ -81,18 +90,3 @@ rows unconditionally must pass ETag.All or disable concurrency. Invalid names,
 keys, modes, batches and page sizes fail early. Empty keys become consistently
 supported. Partition filters now escape literals. Retry/timeout options now
 actually configure provider-created SDK clients.
-
-## Verification
-
-```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage vc.Ifx.Storage.Azure.Tables -TestSourceScope Data/AzureTables -TestPackage vc.Ifx.Storage.Azure.Tables -Filter FullyQualifiedName~Data.AzureTables -WarningsAsErrors
-```
-
-On 2026-09-09 the strict scoped command passed 25 tests with 100% line coverage
-(281/281), branch coverage (98/98), and method coverage. Warnings are treated as
-errors. Global integration/release gates belong to Orchestrator; package refresh
-belongs to the metadata owner. No tests contact Azure or an emulator.
-
-Primary references: [Table data model](https://learn.microsoft.com/en-us/rest/api/storageservices/understanding-the-table-service-data-model),
-[atomic transactions](https://learn.microsoft.com/en-us/rest/api/storageservices/performing-entity-group-transactions),
-and [SDK filter escaping](https://learn.microsoft.com/en-us/dotnet/api/azure.data.tables.tableclient.createqueryfilter?view=azure-dotnet).

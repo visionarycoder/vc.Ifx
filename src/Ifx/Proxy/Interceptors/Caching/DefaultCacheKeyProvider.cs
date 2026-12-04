@@ -33,6 +33,7 @@ public class DefaultCacheKeyProvider : ICacheKeyProvider
     /// <summary>Uses an explicitly configured custom generator, or the structured default key.</summary>
     public DefaultCacheKeyProvider(CachingOptions options)
         => this.options = options ?? throw new ArgumentNullException(nameof(options));
+
     private static readonly HashSet<string> RelevantHeaders = new(StringComparer.OrdinalIgnoreCase)
     {
         "Accept", "Accept-Language", "Content-Type", "X-API-Version", "Authorization"

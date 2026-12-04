@@ -5,6 +5,7 @@ using Microsoft.Extensions.Logging;
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
 namespace vc.Ifx.Proxy.Interceptors.Security;
+
 /// <summary>
 /// Security interceptor that handles authentication and authorization for proxy operations.
 /// Order: -200 (executes early in the pipeline).
@@ -14,8 +15,10 @@ public sealed class SecurityInterceptor : IInterceptor
     private readonly ILogger<SecurityInterceptor> logger;
     private readonly IEnumerable<IProxySecurityEnricher> enrichers;
     private readonly IEnumerable<IProxyAuthorizationPolicy> policies;
+
     /// <inheritdoc />
     public int Order => -200;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="SecurityInterceptor"/> class.
     /// </summary>
@@ -31,6 +34,7 @@ public sealed class SecurityInterceptor : IInterceptor
         this.enrichers = enrichers ?? throw new ArgumentNullException(nameof(enrichers));
         this.policies = policies ?? throw new ArgumentNullException(nameof(policies));
     }
+
     public async Task<ProxyResponse<T>> InvokeAsync<T>(
         ProxyContext context,
         ProxyDelegate<T> next,

@@ -11,6 +11,13 @@ last_updated: 2026-12-04
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
 
+### Ifx 4.0.1 documentation, layout and interceptor review, 2026-12-04
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex
+Updated: 2026-12-04
+Notes: Updated the runtime guides, API index and test instructions. Normalized C# spacing and verified token equivalence before applying the version and ordering edits. All 31 built-in interceptors declare Order. Preserved public namespaces, interface defaults and the ordering adapter. The [quality run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47271563999) for 979c01d passed 4,182 tests and 48 coverage infrastructure checks. The [VBD run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47271564016) passed. The final documentation revision runs both workflows again.
+
 ### C# source layout, 2026-12-04
 
 Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete

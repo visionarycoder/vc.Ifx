@@ -36,18 +36,21 @@ internal static class AnalyzerHarness
             new CompilationWithAnalyzersOptions(options, null, concurrent, false, false));
         ImmutableArray<Diagnostic> diagnostics = await driver.GetAnalyzerDiagnosticsAsync(cancellationToken);
         Assert.IsFalse(diagnostics.Any(diagnostic => diagnostic.Id == "AD0001"), string.Join(Environment.NewLine, diagnostics));
-        return [..diagnostics.OrderBy(diagnostic => diagnostic.Location.SourceSpan.Start).ThenBy(diagnostic => diagnostic.Id, StringComparer.Ordinal)];
+        return [.. diagnostics.OrderBy(diagnostic => diagnostic.Location.SourceSpan.Start).ThenBy(diagnostic => diagnostic.Id, StringComparer.Ordinal)];
     }
 
     private sealed class OptionsProvider(Dictionary<string, string>? values, Action? onRead) : AnalyzerConfigOptionsProvider
     {
         private readonly AnalyzerConfigOptions options = new DictionaryOptions(values ?? new());
+
         public override AnalyzerConfigOptions GlobalOptions => new DictionaryOptions(new());
+
         public override AnalyzerConfigOptions GetOptions(SyntaxTree tree)
         {
             onRead?.Invoke();
             return options;
         }
+
         public override AnalyzerConfigOptions GetOptions(AdditionalText textFile) => options;
     }
 

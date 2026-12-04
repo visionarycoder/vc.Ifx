@@ -22,6 +22,8 @@ public sealed record PageSize
     }
 
     public override string ToString() => Value.ToString(CultureInfo.InvariantCulture);
+
     public static explicit operator int(PageSize value) => value.Value;
+
     public static explicit operator PageSize(int value) => new(value);
 }

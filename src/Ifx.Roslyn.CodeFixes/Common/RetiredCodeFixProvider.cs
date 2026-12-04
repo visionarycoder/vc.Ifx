@@ -9,8 +9,10 @@ public abstract class RetiredCodeFixProvider : CodeFixProvider
 {
     /// <inheritdoc />
     public override ImmutableArray<string> FixableDiagnosticIds => ImmutableArray<string>.Empty;
+
     /// <inheritdoc />
     public override FixAllProvider? GetFixAllProvider() => null;
+
     /// <inheritdoc />
     public override Task RegisterCodeFixesAsync(CodeFixContext context)
     {

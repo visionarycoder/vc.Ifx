@@ -24,7 +24,8 @@ public class RegistrationTests
 {
     private static ServiceProvider Build(IServiceCollection services) => services.BuildServiceProvider(new ServiceProviderOptions
     {
-        ValidateScopes = true, ValidateOnBuild = true
+        ValidateScopes = true,
+        ValidateOnBuild = true
     });
 
     internal static void ConfigureJwt(JwtOptions options)
@@ -239,18 +240,23 @@ public class RegistrationTests
 
     public sealed class CustomUser(IHttpContextAccessor accessor, ILogger<DefaultUserContextProvider> logger)
         : DefaultUserContextProvider(accessor, logger);
+
     public sealed class CustomTenant(IHttpContextAccessor accessor, ILogger<DefaultTenantContextProvider> logger)
         : DefaultTenantContextProvider(accessor, logger);
+
     public sealed class CustomToken(HttpClient client, JwtOptions options, ILogger<DefaultTokenProvider> logger)
         : DefaultTokenProvider(client, options, logger);
+
     public sealed class AllowPolicy : IProxyAuthorizationPolicy
     {
         public Task<bool> IsAuthorizedAsync(ProxyContext context, CancellationToken cancellationToken = default) => Task.FromResult(true);
     }
+
     public sealed class DenyPolicy : IProxyAuthorizationPolicy
     {
         public Task<bool> IsAuthorizedAsync(ProxyContext context, CancellationToken cancellationToken = default) => Task.FromResult(false);
     }
+
     public sealed class FirstEnricher : IProxySecurityEnricher
     {
         public Task EnrichAsync(ProxyContext context, CancellationToken cancellationToken = default)
@@ -259,6 +265,7 @@ public class RegistrationTests
             return Task.CompletedTask;
         }
     }
+
     public sealed class SecondEnricher : IProxySecurityEnricher
     {
         public Task EnrichAsync(ProxyContext context, CancellationToken cancellationToken = default)
@@ -267,6 +274,7 @@ public class RegistrationTests
             return Task.CompletedTask;
         }
     }
+
     public sealed class ExtraSink : IAuditSink
     {
         public Task WriteAsync(AuditRecord auditRecord, CancellationToken cancellationToken = default) => Task.CompletedTask;

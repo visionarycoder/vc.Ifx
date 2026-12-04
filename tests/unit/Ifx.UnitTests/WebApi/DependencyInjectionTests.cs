@@ -26,7 +26,7 @@ public sealed class DependencyInjectionTests
         Assert.IsInstanceOfType<WebApiResiliencePipelineFactory>(provider.GetRequiredService<IWebApiResiliencePipelineFactory>());
         Assert.AreSame(TimeProvider.System, provider.GetRequiredService<TimeProvider>());
         Assert.IsNotNull(provider.GetRequiredService<IWebApiResiliencePipelineFactory>().CreatePipeline());
-        var context = new DefaultHttpContext {RequestServices = provider};
+        var context = new DefaultHttpContext { RequestServices = provider };
         context.Request.Method = "GET";
         context.Response.Body = new MemoryStream();
         var handler = provider.GetServices<IExceptionHandler>().Single();
@@ -49,8 +49,8 @@ public sealed class DependencyInjectionTests
         var services = new ServiceCollection().AddLogging();
         services.AddSingleton(mapper).AddSingleton(classifier).AddSingleton(factory).AddSingleton(clock);
         services.AddWebApi(
-            options => {options.IncludeExceptionDetails = true; options.Map<ArgumentException>(422, "Invalid content");},
-            options => {options.EnableTimeout = false; options.UseJitter = false;});
+            options => { options.IncludeExceptionDetails = true; options.Map<ArgumentException>(422, "Invalid content"); },
+            options => { options.EnableTimeout = false; options.UseJitter = false; });
         using var provider = services.BuildServiceProvider();
         Assert.AreSame(mapper, provider.GetRequiredService<IProblemDetailsExceptionMapper>());
         Assert.AreSame(classifier, provider.GetRequiredService<IWebApiTransientFailureClassifier>());
@@ -65,12 +65,12 @@ public sealed class DependencyInjectionTests
     [TestMethod]
     public async Task InvalidOptionsFailAtHostStartup()
     {
-        foreach (bool invalidRetry in new[] {true, false})
+        foreach (bool invalidRetry in new[] { true, false })
         {
             var builder = Host.CreateApplicationBuilder();
             builder.Services.AddWebApi(
-                options => {if (!invalidRetry) options.DefaultTitle = "";},
-                options => {if (invalidRetry) options.EnableRetry = true;});
+                options => { if (!invalidRetry) options.DefaultTitle = ""; },
+                options => { if (invalidRetry) options.EnableRetry = true; });
             using var host = builder.Build();
             await Assert.ThrowsAsync<ArgumentException>(() => host.StartAsync());
         }

@@ -17,6 +17,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 
 namespace vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors;
+
 /// <summary>
 /// Extension methods for configuring proxy interceptors in the dependency injection container.
 /// </summary>
@@ -57,6 +58,7 @@ public static class ProxyInterceptorExtensions
             .AddResilienceInterceptor()
             .AddAuditingInterceptor();
     }
+
     /// Adds the security interceptor (order -200).
     public static IServiceCollection AddSecurityInterceptor(this IServiceCollection services)
     {
@@ -64,6 +66,7 @@ public static class ProxyInterceptorExtensions
         services.AddInterceptor<SecurityInterceptor>();
         return services;
     }
+
     /// Adds security enrichers and authorization policies.
     public static IServiceCollection AddSecurityEnricher<TEnricher>(this IServiceCollection services)
         where TEnricher : class, IProxySecurityEnricher
@@ -72,6 +75,7 @@ public static class ProxyInterceptorExtensions
         services.TryAddEnumerable(ServiceDescriptor.Transient<IProxySecurityEnricher, TEnricher>());
         return services;
     }
+
     /// Adds an authorization policy.
     public static IServiceCollection AddAuthorizationPolicy<TPolicy>(this IServiceCollection services)
         where TPolicy : class, IProxyAuthorizationPolicy
@@ -80,6 +84,7 @@ public static class ProxyInterceptorExtensions
         services.TryAddEnumerable(ServiceDescriptor.Transient<IProxyAuthorizationPolicy, TPolicy>());
         return services;
     }
+
     /// Adds JWT Bearer enricher with a token provider.
     public static IServiceCollection AddJwtBearerEnricher(
         this IServiceCollection services,
@@ -97,6 +102,7 @@ public static class ProxyInterceptorExtensions
         services.AddScoped<IProxySecurityEnricher>(provider => provider.GetRequiredService<JwtBearerEnricher>());
         return services;
     }
+
     /// Adds the telemetry interceptor with its core-defined order.
     public static IServiceCollection AddTelemetryInterceptor(this IServiceCollection services)
     {
@@ -105,6 +111,7 @@ public static class ProxyInterceptorExtensions
         services.AddInterceptor<TelemetryInterceptor>();
         return services;
     }
+
     /// Adds the correlation interceptor with its core-defined order.
     public static IServiceCollection AddCorrelationInterceptor(this IServiceCollection services)
     {
@@ -114,6 +121,7 @@ public static class ProxyInterceptorExtensions
         services.AddInterceptor<CorrelationInterceptor>();
         return services;
     }
+
     /// Adds the logging interceptor with its core-defined order.
     public static IServiceCollection AddLoggingInterceptor(this IServiceCollection services)
     {
@@ -121,6 +129,7 @@ public static class ProxyInterceptorExtensions
         services.AddInterceptor<LoggingInterceptor>();
         return services;
     }
+
     /// Adds the caching interceptor with its core-defined order.
     public static IServiceCollection AddCachingInterceptor(this IServiceCollection services)
     {
@@ -134,6 +143,7 @@ public static class ProxyInterceptorExtensions
         services.AddInterceptor<CachingInterceptor>();
         return services;
     }
+
     /// Adds a proxy cache implementation.
     public static IServiceCollection AddProxyCache<TCache>(this IServiceCollection services)
         where TCache : class, IProxyCache
@@ -142,6 +152,7 @@ public static class ProxyInterceptorExtensions
         services.TryAddSingleton<IProxyCache, TCache>();
         return services;
     }
+
     /// Adds the resilience interceptor with its core-defined order.
     public static IServiceCollection AddResilienceInterceptor(this IServiceCollection services)
     {
@@ -149,6 +160,7 @@ public static class ProxyInterceptorExtensions
         services.AddInterceptor<ResilienceInterceptor>();
         return services;
     }
+
     /// Adds the retry interceptor with its core-defined order.
     public static IServiceCollection AddRetryInterceptor(this IServiceCollection services)
     {
@@ -156,6 +168,7 @@ public static class ProxyInterceptorExtensions
         services.AddInterceptor<RetryInterceptor>();
         return services;
     }
+
     /// Adds the auditing interceptor with its core-defined order.
     public static IServiceCollection AddAuditingInterceptor(this IServiceCollection services)
     {
@@ -164,6 +177,7 @@ public static class ProxyInterceptorExtensions
         services.AddInterceptor<AuditingInterceptor>();
         return services;
     }
+
     /// Adds an audit sink.
     public static IServiceCollection AddAuditSink<TSink>(this IServiceCollection services)
         where TSink : class, IAuditSink
@@ -172,6 +186,7 @@ public static class ProxyInterceptorExtensions
         services.TryAddEnumerable(ServiceDescriptor.Transient<IAuditSink, TSink>());
         return services;
     }
+
     private static void Infrastructure(IServiceCollection services)
     {
         ArgumentNullException.ThrowIfNull(services);

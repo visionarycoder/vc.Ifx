@@ -6,8 +6,6 @@ namespace vc.Ifx.Proxy.Interceptors;
 /// <summary>Caches Query-suffixed requests using application-selected identity-aware keys.</summary>
 public sealed class CachingInterceptor : IInterceptor
 {
-
-
     private readonly ICache cache;
     private readonly Func<object, string> keySelector;
     private readonly TimeSpan ttl;
@@ -15,7 +13,7 @@ public sealed class CachingInterceptor : IInterceptor
     public int Order { get; init; }
 
     /// <summary>Creates a cache interceptor with a positive entry lifetime.</summary>
-    public CachingInterceptor(ICache cache, Func<object, string> keySelector, TimeSpan ttl, int order = 0) 
+    public CachingInterceptor(ICache cache, Func<object, string> keySelector, TimeSpan ttl, int order = 0)
     {
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(ttl, TimeSpan.Zero);
         ArgumentOutOfRangeException.ThrowIfLessThan(order, 0);
@@ -24,6 +22,7 @@ public sealed class CachingInterceptor : IInterceptor
         this.ttl = ttl;
         Order = order;
     }
+
     /// <inheritdoc />
     public Task<TResponse> InvokeAsync<TRequest, TResponse>(TRequest request, Func<TRequest, Task<TResponse>> next)
         where TRequest : IRequest<TResponse> => InvokeAsync(request, PipelineGuard.Adapt(next), CancellationToken.None);

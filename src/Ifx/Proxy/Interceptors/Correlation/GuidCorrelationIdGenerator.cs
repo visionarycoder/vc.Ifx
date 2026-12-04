@@ -19,6 +19,7 @@ using Polly.Retry;
 using System.Threading.RateLimiting;
 
 namespace vc.Ifx.Proxy.Interceptors.Correlation;
+
 /// <summary>
 /// Default correlation ID generator that creates GUIDs.
 /// </summary>

@@ -134,10 +134,13 @@ public sealed class MetricsTests
         using var meter = new Meter(Guid.NewGuid().ToString());
         var failure = new InvalidOperationException("listener");
         int callbacks = 0;
-        using var listener = new MeterListener { InstrumentPublished = (instrument, current) =>
+        using var listener = new MeterListener
+        {
+            InstrumentPublished = (instrument, current) =>
         {
             if (ReferenceEquals(instrument.Meter, meter)) current.EnableMeasurementEvents(instrument);
-        } };
+        }
+        };
         listener.SetMeasurementEventCallback<long>((instrument, value, tags, state) => { callbacks++; throw failure; });
         listener.SetMeasurementEventCallback<double>((instrument, value, tags, state) => { callbacks++; throw failure; });
         listener.Start();

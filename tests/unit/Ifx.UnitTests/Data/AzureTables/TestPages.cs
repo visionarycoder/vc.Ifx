@@ -14,11 +14,13 @@ internal sealed class TestPages<T>(IEnumerable<Page<T>> pages) : AsyncPageable<T
     public CancellationToken Token { get; private set; }
     public Action? OnYield { get; init; }
     public Action? OnComplete { get; init; }
+
     public override async IAsyncEnumerable<Page<T>> AsPages(string? continuationToken = null, int? pageSizeHint = null)
     {
         foreach (var page in pages) yield return page;
         await Task.CompletedTask;
     }
+
     public override async IAsyncEnumerator<T> GetAsyncEnumerator(CancellationToken cancellationToken = default)
     {
         Token = cancellationToken;

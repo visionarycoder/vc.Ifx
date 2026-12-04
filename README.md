@@ -5,6 +5,10 @@
 
 vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for application teams. It is a library and tooling repository; it does not contain an application host. Consumers select and reference the packages their applications require.
 
+## Changes in 4.0.1
+
+All built-in interceptors now declare `Order` explicitly. Priorities and public namespaces are unchanged. The [interceptor inventory](src/Ifx/Proxy/Interceptors/README.md) covers default registration, timing, metrics and the ordering adapter. See the [runtime guide](src/Ifx/README.md) for current namespaces and provider registration. The [runtime API index](docs/component-surface.md) links public types to their source files.
+
 ## Migrating to 4.0
 
 Version 4 changes public type identities and the storage contract. Rebuild consumers after updating the calls below.
@@ -94,7 +98,7 @@ All startup hooks direct agents to the repository's canonical guidance in [AGENT
 
 The shared compiler package and assembly have moved from `Ifx.Roslyn` to `Ifx.Roslyn.Core`. Update direct references and imports to `vc.Ifx.Roslyn.Core` and `vc.Ifx.Roslyn.Core.Diagnostics`, then rebuild. Analyzer, generator, code fix and reporting project names are unchanged.
 
-The centrally configured package version is **4.0.0** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
+The centrally configured package version is **4.0.1** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
 
 ## Consume a package
 
@@ -102,7 +106,7 @@ Add the package reference that matches your application. For example:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Ifx" Version="4.0.0" />
+  <PackageReference Include="Ifx" Version="4.0.1" />
 </ItemGroup>
 ```
 

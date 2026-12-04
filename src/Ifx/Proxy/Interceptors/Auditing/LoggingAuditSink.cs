@@ -19,6 +19,7 @@ using Polly.Retry;
 using System.Threading.RateLimiting;
 
 namespace vc.Ifx.Proxy.Interceptors.Auditing;
+
 /// <summary>
 /// Default audit sink that logs audit records.
 /// </summary>

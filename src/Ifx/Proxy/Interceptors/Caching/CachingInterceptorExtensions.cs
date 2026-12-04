@@ -5,6 +5,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
 namespace vc.Ifx.Proxy.Interceptors.Caching;
+
 /// <summary>
 /// Extension methods for adding caching interceptor services.
 /// </summary>
@@ -42,6 +43,7 @@ public static class CachingInterceptorExtensions
         }));
         return services;
     }
+
     /// <summary>
     /// Adds the caching interceptor with specific configuration.
     /// </summary>

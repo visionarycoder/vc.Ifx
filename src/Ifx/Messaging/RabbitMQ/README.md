@@ -1,13 +1,13 @@
 ---
-title: Ifx.Messaging.RabbitMQ
+title: "vc.Ifx.Messaging.RabbitMQ"
 doc_type: readme
 status: active
-last_updated: 2026-09-13
+last_updated: 2026-12-04
 ---
 
-# Ifx.Messaging.RabbitMQ
+# vc.Ifx.Messaging.RabbitMQ
 
-`Ifx.Messaging.RabbitMQ` provides a durable RabbitMQ transport for `Ifx.Messaging.Abstractions`.
+`vc.Ifx.Messaging.RabbitMQ` provides a durable RabbitMQ transport for `vc.Ifx.Messaging`.
 
 ## Options
 
@@ -57,3 +57,5 @@ services.AddRabbitMqMessaging(options =>
 ServiceProvider provider = services.BuildServiceProvider();
 IMessagePublisher publisher = provider.GetRequiredService<IMessagePublisher>();
 ```
+
+See [messaging contracts and provider selection](../README.md).

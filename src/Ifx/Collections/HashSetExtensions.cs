@@ -18,6 +18,7 @@ public static class HashSetExtensions
         ArgumentNullException.ThrowIfNull(collection);
         target.UnionWith(collection);
     }
+
     /// <summary>
     /// Removes a range of elements from the <see cref="HashSet{T}"/>.
     /// </summary>

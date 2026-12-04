@@ -1,7 +1,13 @@
-# vc.Ifx.Pipeline.Grpc
+---
+title: "vc.Ifx.Transport.Grpc.Dispatch"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
 
-Network transport adapter for vc.Ifx.Pipeline on .NET 10 / C# 14. The direct
-Pipeline and protobuf/gRPC package dependencies are unchanged.
+# vc.Ifx.Transport.Grpc.Dispatch
+
+[GrpcRemoteDispatcher](Dispatch/GrpcRemoteDispatcher.cs) implements remote typed dispatch in `vc.Ifx.Transport.Grpc.Dispatch`. The [protobuf contract](Dispatch/GenericInvoker.proto) defines the unary `GenericInvoker.Invoke` method.
 
 ## Stable Contracts
 
@@ -48,35 +54,6 @@ channels/factories retain their SDK policy, and the wrapper normalizes caller
 cancellation consistently. Configure deadlines/budgets in the host and avoid
 stacking a Pipeline retry policy with gRPC service-config retries.
 
-## Generated Boundaries
+## Generated code
 
-Generated protobuf/gRPC C# stays under obj and is never hand-edited. The current
-generator emits its own warning pragmas including CS8981. The 2026-09-10 metadata
-recheck confirms the redundant package-wide CS8981 suppression has been removed.
-Shared coverage exclusions remain limited to obj/generated-code boundaries.
-No handwritten adapter code
-may be excluded to satisfy coverage.
-
-## Verification
-
-```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage vc.Ifx.Pipeline.Grpc -TestSourceScope PipelineGrpc -TestPackage vc.Ifx.Pipeline.Grpc -Filter FullyQualifiedName~Tests.PipelineGrpc -WarningsAsErrors
-```
-
-Verified 2026-09-09 with the strict command above: 12/12 tests, 53/53 lines and
-18/18 branches (100%), with warnings treated as errors. Evidence:
-`test-results/coverage/vc.Ifx.Pipeline.Grpc/efef7400610c4b3f825f9ac7e30e9c72/summary.json`
-and the adjacent `vc.Ifx.UnitTests/tests.trx`. Coverage includes both handwritten
-adapter files; existing shared obj/generated-code exclusions remain unchanged.
-Tests cover generated-client fakes, protobuf framing through an in-memory HTTP
-handler, and PipelineInvoker-to-gRPC in-flight cancellation without network I/O.
-
-The stale suppression-removal request is resolved; the evidence above is the
-recorded local run, not a fresh measurement from documentation reconciliation.
-[Final local acceptance](../../../../docs/planning/local-verification-20260910.md)
-subsequently passed the full solution, suite, strict coverage, reporting, and
-package checks. Hosted execution and publication remain open; these local results
-are not live endpoint validation.
-
-Primary references: [gRPC cancellation](https://learn.microsoft.com/en-us/aspnet/core/grpc/deadlines-cancellation?view=aspnetcore-10.0)
-and [testing generated clients](https://learn.microsoft.com/en-us/aspnet/core/grpc/test-services?view=aspnetcore-10.0).
+The build generates protobuf and gRPC bindings under `obj`. Change the protocol in the source `.proto` file and verify client and server compatibility. [GenericGrpcClient](Dispatch/GenericGrpcClient.cs) owns the client adapter.

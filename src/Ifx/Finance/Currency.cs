@@ -3,7 +3,6 @@ namespace vc.Ifx.Finance;
 /// <summary>A three-letter uppercase currency code. Validates syntax, not registry membership.</summary>
 public sealed record Currency
 {
-    
     public string Code { get; }
 
     [JsonConstructor]
@@ -21,7 +20,8 @@ public sealed record Currency
     public static Currency Jpy { get; } = new("JPY");
 
     public override string ToString() => Code;
-    public static explicit operator string(Currency value) => value.Code;
-    public static explicit operator Currency(string value) => new(value);
 
+    public static explicit operator string(Currency value) => value.Code;
+
+    public static explicit operator Currency(string value) => new(value);
 }

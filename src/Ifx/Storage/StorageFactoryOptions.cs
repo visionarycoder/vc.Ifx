@@ -56,5 +56,4 @@ public sealed class StorageFactoryOptions
         ArgumentNullException.ThrowIfNull(implementationType);
         implementations[name] = new StorageImplementation(implementationType, options);
     }
-
 }

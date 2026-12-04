@@ -387,10 +387,15 @@ public class StorageImplementationTests
     #region Test Helper Classes
 
     private class TestStorageProvider { }
+
     private class AnotherTestProvider { }
+
     private abstract class AbstractTestProvider { }
+
     private interface ITestProvider { }
+
     private class GenericTestProvider<T> { }
+
     private class TestOptions
     {
         public string Setting { get; set; } = string.Empty;

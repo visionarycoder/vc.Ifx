@@ -7,7 +7,6 @@ namespace vc.Ifx.Querying.Serialization;
 /// </summary>
 public static class QueryFilterSchema
 {
-
     private const string DefaultResourceName = "Ifx.Schemas.queryfilter.schema.json";
     private static readonly Lazy<string> schemaContent = new(() => LoadSchemaFromResource(typeof(QueryFilterSchema).Assembly, DefaultResourceName));
 
@@ -35,5 +34,4 @@ public static class QueryFilterSchema
     {
         File.WriteAllText(path, Content);
     }
-
 }

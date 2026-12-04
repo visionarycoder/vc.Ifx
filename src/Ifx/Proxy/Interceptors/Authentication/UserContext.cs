@@ -76,7 +76,7 @@ public class UserContext
     /// <summary>
     /// Gets a value indicating whether the user context is valid and not expired.
     /// </summary>
-    public bool IsValid => !string.IsNullOrEmpty(UserId) && 
+    public bool IsValid => !string.IsNullOrEmpty(UserId) &&
                           (ExpiresAt is not { } expiry || expiry > DateTimeOffset.UtcNow);
 
     /// <summary>
@@ -84,7 +84,7 @@ public class UserContext
     /// </summary>
     /// <param name="roleName">The role name to check.</param>
     /// <returns>True if the user has the specified role.</returns>
-    public bool HasRole(string roleName) => 
+    public bool HasRole(string roleName) =>
         Roles.Any(r => r.Equals(roleName, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>
@@ -92,7 +92,7 @@ public class UserContext
     /// </summary>
     /// <param name="permission">The permission to check.</param>
     /// <returns>True if the user has the specified permission.</returns>
-    public bool HasPermission(string permission) => 
+    public bool HasPermission(string permission) =>
         Permissions.Any(p => p.Equals(permission, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>
@@ -100,7 +100,7 @@ public class UserContext
     /// </summary>
     /// <param name="roleNames">The role names to check.</param>
     /// <returns>True if the user has any of the specified roles.</returns>
-    public bool HasAnyRole(params string[] roleNames) => 
+    public bool HasAnyRole(params string[] roleNames) =>
         roleNames.Any(HasRole);
 
     /// <summary>
@@ -108,6 +108,6 @@ public class UserContext
     /// </summary>
     /// <param name="roleNames">The role names to check.</param>
     /// <returns>True if the user has all of the specified roles.</returns>
-    public bool HasAllRoles(params string[] roleNames) => 
+    public bool HasAllRoles(params string[] roleNames) =>
         roleNames.All(HasRole);
 }

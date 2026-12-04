@@ -13,5 +13,6 @@ namespace vc.Ifx.UnitTests.Secrets.AzureKeyVault;
 internal sealed class ManualTimeProvider : TimeProvider
 {
     internal DateTimeOffset Now { get; set; } = new(2026, 9, 9, 0, 0, 0, TimeSpan.Zero);
+
     public override DateTimeOffset GetUtcNow() => Now;
 }

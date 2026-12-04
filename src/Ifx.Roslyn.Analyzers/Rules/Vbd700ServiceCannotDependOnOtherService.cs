@@ -58,5 +58,4 @@ public static class Vbd700ServiceCannotDependOnOtherService
 
         return null;
     }
-
 }

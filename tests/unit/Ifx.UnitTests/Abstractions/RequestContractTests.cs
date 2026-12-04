@@ -31,7 +31,9 @@ public sealed class RequestContractTests
     }
 
     private sealed class DerivedRequest : ServiceRequest;
+
     private sealed class TypedRequest : ServiceRequest<int>;
+
     private sealed class FixedClock(DateTimeOffset value) : IClock
     {
         public DateTimeOffset UtcNow => value;

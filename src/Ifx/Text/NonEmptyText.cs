@@ -19,6 +19,8 @@ public sealed record NonEmptyText
     }
 
     public override string ToString() => Value;
+
     public static explicit operator string(NonEmptyText value) => value.Value;
+
     public static explicit operator NonEmptyText(string value) => new(value);
 }

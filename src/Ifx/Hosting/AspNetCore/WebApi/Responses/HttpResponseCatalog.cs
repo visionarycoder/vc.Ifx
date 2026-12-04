@@ -107,22 +107,31 @@ public static class HttpResponseCatalog
 
     /// <summary>Gets standard 401 metadata.</summary>
     public static HttpResponseDefinition Unauthorized => Get(401);
+
     /// <summary>Gets standard 403 metadata.</summary>
     public static HttpResponseDefinition Forbidden => Get(403);
+
     /// <summary>Gets standard 404 metadata.</summary>
     public static HttpResponseDefinition NotFound => Get(404);
+
     /// <summary>Gets standard 409 metadata.</summary>
     public static HttpResponseDefinition Conflict => Get(409);
+
     /// <summary>Gets standard 422 metadata.</summary>
     public static HttpResponseDefinition UnprocessableContent => Get(422);
+
     /// <summary>Gets standard 429 metadata.</summary>
     public static HttpResponseDefinition TooManyRequests => Get(429);
+
     /// <summary>Gets standard 500 metadata.</summary>
     public static HttpResponseDefinition InternalServerError => Get(500);
+
     /// <summary>Gets standard 502 metadata.</summary>
     public static HttpResponseDefinition BadGateway => Get(502);
+
     /// <summary>Gets standard 503 metadata.</summary>
     public static HttpResponseDefinition ServiceUnavailable => Get(503);
+
     /// <summary>Gets standard 504 metadata.</summary>
     public static HttpResponseDefinition GatewayTimeout => Get(504);
 }

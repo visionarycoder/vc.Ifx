@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http;
 using vc.Ifx.Hosting.AspNetCore.WebApi.ExceptionHandling;
 using vc.Ifx.Hosting.AspNetCore.WebApi.Responses;
 using OptionsFactory = Microsoft.Extensions.Options.Options;
@@ -55,7 +55,7 @@ public sealed class ExceptionContractTests
         using var source = new CancellationTokenSource();
         source.Cancel();
         Assert.ThrowsExactly<OperationCanceledException>(() =>
-            Mapper().Map(new DefaultHttpContext {RequestAborted = source.Token}, new Exception()));
+            Mapper().Map(new DefaultHttpContext { RequestAborted = source.Token }, new Exception()));
         var canceled = new TaskCanceledException("private");
         var options = new WebApiExceptionHandlingOptions();
         options.Map<OperationCanceledException>(503, "Overridden");
@@ -114,7 +114,7 @@ public sealed class ExceptionContractTests
         Assert.AreEqual("urn:conflict", type);
         Assert.AreEqual(mapping, mapping with { });
         Assert.AreEqual(mapping.GetHashCode(), (mapping with { }).GetHashCode());
-        Assert.AreNotEqual(mapping, mapping with {StatusCode = 422});
+        Assert.AreNotEqual(mapping, mapping with { StatusCode = 422 });
         Assert.IsTrue(mapping.ToString().Contains("Conflict", StringComparison.Ordinal));
     }
 }

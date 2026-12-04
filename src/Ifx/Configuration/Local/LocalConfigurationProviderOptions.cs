@@ -29,5 +29,4 @@ public sealed class LocalConfigurationProviderOptions : ConfigurationProviderOpt
     /// The base path for configuration files.
     /// </summary>
     public string? BasePath { get; init; }
-
 }

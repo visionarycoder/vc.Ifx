@@ -1,13 +1,13 @@
 ---
-title: Ifx.Messaging.Azure.ServiceBus
+title: "vc.Ifx.Messaging.ServiceBus"
 doc_type: readme
 status: active
-last_updated: 2026-09-13
+last_updated: 2026-12-04
 ---
 
-# Ifx.Messaging.Azure.ServiceBus
+# vc.Ifx.Messaging.ServiceBus
 
-`Ifx.Messaging.Azure.ServiceBus` provides an `IMessageBus` and `IMessagePublisher` implementation backed by `Azure.Messaging.ServiceBus`.
+`vc.Ifx.Messaging.ServiceBus` provides an `IMessageBus` and `IMessagePublisher` implementation backed by `Azure.Messaging.ServiceBus`.
 
 ## Options
 
@@ -23,7 +23,7 @@ Configure `AzureServiceBusOptions` through `IOptions<AzureServiceBusOptions>`.
 
 ```csharp
 using vc.Ifx.Messaging;
-using vc.Ifx.Messaging.Azure.ServiceBus;
+using vc.Ifx.Messaging.ServiceBus;
 
 builder.Services.AddAzureServiceBusMessaging(options =>
 {
@@ -47,3 +47,5 @@ public sealed class OrderPlacedHandler : IMessageHandler<OrderPlacedMessage>
 ```
 
 Published messages are wrapped in `MessageEnvelope`, serialized into the Service Bus message body, and stamped with Service Bus `MessageId` and `CorrelationId` values.
+
+See [messaging contracts and provider selection](../README.md).

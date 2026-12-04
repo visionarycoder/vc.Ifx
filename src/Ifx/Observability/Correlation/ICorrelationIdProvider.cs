@@ -8,7 +8,6 @@ namespace vc.Ifx.Observability.Correlation;
 /// </summary>
 public interface ICorrelationIdProvider
 {
-
     /// <summary>
     /// Gets the current correlation ID.
     /// </summary>
@@ -21,5 +20,4 @@ public interface ICorrelationIdProvider
     /// Sets the current correlation ID.
     /// <param name="correlationId">The correlation ID to set.</param>
     void SetCorrelationId(string correlationId);
-
 }

@@ -1,7 +1,14 @@
+---
+title: "vc.Ifx.Storage.Ftp"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
+
 # vc.Ifx.Storage.Ftp
 
-FTP/explicit FTPS provider for .NET 10 and C# 14. The package implements both the
-legacy `IStorageProvider` and the provider-neutral `IObjectStorageProvider` in
+FTP/explicit FTPS provider for .NET 10 and C# 14. [FtpStorageProvider](FtpStorageProvider.cs) implements both the
+asynchronous `IStorageProvider` and the provider-neutral `IObjectStorageProvider` in
 `vc.Ifx.Storage.Ftp`. Endpoint and protocol volatility stay in
 this provider; application object keys and metadata do not expose filesystem or SDK types.
 
@@ -44,7 +51,7 @@ validation. This is not SFTP or implicit FTPS. Port remains 21 unless explicitly
 not an overall deadline. Use cancellation for a caller deadline. `BufferSize` maps to
 both copy buffers and SDK transfer chunks. No option disables certificate validation.
 
-## Frozen Object Contract
+## Object Contract
 
 The public API is the existing six-member `IObjectStorageProvider`: `Capabilities`,
 `OpenReadAsync`, `WriteAsync`, `GetMetadataAsync`, `DeleteAsync`, and `ListAsync`.
@@ -87,9 +94,9 @@ policy when confinement is required. Listing rejects out-of-directory or malform
 paths, and does not intentionally follow link entries. Direct keys can still traverse
 server-resolved aliases. No symlink security claim or real-server interoperability claim is made.
 
-## Legacy Compatibility
+## File and directory API
 
-All `IStorageProvider` signatures are retained, including `FileInfo` and `DirectoryInfo`.
+The asynchronous file API accepts `FileInfo` and returns `DirectoryInfo` for directory creation.
 These remain filesystem-shaped compatibility tokens, not remote metadata. Prefer string
 paths and the object interface. In particular, a Windows drive-qualified `FileInfo.FullName`
 is rejected; an accepted UNC-shaped value is interpreted as remote path segments.
@@ -122,18 +129,3 @@ APIs using dotnet-inspect, and its NuGet source commit
 - [DownloadStream](https://github.com/robinrodricks/FluentFTP/blob/074f222240ad8e1db7768697db0a4d0a6c3a92cf/FluentFTP/Client/AsyncClient/DownloadStream.cs): stream-based high-level download and token signature.
 - [GetObjectInfo](https://github.com/robinrodricks/FluentFTP/blob/074f222240ad8e1db7768697db0a4d0a6c3a92cf/FluentFTP/Client/AsyncClient/GetObjectInfo.cs): null can represent an error, so the provider does not use it.
 - [GetListing](https://github.com/robinrodricks/FluentFTP/blob/074f222240ad8e1db7768697db0a4d0a6c3a92cf/FluentFTP/Client/AsyncClient/GetListing.cs): STAT handling, unavailable metadata and data-channel error suppression.
-
-## Verification
-
-```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -TestSourceScope Storage/Ftp -TestPackage vc.Ifx.Storage.Ftp -CoveragePackage vc.Ifx.Storage.Ftp -Filter FullyQualifiedName~Storage.Ftp
-```
-
-The serialized runner isolates this package's test sources and inward dependencies. Tests
-use the SDK interface mock for every operation that could connect. Tests of the real default
-client inspect construction/configuration only and never invoke `Connect`. They cover legacy
-and object operations, validation, truthful metadata, client/buffer disposal, failure/status
-translation, cancellation, current input position, nonseekable streams and retry ownership.
-Measured results and the explicit Orchestrator handoff are recorded in the FTP section of
-`docs/planning/framework-upgrade-parallel-plan.md`. Unit coverage is not live-server, full-suite,
-Release, package-publication or repository-wide warning/security-gate evidence.

@@ -109,4 +109,3 @@ public readonly struct NonNegativeAmount<TOwner> : IEquatable<NonNegativeAmount<
     /// <returns><see langword="true"/> when both values differ; otherwise, <see langword="false"/>.</returns>
     public static bool operator !=(NonNegativeAmount<TOwner> left, NonNegativeAmount<TOwner> right) => !left.Equals(right);
 }
-

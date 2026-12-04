@@ -45,5 +45,4 @@ public static class Ifx006SingleClassPerFile
             context.ReportDiagnostic(diagnostic);
         }
     }
-
 }

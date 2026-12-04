@@ -222,16 +222,25 @@ public sealed class S3StorageProvider(IAmazonS3 client, S3StorageOptions options
         public override bool CanWrite => false;
         public override long Length => response.ResponseStream.Length;
         public override long Position { get => response.ResponseStream.Position; set => response.ResponseStream.Position = value; }
+
         public override void Flush() => response.ResponseStream.Flush();
+
         public override int Read(byte[] buffer, int offset, int count) => response.ResponseStream.Read(buffer, offset, count);
+
         public override int Read(Span<byte> buffer) => response.ResponseStream.Read(buffer);
+
         public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default) =>
             response.ResponseStream.ReadAsync(buffer, cancellationToken);
+
         public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken) =>
             response.ResponseStream.ReadAsync(buffer, offset, count, cancellationToken);
+
         public override long Seek(long offset, SeekOrigin origin) => response.ResponseStream.Seek(offset, origin);
+
         public override void SetLength(long value) => throw new NotSupportedException();
+
         public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+
         protected override void Dispose(bool disposing)
         {
             if (disposing)
@@ -242,6 +251,7 @@ public sealed class S3StorageProvider(IAmazonS3 client, S3StorageOptions options
 
             base.Dispose(disposing);
         }
+
         public override async ValueTask DisposeAsync()
         {
             await response.ResponseStream.DisposeAsync().ConfigureAwait(false);

@@ -1,6 +1,13 @@
-# vc.Ifx.Messaging.Azure.Queues
+---
+title: "vc.Ifx.Messaging.Queue"
+doc_type: readme
+status: active
+last_updated: 2026-12-04
+---
 
-.NET 10 / C# 14 Azure Queue Storage transport. The package owns storage communication; callers own processing, idempotency, scheduling, poison handling, and business retry decisions.
+# vc.Ifx.Messaging.Queue
+
+.NET 10 / C# 14 Azure Queue Storage transport. The provider owns storage communication. Callers own processing, idempotency, scheduling, poison handling, and business retry decisions.
 
 ## Stable contract
 
@@ -52,14 +59,4 @@ foreach (var message in await queue.ReceiveMessagesAsync(cancellationToken: toke
 }
 ```
 
-## Verification
-
-Isolated unit tests use virtual `QueueClient` subclasses and an in-memory HTTP transport through the real SDK. No live Azure account, network calls or Azurite are required.
-
-```powershell
-pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -CoveragePackage vc.Ifx.Messaging.Azure.Queues -TestSourceScope Messaging/AzureQueues -TestPackage vc.Ifx.Messaging.Azure.Queues -Filter FullyQualifiedName~Messaging.AzureQueues -WarningsAsErrors
-```
-
-Strict scoped verification passed 17/17 tests, 248/248 lines and 72/72 branches (100% lines, branches and methods), with warnings treated as errors. Evidence: `test-results/coverage/vc.Ifx.Messaging.Azure.Queues/0182bec1f2dc45b3acf54858ef43bea5/vc.Ifx.UnitTests/coverage.opencover.xml`. These scoped results are historical. [Final local acceptance](../../../../docs/planning/local-verification-20260910.md) subsequently passed the full solution, suite, strict coverage, reporting, and packaging. This is not live Azure service validation; hosted execution and publishing checks remain open.
-
-Service semantics: [Put Message](https://learn.microsoft.com/en-us/rest/api/storageservices/put-message), [Get Messages](https://learn.microsoft.com/en-us/rest/api/storageservices/get-messages), [Update Message](https://learn.microsoft.com/en-us/rest/api/storageservices/update-message).
+See [messaging contracts and provider selection](../README.md).

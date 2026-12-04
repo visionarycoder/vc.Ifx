@@ -75,5 +75,4 @@ public static class DiagnosticIds
     public const string Ifx1500AvoidManualCaching = "IFX1500";
     public const string Ifx1501AvoidManualRetryLoop = "IFX1501";
     public const string Ifx1502AvoidManualJwtValidation = "IFX1502";
-
 }

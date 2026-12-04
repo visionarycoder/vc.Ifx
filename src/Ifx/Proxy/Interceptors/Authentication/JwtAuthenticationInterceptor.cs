@@ -6,6 +6,9 @@ namespace vc.Ifx.Proxy.Interceptors.Authentication;
 /// <summary>Acquires outbound bearer credentials without silently swallowing required-token failures.</summary>
 public class JwtAuthenticationInterceptor : IInterceptor
 {
+    /// <inheritdoc />
+    public int Order => 0;
+
     private readonly ITokenProvider tokenProvider;
     private readonly ILogger<JwtAuthenticationInterceptor> logger;
     private readonly JwtOptions options;
