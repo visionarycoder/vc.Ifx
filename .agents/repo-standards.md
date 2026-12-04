@@ -2,7 +2,7 @@
 title: Copilot Instructions: Repository Standards
 doc_type: reference
 status: active
-last_updated: 2026-09-10
+last_updated: 2026-12-04
 ---
 
 # Copilot Instructions: Repository Standards
@@ -32,7 +32,7 @@ Ensure that all generated code, documentation, and automation in this repository
 - **Tests** live under `/tests/` with mirrored structure.
 - **Docs** live under `/docs/` (onboarding, ADRs, contributing).
 - **Best practices** live under `/.agents/skills/`, with the catalog in `.agents/skills-index.md`.
-- **Copilot instructions** live under `/.github/`.
+- **Copilot guidance** lives under `/.agents/`. GitHub discovery adapters live under `/.github/`.
 
 ---
 
@@ -50,7 +50,7 @@ Ensure that all generated code, documentation, and automation in this repository
 
 - Follow **.editorconfig** for formatting.
 - Enforce **linting and static analysis** (e.g., Roslyn analyzers, ESLint).
-- Write **unit tests** for new features; aim for meaningful coverage.
+- Apply the [testing and coverage standard](instructions/testing.instructions.md) to new features.
 - Use **dependency injection** and avoid hard-coded values.
 - Prefer **composition over inheritance**.
 
@@ -81,7 +81,7 @@ Ensure that all generated code, documentation, and automation in this repository
 
 ## Collaboration Standards
 
-- Use **feature branches** (`feat/xyz`), **bugfix branches** (`fix/xyz`).
+- Follow the [branch conventions](instructions/git.instructions.md) or the assigned review branch.
 - Require **code reviews** before merging.
 - Encourage **pairing/mobbing** for complex changes.
 - Keep discussions and decisions documented (issues, ADRs, or capsules).

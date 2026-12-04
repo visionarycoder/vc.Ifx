@@ -5,13 +5,23 @@
 Codex, Claude Code, and Gemini CLI startup hooks direct agents to this file and [.agents/README.md](.agents/README.md). OpenCode loads this root `AGENTS.md` natively. The hook definitions are in `.codex/hooks.json`, `.claude/settings.json`, and `.gemini/settings.json`.
 
 
+## Scope and precedence
+
+These are the maintenance instructions for vc.Ifx. Apply the current assignment and owner decisions first. Use the active plan for claims and evidence, the solution and project files for membership and target frameworks, global.json for SDK selection, Directory.Build.props and Directory.Build.targets for language and coverage, and Directory.Packages.props for dependency versions. Scoped guidance refines these rules only within its declared files. Examples, archived project names and historical verification reports cannot override the current baseline. Stop affected work and report unresolved conflicts.
+
+During a governed application assignment this repository is read-only. Follow the suite’s adopted Governance revision, Scribe procedure, specialist assignments and independent testing rules. A skill or local maintenance checklist grants no suite write authority.
+
+## Maintenance baseline
+
+For coordinated reviews run `npm run instructions:check -- <path-to-vc.Agentic>` to resolve scoped skill references against the adopted checkout. The local check runs without a sibling repository.
+
 - Core runtime and provider code live under `src/ifx` by capability and compile into the single `Ifx` project, assembly, and package. `Ifx` targets `net10.0` and `net10.0-windows`. Only the Windows target includes `Messaging/Msmq` and its package dependency. Roslyn contracts, analyzers, generators, and code fixes remain separate projects. Reporting owns file I/O.
 - Roslyn child projects reference their shared parent. Verify the project inventory and references with `python scripts/Test-ProjectHierarchy.py`.
 - Place shared artifacts in their immediate owning namespace and folder. Do not introduce Abstractions folders or namespace segments in production source.
 
 - Apply Juval Lowy's Volatility-based Decomposition (VBD), modern software practices, and concise communication. Document deliberate compatibility exceptions.
-- Target the latest stable .NET and its current stable C# features. The verified shared baseline is SDK 10.0.401 / C# 14.0. Do not enable preview implicitly; honor any newer explicit user decision and keep shared settings and docs consistent.
-- Do not use underscore-prefixed identifiers.
+- Use the stable SDK selected by global.json and the shared C# language version. The verified shared baseline is SDK 10.0.401 / C# 14.0. Do not enable preview implicitly; honor any newer explicit user decision and keep shared settings and docs consistent.
+- Root production namespaces at `vc.` and follow the owning project and capability. Use file-scoped namespaces and unprefixed identifiers. Do not use underscore-prefixed identifiers.
 - Read `docs/planning/framework-upgrade-parallel-plan.md` first. It is authoritative for assignment boundaries, claim rules and completion criteria. Claim only the assigned section's Status/Owner/Updated/Notes before implementation; do not edit another worker's claimed section without an explicit handoff.
 - Preserve concurrent/user changes. Use `apply_patch` for manual edits. Record actual commands, coverage and remaining gates; do not mark unproven work Complete.
-- Serialize builds/tests through `scripts/Invoke-FrameworkTests.ps1`; use single-node builds (`-m:1 -p:BuildInParallel=false`) and coordinate full-suite checks.
+- Serialize builds/tests through `scripts/Invoke-FrameworkTests.ps1`; use single-node builds (`-m:1 -p:BuildInParallel=false`) and coordinate full-suite checks. A normal test pass does not establish coverage. Run `npm run instructions:check` after guidance or build configuration changes.

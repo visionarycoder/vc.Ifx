@@ -125,7 +125,7 @@ vc.Ifx.Observability passed unchanged with zero warnings/errors. These builds
 prove source compatibility, not full consumer behavior or binary compatibility.
 
 These initial scoped results are superseded by
-[final local acceptance](../../docs/planning/local-verification-20260910.md), which
+[final local acceptance](../../../docs/planning/local-verification-20260910.md), which
 passed the full solution, suite, strict package coverage, reporting, and packaging.
 Hosted execution, publication, and hands-on IDE acceptance remain external checks.
 Primary references: [Polly retry](https://www.pollydocs.org/strategies/retry.html)

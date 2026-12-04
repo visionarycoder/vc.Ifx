@@ -1,9 +1,9 @@
 ---
-applyTo: '**/*'
+applyTo: '**/*.{sql,dbproj,sqlproj,dacpac,psql,mdf}'
 title: GitHub adapter - Database Project Instructions
 doc_type: instruction-adapter
 status: active
-last_updated: 2026-12-01
+last_updated: 2026-12-04
 ---
 
 # Database Project Instructions

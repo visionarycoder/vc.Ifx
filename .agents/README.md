@@ -2,12 +2,12 @@
 title: Agent Assets
 doc_type: index
 status: active
-last_updated: 2026-12-01
+last_updated: 2026-12-04
 ---
 
 # Agent Assets
 
-Canonical agent guidance, skills, and prompts are maintained in [[README]]. Harness adapters are at the repository root and in `.claude/`, `.codex/`, and `.gemini/`. OpenCode loads [[AGENTS]] natively. GitHub Copilot adapters remain under `.github/` because GitHub discovers those files there. GitHub Actions workflows also remain in `.github/workflows/`.
+Start with [AGENTS.md](../AGENTS.md). This folder contains scoped guidance, skills and prompts. Harness adapters are at the repository root and in `.claude/`, `.codex/`, and `.gemini/`. OpenCode loads [[AGENTS]] natively. GitHub Copilot adapters remain under `.github/` because GitHub discovers those files there. GitHub Actions workflows also remain in `.github/workflows/`.
 
 ## Harness entry points
 

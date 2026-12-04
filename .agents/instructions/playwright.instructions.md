@@ -8,9 +8,10 @@ stability: stable
 domain: playwright
 # version semantics: MAJOR / MINOR / PATCH
 title: Playwright Test Instructions
+applyTo: '**/*.spec.ts,**/*.test.ts,**/playwright.config.ts'
 doc_type: instruction
 status: active
-last_updated: 2026-09-10
+last_updated: 2026-12-04
 ---
 
 # Playwright Test Instructions
@@ -29,7 +30,7 @@ Applies to `.spec.ts`, `.test.ts`, and `.playwright.config.ts`.
 - Include setup/teardown logic in `beforeEach` and `afterEach`.
 
 ## Data-Driven Testing
-- Use `test.each([...])` for parameterized scenarios.
+- Declare uniquely named tests in a loop for parameterized scenarios.
 - Include edge cases and boundary values.
 
 ## 📝 Changelog

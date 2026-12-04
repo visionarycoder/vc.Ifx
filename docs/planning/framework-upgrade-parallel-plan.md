@@ -2,12 +2,34 @@
 title: vc.Ifx Parallel Upgrade Plan
 doc_type: plan
 status: active
-last_updated: 2026-11-28
+last_updated: 2026-12-04
 ---
 
 # vc.Ifx Parallel Upgrade Plan
 
 ## Goal
+
+Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
+
+### Instruction consistency review, 2026-12-04
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex; Updated: 2026-12-04; Notes: Reconciled instruction scope, active
+build settings and historical guidance. The following instruction and tooling
+checks passed. The optional analysis scan found no docs/analysis directory.
+No runtime code changed. Runtime tests and coverage were outside this review.
+
+```text
+npm run instructions:check
+npm run instructions:check -- ../agentic
+npm run frontmatter:test
+npm run frontmatter:validate
+npm run solution:markdown:test
+npm run solution:markdown:check
+npm run vbd:artifacts:test
+npm run vbd:analysis:validate
+python scripts/Test-ProjectHierarchy.py
+```
 
 ### Revision storage for delivery records, 2026-12-03
 
@@ -229,7 +251,7 @@ Upgrade and expand the `vc.Ifx` framework packages so each project is production
 
 This plan is optimized for multiple agents working in parallel. Agents should claim one project or one dependency-gate workstream at a time, update the status checkboxes before editing, and avoid changing another agent's project unless the dependency contract requires it.
 
-## Current Acceptance
+## Historical acceptance before consolidation
 
 As of 2026-09-10, all 28 libraries and local Gates 1, 2, 3 and 5 are accepted:
 31 of 32 workstream statuses are Complete. Gate 4 is Blocked on authorized review/
@@ -280,18 +302,14 @@ Every project is complete only when all of these are true:
 - [ ] Nullable warnings, analyzer warnings, and XML documentation warnings are resolved or deliberately documented.
 - [ ] Unit tests cover all public behavior, edge cases, failures, cancellation paths, and DI registration paths.
 - [ ] Coverage is 100% line and branch for the project, excluding generated code by explicit rule.
-- [ ] `dotnet build vc.Ifx.slnx --no-restore -v:minimal` passes with 0 warnings.
+- [ ] The serialized Release build of `vc.Ifx.slnx` passes with 0 warnings.
 - [ ] Targeted test run for the project passes.
 - [ ] Full suite passes or any unrelated failure is recorded with evidence.
 
 ## Target Framework and Language Version Standard
 
-- Every project targets `net10.0` except the Roslyn family.
-- Roslyn family (`vc.Ifx.Roslyn`, `vc.Ifx.Analyzers`, `vc.Ifx.CodeFixes`, `vc.Ifx.Generators`) targets `netstandard2.0` for Roslyn SDK compatibility.
-- Use the latest stable .NET SDK and its current stable C# language version, never preview language features. The verified baseline is SDK `10.0.401` and C# `14.0`, as of 2026-09-09.
-- `global.json` selects SDK `10.0.401`, permits stable patch roll-forward, and disables prerelease SDK selection. `Directory.Build.props` and `Directory.Build.targets` set the effective `LangVersion` to `14.0` for every C# project, including the Roslyn family; the targets assignment overrides remaining project-local `preview` declarations.
-- `vc.Ifx.Generators.Abstractions` targets `net10.0` and follows the default (non-Roslyn) standard.
-- Agents verify the evaluated `TargetFramework` and `LangVersion` for any new or modified project against this standard before marking a project `Complete`. Future SDK/language upgrades must update the shared settings and this standard together after confirming a stable release.
+- The consolidated runtime targets `net10.0` and `net10.0-windows`. The Roslyn core, analyzers, generators and code fixes target `netstandard2.0`. Reporting targets `net10.0`. Read other targets from the projects in the current solution.
+- Follow [AGENTS.md](../../AGENTS.md) for the SDK and language baseline. Verify evaluated properties for any changed project. Framework compatibility and language version are separate concerns.
 
 ## Dependency Order
 

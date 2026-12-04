@@ -1,8 +1,9 @@
 ---
 title: Copilot Instructions: C# Design Patterns
+applyTo: '**/*.cs'
 doc_type: instruction
 status: active
-last_updated: 2026-09-10
+last_updated: 2026-12-04
 ---
 
 # Copilot Instructions: C# Design Patterns
@@ -13,7 +14,7 @@ Ensure generated C# design pattern examples are modern, reproducible, and educat
 
 ## Guidelines
 
-- Use C# 12 / .NET 8+ syntax, forward-compatible with .NET 10.
+- Use the [configured language version](../../AGENTS.md) and APIs supported by each target framework.
 - Show **intent**, **structure**, **code**, **usage**, and **notes**.
 - Prefer interfaces, records, async/await.
 - Avoid outdated constructs (ArrayList, Task.Result).

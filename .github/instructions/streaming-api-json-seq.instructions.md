@@ -1,9 +1,9 @@
 ---
-applyTo: '**/*'
+applyTo: '**/*JsonSeq*.cs,**/*JsonSequence*.cs,**/Streaming/**/*.cs'
 title: GitHub adapter - Streaming API JSON Sequence Instruction
 doc_type: instruction-adapter
 status: active
-last_updated: 2026-12-01
+last_updated: 2026-12-04
 ---
 
 # Streaming API JSON Sequence Instruction

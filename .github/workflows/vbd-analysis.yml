@@ -3,6 +3,11 @@ name: VBD Analysis Validation
 on:
   push:
     paths:
+      - "AGENTS.md"
+      - "Directory.Build.*"
+      - "Directory.Packages.props"
+      - "global.json"
+      - "scripts/tests/instructions.test.js"
       - "scripts/vbd-artifacts.js"
       - "scripts/tests/vbd-artifacts.test.js"
       - "scripts/validate-frontmatter.js"
@@ -18,6 +23,11 @@ on:
       - ".github/workflows/vbd-analysis.yml"
   pull_request:
     paths:
+      - "AGENTS.md"
+      - "Directory.Build.*"
+      - "Directory.Packages.props"
+      - "global.json"
+      - "scripts/tests/instructions.test.js"
       - "scripts/vbd-artifacts.js"
       - "scripts/tests/vbd-artifacts.test.js"
       - "scripts/validate-frontmatter.js"
@@ -48,6 +58,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+
+      - name: Check repository instructions
+        run: node scripts/tests/instructions.test.js
 
       - name: Detect Node validation scripts
         id: detect-node-validation

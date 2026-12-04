@@ -3,17 +3,17 @@ applyTo: "**/*.cs"
 title: Copilot Instructions: Core C# Generation
 doc_type: instruction
 status: active
-last_updated: 2026-09-10
+last_updated: 2026-12-04
 ---
 
 # Copilot Instructions: Core C# Generation
 
 ## Purpose
-Provide domain-aware heuristics for generating clean, modern, testable C# 12 / .NET 8+ code aligned with repository and enterprise standards.
+Provide domain-aware heuristics for generating clean, modern, testable C# code using the [repository baseline](../../AGENTS.md) aligned with repository and enterprise standards.
 
 ## Guiding Principles
 - Prefer readability and maintainability over premature micro-optimizations.
-- Use latest C# features (records, primary constructors, pattern matching, required members).
+- Use supported C# features (records, primary constructors, pattern matching, required members).
 - Favor composition, DI, and small focused types.
 - Keep public surface minimal; internal details encapsulated.
 
@@ -70,12 +70,12 @@ Provide domain-aware heuristics for generating clean, modern, testable C# 12 / .
 
 ## Testing Heuristics
 - Unit tests: deterministic, isolated (Moq for collaborator mocks; FluentAssertions for clarity).
-- Integration tests: exercise real HTTP/database boundaries with test containers or in-memory providers.
+- Exercise actual HTTP and database providers for integration acceptance. Limit in-memory substitutes to isolated checks.
 - Naming: `MethodName_WhenCondition_ShouldOutcome`.
 - Avoid brittle tests tied to implementation details (mock behavior— not internal state).
 
 ## Resilience
-- Apply Polly policies (retry, timeout, circuit breaker, bulkhead) at external integration boundaries only.
+- Apply approved resilience policies (retry, timeout, circuit breaker, bulkhead) at external integration boundaries only.
 - Instrument all resilience policies with logging + metrics.
 - Guard against transient fault amplification (limit max retries + exponential backoff).
 
