@@ -1,9 +1,9 @@
 ---
-applyTo: '**/*'
+applyTo: '**/*.md'
 title: GitHub adapter - Documentation Governance Instruction
 doc_type: instruction-adapter
 status: active
-last_updated: 2026-12-01
+last_updated: 2026-12-04
 ---
 
 # Documentation Governance Instruction

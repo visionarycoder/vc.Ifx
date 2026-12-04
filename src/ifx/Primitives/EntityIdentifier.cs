@@ -1,7 +1,7 @@
 using System.Globalization;
-using Ifx;
+using vc.Ifx;
 
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 public readonly record struct EntityIdentifier<TEntity, TKey>(TKey Value) : IEntityIdentifier, IPrimitiveValue<TKey>
     where TEntity : class

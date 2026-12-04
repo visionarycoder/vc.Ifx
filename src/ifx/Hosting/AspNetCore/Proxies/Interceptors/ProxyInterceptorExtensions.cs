@@ -1,22 +1,23 @@
+using vc.Ifx.Proxy;
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
 using System.Diagnostics;
-using Ifx.Proxy.AspNetCore.Interceptors.Security.Web;
-using Ifx.Proxy.Interceptor.Auditing;
-using Ifx.Proxy.Interceptor.Caching;
-using Ifx.Proxy.Interceptor.Caching.Providers;
-using Ifx.Proxy.Interceptor.Correlation;
-using Ifx.Proxy.Interceptor.Logging;
-using Ifx.Proxy.Interceptor.Resilience;
-using Ifx.Proxy.Interceptor.Retries;
-using Ifx.Proxy.Interceptor.Security;
-using Ifx.Proxy.Interceptor.Telemetry;
+using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Security.Web;
+using vc.Ifx.Proxy.Interceptors.Auditing;
+using vc.Ifx.Proxy.Interceptors.Caching;
+using vc.Ifx.Proxy.Interceptors.Caching.Providers;
+using vc.Ifx.Proxy.Interceptors.Correlation;
+using vc.Ifx.Proxy.Interceptors.Logging;
+using vc.Ifx.Proxy.Interceptors.Resilience;
+using vc.Ifx.Proxy.Interceptors.Retries;
+using vc.Ifx.Proxy.Interceptors.Security;
+using vc.Ifx.Proxy.Interceptors.Telemetry;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 
-namespace Ifx.Proxy.AspNetCore.Interceptors;
+namespace vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors;
 /// <summary>
 /// Extension methods for configuring proxy interceptors in the dependency injection container.
 /// </summary>

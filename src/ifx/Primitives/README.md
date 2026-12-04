@@ -17,7 +17,7 @@ mixing of otherwise identical identifiers, quantities, and codes.
 - `PositiveQuantity<TOwner>` requires values greater than zero;
   `NonNegativeAmount<TOwner>` requires zero or greater; `Percentage<TOwner>` uses
   the inclusive range 0 to 100, not a fractional range.
-- `Month` represents a Gregorian year/month, including leap-year boundaries.
+- `Month` uses ordinals 1 through 12 and reserves 0 for an unknown month.
   `Money` keeps the amount and normalized three-letter currency together and
   rejects arithmetic across different currencies. It does not perform exchange
   rates, rounding policy, or validate membership in a live currency registry.

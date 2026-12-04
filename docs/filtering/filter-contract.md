@@ -2,16 +2,16 @@
 title: Filter Contract
 doc_type: reference
 status: active
-last_updated: 2026-09-10
+last_updated: 2026-12-03
 ---
 # Filter Contract
 
 Filtering owns predicates and portable predicate trees. QuerySpec/database access
 owns query shape, projection and pagination; EF integration owns database translation.
 
-FilterSpec<T> composition is immutable and substitutes parameters without Invoke.
-Captured values follow LINQ expression semantics until ToFilterNode snapshots them.
-The legacy Filter.For<T>() builder remains supported; Build snapshots its children.
+FilterSpec<T> snapshots captured values at construction and caches its predicate.
+Build returns a typed specification. Use BuildNode for the raw node contract.
+See [[../filterspec/README|FilterSpec and QuerySpec]] for versioned JSON and migration.
 Groups snapshot supplied lists, including lists supplied through with expressions.
 
 Portable nodes support comparisons, Boolean members/constants, groups, negation,
@@ -28,7 +28,7 @@ seconds and fractional ticks must survive membership translation and JSON storag
 POCO execution preserves CLR null semantics: guard dereferences explicitly.
 EF collation/null/provider behavior requires separate integration verification.
 
-Polymorphic JSON uses `$type`: condition, group, collection, constant, not.
+Raw node JSON uses `$type` for condition, group, collection, constant, not and members.
 Existing enum values and leaf field names stay unchanged. Applications must enforce
 allowed fields, size/depth limits and authorization before accepting external ASTs.
 

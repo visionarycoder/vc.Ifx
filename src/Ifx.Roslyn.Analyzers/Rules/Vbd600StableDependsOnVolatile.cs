@@ -1,9 +1,9 @@
-using Ifx.Roslyn;
-using Ifx.Analyzers.Helpers;
+using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Analyzers.Helpers;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
 
-namespace Ifx.Analyzers.Rules;
+namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
 /// <summary>
 /// VBD600: Stable component cannot depend on more volatile component

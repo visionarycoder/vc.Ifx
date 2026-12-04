@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace Ifx.Filtering;
+namespace vc.Ifx.Filtering;
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
 [JsonDerivedType(typeof(FilterCondition), "condition")]
@@ -8,4 +8,5 @@ namespace Ifx.Filtering;
 [JsonDerivedType(typeof(FilterCollectionCondition), "collection")]
 [JsonDerivedType(typeof(FilterConstant), "constant")]
 [JsonDerivedType(typeof(FilterNegation), "not")]
+[JsonDerivedType(typeof(FilterMemberComparison), "members")]
 public abstract record FilterNode;

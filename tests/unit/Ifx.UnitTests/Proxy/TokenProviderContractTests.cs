@@ -4,10 +4,10 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.IdentityModel.Tokens;
-using Ifx.Proxy.Interceptor.Authentication.Jwt;
-using Ifx.Proxy.Interceptor.Authentication.Providers;
+using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
+using vc.Ifx.Proxy.Interceptors.Authentication.Providers;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public sealed class TokenProviderContractTests

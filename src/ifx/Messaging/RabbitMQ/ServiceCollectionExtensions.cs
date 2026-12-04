@@ -1,5 +1,4 @@
 using vc.Ifx.Messaging;
-using vc.Ifx.Messaging.ProviderSupport;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;

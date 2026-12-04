@@ -1,7 +1,7 @@
 using Azure.Messaging.ServiceBus;
-using vc.Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging;
 
-namespace vc.Ifx.Messaging.Azure.ServiceBus;
+namespace vc.Ifx.Messaging.ServiceBus;
 
 /// <summary>
 /// Defines configuration for the Azure Service Bus messaging provider.

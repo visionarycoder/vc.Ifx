@@ -1,8 +1,8 @@
 using Grpc.Net.Client;
-using Ifx;
-using Ifx.Pipeline;
+using vc.Ifx;
+using vc.Ifx.Pipeline;
 
-namespace Ifx.Pipeline.Grpc.Dispatch;
+namespace vc.Ifx.Transport.Grpc.Dispatch;
 
 /// <summary>Dispatches through the stable generic gRPC protocol with explicit transport ownership.</summary>
 public sealed class GrpcRemoteDispatcher : IRemoteDispatcher

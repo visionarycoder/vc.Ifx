@@ -2,7 +2,7 @@
 title: Living Architecture Playbook
 doc_type: reference
 status: active
-last_updated: 2026-11-08
+last_updated: 2026-12-04
 ---
 # Living Architecture Playbook
 
@@ -26,7 +26,7 @@ See the current maturity map of practices across specialties:
 
 Specialist guidance is maintained as discoverable skills:
 
-- [Skills catalog](../.github/skills-index.md)
+- [Skills catalog](../.agents/skills-index.md)
 - [Repository instructions](../.github/copilot-instructions.md)
 
 ---

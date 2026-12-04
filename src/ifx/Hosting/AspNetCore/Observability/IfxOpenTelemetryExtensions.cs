@@ -3,7 +3,7 @@ using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 using OpenTelemetry.Trace;
 
-namespace Ifx.Hosting.AspNetCore.Observability;
+namespace vc.Ifx.Hosting.AspNetCore.Observability;
 
 /// <summary>Registers Ifx tracing, metrics, standard ASP.NET instrumentation, and OTLP exporters.</summary>
 public static class IfxOpenTelemetryExtensions

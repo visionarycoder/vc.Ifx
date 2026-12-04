@@ -3,10 +3,10 @@ using Azure.Storage.Blobs;
 using Microsoft.Extensions.Logging.Abstractions;
 using System.Collections.Concurrent;
 using System.Net;
-using Ifx.Storage;
-using Ifx.Storage.Azure.Blobs;
+using vc.Ifx.Storage;
+using vc.Ifx.Storage.Blob;
 
-namespace Ifx.Tests.Storage.Azure.Blobs;
+namespace vc.Ifx.UnitTests.Storage.Azure.Blobs;
 
 [TestClass]
 public sealed class AzureBlobSdkContractTests

@@ -341,7 +341,10 @@
     <Project Path="src/ifx/Ifx.csproj" />
   </Folder>
   <Folder Name="/tests/" />
-  <Folder Name="/scripts/" />
+  <Folder Name="/scripts/">
+    <File Path="scripts/Test-CSharpLayout.ps1" />
+    <File Path="scripts/Test-CSharpLayoutFixtures.ps1" />
+  </Folder>
   <Folder Name="/tests/integration/" />
   <Folder Name="/tests/integration/ifx/">
     <Project Path="tests/integration/Ifx.IntegrationTests/Ifx.IntegrationTests.csproj" />

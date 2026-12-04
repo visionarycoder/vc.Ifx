@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Logging;
 using Moq;
 
-namespace Ifx.Tests;
+namespace vc.Ifx.UnitTests;
 
 /// <summary>
 /// Data-driven unit tests for ComponentBase to ensure 100% code coverage.

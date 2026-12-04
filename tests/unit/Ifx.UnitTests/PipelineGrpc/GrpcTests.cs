@@ -3,10 +3,10 @@ using System.Net;
 using Google.Protobuf;
 using Grpc.Core;
 using Grpc.Net.Client;
-using Ifx;
-using Ifx.Pipeline;
+using vc.Ifx;
+using vc.Ifx.Pipeline;
 
-namespace Ifx.Tests.PipelineGrpc;
+namespace vc.Ifx.UnitTests.PipelineGrpc;
 
 [TestClass]
 public sealed class GrpcTests

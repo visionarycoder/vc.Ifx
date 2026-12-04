@@ -1,4 +1,4 @@
-namespace Ifx.Roslyn;
+namespace vc.Ifx.Roslyn;
 
 /// <summary>
 /// Project classification based on naming conventions and volatility characteristics.

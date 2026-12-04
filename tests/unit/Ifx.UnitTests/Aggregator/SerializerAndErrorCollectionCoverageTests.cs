@@ -1,9 +1,9 @@
 using System.Collections;
 using System.Text.Json;
-using Ifx.Errors;
-using Ifx.Helpers;
+using vc.Ifx.Errors;
+using vc.Ifx;
 
-namespace Ifx.Tests.Aggregator;
+namespace vc.Ifx.UnitTests.Aggregator;
 
 [TestClass]
 public sealed class SerializerAndErrorCollectionCoverageTests

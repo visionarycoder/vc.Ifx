@@ -2,9 +2,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 
-namespace Ifx.Storage;
+namespace vc.Ifx.Messaging.Queue;
 
-using Ifx.Messaging.Azure.Queues;
 
 public static class AzureQueueStorageExtensions
 {

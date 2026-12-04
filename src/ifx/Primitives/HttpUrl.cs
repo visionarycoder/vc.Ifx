@@ -1,4 +1,4 @@
-namespace Wa.Ofm.Accounting.Workday.OneWa.Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>An absolute HTTP(S) URL with a host and no embedded credentials.</summary>
 public sealed record HttpUrl

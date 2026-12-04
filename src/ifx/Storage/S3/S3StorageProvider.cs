@@ -2,9 +2,9 @@ using System.Runtime.CompilerServices;
 using Amazon.Runtime;
 using Amazon.S3;
 using Amazon.S3.Model;
-using Ifx.Storage;
+using vc.Ifx.Storage;
 
-namespace Ifx.Storage.S3;
+namespace vc.Ifx.Storage.S3;
 
 /// <summary>Implements provider-neutral object storage with Amazon S3.</summary>
 public sealed class S3StorageProvider(IAmazonS3 client, S3StorageOptions options) : IObjectStorageProvider

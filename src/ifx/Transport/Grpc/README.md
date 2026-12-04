@@ -73,7 +73,7 @@ handler, and PipelineInvoker-to-gRPC in-flight cancellation without network I/O.
 
 The stale suppression-removal request is resolved; the evidence above is the
 recorded local run, not a fresh measurement from documentation reconciliation.
-[Final local acceptance](../../docs/planning/local-verification-20260910.md)
+[Final local acceptance](../../../../docs/planning/local-verification-20260910.md)
 subsequently passed the full solution, suite, strict coverage, reporting, and
 package checks. Hosted execution and publication remain open; these local results
 are not live endpoint validation.

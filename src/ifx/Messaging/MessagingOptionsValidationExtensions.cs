@@ -1,4 +1,4 @@
-namespace vc.Ifx.Messaging.ProviderSupport;
+namespace vc.Ifx.Messaging;
 
 /// <summary>
 /// Provides guard-clause helpers for messaging provider option validation.

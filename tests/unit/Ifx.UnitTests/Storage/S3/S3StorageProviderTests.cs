@@ -1,11 +1,11 @@
 using Amazon.S3;
 using Amazon.S3.Model;
-using Ifx.Storage;
-using Ifx.Storage.S3;
+using vc.Ifx.Storage;
+using vc.Ifx.Storage.S3;
 using Moq;
 using System.Net;
 
-namespace Ifx.Tests.Storage.S3;
+namespace vc.Ifx.UnitTests.Storage.S3;
 
 [TestClass]
 public sealed class S3StorageProviderTests

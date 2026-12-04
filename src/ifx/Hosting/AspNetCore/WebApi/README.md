@@ -86,7 +86,7 @@ add further method restrictions. Catalog metadata is not a response writer.
 422 uses the current name Unprocessable Content (formerly Unprocessable Entity).
 
 The source-of-truth table is
-[docs/webapi/http-response-catalog.md](../../docs/webapi/http-response-catalog.md).
+[docs/webapi/http-response-catalog.md](../../../../../docs/webapi/http-response-catalog.md).
 Standards: [IANA](https://www.iana.org/assignments/http-status-codes/),
 [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html),
 [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html).

@@ -1,4 +1,4 @@
-namespace Ifx.Pipeline;
+namespace vc.Ifx.Pipeline;
 
 /// <summary>Compatible request dispatch boundary with cooperative cancellation support.</summary>
 public interface ILocalDispatcher

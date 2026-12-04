@@ -1,11 +1,11 @@
-﻿using Ifx.Proxy;
-using Ifx.Proxy.Interceptor.Authentication;
-using Ifx.Proxy.Interceptor.Authentication.Jwt;
-using Ifx.Proxy.Interceptor.Authorization.Policies;
-using Ifx.Proxy.Interceptor.Caching;
-using Ifx.Proxy.Interceptor.Caching.Providers;
+﻿using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Interceptors.Authentication;
+using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
+using vc.Ifx.Proxy.Interceptors.Authorization.Policies;
+using vc.Ifx.Proxy.Interceptors.Caching;
+using vc.Ifx.Proxy.Interceptors.Caching.Providers;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public sealed class LegacyValuePolicyContractTests

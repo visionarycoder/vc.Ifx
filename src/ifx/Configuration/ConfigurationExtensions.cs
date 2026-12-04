@@ -1,11 +1,11 @@
 using Azure.Identity;
-using Ifx;
-using Ifx.Component;
-using Ifx.Pipeline;
-using Ifx.Proxy.Exceptions;
-using Ifx.Querying;
-using Ifx.Querying.Serialization;
-using Ifx.Secrets;
+using vc.Ifx;
+using vc.Ifx.Component;
+using vc.Ifx.Pipeline;
+using vc.Ifx.Proxy.Exceptions;
+using vc.Ifx.Querying;
+using vc.Ifx.Querying.Serialization;
+using vc.Ifx.Providers.Secrets;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Configuration.AzureAppConfiguration;
@@ -20,9 +20,9 @@ using Polly.CircuitBreaker;
 using Polly.Retry;
 using System.Threading.RateLimiting;
 
-using Ifx.Proxy.Interceptor.Configuration.Azure;
+using vc.Ifx.Configuration.Azure.AppConfiguration;
 
-namespace Ifx.Proxy.Interceptor.Configuration;
+namespace vc.Ifx.Configuration;
 
 /// <summary>Registers legacy configuration options or explicitly adds an Azure configuration source.</summary>
 public static class ConfigurationExtensions

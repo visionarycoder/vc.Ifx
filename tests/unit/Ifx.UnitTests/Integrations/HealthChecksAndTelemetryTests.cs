@@ -1,8 +1,8 @@
 using Amazon.S3;
 using Amazon.S3.Model;
 using Confluent.Kafka;
-using Ifx.Hosting.AspNetCore.HealthChecks;
-using Ifx.Hosting.AspNetCore.Observability;
+using vc.Ifx.Hosting.AspNetCore.HealthChecks;
+using vc.Ifx.Hosting.AspNetCore.Observability;
 using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
@@ -11,9 +11,9 @@ using Microsoft.Extensions.Options;
 using Moq;
 using OpenTelemetry.Trace;
 using vc.Ifx.Messaging.Kafka;
-using Ifx.Storage.S3;
+using vc.Ifx.Storage.S3;
 
-namespace Ifx.Tests.Integrations;
+namespace vc.Ifx.UnitTests.Integrations;
 
 [TestClass]
 public sealed class HealthChecksAndTelemetryTests

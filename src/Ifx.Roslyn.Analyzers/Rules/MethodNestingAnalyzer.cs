@@ -1,13 +1,14 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Globalization;
-using Ifx.Roslyn;
+using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Diagnostics;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
 
-namespace Ifx.Analyzers.Rules;
+namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
 /// <summary>Enforces the versioned ordinary-method control-flow nesting policy.</summary>
 [DiagnosticAnalyzer(LanguageNames.CSharp)]

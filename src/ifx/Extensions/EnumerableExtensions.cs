@@ -1,6 +1,6 @@
 using System.Collections.ObjectModel;
 
-namespace Ifx.Extensions;
+namespace vc.Ifx.Extensions;
 public static class EnumerableExtensions
 {
     /// <summary>

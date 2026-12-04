@@ -1,6 +1,6 @@
 using FluentAssertions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using vc.Ifx.Messaging.Azure.ServiceBus;
+using vc.Ifx.Messaging.ServiceBus;
 
 namespace vc.Ifx.Messaging.Azure.ServiceBus.UnitTests;
 

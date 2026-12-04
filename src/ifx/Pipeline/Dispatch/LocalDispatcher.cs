@@ -1,6 +1,6 @@
-using Ifx.Pipeline;
+using vc.Ifx.Pipeline;
 
-namespace Ifx.Pipeline.Dispatch;
+namespace vc.Ifx.Pipeline.Dispatch;
 
 /// <summary>Resolves exact handler contracts from an externally owned service provider.</summary>
 public sealed class LocalDispatcher(IServiceProvider sp) : ILocalDispatcher

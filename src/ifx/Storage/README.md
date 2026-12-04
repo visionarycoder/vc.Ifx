@@ -1,4 +1,19 @@
-# vc.Ifx.Storage.Abstractions
+# vc.Ifx.Storage
+
+## SQLite revision journal
+
+Use `vc.Ifx.Storage.Sqlite.SqliteRevisionStore` with an open SQLite connection
+owned by the caller. Initialize once per database. Use one connection per
+concurrent writer. Commit with revision zero for creation or the last observed
+revision for replacement. A request ID is unique across the journal. Retrying
+an identical write returns the original receipt. Reconcile a stale revision
+before issuing a new request. Retain history for the lifetime of the journal.
+
+One publisher drains NextPublication in order. Apply each receipt to an
+idempotent destination that rejects stale revisions. ConfirmPublication only
+after durable delivery. A restart may redeliver an unconfirmed receipt.
+Content hashes detect inconsistent bytes. The host owns authorization,
+independent evidence, backup and recovery.
 
 > Package migration (2026-11-08): this module is now included in `Ifx`.
 > Separate-package installation and assembly references below are historical.

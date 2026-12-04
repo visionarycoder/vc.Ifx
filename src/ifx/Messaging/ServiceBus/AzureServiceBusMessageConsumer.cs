@@ -1,8 +1,7 @@
 using System.Text.Json;
 using vc.Ifx.Messaging;
-using vc.Ifx.Messaging.ProviderSupport;
 
-namespace vc.Ifx.Messaging.Azure.ServiceBus;
+namespace vc.Ifx.Messaging.ServiceBus;
 
 /// <summary>
 /// Consumes Azure Service Bus messages for a specific payload type.

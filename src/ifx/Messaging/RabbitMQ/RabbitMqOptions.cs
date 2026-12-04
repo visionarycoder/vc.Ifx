@@ -1,4 +1,4 @@
-using vc.Ifx.Messaging.ProviderSupport;
+using vc.Ifx.Messaging;
 using RabbitMQ.Client;
 
 namespace vc.Ifx.Messaging.RabbitMQ;

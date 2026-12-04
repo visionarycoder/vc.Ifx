@@ -1,4 +1,4 @@
-namespace Ifx.Storage;
+namespace vc.Ifx.Storage;
 
 /// <summary>Operations supported by an object storage provider.</summary>
 [Flags]

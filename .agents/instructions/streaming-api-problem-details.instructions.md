@@ -3,17 +3,16 @@ title: Streaming API Problem Details Instruction
 description: RFC 9457 Problem Details for streaming and non-streaming Web API endpoints
 doc_type: instruction
 status: active
-last_updated: 2026-07-29
+last_updated: 2026-12-04
 target_audience: ai
 complexity: medium
 estimated_tokens: 450
-prerequisites:
-  - .agents/instructions/ste-agent-writing-standard.instructions.md
+prerequisites: []
 related_docs:
   - .agents/instructions/streaming-api-json-seq.instructions.md
 related_skills:
-  - rfc-9457-compliance
-appliesTo: '**/*.md'
+  - rfc-fixes-bundle
+applyTo: '**/*ProblemDetails*.cs,**/WebApi/**/*.cs'
 tags:
   - webapi
   - problem-details

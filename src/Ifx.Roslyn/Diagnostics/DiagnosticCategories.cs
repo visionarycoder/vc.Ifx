@@ -1,4 +1,4 @@
-namespace Ifx.Roslyn;
+namespace vc.Ifx.Roslyn.Diagnostics;
 
 /// <summary>Categories for shared Ifx diagnostic descriptors.</summary>
 public static class DiagnosticCategories

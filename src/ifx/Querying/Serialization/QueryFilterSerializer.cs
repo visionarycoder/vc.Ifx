@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Ifx.Querying.Serialization;
+namespace vc.Ifx.Querying.Serialization;
 
 /// <summary>Reads and writes the version-1 structural query-filter format.</summary>
 public static class QueryFilterSerializer

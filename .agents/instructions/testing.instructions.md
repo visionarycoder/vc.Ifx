@@ -8,24 +8,25 @@ stability: stable
 domain: testing
 # version semantics: MAJOR / MINOR / PATCH
 title: Data-Driven Unit & Integration Test Instructions
+applyTo: 'tests/**,**/*Tests.cs,**/*.spec.ts,**/*.test.ts'
 doc_type: instruction
 status: active
-last_updated: 2026-09-10
+last_updated: 2026-12-04
 ---
 
 # Data-Driven Unit & Integration Test Instructions
 
 ## Scope
-Applies to `.cs`, `.ts`, `.spec.ts`, and `.test.ts` files.
+Applies to test projects and matching test files. For governed suites, the TA owns verification design and independent Test Developers implement test changes. Repository maintenance follows [AGENTS.md](../../AGENTS.md).
 
 ## Coverage & Complexity Policy (Long-Term)
-- **Code coverage: 100% required.** Enforced by `Threshold=100` (`line,branch,method`, `total`) in `Directory.Build.props` for every test project. Add tests for new/changed code rather than lowering the threshold.
+- **Code coverage: 100% required.** MSBuild defaults to `Threshold=100` (`line,branch`, `minimum`) in `Directory.Build.targets`. The serialized runner with `-FullCoverage` defers enforcement while merging results. Its final `scripts/coverage/Test-CoverageReport.ps1` check requires every expected package to have all executable lines and branches covered. A report-only run cannot establish acceptance. Ordinary test runs do not measure it. Add tests for new/changed code rather than lowering the threshold.
 - **Cyclomatic complexity: follow best practices.** Enforced by `CA1502` at `dotnet_code_quality.CA1502.threshold = 10` (McCabe-recommended ceiling) in `GlobalAnalyzerConfig.globalconfig`. Refactor methods that exceed the threshold instead of suppressing the diagnostic.
 
 ## Unit Testing
-- C#: Use MSTest 4.0.1 with `[TestMethod]` and `[DataRow(...)]`.
-- Use FluentAssertions 8.8.0 for readable assertions (`Should().Be()`, `Should().BeTrue()`).
-- TypeScript: Use Playwright's `test.each([...])` for parameterized UI tests.
+- C#: Use centrally versioned MSTest with `[TestMethod]` and `[DataRow(...)]`.
+- Use centrally versioned FluentAssertions for readable assertions (`Should().Be()`, `Should().BeTrue()`).
+- TypeScript: Use a loop declaring uniquely named Playwright tests for parameterized UI tests.
 - Separate test data from logic.
 - Include edge cases, nulls, and boundaries.
 - Use mocks/stubs for external dependencies.
@@ -41,7 +42,7 @@ Applies to `.cs`, `.ts`, `.spec.ts`, and `.test.ts` files.
 - **Implementation drift prevention**: Property existence, method signature validation
 
 ## Orleans Grain Testing
-- Use `Orleans.TestingHost 9.2.1` with TestCluster for grain tests.
+- For projects that adopt Orleans, use the approved `Orleans.TestingHost` version with TestCluster for grain tests.
 - Test grain interfaces separately from implementations.
 - Validate grain communication patterns using `GrainFactory.GetGrain<T>(id)`.
 - Test grain lifecycle (activation, deactivation).
@@ -52,7 +53,7 @@ Applies to `.cs`, `.ts`, `.spec.ts`, and `.test.ts` files.
 - TypeScript: Use Playwright for end-to-end flows.
 - Clean up state between runs.
 - Validate side effects (e.g., DB writes, API calls).
-- Multi-target tests: Ensure tests run on both net8.0 and net10.0.
+- Multi-target tests: Run the targets declared by each test project on compatible hosts. Record platform-specific checks separately.
 
 ## 📝 Changelog
 ### 1.1.0 (2026-09-09)

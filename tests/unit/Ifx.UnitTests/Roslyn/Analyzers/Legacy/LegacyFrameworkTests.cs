@@ -1,4 +1,4 @@
-namespace Ifx.Tests.Roslyn.Analyzers.Legacy;
+namespace vc.Ifx.UnitTests.Roslyn.Analyzers.Legacy;
 
 [TestClass]
 public sealed class LegacyFrameworkTests
@@ -9,11 +9,11 @@ public sealed class LegacyFrameworkTests
     [DataRow("string reason, string owner", "\"replace\", null", "replace", "Unknown")]
     [DataRow("string reason, string owner", "\"replace\", \"team\"", "replace", "team")]
     [DataRow("string reason, string owner, int kind", "\"replace\", \"team\", 1", "replace", "team")]
-    [DataRow("string reason, string owner, Kind kind", "\"replace\", \"team\", Wsdot.Idl.Ifx.Attributes.Kind.First", "replace", "team")]
+    [DataRow("string reason, string owner, Kind kind", "\"replace\", \"team\", vc.Ifx.Attributes.Kind.First", "replace", "team")]
     public async Task RefactorMarkersPreserveReasonAndOwner(string parameters, string arguments, string reason, string owner)
     {
-        string source = "namespace Wsdot.Idl.Ifx.Attributes { public enum Kind { First, Second } public class RefactorAttribute : System.Attribute { public RefactorAttribute(" + parameters + ") {} } } " +
-            "[Wsdot.Idl.Ifx.Attributes.Refactor(" + arguments + ")] class C {}";
+        string source = "namespace vc.Ifx.Attributes { public enum Kind { First, Second } public class RefactorAttribute : System.Attribute { public RefactorAttribute(" + parameters + ") {} } } " +
+            "[vc.Ifx.Attributes.Refactor(" + arguments + ")] class C {}";
         var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx002Refactor"));
         Assert.AreEqual(1, diagnostics.Length);
         Assert.AreEqual($"C - Submitted by {owner}: {reason}", diagnostics[0].GetMessage());

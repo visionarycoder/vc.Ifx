@@ -1,8 +1,8 @@
 using BenchmarkDotNet.Attributes;
-using Ifx.Querying.Serialization;
-using SerializedFilterNode = Ifx.Querying.Serialization.FilterNode;
+using vc.Ifx.Querying.Serialization;
+using SerializedFilterNode = vc.Ifx.Querying.Serialization.FilterNode;
 
-namespace Ifx.Benchmarks.Filtering;
+namespace vc.Ifx.Benchmarks.Filtering;
 
 [MemoryDiagnoser]
 public class QuerySerializationBenchmarks

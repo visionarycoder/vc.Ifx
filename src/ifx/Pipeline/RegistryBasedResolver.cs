@@ -1,6 +1,6 @@
-using Ifx.Pipeline;
 
-namespace Ifx.Pipeline.Routing;
+
+namespace vc.Ifx.Pipeline;
 
 /// <summary>Resolves the latest route, defaulting missing registrations to local dispatch.</summary>
 public sealed class RegistryBasedResolver(IServiceRegistry registry) : IEndpointResolver

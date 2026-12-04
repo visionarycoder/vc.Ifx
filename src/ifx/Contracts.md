@@ -1,7 +1,7 @@
 # Ifx Runtime Contracts
 
 > Current ownership (2026-11-08): these types belong directly to Ifx.
-> The Ifx.Abstractions namespace is replaced by Ifx. Component and Data contracts
+> Runtime contracts use the `vc.Ifx` root. Component and Data contracts
 > retain their owning subfolders and namespaces. Legacy service terminology below
 > is retained as historical API guidance; current source declarations govern.
 
@@ -11,7 +11,7 @@ compatible service lifecycle base for .NET 10 / C# 14.
 
 ## Stable Contracts
 
-Existing public signatures and namespaces are retained. ServiceRequest and
+Version 2 changes public namespaces. ServiceRequest and
 ServiceRequest<T> remain empty, mutable, inheritable classes with parameterless
 construction and reference identity; the generic type is a marker, not a new
 payload property. No correlation, diagnostics, options, or shared domain-object

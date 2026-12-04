@@ -1,4 +1,4 @@
-namespace Wa.Ofm.Accounting.Workday.OneWa.Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>A numeric value that is finite and greater than zero.</summary>
 public sealed record PositiveValue<T> where T : struct, INumber<T>

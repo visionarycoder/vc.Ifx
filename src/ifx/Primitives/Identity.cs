@@ -1,20 +1,24 @@
-namespace Wa.Ofm.Accounting.Workday.OneWa.Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>A nonempty GUID whose marker type identifies its domain.</summary>
-public sealed record Identity<T>
+public sealed record Identity<T> : IPrimitiveValue<Guid>
 {
     public Guid Value { get; }
+    Type IPrimitiveValue.ValueType => typeof(Guid);
+    object IPrimitiveValue.BoxedValue => Value;
 
     [JsonConstructor]
     public Identity(Guid value)
     {
         if (value == Guid.Empty)
-            throw new ArgumentException("Identity cannot be empty.", nameof(value));
+            throw new ArgumentException("Identity value cannot be empty.", nameof(value));
         Value = value;
     }
 
+    public static Identity<T> Create(Guid value) => new(value);
     public static Identity<T> New() => new(Guid.CreateVersion7());
-    public static Identity<T> Parse(string value) => new(Guid.Parse(value));
+    public static Identity<T> Parse(string? value) =>
+        TryParse(value, out var identity) ? identity : throw new FormatException("Invalid identity value.");
 
     public static bool TryParse(string? value, [NotNullWhen(true)] out Identity<T>? result)
     {

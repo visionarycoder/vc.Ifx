@@ -128,7 +128,7 @@ responses. Failed `ProxyResponse<T>` results do not implicitly become exceptions
 
 The source under `Proxies/` is a pre-existing, excluded prototype, not a second
 supported compiled API. Active interceptor implementations live in the separate
-`Ifx.Proxy.Interceptor` package. Azure identity, configuration, Polly, and token
+`vc.Ifx.Proxy.Interceptor` package. Azure identity, configuration, Polly, and token
 validation dependencies remain with the implementation packages that use them.
 The core `Ifx.Proxy` package does not expose those providers or depend on Querying.
 
@@ -148,7 +148,7 @@ The corrected legacy authentication registration contract also passed all eight
 targeted tests in Release with warnings as errors, artifact
 `test-results/tests/vc.Ifx.UnitTests/41dc673d374949c0bfe24b837eb3a566/tests.trx`.
 No handwritten source was excluded to achieve coverage.
-[Final local acceptance](../../docs/planning/local-verification-20260910.md)
+[Final local acceptance](../../../docs/planning/local-verification-20260910.md)
 subsequently passed the full suite, warning-free solution build, strict coverage,
 reporting, and package validation. The package is locally complete; hosted
 execution, publication, and hands-on IDE acceptance remain external checks.

@@ -1,4 +1,4 @@
-namespace Ifx.Proxy;
+namespace vc.Ifx.Proxy;
 
 /// <summary>Updates logical headers without changing the caller's public dictionary comparer.</summary>
 public static class ProxyHeaders

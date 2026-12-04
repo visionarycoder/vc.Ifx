@@ -2,12 +2,13 @@ using System.Collections;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
-using Ifx.Extensions;
-using Ifx.Pagination;
-using Ifx.Secrets;
-using Ifx.Errors;
+using vc.Ifx.Extensions;
+using vc.Ifx.Pagination;
+using vc.Ifx.Querying.EntityFrameworkCore.Filtering.Pagination;
+using vc.Ifx.Providers.Secrets;
+using vc.Ifx.Errors;
 
-namespace Ifx.Tests.Aggregator;
+namespace vc.Ifx.UnitTests.Aggregator;
 
 [TestClass]
 public sealed class CompatibilityContractTests

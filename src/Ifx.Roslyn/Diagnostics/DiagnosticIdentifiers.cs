@@ -1,4 +1,4 @@
-namespace Ifx.Roslyn;
+namespace vc.Ifx.Roslyn.Diagnostics;
 
 /// <summary>
 /// Diagnostic identifiers produced by Ifx Roslyn components.

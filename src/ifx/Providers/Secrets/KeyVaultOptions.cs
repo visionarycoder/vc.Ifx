@@ -1,4 +1,4 @@
-namespace Ifx.Secrets.Azure.KeyVault;
+namespace vc.Ifx.Providers.Secrets;
 
 /// <summary>Represents passive configuration for Key Vault and local secret-provider selection.</summary>
 /// <remarks>

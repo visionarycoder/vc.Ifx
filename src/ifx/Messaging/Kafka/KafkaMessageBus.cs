@@ -3,7 +3,6 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using vc.Ifx.Messaging;
-using vc.Ifx.Messaging.ProviderSupport;
 
 namespace vc.Ifx.Messaging.Kafka;
 

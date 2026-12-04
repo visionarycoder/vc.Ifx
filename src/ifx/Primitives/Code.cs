@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
-using Ifx;
+using vc.Ifx;
 
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>
 /// Represents an uppercase domain code with safe identifier characters.

@@ -1,4 +1,4 @@
-namespace Ifx.Proxy.Exceptions;
+namespace vc.Ifx.Proxy.Exceptions;
 
 /// <summary>
 /// Represents an exception that occurs when a proxy operation is canceled.

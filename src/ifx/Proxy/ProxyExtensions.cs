@@ -2,7 +2,7 @@ using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace Ifx.Proxy;
+namespace vc.Ifx.Proxy;
 
 /// <summary>
 /// Extension methods for configuring proxy pipeline services.

@@ -1,12 +1,12 @@
-using Ifx.Generators;
+using vc.Ifx.Roslyn.Generators;
 
-namespace Ifx.Tests.Generators.Implementation;
+namespace vc.Ifx.UnitTests.Generators.Implementation;
 
 [TestClass]
 public sealed class LegacyGeneratorTests
 {
-    private const string Header = "using System; using System.Threading.Tasks; using Ifx.Generators.Attributes; ";
-    private const string EnumerationBase = "namespace Ifx.Primitives { public abstract class Enumeration(int id, string name) { public int Id { get; } = id; public string Name { get; } = name; } }";
+    private const string Header = "using System; using System.Threading.Tasks; using vc.Ifx.Roslyn.Generators.Attributes; ";
+    private const string EnumerationBase = "namespace vc.Ifx.Primitives { public abstract class Enumeration(int id, string name) { public int Id { get; } = id; public string Name { get; } = name; } }";
 
     [TestMethod]
     public void EnumerationDefaultAndExplicitOptionsCompileAndRun()
@@ -28,7 +28,7 @@ public sealed class LegacyGeneratorTests
     [TestMethod]
     [DataRow("[GenerateEnumeration(\"Status\")]")]
     [DataRow("[GenerateEnumeration(\"Status\", \"Missing\")]")]
-    [DataRow("[GenerateEnumeration(\"Status\", DefaultName=\"Busy\", Namespace=\"Output\", EnumerationNamespace=\"Ifx.Primitives\", EnumerationTypeName=\"Enumeration\")]")]
+    [DataRow("[GenerateEnumeration(\"Status\", DefaultName=\"Busy\", Namespace=\"Output\", EnumerationNamespace=\"vc.Ifx.Primitives\", EnumerationTypeName=\"Enumeration\")]")]
     public void EnumerationFallbackAndNamespaceOptionsCompile(string attribute) => GeneratorHarness.Run(
         Header + attribute + " public enum Code { Ready, Busy }" + EnumerationBase, new EnumerationGenerator()).AssertCompiles();
 
@@ -46,8 +46,8 @@ public sealed class LegacyGeneratorTests
 
     [TestMethod]
     public void LegacyEnumerationAttributeNamespaceStillWorks() => GeneratorHarness.Run("""
-        namespace Ifx.Generators { public sealed class GenerateEnumerationAttribute(string name) : System.Attribute { } }
-        [Ifx.Generators.GenerateEnumeration("Status")] public enum Code { Ready }
+        namespace vc.Ifx.Roslyn.Generators { public sealed class GenerateEnumerationAttribute(string name) : System.Attribute { } }
+        [vc.Ifx.Roslyn.Generators.GenerateEnumeration("Status")] public enum Code { Ready }
         """ + EnumerationBase, new EnumerationGenerator()).AssertCompiles();
 
     [TestMethod]
@@ -66,7 +66,7 @@ public sealed class LegacyGeneratorTests
 
     [TestMethod]
     public void InterceptorIgnoresIncompatibleServiceArrayMetadata() => GeneratorHarness.Run(Header + """
-        namespace Ifx.Generators.Attributes { public sealed class GenerateInterceptorsAttribute(string source, string services) : Attribute { } }
+        namespace vc.Ifx.Roslyn.Generators.Attributes { public sealed class GenerateInterceptorsAttribute(string source, string services) : Attribute { } }
         [GenerateInterceptors("source", "not an array")] public class Marker { }
         """, new InterceptorsGenerator(), includeAttributes: false).Source.Should().BeEmpty();
 
@@ -260,10 +260,10 @@ public sealed class LegacyGeneratorTests
 
     [TestMethod]
     public void InterceptorClosedGenericContractsAndRequestMetadataCompile() => GeneratorHarness.Run(Header + """
-        namespace Ifx { public class ServiceRequest { public string CorrelationId => "correlation"; public string MessageId => "message"; } }
+        namespace vc.Ifx { public class ServiceRequest { public string CorrelationId => "correlation"; public string MessageId => "message"; } }
         namespace Example
         {
-            public class Request : Ifx.ServiceRequest { }
+            public class Request : vc.Ifx.ServiceRequest { }
             public interface IService<T> { T Read(Request request); }
             [GenerateInterceptors("Example", typeof(IService<int>), typeof(IService<int>))] public class Marker { }
         }

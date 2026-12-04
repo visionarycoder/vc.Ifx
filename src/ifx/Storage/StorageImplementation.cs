@@ -1,4 +1,4 @@
-namespace Ifx.Storage;
+namespace vc.Ifx.Storage;
 
 /// <summary>
 /// Represents a registered storage implementation.

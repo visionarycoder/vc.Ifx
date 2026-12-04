@@ -2,12 +2,12 @@ using System.Net;
 using System.Text;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Ifx.Proxy;
-using Ifx.Proxy.Exceptions;
-using Ifx.Proxy.Http.Transports;
-using Ifx.Proxy.Interceptor.Retries;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Exceptions;
+using vc.Ifx.Proxy.Http.Transports;
+using vc.Ifx.Proxy.Interceptors.Retries;
 
-namespace Ifx.IntegrationTests;
+namespace vc.Ifx.IntegrationTests;
 
 [TestClass]
 public sealed class ProxyHttpIntegrationTests

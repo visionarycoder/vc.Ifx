@@ -1,7 +1,7 @@
 using System.Text.Json;
-using Ifx.Querying.Serialization;
+using vc.Ifx.Querying.Serialization;
 
-namespace Ifx.Querying;
+namespace vc.Ifx.Querying;
 
 /// <summary>Validates the version-1 structural contract using the deserializer's reader.</summary>
 public static class QueryFilterSchemaValidator

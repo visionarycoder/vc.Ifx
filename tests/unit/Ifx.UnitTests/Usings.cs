@@ -1,10 +1,9 @@
 global using FluentAssertions;
 global using Microsoft.VisualStudio.TestTools.UnitTesting;
-global using Ifx;
-global using Ifx.Component;
-global using Ifx.Primitives;
-global using Ifx.Generators;
-global using Ifx.Generators.Endpoints;
-global using Ifx.Helpers;
-global using Ifx.Pipeline.Dispatch;
-global using Ifx.Pipeline.Grpc.Dispatch;
+global using vc.Ifx;
+global using vc.Ifx.Component;
+global using vc.Ifx.Primitives;
+global using vc.Ifx.Roslyn.Generators;
+global using vc.Ifx.Roslyn.Generators.Endpoints;
+global using vc.Ifx.Pipeline.Dispatch;
+global using vc.Ifx.Transport.Grpc.Dispatch;

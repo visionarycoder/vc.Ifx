@@ -1,8 +1,8 @@
-using Ifx.CodeFixes.Providers;
+using vc.Ifx.Roslyn.CodeFixes.Providers;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeFixes;
 
-namespace Ifx.Tests.Roslyn.CodeFixes;
+namespace vc.Ifx.UnitTests.Roslyn.CodeFixes;
 
 [TestClass]
 public sealed class ActiveProviderTests

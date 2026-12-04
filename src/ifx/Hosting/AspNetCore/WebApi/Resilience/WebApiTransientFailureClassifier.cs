@@ -1,7 +1,7 @@
-using Ifx.Web.Api.Responses;
+using vc.Ifx.Hosting.AspNetCore.WebApi.Responses;
 using Polly.Timeout;
 
-namespace Ifx.Web.Api.Resilience;
+namespace vc.Ifx.Hosting.AspNetCore.WebApi.Resilience;
 
 /// <summary>Conservative default exception classification for explicitly replay-safe operations.</summary>
 public sealed class WebApiTransientFailureClassifier : IWebApiTransientFailureClassifier

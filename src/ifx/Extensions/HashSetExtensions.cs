@@ -1,4 +1,4 @@
-namespace Ifx.Extensions;
+namespace vc.Ifx.Extensions;
 
 /// <summary>
 /// Provides extension methods for <see cref="HashSet{T}"/>.

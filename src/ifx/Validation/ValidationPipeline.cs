@@ -1,4 +1,4 @@
-namespace Ifx.Validation;
+namespace vc.Ifx.Validation;
 
 /// <summary>Composes validators in declaration order with no shared mutable evaluation state.</summary>
 /// <typeparam name="T">The value type being validated.</typeparam>

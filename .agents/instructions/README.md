@@ -2,7 +2,7 @@
 title: Agent Instructions Index
 doc_type: index
 status: active
-last_updated: 2026-12-01
+last_updated: 2026-12-04
 tags:
   - instructions
   - agents
@@ -10,7 +10,7 @@ tags:
 
 # Agent Instructions
 
-Canonical scoped instructions live here. GitHub Copilot discovery adapters in `.github/instructions/` link to these files and preserve each `applyTo` pattern.
+Read [AGENTS.md](../../AGENTS.md) first. Apply [base guidance](copilot-instructions.md) and only the scoped instructions for the current work. GitHub Copilot discovery adapters in `.github/instructions/` link to these files and preserve each `applyTo` pattern.
 
 - [[algorithms.instructions]]
 - [[angular.instructions]]

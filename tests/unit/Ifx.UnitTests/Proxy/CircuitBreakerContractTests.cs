@@ -1,9 +1,9 @@
 ﻿using Microsoft.Extensions.Logging.Abstractions;
-using Ifx.Proxy;
-using Ifx.Proxy.Exceptions;
-using Ifx.Proxy.Interceptor.Retries;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Exceptions;
+using vc.Ifx.Proxy.Interceptors.Retries;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public sealed class CircuitBreakerContractTests

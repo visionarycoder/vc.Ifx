@@ -8,9 +8,10 @@ stability: stable
 domain: database
 # version semantics: MAJOR / MINOR / PATCH
 title: Database Project Instructions
+applyTo: '**/*.{sql,dbproj,sqlproj,dacpac,psql,mdf}'
 doc_type: instruction
 status: active
-last_updated: 2026-09-10
+last_updated: 2026-12-04
 ---
 # Database Project Instructions
 

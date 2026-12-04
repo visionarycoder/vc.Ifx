@@ -1,6 +1,6 @@
 using Microsoft.CodeAnalysis;
 
-namespace Ifx.Tests.Roslyn.Analyzers.Legacy;
+namespace vc.Ifx.UnitTests.Roslyn.Analyzers.Legacy;
 
 [TestClass]
 public sealed class VolatilityDependencyTests

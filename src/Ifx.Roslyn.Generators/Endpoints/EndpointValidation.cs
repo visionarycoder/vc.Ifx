@@ -10,7 +10,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace Ifx.Generators.Endpoints;
+namespace vc.Ifx.Roslyn.Generators.Endpoints;
 
 internal static class EndpointValidation
 {

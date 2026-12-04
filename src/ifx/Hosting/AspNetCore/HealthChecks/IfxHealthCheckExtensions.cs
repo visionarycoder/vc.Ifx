@@ -2,7 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using vc.Ifx.Messaging.Kafka;
 
-namespace Ifx.Hosting.AspNetCore.HealthChecks;
+namespace vc.Ifx.Hosting.AspNetCore.HealthChecks;
 
 /// <summary>Registers Ifx infrastructure readiness checks.</summary>
 public static class IfxHealthCheckExtensions

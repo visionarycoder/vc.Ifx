@@ -1,10 +1,10 @@
 using System.Linq;
-using Ifx.Roslyn;
+using vc.Ifx.Roslyn;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
 
-namespace Ifx.Analyzers.Rules;
+namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
 internal static class Ifx005ControllerAttributeOrder
 {

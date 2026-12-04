@@ -1,6 +1,6 @@
-using Ifx.Web.Api.Responses;
+using vc.Ifx.Hosting.AspNetCore.WebApi.Responses;
 
-namespace Ifx.Web.Api.ExceptionHandling;
+namespace vc.Ifx.Hosting.AspNetCore.WebApi.ExceptionHandling;
 
 /// <summary>Application exception mappings and explicit diagnostic disclosure settings.</summary>
 public sealed class WebApiExceptionHandlingOptions

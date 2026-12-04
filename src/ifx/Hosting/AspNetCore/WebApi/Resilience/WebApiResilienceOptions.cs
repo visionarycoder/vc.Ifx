@@ -1,4 +1,4 @@
-namespace Ifx.Web.Api.Resilience;
+namespace vc.Ifx.Hosting.AspNetCore.WebApi.Resilience;
 
 /// <summary>Controls cooperative per-attempt timeout and explicitly replay-safe retries.</summary>
 public sealed class WebApiResilienceOptions

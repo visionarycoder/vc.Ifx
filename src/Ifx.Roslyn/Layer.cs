@@ -1,7 +1,7 @@
-namespace Ifx.Roslyn;
+namespace vc.Ifx.Roslyn;
 
 /// <summary>
-/// Logical layer within the WSDOT Financial IDL architecture.
+/// Logical layer within the vc.Ifx architecture.
 /// Layers enforce dependency direction: dependencies must flow from Client → Manager → Engine → Access,
 /// with Infrastructure available to all layers.
 /// </summary>

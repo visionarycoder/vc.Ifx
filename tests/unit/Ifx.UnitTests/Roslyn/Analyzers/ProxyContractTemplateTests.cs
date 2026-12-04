@@ -1,9 +1,9 @@
 using System.Runtime.CompilerServices;
-using Ifx.Analyzers.Rules;
+using vc.Ifx.Roslyn.Analyzers.Rules;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
-namespace Ifx.Tests.Roslyn.Analyzers;
+namespace vc.Ifx.UnitTests.Roslyn.Analyzers;
 
 [TestClass]
 public sealed class ProxyContractTemplateTests
@@ -19,11 +19,11 @@ public sealed class ProxyContractTemplateTests
             using System.Threading.Tasks;
             public sealed record Request(string Id);
             public sealed record Response(string Value);
-            [Ifx.Proxy.ProxyContract]
+            [vc.Ifx.Proxy.ProxyContract]
             public interface IComponent { {{returnType}} ExecuteAsync(Request request, CancellationToken cancellationToken); }
             """;
         var diagnostics = await AnalyzerHarness.RunAsync(source, new Ifx001Signature(),
-            additionalReferences: [MetadataReference.CreateFromFile(typeof(Ifx.Proxy.ProxyContractAttribute).Assembly.Location)]);
+            additionalReferences: [MetadataReference.CreateFromFile(typeof(vc.Ifx.Proxy.ProxyContractAttribute).Assembly.Location)]);
         diagnostics.Length.Should().Be(expected);
     }
 
@@ -34,7 +34,7 @@ public sealed class ProxyContractTemplateTests
         SyntaxTree[] trees = Directory.GetFiles(folder, "*.cs.txt")
             .Select(path => CSharpSyntaxTree.ParseText("global using System; global using System.Threading; global using System.Threading.Tasks;\n" + File.ReadAllText(path))).ToArray();
         var compilation = CSharpCompilation.Create("Template", trees,
-            AnalyzerHarness.References.Add(MetadataReference.CreateFromFile(typeof(Ifx.Proxy.ProxyContractAttribute).Assembly.Location)),
+            AnalyzerHarness.References.Add(MetadataReference.CreateFromFile(typeof(vc.Ifx.Proxy.ProxyContractAttribute).Assembly.Location)),
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
         compilation.GetDiagnostics().Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Error).Should().BeEmpty();
     }

@@ -1,11 +1,11 @@
 using System.Collections.Concurrent;
 using System.Linq;
-using Ifx.Roslyn;
+using vc.Ifx.Roslyn;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Operations;
 
-namespace Ifx.Analyzers.Rules;
+namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
 public static class Ifx004UnusedType
 {

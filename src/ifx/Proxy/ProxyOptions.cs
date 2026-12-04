@@ -1,4 +1,4 @@
-namespace Ifx.Proxy;
+namespace vc.Ifx.Proxy;
 
 /// Configuration options for proxy operations.
 public class ProxyOptions

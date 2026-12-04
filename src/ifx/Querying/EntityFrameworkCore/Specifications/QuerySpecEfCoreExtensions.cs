@@ -1,9 +1,9 @@
 using System.Linq.Expressions;
 using System.Reflection;
 using Microsoft.EntityFrameworkCore;
-using Ifx.Querying;
+using vc.Ifx.Querying;
 
-namespace Ifx.Querying.EntityFrameworkCore;
+namespace vc.Ifx.Querying.EntityFrameworkCore.Specifications;
 
 /// <summary>
 /// Entity Framework Core execution extensions for <see cref="QuerySpec{T}"/>: no-tracking reads,
@@ -11,6 +11,57 @@ namespace Ifx.Querying.EntityFrameworkCore;
 /// </summary>
 public static class QuerySpecEfCoreExtensions
 {
+    public static QuerySpec<T> AsTracking<T>(this QuerySpec<T> spec) where T : class =>
+        spec.ConfigureSource(q => q.AsTracking()).SetTracking(true);
+
+    public static QuerySpec<T> AsNoTracking<T>(this QuerySpec<T> spec) where T : class =>
+        spec.ConfigureSource(q => q.AsNoTracking()).SetTracking(false);
+
+    public static QuerySpec<T> AsSplitQuery<T>(this QuerySpec<T> spec) where T : class =>
+        spec.ConfigureSource(q => q.AsSplitQuery());
+
+    public static QuerySpec<T> TagWith<T>(this QuerySpec<T> spec, string tag) where T : class
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(tag);
+        return spec.ConfigureSource(q => q.TagWith(tag));
+    }
+
+    /// <summary>Accepts EF's native Include and ThenInclude chain, including collection navigations.</summary>
+    public static QuerySpec<T> WithIncludes<T>(this QuerySpec<T> spec, Func<IQueryable<T>, Microsoft.EntityFrameworkCore.Query.IIncludableQueryable<T, object?>> includes) where T : class
+    {
+        ArgumentNullException.ThrowIfNull(includes);
+        return spec.ConfigureSource(includes);
+    }
+
+    public static Task<List<TResult>> ToListAsync<T, TResult>(this QuerySpec<T, TResult> spec, CancellationToken cancellationToken = default) =>
+        spec.ToQueryable().ToListAsync(cancellationToken);
+
+    public static Task<T?> FirstOrDefaultAsync<T>(this QuerySpec<T> spec, CancellationToken cancellationToken = default) where T : class =>
+        Prepare(spec.ToQueryable(), spec).FirstOrDefaultAsync(cancellationToken);
+
+    public static Task<T?> SingleOrDefaultAsync<T>(this QuerySpec<T> spec, CancellationToken cancellationToken = default) where T : class =>
+        Prepare(spec.ToQueryable(), spec).SingleOrDefaultAsync(cancellationToken);
+
+    public static Task<CursorPage<T>> ToCursorPageAsync<T>(this QuerySpec<T> spec, CursorRequest request, CancellationToken cancellationToken = default) where T : class
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return spec.AfterCursor(request.After).ToCursorPageAsync(request.Size, cancellationToken);
+    }
+
+    /// <summary>Applies an intentional SQL LIKE pattern. Wildcards and collation follow the provider.</summary>
+    public static QuerySpec<T> WhereLike<T>(this QuerySpec<T> spec, Expression<Func<T, string?>> member, string pattern, string? escape = null)
+    {
+        ArgumentNullException.ThrowIfNull(spec);
+        ArgumentNullException.ThrowIfNull(member);
+        ArgumentNullException.ThrowIfNull(pattern);
+        if (escape is { Length: not 1 }) throw new ArgumentException("Specify one escape character.", nameof(escape));
+        Expression<Func<string?, bool>> match = escape is null
+            ? value => EF.Functions.Like(value, pattern)
+            : value => EF.Functions.Like(value, pattern, escape);
+        Expression body = ParameterRebinder.Rebind(match.Body, match.Parameters[0], member.Body);
+        return spec.Where(Expression.Lambda<Func<T, bool>>(body, member.Parameters));
+    }
+
     /// <summary>
     /// Caches the generic Entity Framework Core Include method used to apply typed include expressions.
     /// </summary>
@@ -28,7 +79,7 @@ public static class QuerySpecEfCoreExtensions
     public static async Task<List<T>> ToListAsync<T>(this QuerySpec<T> spec, CancellationToken cancellationToken = default) where T : class
     {
         ArgumentNullException.ThrowIfNull(spec);
-        IQueryable<T> query = ApplyIncludes(spec.ToQueryable(), spec).AsNoTracking();
+        IQueryable<T> query = Prepare(spec.ToQueryable(), spec);
         return await query.ToListAsync(cancellationToken).ConfigureAwait(false);
     }
 
@@ -40,7 +91,7 @@ public static class QuerySpecEfCoreExtensions
     {
         ArgumentNullException.ThrowIfNull(spec);
 
-        IQueryable<T> pagedQuery = ApplyIncludes(spec.ToQueryable(), spec).AsNoTracking();
+        IQueryable<T> pagedQuery = Prepare(spec.ToQueryable(), spec);
         IQueryable<T> unpagedQuery = spec.ToUnpagedQueryable();
 
         List<T> items = await pagedQuery.ToListAsync(cancellationToken).ConfigureAwait(false);
@@ -73,9 +124,9 @@ public static class QuerySpecEfCoreExtensions
     public static async Task<CursorPage<T>> ToCursorPageAsync<T>(this QuerySpec<T> spec, int pageSize, CancellationToken cancellationToken = default) where T : class
     {
         ArgumentNullException.ThrowIfNull(spec);
-        if (pageSize < 1) throw new ArgumentOutOfRangeException(nameof(pageSize), pageSize, "Page size must be 1 or greater.");
+        if (pageSize is < 1 or int.MaxValue) throw new ArgumentOutOfRangeException(nameof(pageSize), pageSize, "Page size must be 1 or greater.");
 
-        IQueryable<T> query = ApplyIncludes(spec.BuildCursorQueryable(pageSize + 1), spec).AsNoTracking();
+        IQueryable<T> query = Prepare(spec.BuildCursorQueryable(pageSize + 1), spec);
         List<T> rows = await query.ToListAsync(cancellationToken).ConfigureAwait(false);
 
         bool hasMore = rows.Count > pageSize;
@@ -91,13 +142,13 @@ public static class QuerySpecEfCoreExtensions
     /// <param name="query">The base query to extend.</param>
     /// <param name="spec">The query specification that provides include expressions.</param>
     /// <returns>The query with each registered include applied.</returns>
-    private static IQueryable<T> ApplyIncludes<T>(IQueryable<T> query, QuerySpec<T> spec) where T : class
+    private static IQueryable<T> Prepare<T>(IQueryable<T> query, QuerySpec<T> spec) where T : class
     {
         foreach (LambdaExpression include in spec.Includes)
         {
             MethodInfo generic = IncludeMethod.MakeGenericMethod(typeof(T), include.ReturnType);
             query = (IQueryable<T>)generic.Invoke(null, [query, include])!;
         }
-        return query;
+        return spec.Tracking == true ? query.AsTracking() : query.AsNoTracking();
     }
 }

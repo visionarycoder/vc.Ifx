@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace Ifx.Extensions;
+namespace vc.Ifx.Extensions;
 /// <summary>
 /// Provides extension methods for type conversion operations.
 /// </summary>

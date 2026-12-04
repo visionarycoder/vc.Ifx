@@ -1,10 +1,10 @@
 ﻿using System.Net;
 using System.Threading.Channels;
 using Polly;
-using Ifx.Web.Api.Resilience;
+using vc.Ifx.Hosting.AspNetCore.WebApi.Resilience;
 using OptionsFactory = Microsoft.Extensions.Options.Options;
 
-namespace Ifx.Tests.WebApi.Resilience;
+namespace vc.Ifx.UnitTests.WebApi.Resilience;
 
 [TestClass]
 public sealed class ResilienceContractTests

@@ -1,6 +1,6 @@
-using Ifx;
+using vc.Ifx;
 
-namespace Ifx.Tests.Primitives;
+namespace vc.Ifx.UnitTests.Primitives;
 
 [TestClass]
 public class IdentityTests
@@ -72,10 +72,10 @@ public class IdentityTests
     [TestMethod]
     public void TryParse_WithValidGuidText_ShouldReturnTrue()
     {
-        bool result = Identity<TestUser>.TryParse(ValidGuid.ToString("D"), out Identity<TestUser> identity);
+        bool result = Identity<TestUser>.TryParse(ValidGuid.ToString("D"), out var identity);
 
         result.Should().BeTrue();
-        identity.Value.Should().Be(ValidGuid);
+        identity!.Value.Should().Be(ValidGuid);
     }
 
     [TestMethod]
@@ -85,10 +85,10 @@ public class IdentityTests
     [DataRow("00000000-0000-0000-0000-000000000000")]
     public void TryParse_WithInvalidText_ShouldReturnFalse(string? text)
     {
-        bool result = Identity<TestUser>.TryParse(text, out Identity<TestUser> identity);
+        bool result = Identity<TestUser>.TryParse(text, out var identity);
 
         result.Should().BeFalse();
-        identity.Should().Be(default(Identity<TestUser>));
+        identity.Should().BeNull();
     }
 
     #endregion

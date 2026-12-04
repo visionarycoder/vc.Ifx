@@ -1,4 +1,4 @@
-namespace Ifx.Proxy.Attributes;
+namespace vc.Ifx.Proxy.Attributes;
 
 /// <summary>
 /// Attribute to specify the execution order of proxy interceptors.

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.ExceptionServices;
 using System.Text;
 
-namespace Ifx.Component;
+namespace vc.Ifx.Component;
 
 /// <summary>
 /// Base result class for all operation outcomes.

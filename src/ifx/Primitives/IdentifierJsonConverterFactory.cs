@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>Serializes <see cref="Identifier{TOwner}"/> values as scalar GUID strings.</summary>
 public sealed class IdentifierJsonConverterFactory : JsonConverterFactory

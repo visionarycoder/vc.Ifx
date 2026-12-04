@@ -2,7 +2,7 @@ using Amazon.S3;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
-namespace Ifx.Storage.S3;
+namespace vc.Ifx.Storage.S3;
 
 /// <summary>Registers an S3 object storage provider.</summary>
 public static class S3StorageExtensions

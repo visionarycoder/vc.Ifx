@@ -1,8 +1,8 @@
 using Microsoft.Extensions.Logging;
 using Moq;
-using Ifx.Logging;
+using vc.Ifx.Logging;
 
-namespace Ifx.Tests.Logging;
+namespace vc.Ifx.UnitTests.Logging;
 
 /// <summary>
 /// Data-driven unit tests for the <see cref="LogHelper"/> class.

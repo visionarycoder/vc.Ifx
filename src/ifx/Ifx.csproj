@@ -36,6 +36,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
     <PackageReference Include="FluentFTP" />
     <PackageReference Include="AWSSDK.S3" />
     <PackageReference Include="Confluent.Kafka" />
@@ -66,12 +67,14 @@
   </ItemGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <Compile Include="../Ifx.Integrations/**/*.cs" Exclude="../Ifx.Integrations/**/Sample/**/*.cs;../Ifx.Integrations/**/bin/**/*.cs;../Ifx.Integrations/**/obj/**/*.cs" />
-    <Compile Include="../Ifx.Integrations.Azure/**/*.cs" Exclude="../Ifx.Integrations.Azure/**/Sample/**/*.cs;../Ifx.Integrations.Azure/**/bin/**/*.cs;../Ifx.Integrations.Azure/**/obj/**/*.cs" />
-    <Protobuf Include="../Ifx.Integrations/Transport/Grpc/Dispatch/GenericInvoker.proto" GrpcServices="Both" />
+    <Using Include="System.Diagnostics.CodeAnalysis" />
+    <Using Include="System.Globalization" />
+    <Using Include="System.Numerics" />
+    <Using Include="System.Text.Json.Serialization" />
+    <Compile Remove="Messaging/Msmq/**/*.cs" Condition="'$(TargetFramework)' != 'net10.0-windows'" />
+    <Protobuf Include="Transport/Grpc/Dispatch/GenericInvoker.proto" GrpcServices="Both" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-windows'">
-    <Compile Include="../Ifx.Integrations.Windows/**/*.cs" Exclude="../Ifx.Integrations.Windows/**/Sample/**/*.cs;../Ifx.Integrations.Windows/**/bin/**/*.cs;../Ifx.Integrations.Windows/**/obj/**/*.cs" />
     <PackageReference Include="Experimental.System.Messaging" />
   </ItemGroup>
   <ItemGroup>

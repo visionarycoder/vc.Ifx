@@ -1,13 +1,13 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Ifx.Proxy;
-using Ifx.Proxy.Interceptor.Authorization;
-using Ifx.Proxy.Interceptor.Authorization.Policies;
-using Ifx.Proxy.Interceptor.Authorization.Results;
-using Ifx.Proxy.Interceptor.Security;
-using AuthExtensions = Ifx.Proxy.Interceptor.Authorization.AuthorizationExtensions;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Interceptors.Authorization;
+using vc.Ifx.Proxy.Interceptors.Authorization.Policies;
+using vc.Ifx.Proxy.Interceptors.Authorization.Results;
+using vc.Ifx.Proxy.Interceptors.Security;
+using AuthExtensions = vc.Ifx.Proxy.Interceptors.Authorization.AuthorizationExtensions;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public sealed class AuthorizationBridgeContractTests

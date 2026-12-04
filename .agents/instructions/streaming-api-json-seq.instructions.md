@@ -1,24 +1,23 @@
 ---
 title: Streaming API JSON Sequence Instruction
-description: RFC 8091 JSON-seq streaming with explicit framing and error handling
+description: RFC 7464 JSON-seq streaming with explicit framing and error handling
 doc_type: instruction
 status: active
-last_updated: 2026-07-29
+last_updated: 2026-12-04
 target_audience: ai
 complexity: medium
 estimated_tokens: 450
-prerequisites:
-  - .agents/instructions/ste-agent-writing-standard.instructions.md
+prerequisites: []
 related_docs:
   - .agents/instructions/streaming-api-problem-details.instructions.md
 related_skills:
-  - rfc-8091-compliance
-appliesTo: '**/*.md'
+  - rfc-fixes-bundle
+applyTo: '**/*JsonSeq*.cs,**/*JsonSequence*.cs,**/Streaming/**/*.cs'
 tags:
   - webapi
   - streaming
   - json-seq
-  - rfc8091
+  - rfc7464
 ---
 # Streaming API JSON Sequence
 
@@ -34,7 +33,7 @@ Agent preserves cancellation support via request cancellation tokens.
 
 ## Framing Requirements
 
-Agent uses record-separator framing per RFC 8091 for JSON text sequences.
+Following [RFC 7464](https://www.rfc-editor.org/rfc/rfc7464.html#section-2.2), encode each record as byte 0x1E, the UTF-8 JSON text and byte 0x0A. [RFC 8091](https://www.rfc-editor.org/rfc/rfc8091.html) defines the structured syntax suffix `+json-seq`.
 Agent does not concatenate arbitrary JSON fragments.
 Agent avoids buffering the entire stream in memory before writing.
 

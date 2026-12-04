@@ -1,13 +1,13 @@
 using System.Linq.Expressions;
-using FilterNode = Ifx.Querying.Serialization.FilterNode;
+using FilterNode = vc.Ifx.Querying.Serialization.FilterNode;
 using System.Text.Json;
-using Ifx.Filtering;
-using Ifx.Querying;
-using Ifx.Querying.Serialization;
+using vc.Ifx.Filtering;
+using vc.Ifx.Querying;
+using vc.Ifx.Querying.Serialization;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
-namespace Ifx.Tests.Querying;
+namespace vc.Ifx.UnitTests.Querying;
 
 [TestClass]
 public sealed class QueryContractCoverageTests

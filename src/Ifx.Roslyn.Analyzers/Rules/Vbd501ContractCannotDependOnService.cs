@@ -1,10 +1,10 @@
 using System.Threading;
-using Ifx.Roslyn;
-using Ifx.Analyzers.Helpers;
+using vc.Ifx.Roslyn;
+using vc.Ifx.Roslyn.Analyzers.Helpers;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
 
-namespace Ifx.Analyzers.Rules;
+namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
 /// <summary>
 /// VBD501: Contract project cannot depend on Service project

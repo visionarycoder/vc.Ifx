@@ -1,7 +1,7 @@
 using System.Linq.Expressions;
-using Ifx.Querying;
+using vc.Ifx.Querying;
 
-namespace Ifx.Tests.Querying;
+namespace vc.Ifx.UnitTests.Querying;
 
 /// <summary>
 /// Comprehensive unit tests for <see cref="QueryFilterExtensions"/>.

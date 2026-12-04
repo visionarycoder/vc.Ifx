@@ -1,9 +1,9 @@
 using Amazon.S3;
 using Amazon.S3.Model;
-using Ifx.Storage.S3;
+using vc.Ifx.Storage.S3;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
-namespace Ifx.Hosting.AspNetCore.HealthChecks;
+namespace vc.Ifx.Hosting.AspNetCore.HealthChecks;
 
 /// <summary>Checks that the configured S3 bucket can be queried.</summary>
 public sealed class S3BucketHealthCheck(IAmazonS3 client, S3StorageOptions options) : IHealthCheck

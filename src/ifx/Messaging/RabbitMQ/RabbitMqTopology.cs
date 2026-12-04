@@ -1,5 +1,4 @@
 using vc.Ifx.Messaging;
-using vc.Ifx.Messaging.ProviderSupport;
 
 namespace vc.Ifx.Messaging.RabbitMQ;
 

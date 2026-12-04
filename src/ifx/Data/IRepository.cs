@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 
-namespace Ifx.Data;
+namespace vc.Ifx.Data;
 
 /// <summary>
 /// Defines the contract for a generic repository following Microsoft Entity Framework patterns.

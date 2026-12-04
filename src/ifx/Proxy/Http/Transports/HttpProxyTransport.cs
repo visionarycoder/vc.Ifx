@@ -3,9 +3,9 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
-using Ifx.Proxy.Exceptions;
+using vc.Ifx.Proxy.Exceptions;
 
-namespace Ifx.Proxy.Http.Transports;
+namespace vc.Ifx.Proxy.Http.Transports;
 
 /// <summary>One HTTP attempt per invocation, with caller-owned client and payload sources.</summary>
 public sealed class HttpProxyTransport : IProxyTransport

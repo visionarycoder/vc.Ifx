@@ -1,4 +1,4 @@
-namespace Ifx.Filtering;
+namespace vc.Ifx.Filtering;
 
 /// <summary>
 /// Represents a simple property filter condition (e.g. "Age > 18" or "Name Contains 'x'").

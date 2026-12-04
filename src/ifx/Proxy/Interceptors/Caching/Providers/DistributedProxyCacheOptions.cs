@@ -1,4 +1,4 @@
-namespace Ifx.Proxy.Interceptor.Caching.Providers;
+namespace vc.Ifx.Proxy.Interceptors.Caching.Providers;
 
 /// <summary>Configures the key namespace used by a distributed proxy cache.</summary>
 public sealed class DistributedProxyCacheOptions

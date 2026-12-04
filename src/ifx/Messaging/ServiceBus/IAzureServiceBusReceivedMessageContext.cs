@@ -1,6 +1,6 @@
 using Azure.Messaging.ServiceBus;
 
-namespace vc.Ifx.Messaging.Azure.ServiceBus;
+namespace vc.Ifx.Messaging.ServiceBus;
 
 internal interface IAzureServiceBusReceivedMessageContext
 {

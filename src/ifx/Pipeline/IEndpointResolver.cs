@@ -1,4 +1,4 @@
-namespace Ifx.Pipeline;
+namespace vc.Ifx.Pipeline;
 
 public interface IEndpointResolver
 {

@@ -2,12 +2,134 @@
 title: vc.Ifx Parallel Upgrade Plan
 doc_type: plan
 status: active
-last_updated: 2026-11-28
+last_updated: 2026-12-04
 ---
 
 # vc.Ifx Parallel Upgrade Plan
 
 ## Goal
+
+Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
+
+### C# source layout, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex; Updated: 2026-12-04; Notes: Apply path-derived namespaces and collision-only generic filenames. Verify with scripts/Test-CSharpLayout.ps1 and its fixtures. Release solution build with warnings as errors passed locally. Full verification belongs to the branch CI run.
+
+### Continuous instruction acceptance, 2026-12-04
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex; Updated: 2026-12-04; Notes: Local verification of the instruction
+job and publication dependencies passed. Checked 29 scoped pairs, eight distinct
+Agentic skills and 31 package manifest regressions. Isolated fixtures rejected
+missing and malformed skill references. The optional analysis scan found no
+docs/analysis directory. Runtime code was unchanged and coverage was not measured.
+Review requires the candidate CI result. Branch rules are administered separately.
+
+```text
+npm run instructions:check
+npm run instructions:check -- ../agentic
+npm run frontmatter:test
+npm run frontmatter:validate
+npm run solution:markdown:test
+npm run solution:markdown:check
+npm run vbd:artifacts:test
+npm run vbd:analysis:validate
+python scripts/Test-ProjectHierarchy.py
+pwsh -NoProfile -File tests/infrastructure/packaging/Test-PackageArtifactManifest.ps1
+```
+
+### Instruction consistency review, 2026-12-04
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex; Updated: 2026-12-04; Notes: Reconciled instruction scope, active
+build settings and historical guidance. The following instruction and tooling
+checks passed. The optional analysis scan found no docs/analysis directory.
+No runtime code changed. Runtime tests and coverage were outside this review.
+
+```text
+npm run instructions:check
+npm run instructions:check -- ../agentic
+npm run frontmatter:test
+npm run frontmatter:validate
+npm run solution:markdown:test
+npm run solution:markdown:check
+npm run vbd:artifacts:test
+npm run vbd:analysis:validate
+python scripts/Test-ProjectHierarchy.py
+```
+
+### Revision storage for delivery records, 2026-12-03
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex. Updated: 2026-12-03. Notes: SQLite revision journal, conditional
+writes, request retry receipts and ordered publication. Release build passed,
+4,115 tests passed without skips, five package pairs verified. No coverage
+percentage measured. The caller supplies the SQLite provider and owns access.
+
+```powershell
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project scripts/packaging/CompilerHostSmoke.proj
+```
+
+### Portable filters and query execution, 2026-12-03
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex. Updated: 2026-12-03. Notes: Versioned FilterSpec JSON, contract
+mapping, policy checks, query composition and cursor validation. The legacy
+QueryFilter API keeps local predicate support. See [[../filterspec/README|migration]].
+Release build passed with zero warnings and errors. All 4,113 tests passed with
+zero skips, including 19 integration tests. Five package pairs passed verification.
+All 18 dry benchmark cases ran. No coverage percentage or performance baseline
+was measured. Relational execution was verified on SQLite only.
+
+```powershell
+npm run frontmatter:validate
+npm run solution:markdown:check
+python scripts/Test-ProjectHierarchy.py
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project scripts/packaging/CompilerHostSmoke.proj
+pwsh -NoProfile -File scripts/Invoke-FrameworkBenchmarks.ps1 -Project Ifx -Job Dry -Filter '*FilteringBenchmarks*'
+```
+
+### Framework namespace migration, 2026-12-03
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex; Updated: 2026-12-03; Notes: Version 2.0.0 moves runtime, compiler
+and test namespaces to vc.Ifx. Package and assembly names are unchanged.
+The Release build passed without warnings. All 4,103 tests passed with no skips,
+including an exported namespace check. No coverage measurement.
+
+```powershell
+python scripts/Test-ProjectHierarchy.py
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -Project vc.Ifx.slnx -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors -BuildOnly -Project scripts/packaging/CompilerHostSmoke.proj
+```
+
+### Portable FilterSpec and provider QuerySpec, 2026-12-03
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex; Updated: 2026-12-03; Notes: Implemented fluent composition, typed
+JSON transport and provider parameterization. Both runtime targets built with
+zero warnings. 314 scoped unit cases and all 16 integration cases passed.
+Recovered the displaced framework primitives and configuration section while
+preserving the other public contracts. The unrestricted Release run passed
+4,102 tests with zero failures or skips. The solution build had zero warnings
+and errors. Package checks passed for all five package and symbol pairs.
+No coverage measurement.
+
+```powershell
+python scripts/Test-ProjectHierarchy.py
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project vc.Ifx.slnx -Configuration Release -WarningsAsErrors -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project vc.Ifx.slnx -Configuration Release -WarningsAsErrors -NoRestore -BuildOnly
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project scripts/packaging/CompilerHostSmoke.proj -Configuration Release -WarningsAsErrors -BuildOnly
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project src/ifx/Ifx.csproj -BuildOnly -NoRestore -WarningsAsErrors
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -TestSourceScope 'Filtering;Querying;Extensions' -Filter 'FullyQualifiedName~Filtering|FullyQualifiedName~Querying|FullyQualifiedName~Extensions.Month' -WarningsAsErrors -NoRestore
+pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project tests/integration/Ifx.IntegrationTests/Ifx.IntegrationTests.csproj -NoRestore -WarningsAsErrors
+```
 
 ### LSI build and test evidence integration, 2026-11-28
 
@@ -157,7 +279,7 @@ Upgrade and expand the `vc.Ifx` framework packages so each project is production
 
 This plan is optimized for multiple agents working in parallel. Agents should claim one project or one dependency-gate workstream at a time, update the status checkboxes before editing, and avoid changing another agent's project unless the dependency contract requires it.
 
-## Current Acceptance
+## Historical acceptance before consolidation
 
 As of 2026-09-10, all 28 libraries and local Gates 1, 2, 3 and 5 are accepted:
 31 of 32 workstream statuses are Complete. Gate 4 is Blocked on authorized review/
@@ -208,18 +330,14 @@ Every project is complete only when all of these are true:
 - [ ] Nullable warnings, analyzer warnings, and XML documentation warnings are resolved or deliberately documented.
 - [ ] Unit tests cover all public behavior, edge cases, failures, cancellation paths, and DI registration paths.
 - [ ] Coverage is 100% line and branch for the project, excluding generated code by explicit rule.
-- [ ] `dotnet build vc.Ifx.slnx --no-restore -v:minimal` passes with 0 warnings.
+- [ ] The serialized Release build of `vc.Ifx.slnx` passes with 0 warnings.
 - [ ] Targeted test run for the project passes.
 - [ ] Full suite passes or any unrelated failure is recorded with evidence.
 
 ## Target Framework and Language Version Standard
 
-- Every project targets `net10.0` except the Roslyn family.
-- Roslyn family (`vc.Ifx.Roslyn`, `vc.Ifx.Analyzers`, `vc.Ifx.CodeFixes`, `vc.Ifx.Generators`) targets `netstandard2.0` for Roslyn SDK compatibility.
-- Use the latest stable .NET SDK and its current stable C# language version, never preview language features. The verified baseline is SDK `10.0.401` and C# `14.0`, as of 2026-09-09.
-- `global.json` selects SDK `10.0.401`, permits stable patch roll-forward, and disables prerelease SDK selection. `Directory.Build.props` and `Directory.Build.targets` set the effective `LangVersion` to `14.0` for every C# project, including the Roslyn family; the targets assignment overrides remaining project-local `preview` declarations.
-- `vc.Ifx.Generators.Abstractions` targets `net10.0` and follows the default (non-Roslyn) standard.
-- Agents verify the evaluated `TargetFramework` and `LangVersion` for any new or modified project against this standard before marking a project `Complete`. Future SDK/language upgrades must update the shared settings and this standard together after confirming a stable release.
+- The consolidated runtime targets `net10.0` and `net10.0-windows`. The Roslyn core, analyzers, generators and code fixes target `netstandard2.0`. Reporting targets `net10.0`. Read other targets from the projects in the current solution.
+- Follow [AGENTS.md](../../AGENTS.md) for the SDK and language baseline. Verify evaluated properties for any changed project. Framework compatibility and language version are separate concerns.
 
 ## Dependency Order
 

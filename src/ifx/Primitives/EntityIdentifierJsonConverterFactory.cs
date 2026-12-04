@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Ifx.Primitives;
+namespace vc.Ifx.Primitives;
 
 /// <summary>Serializes supported typed identifiers as scalar JSON values.</summary>
 public sealed class EntityIdentifierJsonConverterFactory : JsonConverterFactory

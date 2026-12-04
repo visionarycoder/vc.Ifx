@@ -1,12 +1,12 @@
 ﻿using System.IdentityModel.Tokens.Jwt;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
-using Ifx.Proxy;
-using Ifx.Proxy.Interceptor.Authentication.Interceptors;
-using Ifx.Proxy.Interceptor.Authentication.Jwt;
-using Ifx.Secrets;
+using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Interceptors.Authentication.Interceptors;
+using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
+using vc.Ifx.Providers.Secrets;
 
-namespace Ifx.Tests.Proxy;
+namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public sealed class OutboundAuthenticationContractTests

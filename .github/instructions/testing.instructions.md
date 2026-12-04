@@ -1,9 +1,9 @@
 ---
-applyTo: '**/*'
+applyTo: 'tests/**,**/*Tests.cs,**/*.spec.ts,**/*.test.ts'
 title: GitHub adapter - Data-Driven Unit & Integration Test Instructions
 doc_type: instruction-adapter
 status: active
-last_updated: 2026-12-01
+last_updated: 2026-12-04
 ---
 
 # Data-Driven Unit & Integration Test Instructions

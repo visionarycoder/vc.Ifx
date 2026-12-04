@@ -5,7 +5,7 @@ using System.Net;
 using System.Text;
 using System.Xml.Linq;
 
-namespace Ifx.Tests.Messaging.AzureQueues;
+namespace vc.Ifx.UnitTests.Messaging.AzureQueues;
 
 [TestClass]
 public sealed class SdkTransportTests

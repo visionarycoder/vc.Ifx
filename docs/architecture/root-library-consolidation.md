@@ -2,7 +2,7 @@
 title: Ifx Project Ownership and Reusable Slices
 doc_type: reference
 status: active
-last_updated: 2026-11-23
+last_updated: 2026-12-03
 ---
 
 # Ifx Project Ownership and Reusable Slices
@@ -25,18 +25,11 @@ The executable `src/Ifx.Roslyn.Reporting/Ifx.Roslyn.Reporting.csproj` targets
 net10.0 and owns report-file I/O, command-line execution, and source metrics. It
 is not a package.
 
-The three integration source groups stay in their existing folders to preserve
-capability ownership and make future slice extraction straightforward:
-
-- `src/Ifx.Integrations`: EF Core, FTP, S3, Kafka, RabbitMQ, Redis, gRPC,
-  SevenZip, ASP.NET Core hosting and health checks, OpenTelemetry, and shared
-  interceptors.
-- `src/Ifx.Integrations.Azure`: Azure configuration, identity, queues, Service
-  Bus, Blob and Table storage, and Key Vault.
-- `src/Ifx.Integrations.Windows`: MSMQ.
-
-Those directories no longer contain projects. Their C# files are compiled into
-`Ifx.dll`; public namespaces are retained. The `net10.0-windows` target alone
+Provider files live under [[../../src/ifx/README|src/ifx]] in the capability
+they implement. The SDK includes C# files directly from that project tree.
+EF Core lives in `Querying/EntityFrameworkCore`, gRPC in `Transport/Grpc`,
+and Azure providers in `Configuration`, `Messaging`, `Secrets` and `Storage`.
+MSMQ lives in `Messaging/Msmq`. The `net10.0-windows` target alone
 includes MSMQ source and the `Experimental.System.Messaging` dependency. The
 cross-platform `net10.0` target omits both.
 
@@ -62,24 +55,20 @@ back to Ifx.
 
 ## Package migration
 
-The consolidation release used package version `0.4.0`; the current repository version is `1.0.0` (see [versioning](../../.agents/versioning.md)). Use the `Ifx` package for code that
+See [versioning](../../.agents/versioning.md) for the current package version. Use the `Ifx` package for code that
 previously referenced `Ifx.Integrations`, `Ifx.Integrations.Azure`, or
-`Ifx.Integrations.Windows`. Remove those three package references. The provider
-namespaces stay the same, but types now reside in the `Ifx` assembly. There are
-no assembly-forwarding shims; rebuild consumers and update assembly-qualified
-type names or reflection configuration that names an old assembly.
-
-The pre-1.0 version bump communicates this package-layout and dependency change.
-Roslyn tooling package IDs remain separate. No source namespace migration is
-required for the integration providers.
+`Ifx.Integrations.Windows`. Remove those three package references and rebuild
+consumers. Check imports against the provider source and update assembly-qualified
+type names or reflection configuration that names an old assembly. Roslyn tooling
+package IDs remain separate.
 
 ## Retained data boundaries
 
 FilterSpec remains the serializable predicate contract for component boundaries.
 QuerySpec composes data-access queries for provider translation. Executable
 expression trees and `IQueryable` values do not cross those boundaries.
-`Ifx.Filtering` owns predicate composition and portable filter nodes;
-`Ifx.Querying.EntityFrameworkCore` supplies EF execution extensions.
+`vc.Ifx.Filtering` owns predicate composition and portable filter nodes;
+`vc.Ifx.Querying.EntityFrameworkCore` supplies EF execution extensions.
 
 ## Validation
 

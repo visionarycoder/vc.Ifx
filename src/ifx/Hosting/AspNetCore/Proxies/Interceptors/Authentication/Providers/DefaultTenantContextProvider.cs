@@ -1,11 +1,11 @@
 using System.Security.Claims;
 using System.Text.RegularExpressions;
-using Ifx.Proxy.Interceptor.Authentication;
-using Ifx.Proxy.Interceptor.Authentication.Providers;
+using vc.Ifx.Proxy.Interceptors.Authentication;
+using vc.Ifx.Proxy.Interceptors.Authentication.Providers;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
-namespace Ifx.Proxy.AspNetCore.Interceptors.Authentication.Providers;
+namespace vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication.Providers;
 
 /// <summary>Uses authenticated tenant claims as authority, never routing hints as authorization.</summary>
 public class DefaultTenantContextProvider : ITenantContextProvider

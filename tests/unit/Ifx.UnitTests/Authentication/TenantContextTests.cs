@@ -1,9 +1,9 @@
 ﻿// Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
-using Ifx.Proxy.Interceptor.Authentication;
+using vc.Ifx.Proxy.Interceptors.Authentication;
 
-namespace Ifx.Tests.Authentication;
+namespace vc.Ifx.UnitTests.Authentication;
 
 /// <summary>
 /// Comprehensive data-driven unit tests for TenantContext with 100% code coverage.

@@ -3,9 +3,9 @@ using System.Globalization;
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Text.Json;
-using Ifx.Filtering;
 
-namespace Ifx.Filtering;
+
+namespace vc.Ifx.Filtering;
 
 /// <summary>Translates supported predicates without discarding unsupported conditions.</summary>
 public static class ExpressionToFilterNode
@@ -55,9 +55,13 @@ public static class ExpressionToFilterNode
             }
             if (binary.Method is not null && binary.Method.DeclaringType != typeof(string) &&
                 binary.Method.DeclaringType != typeof(decimal) && binary.Method.DeclaringType != typeof(DateTime) &&
-                binary.Method.DeclaringType != typeof(DateTimeOffset) && binary.Method.DeclaringType != typeof(Guid))
+                binary.Method.DeclaringType != typeof(DateTimeOffset) && binary.Method.DeclaringType != typeof(Guid) &&
+                binary.Method.DeclaringType != typeof(DateOnly) && binary.Method.DeclaringType != typeof(TimeOnly) &&
+                binary.Method.DeclaringType != typeof(TimeSpan))
                 throw Unsupported(expression);
             string? path = GetPath(binary.Left, parameter);
+            if (path is not null && GetPath(binary.Right, parameter) is string other)
+                return new FilterMemberComparison(path, Comparison(binary.NodeType, false), other);
             bool inverted = path is null;
             path ??= GetPath(binary.Right, parameter);
             if (path is null) throw Unsupported(expression);
@@ -111,6 +115,9 @@ public static class ExpressionToFilterNode
 
     private static FilterNode TranslateCall(MethodCallExpression call, ParameterExpression? parameter)
     {
+        if (call.Method.DeclaringType == typeof(string) && call.Method.Name == nameof(string.IsNullOrWhiteSpace))
+            return new FilterCondition(GetPath(call.Arguments[0], parameter) ?? throw Unsupported(call),
+                FilterOperation.IsNullOrWhiteSpace, null);
         if (call.Method.DeclaringType == typeof(string) && call.Object is not null &&
             call.Arguments.Count == 1 && call.Arguments[0].Type == typeof(string))
         {
@@ -177,7 +184,7 @@ public static class ExpressionToFilterNode
         return expression;
     }
 
-    private static string? GetPath(Expression expression, ParameterExpression? parameter)
+    internal static string? GetPath(Expression expression, ParameterExpression? parameter)
     {
         if (expression is UnaryExpression { NodeType: ExpressionType.Convert, Method: null } conversion &&
             conversion.Operand.Type.IsEnum && conversion.Type == Enum.GetUnderlyingType(conversion.Operand.Type))
@@ -213,11 +220,12 @@ public static class ExpressionToFilterNode
         return target.IsEnum ? Enum.ToObject(target, value) : Convert.ChangeType(value, target, CultureInfo.InvariantCulture);
     }
 
-    private static string? Format(object? value) => value switch
+    internal static string? Format(object? value) => value switch
     {
         null => null,
         DateTime date => date.ToString("O", CultureInfo.InvariantCulture),
         DateTimeOffset date => date.ToString("O", CultureInfo.InvariantCulture),
+        DateOnly date => date.ToString("O", CultureInfo.InvariantCulture),
         TimeOnly time => time.ToString("O", CultureInfo.InvariantCulture),
         IFormattable formatted => formatted.ToString(null, CultureInfo.InvariantCulture),
         _ => value.ToString()

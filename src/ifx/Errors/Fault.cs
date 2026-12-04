@@ -1,6 +1,6 @@
-using Ifx.Primitives;
+using vc.Ifx.Primitives;
 
-namespace Ifx.Errors;
+namespace vc.Ifx.Errors;
 
 /// <summary>
 /// Describes a fault raised while performing an operation.

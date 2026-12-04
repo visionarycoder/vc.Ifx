@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Http;
-using Ifx.Web.Api.ExceptionHandling;
+using vc.Ifx.Hosting.AspNetCore.WebApi.ExceptionHandling;
 using OptionsFactory = Microsoft.Extensions.Options.Options;
 
-namespace Ifx.Tests.WebApi.ExceptionHandling;
+namespace vc.Ifx.UnitTests.WebApi.ExceptionHandling;
 
 [TestClass]
 public sealed class ProblemDetailsExceptionMapperTests

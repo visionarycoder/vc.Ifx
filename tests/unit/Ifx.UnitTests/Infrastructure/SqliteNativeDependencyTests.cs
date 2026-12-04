@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace Ifx.Tests.Infrastructure;
+namespace vc.Ifx.UnitTests.Infrastructure;
 
 [TestClass]
 public sealed class SqliteNativeDependencyTests

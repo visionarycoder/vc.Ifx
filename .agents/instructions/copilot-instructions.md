@@ -3,7 +3,7 @@ applyTo: '**/*'
 title: Copilot Base Instructions
 doc_type: instruction
 status: active
-last_updated: 2026-09-10
+last_updated: 2026-12-04
 ---
 
 # Copilot Base Instructions
@@ -11,19 +11,16 @@ last_updated: 2026-09-10
 ## Purpose
 Provide a concise, modular hub for AI-assisted code and documentation generation, extending the global `.agents/copilot-instructions.md` and linking domain skills under `.agents/skills/`.
 
-## Precedence & Composition
-1. Domain-specific instruction files (e.g., `design-patterns.instructions.md`) override base guidance for that scope.
-2. This file (`.agents/instructions/copilot-instructions.md`) supplies aggregation + shared rules.
-3. Global file (`.agents/copilot-instructions.md`) supplies enterprise baseline.
-4. Repository standards (`repo-standards.md`) apply to structure, hygiene, and workflow.
-When in doubt, favor the most specific applicable file.
+## Precedence and composition
+
+Follow [AGENTS.md](../../AGENTS.md) and its active assignment. Apply the [Copilot guidance](../copilot-instructions.md), repository standards and matching scoped files together. No domain file can replace the build configuration or broaden an assignment.
 
 ## Core Generation Workflow
 1. Identify domain (Security, Integration, Data, Architecture, etc.).
 2. Open relevant capsule README (see Domain Index below).
 3. Apply C# + naming rules (see C# Core section).
 4. Generate minimal, clean code (single responsibility, testable).
-5. Add focused unit tests (Moq + FluentAssertions).
+5. Follow the [testing standard](testing.instructions.md) for focused unit tests.
 6. Add README snippet (intent, usage, extension points).
 7. Cross-check for: DI readiness, async correctness, logging (structured), validation, error handling.
 8. Ensure no secrets or machine-specific artifacts.
@@ -31,16 +28,16 @@ When in doubt, favor the most specific applicable file.
 
 ## C# Domain Topical Extensions
 These topics extend baseline guidelines with generation heuristics.
-- **Naming & Structure:** PascalCase for public types; camelCase for locals/parameters; no underscore prefixes; one type per file; align namespace to folder.
+- **Naming & Structure:** PascalCase for public types; camelCase for locals/parameters; no underscore prefixes; one primary type per file; align namespace to folder.
 - **Async & Concurrency:** Prefer async all the way; return `Task`/`ValueTask`; never block with `.Result`/`.Wait()`; use cancellation tokens on external/resource boundaries.
 - **Error Handling:** Use custom exception types for domain boundaries; avoid swallowing exceptions; log at boundary once (avoid duplicates); use guard clauses for argument validation.
 - **Dependency Injection:** Accept abstractions (interfaces) in constructors; avoid service locator; prefer primary constructors for brevity; avoid static singletons—register hosted services or factory delegates.
-- **Validation:** Use FluentValidation for complex business rules; keep validators isolated; aggregate validation failures into structured result objects.
+- **Validation:** Use the approved validation mechanism for complex business rules; keep validators isolated; aggregate validation failures into structured result objects.
 - **Logging & Observability:** Inject `ILogger<T>` / telemetry; include correlation/request IDs; never log secrets or PII; use structured logging (`key=value`).
 - **Configuration:** Bind strongly-typed options classes via `IOptions<T>`; validate on startup; segregate environment-specific overrides (`AppSettings.{Environment}.json`).
-- **Testing:** Unit tests isolate collaborators via Moq strict mocks where behavior matters; integration tests use in-memory or test containers; naming pattern: `MethodName_WhenCondition_ShouldOutcome`.
+- **Testing:** Unit tests isolate collaborators via Moq strict mocks where behavior matters; integration acceptance uses actual providers, including approved containerized instances; naming pattern: `MethodName_WhenCondition_ShouldOutcome`.
 - **Performance:** Minimize allocations in hot paths; use `readonly struct` for lightweight value types where appropriate; benchmark critical algorithms with BenchmarkDotNet (optional stage).
-- **Resilience:** Apply Polly policies (retry, circuit breaker) at external boundary (HTTP, DB, message bus) not internally; instrument policies with logging + metrics.
+- **Resilience:** Apply approved resilience policies (retry, circuit breaker) at external boundary (HTTP, DB, message bus) not internally; instrument policies with logging + metrics.
 - **Patterns Usage:** Select patterns for clarity (Strategy for pluggable algorithms, Mediator for request/response, Decorator for cross-cutting). Reference `design-patterns.instructions.md` for template format.
 
 ## Domain Index
@@ -72,7 +69,7 @@ Reject or refactor if output includes:
 - Hard-coded secrets, credentials, or environment paths.
 
 ## Contribution Guidance for New Domains
-1. Create a skill folder under `.agents/skills/<domain>/` with `SKILL.md`.
+1. Check vc.Agentic first. Create a repository-specific skill only for a verified local gap.
 2. Add entry to Domain Index table here.
 3. Include: Scope, Principles, Do/Don't, Example snippet, Cross-cutting concerns.
 4. Reference corresponding ADRs if introducing architectural shifts.
