@@ -10,7 +10,8 @@ vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for
 Declare `Order` on every custom `IInterceptor` and replace any
 `OrderedInterceptor<T>` wrapper with the priority on the implementation.
 The typed and proxy pipelines apply the same stable ascending order. Proxy
-timing measures the complete call, including retries. Update imports for the
+timing measures the complete call, including retries. Convert legacy FilterSpec
+JSON before upgrading. Update imports for the
 [interceptor namespace changes](src/Ifx/Proxy/Interceptors/README.md#migrating-from-4x).
 
 ## Changes in 4.1.0

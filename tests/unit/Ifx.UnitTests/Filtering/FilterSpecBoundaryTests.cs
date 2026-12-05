@@ -15,8 +15,8 @@ public sealed class FilterSpecBoundaryTests
             new FilterCondition(nameof(Row.Id), FilterOperation.GreaterOrEqual, "2"),
             new FilterNegation(new FilterCondition(nameof(Row.Name), FilterOperation.Equals, "skip"))
         ]);
-        string json = JsonSerializer.Serialize(node);
-        FilterNode restored = JsonSerializer.Deserialize<FilterNode>(json)!;
+        string json = JsonSerializer.Serialize(FilterSpec<Row>.FromFilterNode(node));
+        FilterNode restored = JsonSerializer.Deserialize<FilterSpec<Row>>(json)!.ToFilterNode();
         Row[] rows = [new(1, "one"), new(2, "two"), new(3, "skip")];
 
         Row[] result = QuerySpec<Row>.For(rows.AsQueryable()).ApplyFilter(restored).ToQueryable().ToArray();

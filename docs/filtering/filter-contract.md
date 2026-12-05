@@ -28,7 +28,7 @@ seconds and fractional ticks must survive membership translation and JSON storag
 POCO execution preserves CLR null semantics: guard dereferences explicitly.
 EF collation/null/provider behavior requires separate integration verification.
 
-Raw node JSON uses `$type` for condition, group, collection, constant, not and members.
+Persist filters using versioned `FilterSpec<T>` JSON.
 Existing enum values and leaf field names stay unchanged. Applications must enforce
 allowed fields, size/depth limits and authorization before accepting external ASTs.
 
