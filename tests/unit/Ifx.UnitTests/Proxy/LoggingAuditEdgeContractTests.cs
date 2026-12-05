@@ -4,6 +4,7 @@ using Moq;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Interceptors.Auditing;
 using vc.Ifx.Proxy.Interceptors.Logging;
+using vc.Ifx.Proxy.Interceptors.Observability;
 
 namespace vc.Ifx.UnitTests.Proxy;
 
@@ -21,7 +22,6 @@ public sealed class LoggingAuditEdgeContractTests
             new TimingInterceptor(NullLogger<TimingInterceptor>.Instance)
         })
         {
-            Assert.IsTrue(interceptor.Order > 0);
             using var cancellation = new CancellationTokenSource();
             var context = new ProxyContext();
             var error = new OperationCanceledException(cancellation.Token);

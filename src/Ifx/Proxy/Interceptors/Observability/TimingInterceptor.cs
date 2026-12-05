@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 
 using System.Diagnostics;
 
-namespace vc.Ifx.Proxy.Interceptors.Logging;
+namespace vc.Ifx.Proxy.Interceptors.Observability;
 
 /// <summary>
 /// Interceptor that measures and logs the execution time of proxy operations.
@@ -13,7 +13,7 @@ namespace vc.Ifx.Proxy.Interceptors.Logging;
 public sealed class TimingInterceptor(ILogger<TimingInterceptor> logger) : IInterceptor
 {
     /// <inheritdoc />
-    public int Order => 10;
+    public int Order => -210;
 
     private readonly ILogger<TimingInterceptor> logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
@@ -38,7 +38,6 @@ public sealed class TimingInterceptor(ILogger<TimingInterceptor> logger) : IInte
     public async Task<ProxyResponse<T>> InvokeAsync<T>(ProxyContext context, ProxyDelegate<T> next, CancellationToken cancellationToken = default)
     {
         string operationName = context.OperationName ?? "Unknown";
-        string correlationId = context.CorrelationId ?? "None";
         var stopwatch = Stopwatch.StartNew();
         DateTimeOffset startTime = DateTimeOffset.UtcNow;
         context.Metadata["StartTime"] = startTime;
@@ -54,7 +53,7 @@ public sealed class TimingInterceptor(ILogger<TimingInterceptor> logger) : IInte
             context.Metadata["ExecutionTimeTicks"] = elapsedTicks;
             context.Metadata["EndTime"] = DateTimeOffset.UtcNow;
 
-            LogOperationTiming(operationName, correlationId, elapsedMs, proxyResponse.IsSuccess);
+            LogOperationTiming(operationName, context.CorrelationId ?? "None", elapsedMs, proxyResponse.IsSuccess);
             return proxyResponse;
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -65,7 +64,7 @@ public sealed class TimingInterceptor(ILogger<TimingInterceptor> logger) : IInte
             context.Metadata["EndTime"] = DateTimeOffset.UtcNow;
 
             logger.LogWarning("Proxy operation '{OperationName}' was cancelled after {ElapsedMs}ms. Correlation ID: '{CorrelationId}'",
-                operationName, elapsedMs, correlationId);
+                operationName, elapsedMs, context.CorrelationId ?? "None");
             throw;
         }
         catch (Exception ex)
@@ -74,7 +73,7 @@ public sealed class TimingInterceptor(ILogger<TimingInterceptor> logger) : IInte
             context.Metadata["ExecutionTimeMs"] = stopwatch.ElapsedMilliseconds;
             context.Metadata["EndTime"] = DateTimeOffset.UtcNow;
             logger.LogError(ex, "Proxy operation '{OperationName}' failed after {ElapsedMs}ms. Correlation ID: '{CorrelationId}'",
-                operationName, stopwatch.ElapsedMilliseconds, correlationId);
+                operationName, stopwatch.ElapsedMilliseconds, context.CorrelationId ?? "None");
             throw;
         }
     }

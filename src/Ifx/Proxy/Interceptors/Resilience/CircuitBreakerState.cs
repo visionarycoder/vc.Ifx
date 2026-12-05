@@ -18,7 +18,7 @@ using Polly.CircuitBreaker;
 using Polly.Retry;
 using System.Threading.RateLimiting;
 
-namespace vc.Ifx.Proxy.Interceptors.Retries;
+namespace vc.Ifx.Proxy.Interceptors.Resilience;
 
 /// <summary>
 /// Circuit breaker state enumeration.

@@ -5,7 +5,7 @@ using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Exceptions;
 using vc.Ifx.Proxy.Interceptors.Authentication;
 using vc.Ifx.Proxy.Interceptors.Security;
-using vc.Ifx.Proxy.Interceptors.Telemetry;
+using vc.Ifx.Proxy.Interceptors.Observability;
 
 namespace vc.Ifx.UnitTests.Proxy;
 

@@ -3,8 +3,9 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Polly;
 using Polly.Retry;
+using vc.Ifx.Resilience.Internal;
 
-namespace vc.Ifx.Proxy.Interceptors.Retries;
+namespace vc.Ifx.Proxy.Interceptors.Resilience;
 
 /// <summary>Retries explicitly classified transport failures using bounded Polly exponential backoff.</summary>
 public sealed class RetryInterceptor : IInterceptor
