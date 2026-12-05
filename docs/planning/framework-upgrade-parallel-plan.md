@@ -42,6 +42,15 @@ and [VBD validation](https://github.com/visionarycoder/vc.Ifx/actions/runs/47488
 [PR #43](https://github.com/visionarycoder/vc.Ifx/pull/43) records verification
 of the combined changes with the package IDs and Trusted Publishing from PR #42.
 
+### Framework rule names and numbers, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-04
+Notes: Give each framework diagnostic a four-digit VC ID in its rule family's
+range. Name rules after the behavior they check and migrate analyzer metadata,
+code fixes, configuration examples, tests and the diagnostic catalog.
+
 ### Suite runtime storage adoption, 2026-12-04
 
 Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete

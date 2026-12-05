@@ -26,7 +26,7 @@ public sealed class Ifx1400NoUnderscorePrefixedIdentifierAdditionalTests
             """);
 
         var action = (await CodeFixHarness.ActionsAsync(new Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider(), document,
-            await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier, "_value"))).Single();
+            await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer, "_value"))).Single();
         var changed = await CodeFixHarness.ApplyAsync(action, document);
 
         await CodeFixHarness.AssertCompilesAsync(changed);
@@ -41,13 +41,13 @@ public sealed class Ifx1400NoUnderscorePrefixedIdentifierAdditionalTests
 
         var forDocument = harness.Document("class C { int Run() { for (int _index = 0; _index < 1; _index++) { } return 0; } }");
         var forChanged = await CodeFixHarness.ApplyAsync((await CodeFixHarness.ActionsAsync(provider, forDocument,
-            await CodeFixHarness.DiagnosticAsync(forDocument, DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier, "_index"))).Single(), forDocument);
+            await CodeFixHarness.DiagnosticAsync(forDocument, DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer, "_index"))).Single(), forDocument);
         await CodeFixHarness.AssertCompilesAsync(forChanged);
         (await forChanged.GetTextAsync()).ToString().Should().Contain("for (int index = 0; index < 1; index++)");
 
         var usingDocument = harness.Document("class Disposable : System.IDisposable { public void Dispose() { } } class C { void Run() { using var _resource = new Disposable(); _resource.Dispose(); } }");
         var usingChanged = await CodeFixHarness.ApplyAsync((await CodeFixHarness.ActionsAsync(provider, usingDocument,
-            await CodeFixHarness.DiagnosticAsync(usingDocument, DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier, "_resource"))).Single(), usingDocument);
+            await CodeFixHarness.DiagnosticAsync(usingDocument, DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer, "_resource"))).Single(), usingDocument);
         await CodeFixHarness.AssertCompilesAsync(usingChanged);
         (await usingChanged.GetTextAsync()).ToString().Should().Contain("using var resource = new Disposable();").And.Contain("resource.Dispose();");
     }
@@ -71,7 +71,7 @@ public sealed class Ifx1400NoUnderscorePrefixedIdentifierAdditionalTests
             """);
 
         var action = (await CodeFixHarness.ActionsAsync(new Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider(), document,
-            await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier, "_pointer"))).Single();
+            await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer, "_pointer"))).Single();
         var changed = await CodeFixHarness.ApplyAsync(action, document);
 
         await CodeFixHarness.AssertCompilesAsync(changed);
@@ -89,6 +89,6 @@ public sealed class Ifx1400NoUnderscorePrefixedIdentifierAdditionalTests
         var document = harness.Document(source);
 
         (await CodeFixHarness.ActionsAsync(new Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider(), document,
-            await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier, marker))).Should().BeEmpty();
+            await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer, marker))).Should().BeEmpty();
     }
 }

@@ -16,14 +16,14 @@ public sealed class LegacyEdgeCaseTests
     public async Task MissingFrameworkReferencesDoNotCrashFriendAnalysis()
     {
         var compilation = CSharpCompilation.Create("Ifx.Local", options: new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
-        var diagnostics = await compilation.WithAnalyzers([LegacyHarness.Rule("Vbd101VaultNoLeakage")]).GetAnalyzerDiagnosticsAsync();
+        var diagnostics = await compilation.WithAnalyzers([LegacyHarness.Rule("VaultTypeLeakageRule")]).GetAnalyzerDiagnosticsAsync();
         Assert.AreEqual(0, diagnostics.Length);
     }
 
     [TestMethod]
     public void UnresolvedAttributeDataIsNotReflectionDiscovery()
     {
-        var predicate = typeof(Ifx004UnusedType).GetMethod("IsReflectionDiscoveryAttribute", BindingFlags.NonPublic | BindingFlags.Static)!.CreateDelegate<Func<AttributeData, bool>>();
+        var predicate = typeof(UnusedTypeRule).GetMethod("IsReflectionDiscoveryAttribute", BindingFlags.NonPublic | BindingFlags.Static)!.CreateDelegate<Func<AttributeData, bool>>();
         Assert.IsFalse(predicate(new UnresolvedAttribute()));
     }
 
@@ -40,7 +40,7 @@ public sealed class LegacyEdgeCaseTests
     public async Task PublicAndImplicitMemberUsesAreNotPrivateCandidates()
     {
         const string source = "record R; public class C { public int Field; public int Prop {get;set;} public void Work() {} void Run() { Field = Prop; Work(); System.Action a = Work; new R().ToString(); } }";
-        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx003UnusedPrivateMember"));
+        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("UnusedPrivateMemberRule"));
         Assert.AreEqual(1, diagnostics.Length);
         StringAssert.Contains(diagnostics[0].GetMessage(), "Run");
     }
@@ -49,21 +49,21 @@ public sealed class LegacyEdgeCaseTests
     public async Task AnnotatedNonProxyInterfaceIsIgnored()
     {
         const string source = "namespace vc.Ifx.Proxy { class ProxyContractAttribute : System.Attribute {} } [System.Obsolete] interface I { void Run(); }";
-        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx001Signature"))).Length);
+        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("ProxyContractSignatureAnalyzer"))).Length);
     }
 
     [TestMethod]
     public async Task NonRefactorAttributeDoesNotMatchByShape()
     {
         const string source = "namespace vc.Ifx.Attributes { class RefactorAttribute : System.Attribute {} } [System.Obsolete] class C {}";
-        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx002Refactor"))).Length);
+        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("RefactorRequiredRule"))).Length);
     }
 
     [TestMethod]
-    [DataRow("Vbd100SingleVault", "Ifx.Local", "Access.Remote.Service", "Manager.Remote.Service", 1)]
-    [DataRow("Vbd100SingleVault", "Ifx.Local", "Access.Remote.Service", "Access.Other.Service", 0)]
-    [DataRow("Vbd202ManagerCannotDependOnAccess", "Manager.Local.Service", "Access.Remote.Service", "Manager.Remote.Service", 1)]
-    [DataRow("Vbd601InvalidLayerDependency", "Access.Local.Service", "Manager.Remote.Service", "Access.Other.Service", 1)]
+    [DataRow("VaultSingleVolatilityRule", "Ifx.Local", "Access.Remote.Service", "Manager.Remote.Service", 1)]
+    [DataRow("VaultSingleVolatilityRule", "Ifx.Local", "Access.Remote.Service", "Access.Other.Service", 0)]
+    [DataRow("ManagerAccessDependencyRule", "Manager.Local.Service", "Access.Remote.Service", "Manager.Remote.Service", 1)]
+    [DataRow("InvalidLayerDependencyRule", "Access.Local.Service", "Manager.Remote.Service", "Access.Other.Service", 1)]
     public async Task CompilationReferencesParticipateInDependencyPolicy(string rule, string assembly, string first, string second, int expected)
     {
         MetadataReference[] references = new[] { first, second }.Select(name =>
@@ -80,7 +80,7 @@ public sealed class LegacyEdgeCaseTests
     [DataRow("public int Value { get => 1; set {} }", 1)]
     public async Task ExplicitPropertiesDoNotDependOnBackingFieldOrder(string member, int expected)
     {
-        foreach (var (rule, assembly) in new[] { ("Vbd300EngineStateless", "Engine.Local.Service"), ("Vbd500ContractImmutableRule", "Access.Local.Contract") })
+        foreach (var (rule, assembly) in new[] { ("EngineStateRule", "Engine.Local.Service"), ("ContractImmutabilityRule", "Access.Local.Contract") })
             Assert.AreEqual(expected, (await AnalyzerHarness.RunAsync("class C { " + member + " }", LegacyHarness.Rule(rule), assemblyName: assembly)).Length);
     }
 
@@ -89,7 +89,7 @@ public sealed class LegacyEdgeCaseTests
     {
         var reference = LegacyHarness.Reference("Manager.Other.Service", "namespace Remote { public class Item {} public interface I {} }");
         const string source = "interface ISafe {} interface IEmpty {} class A : ISafe, Remote.I {} class B { Remote.Item Property => null; } class C { System.Tuple<int,string> safe; }";
-        Assert.AreEqual(2, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Vbd301EngineNoManagerDependency"), assemblyName: "Engine.Local.Service", additionalReferences: [reference])).Length);
+        Assert.AreEqual(2, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("EngineManagerDependencyRule"), assemblyName: "Engine.Local.Service", additionalReferences: [reference])).Length);
     }
 
     [TestMethod]
@@ -97,30 +97,30 @@ public sealed class LegacyEdgeCaseTests
     [DataRow("[assembly: Missing]")]
     public async Task InvalidFriendAttributesDoNotCrash(string source)
     {
-        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Vbd101VaultNoLeakage"), assemblyName: "Ifx.Local", allowCompilerErrors: true)).Length);
+        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("VaultTypeLeakageRule"), assemblyName: "Ifx.Local", allowCompilerErrors: true)).Length);
     }
 
     [TestMethod]
     public async Task InvalidAttributesDoNotCrashFrameworkRules()
     {
-        foreach (string rule in new[] { "Ifx002Refactor", "Ifx004UnusedType" })
+        foreach (string rule in new[] { "RefactorRequiredRule", "UnusedTypeRule" })
         {
             var diagnostics = await AnalyzerHarness.RunAsync("[Missing] class C {}", LegacyHarness.Rule(rule), allowCompilerErrors: true);
-            Assert.AreEqual(rule == "Ifx004UnusedType" ? 1 : 0, diagnostics.Length);
+            Assert.AreEqual(rule == "UnusedTypeRule" ? 1 : 0, diagnostics.Length);
         }
     }
 
     [TestMethod]
     public async Task UnannotatedInterfaceIsNotAProxyContract()
     {
-        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync("interface I { void Run(); }", LegacyHarness.Rule("Ifx001Signature"))).Length);
+        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync("interface I { void Run(); }", LegacyHarness.Rule("ProxyContractSignatureAnalyzer"))).Length);
     }
 
     [TestMethod]
     public async Task DynamicIsNotAnExactTaskReturnType()
     {
         const string source = "namespace vc.Ifx.Proxy { class ProxyContractAttribute : System.Attribute {} } [vc.Ifx.Proxy.ProxyContract] interface I { dynamic Run(); }";
-        Assert.AreEqual(1, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx001Signature"), additionalReferences: [MetadataReference.CreateFromFile(typeof(System.Runtime.CompilerServices.DynamicAttribute).Assembly.Location)])).Length);
+        Assert.AreEqual(1, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("ProxyContractSignatureAnalyzer"), additionalReferences: [MetadataReference.CreateFromFile(typeof(System.Runtime.CompilerServices.DynamicAttribute).Assembly.Location)])).Length);
     }
 
     [TestMethod]
@@ -129,7 +129,7 @@ public sealed class LegacyEdgeCaseTests
     [DataRow("class A { class B { class C {} } }", 0, false)]
     public async Task NestedNamespacesAreNotNestedTypes(string source, int expected, bool invalidSource)
     {
-        Assert.AreEqual(expected, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx006SingleClassPerFile"), allowCompilerErrors: invalidSource)).Length);
+        Assert.AreEqual(expected, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("SingleClassPerFileRule"), allowCompilerErrors: invalidSource)).Length);
     }
 
     [TestMethod]
@@ -173,7 +173,7 @@ public sealed class LegacyEdgeCaseTests
     public async Task ImplementedInterfacesAndAnonymousTypesAreHandled()
     {
         const string source = "interface I {} public class C : I { object Run() => new { Value = 1 }; }";
-        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx004UnusedType"))).Length);
+        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("UnusedTypeRule"))).Length);
     }
 
     [TestMethod]
@@ -184,6 +184,6 @@ public sealed class LegacyEdgeCaseTests
     public async Task IncompleteOrUnorderedControllerAttributesAreSafe(string declaration)
     {
         string source = "namespace Microsoft.AspNetCore.Mvc { public class ControllerBase {} } class AuthorizeAttribute : System.Attribute { public AuthorizeAttribute() {} public AuthorizeAttribute(string policy) {} public string Roles {get;set;} } " + declaration;
-        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx005ControllerAttributeOrder"), allowCompilerErrors: true)).Length);
+        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("ControllerAttributeOrderRule"), allowCompilerErrors: true)).Length);
     }
 }

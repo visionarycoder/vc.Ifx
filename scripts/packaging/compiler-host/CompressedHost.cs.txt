@@ -51,7 +51,7 @@ var project = workspace.AddProject("FixConsumer", LanguageNames.CSharp)
     .WithMetadataReferences(references);
 var document = project.AddDocument("Consumer.cs", SourceText.From("// CA1825\npublic class Consumer { }"));
 var consumer = (await document.Project.GetCompilationAsync())!;
-var debt = (await consumer.WithAnalyzers(analyzers).GetAnalyzerDiagnosticsAsync()).Single(item => item.Id == "IFX1000");
+var debt = (await consumer.WithAnalyzers(analyzers).GetAnalyzerDiagnosticsAsync()).Single(item => item.Id == "VC1000");
 Require(debt.Severity == DiagnosticSeverity.Info, "Packaged analyzer reports the expected diagnostic");
 
 var fixes = loader.LoadFromPath(ToolPath("Ifx.Roslyn.CodeFixes"));

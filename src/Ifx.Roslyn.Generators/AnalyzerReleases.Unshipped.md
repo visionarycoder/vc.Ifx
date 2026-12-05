@@ -4,13 +4,13 @@
 
 Rule ID | Category | Severity | Notes
 --------|----------|----------|-------
-GEN001 | Mapping | Error | Generated mapper member has no matching counterpart, a type mismatch, or requires [MapFrom]/[MapIgnore]
-GEN002 | Generation | Error | Enumeration member exceeds the Int32 base contract
-IFX2000 | Generation | Error | Invalid endpoint declaration
-IFX2001 | Generation | Error | Unsupported endpoint handler
-IFX2002 | Generation | Error | Duplicate endpoint route
-IFX2003 | Generation | Error | Duplicate endpoint name
-IFX2004 | Generation | Error | Conflicting endpoint authorization
-IFX2005 | Generation | Error | Missing endpoint hosting reference
-IFX2006 | Generation | Error | Unsupported endpoint payload
-IFX2007 | Generation | Error | Generated registry name collision
+VC2100 | Mapping | Error | Generated mapper member has no matching counterpart, a type mismatch, or requires [MapFrom]/[MapIgnore]
+VC2200 | Generation | Error | Enumeration member exceeds the Int32 base contract
+VC2000 | Generation | Error | Invalid endpoint declaration
+VC2001 | Generation | Error | Unsupported endpoint handler
+VC2002 | Generation | Error | Duplicate endpoint route
+VC2003 | Generation | Error | Duplicate endpoint name
+VC2004 | Generation | Error | Conflicting endpoint authorization
+VC2005 | Generation | Error | Missing endpoint hosting reference
+VC2006 | Generation | Error | Unsupported endpoint payload
+VC2007 | Generation | Error | Generated registry name collision

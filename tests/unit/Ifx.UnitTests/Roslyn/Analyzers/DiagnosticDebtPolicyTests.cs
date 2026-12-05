@@ -11,10 +11,11 @@ public sealed class DiagnosticDebtPolicyTests
     [TestMethod]
     [DataRow("// CA1822", 1)]
     [DataRow("/* CS0168 */", 1)]
-    [DataRow("/// <summary>IFX1000</summary>", 1)]
-    [DataRow("/** <summary>IFX005</summary> */", 1)]
-    [DataRow("// CA1822 CS0168 IFX1100 IFX006 CA1822", 5)]
-    [DataRow("// XCA1822 CA18222 ca1822 IFX007 VBD100 CA１２３４", 0)]
+    [DataRow("/// <summary>VC1000</summary>", 1)]
+    [DataRow("/** <summary>VC0005</summary> */", 1)]
+    [DataRow("// CA1822 CS0168 VC1100 VC0006 CA1822", 5)]
+    [DataRow("// VC3100", 1)]
+    [DataRow("// XCA1822 CA18222 ca1822 IFX007 VC310 CA１２３４", 0)]
     [DataRow("// CA1822 Justification:", 1)]
     [DataRow("/* CA1822 Justification: */", 1)]
     [DataRow("/// <summary>CA1822 Justification:</summary>", 1)]
@@ -36,7 +37,7 @@ public sealed class DiagnosticDebtPolicyTests
         Assert.AreEqual(expected, diagnostics.Length);
         foreach (Diagnostic diagnostic in diagnostics)
         {
-            Assert.AreEqual("IFX1000", diagnostic.Id);
+            Assert.AreEqual("VC1000", diagnostic.Id);
             Assert.AreEqual(DiagnosticSeverity.Info, diagnostic.Severity);
             string referenced = diagnostic.Properties[DiagnosticPropertyNames.DiagnosticId]!;
             Assert.AreEqual(referenced, source.Substring(diagnostic.Location.SourceSpan.Start, diagnostic.Location.SourceSpan.Length));
@@ -47,7 +48,7 @@ public sealed class DiagnosticDebtPolicyTests
     [TestMethod]
     [DataRow("#pragma warning disable CA1822", "CA1822")]
     [DataRow("#pragma warning disable 168", "CS0168")]
-    [DataRow("#pragma warning disable IFX1100", "IFX1100")]
+    [DataRow("#pragma warning disable VC1100", "VC1100")]
     [DataRow("#pragma warning disable CA1822 // CS0168", "CA1822")]
     [DataRow("#pragma warning disable CA1822 // Tracked-by: issue-42", "CA1822")]
     [DataRow("#pragma warning disable CA1822 // Justification: TODO", "CA1822")]
@@ -56,7 +57,7 @@ public sealed class DiagnosticDebtPolicyTests
     {
         var diagnostics = await AnalyzerHarness.RunAsync(pragma + "\nclass C { }", new DiagnosticDebtAnalyzer());
         Assert.AreEqual(1, diagnostics.Length);
-        Assert.AreEqual("IFX1001", diagnostics[0].Id);
+        Assert.AreEqual("VC1001", diagnostics[0].Id);
         Assert.AreEqual(DiagnosticSeverity.Warning, diagnostics[0].Severity);
         Assert.AreEqual(referenced, diagnostics[0].Properties[DiagnosticPropertyNames.DiagnosticId]);
         Assert.AreEqual($"Suppression for diagnostic '{referenced}' requires a justification", diagnostics[0].GetMessage());
@@ -66,7 +67,7 @@ public sealed class DiagnosticDebtPolicyTests
     [DataRow("#pragma warning disable CA1822 // Justification: required signature")]
     [DataRow("#pragma warning restore CA1822 // CS0168")]
     [DataRow("#pragma warning disable")]
-    [DataRow("#pragma warning disable VBD100")]
+    [DataRow("#pragma warning disable VC3100")]
     [DataRow("#pragma warning disable 0, 10000")]
     [DataRow("#if false\n// CA1822\n#pragma warning disable CS0168\n#endif")]
     public async Task PragmaScopeExcludesJustifiedAndUnsupportedForms(string pragma)
@@ -86,12 +87,12 @@ public sealed class DiagnosticDebtPolicyTests
 
     [TestMethod]
     [DataRow("SuppressMessage", "\"CA1822:Mark members as static\"", "", 1)]
-    [DataRow("UnconditionalSuppressMessage", "\"IFX1100\"", "", 1)]
+    [DataRow("UnconditionalSuppressMessage", "\"VC1100\"", "", 1)]
     [DataRow("SuppressMessage", "\"CS0168\"", ", Justification = \" \"", 1)]
     [DataRow("SuppressMessage", "\"CA1822\"", ", Justification = \"TODO: explain\"", 1)]
     [DataRow("SuppressMessage", "\"CA1822\"", ", Justification = \"required by API\"", 0)]
     [DataRow("SuppressMessage", "\"CA1822\"", ", Scope = \"member\", Justification = null", 1)]
-    [DataRow("SuppressMessage", "\"VBD100\"", "", 0)]
+    [DataRow("SuppressMessage", "\"VC3100\"", "", 0)]
     [DataRow("SuppressMessage", "\"prefix CA1822\"", "", 0)]
     [DataRow("SuppressMessage", "null", "", 0)]
     public async Task SuppressionAttributesRequireRealConstantJustification(string name, string checkId, string named, int expected)
@@ -101,7 +102,7 @@ public sealed class DiagnosticDebtPolicyTests
         Assert.AreEqual(expected, diagnostics.Length);
         if (expected == 1)
         {
-            Assert.AreEqual("IFX1001", diagnostics[0].Id);
+            Assert.AreEqual("VC1001", diagnostics[0].Id);
             Assert.AreEqual(checkId, source.Substring(diagnostics[0].Location.SourceSpan.Start, diagnostics[0].Location.SourceSpan.Length));
         }
     }
@@ -145,13 +146,13 @@ public sealed class DiagnosticDebtPolicyTests
         const string source = """
             // CA1822
             #pragma warning disable CS0168
-            [System.Diagnostics.CodeAnalysis.SuppressMessage("Category", "IFX1100")]
+            [System.Diagnostics.CodeAnalysis.SuppressMessage("Category", "VC1100")]
             class C { }
             """;
         var settings = new Dictionary<string, string>
         {
-            ["dotnet_code_quality.IFX1000.analyze_comments"] = comments,
-            ["dotnet_code_quality.IFX1001.analyze_suppressions"] = suppressions
+            ["dotnet_code_quality.VC1000.analyze_comments"] = comments,
+            ["dotnet_code_quality.VC1001.analyze_suppressions"] = suppressions
         };
         Assert.AreEqual(expected, (await AnalyzerHarness.RunAsync(source, new DiagnosticDebtAnalyzer(), settings)).Length);
     }

@@ -51,16 +51,16 @@ public sealed class ActiveProviderTests
         using var harness = new CodeFixHarness();
         var document = harness.Document("using Microsoft.AspNetCore.Mvc; using Microsoft.AspNetCore.Authorization;\n// route\n[Route(\"/api\")]\n// auth\n[Authorize(Roles = \"Admin\")]\npublic class C { }");
         var provider = new Ifx005ControllerAttributeOrderCodeFixProvider();
-        provider.FixableDiagnosticIds.Should().Equal("IFX005");
+        provider.FixableDiagnosticIds.Should().Equal("VC0005");
         provider.GetFixAllProvider().Should().BeNull();
-        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, "IFX005", "C {");
+        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, "VC0005", "C {");
         var action = (await CodeFixHarness.ActionsAsync(provider, document, diagnostic)).Single();
         var changed = await CodeFixHarness.ApplyAsync(action, document);
         await CodeFixHarness.AssertCompilesAsync(changed);
         var text = (await changed.GetTextAsync()).ToString();
         text.Should().Contain("// auth\n[Authorize(Roles = \"Admin\")]").And.Contain("// route\n[Route(\"/api\")]");
         text.IndexOf("[Authorize", StringComparison.Ordinal).Should().BeLessThan(text.IndexOf("[Route", StringComparison.Ordinal));
-        (await CodeFixHarness.ActionsAsync(provider, changed, await CodeFixHarness.DiagnosticAsync(changed, "IFX005", "C {"))).Should().BeEmpty();
+        (await CodeFixHarness.ActionsAsync(provider, changed, await CodeFixHarness.DiagnosticAsync(changed, "VC0005", "C {"))).Should().BeEmpty();
     }
 
     [TestMethod]
@@ -75,7 +75,7 @@ public sealed class ActiveProviderTests
     {
         using var harness = new CodeFixHarness();
         var document = harness.Document("using Microsoft.AspNetCore.Mvc; using Microsoft.AspNetCore.Authorization; " + attributes + "public class C { }");
-        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, "IFX005", "C {");
+        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, "VC0005", "C {");
         (await CodeFixHarness.ActionsAsync(new Ifx005ControllerAttributeOrderCodeFixProvider(), document, diagnostic)).Should().BeEmpty();
     }
 
@@ -86,7 +86,7 @@ public sealed class ActiveProviderTests
     {
         using var harness = new CodeFixHarness();
         CodeFixProvider provider = nullGuard ? new Ca1062CodeFixProvider() : new Ifx005ControllerAttributeOrderCodeFixProvider();
-        var id = nullGuard ? "CA1062" : "IFX005";
+        var id = nullGuard ? "CA1062" : "VC0005";
         var document = harness.Document("class C { }");
         var other = harness.Document("class C { }");
         foreach (var diagnostic in new[] {
@@ -112,7 +112,7 @@ public sealed class ActiveProviderTests
             : "[Microsoft.AspNetCore.Mvc.Route(\"/api\")][Microsoft.AspNetCore.Authorization.Authorize] public class C { }";
         var document = harness.Document(source);
         CodeFixProvider provider = nullGuard ? new Ca1062CodeFixProvider() : new Ifx005ControllerAttributeOrderCodeFixProvider();
-        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, nullGuard ? "CA1062" : "IFX005", nullGuard ? "M" : "C {");
+        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, nullGuard ? "CA1062" : "VC0005", nullGuard ? "M" : "C {");
         var action = (await CodeFixHarness.ActionsAsync(provider, document, diagnostic)).Single();
         using var cancellation = new CancellationTokenSource();
         cancellation.Cancel();
@@ -126,7 +126,7 @@ public sealed class ActiveProviderTests
         using var harness = new CodeFixHarness();
         var document = harness.Document("class RouteAttribute : System.Attribute { } class AuthorizeAttribute : System.Attribute { } [Route][Authorize] public class C { }");
         (await CodeFixHarness.ActionsAsync(new Ifx005ControllerAttributeOrderCodeFixProvider(), document,
-            await CodeFixHarness.DiagnosticAsync(document, "IFX005", "C {"))).Should().BeEmpty();
+            await CodeFixHarness.DiagnosticAsync(document, "VC0005", "C {"))).Should().BeEmpty();
     }
 
     [TestMethod]

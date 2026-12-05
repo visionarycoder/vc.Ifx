@@ -23,7 +23,7 @@ public sealed class MapperGenerator : IIncrementalGenerator
     private const string MapFromAttributeFullName = AttributeNamespace + ".MapFromAttribute";
     private const string MapIgnoreAttributeFullName = AttributeNamespace + ".MapIgnoreAttribute";
 
-    private static readonly DiagnosticDescriptor MappingError = new("GEN001", "Mapping error", "{0}", "Mapping", DiagnosticSeverity.Error, true);
+    private static readonly DiagnosticDescriptor MappingError = new("VC2100", "Mapping error", "{0}", "Mapping", DiagnosticSeverity.Error, true);
 
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {

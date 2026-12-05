@@ -10,27 +10,27 @@ public sealed class DebtSafetyTests
 {
     [TestMethod]
     [DataRow("// CA1825\npublic class C { }", "CA1825", "OTHER", "CA1825")]
-    [DataRow("// CA1825\npublic class C { }", "CA1825", "IFX1000", null)]
-    [DataRow("// CA1825\npublic class C { }", "CA1825", "IFX1000", "")]
-    [DataRow("// CA1825\npublic class C { }", "CA1825", "IFX1000", "garbage")]
-    [DataRow("// CA1825\npublic class C { }", "CA1825", "IFX1000", "CS0168")]
-    [DataRow("public class CA1825 { }", "CA1825", "IFX1000", "CA1825")]
-    [DataRow("/* CA1825", "CA1825", "IFX1000", "CA1825")]
-    [DataRow("[System.Diagnostics.CodeAnalysis.SuppressMessage(\"Usage\", \"CA1825\",)] public class C { }", "\"CA1825\"", "IFX1001", "CA1825")]
-    [DataRow("/// <summary>CA1825</summary>\npublic class C { }", "CA1825", "IFX1000", "CA1825")]
-    [DataRow("// CA1825 Tracked-by: TODO\npublic class C { }", "CA1825", "IFX1000", "CA1825")]
-    [DataRow("#pragma warning restore CA1825\npublic class C { }", "CA1825", "IFX1001", "CA1825")]
-    [DataRow("#pragma warning disable CA1825\npublic class C { }", "CA1825", "IFX1001", "CS0168")]
-    [DataRow("#pragma warning disable CA1825 // Justification: TODO\npublic class C { }", "CA1825", "IFX1001", "CA1825")]
-    [DataRow("#if false\n#pragma warning disable CA1825\n#endif\npublic class C { }", "CA1825", "IFX1001", "CA1825")]
-    [DataRow("#pragma warning disable CA1825\npublic class C { }", "CA", "IFX1001", "CA1825")]
-    [DataRow("public class CA1825 { }", "CA1825", "IFX1001", "CA1825")]
-    [DataRow("[Unknown(\"CA1825\")] public class C { }", "\"CA1825\"", "IFX1001", "CA1825")]
-    [DataRow("[System.Obsolete(\"CA1825\")] public class C { }", "\"CA1825\"", "IFX1001", "CA1825")]
-    [DataRow("[System.Diagnostics.CodeAnalysis.SuppressMessage(\"x\", \"CA1825\")] public class C { }", "\"CA1825\"", "IFX1001", "CS0168")]
-    [DataRow("[System.Diagnostics.CodeAnalysis.SuppressMessage(\"x\", \"CA1825\", Justification=\"Reviewed\")] public class C { }", "\"CA1825\"", "IFX1001", "CA1825")]
-    [DataRow("[System.Diagnostics.CodeAnalysis.SuppressMessage(\"x\", \"CA1825\", Justification=Missing)] public class C { }", "\"CA1825\"", "IFX1001", "CA1825")]
-    [DataRow("[System.Diagnostics.CodeAnalysis.SuppressMessage(\"CA1825\", \"CS0168\")] public class C { }", "\"CA1825\"", "IFX1001", "CA1825")]
+    [DataRow("// CA1825\npublic class C { }", "CA1825", "VC1000", null)]
+    [DataRow("// CA1825\npublic class C { }", "CA1825", "VC1000", "")]
+    [DataRow("// CA1825\npublic class C { }", "CA1825", "VC1000", "garbage")]
+    [DataRow("// CA1825\npublic class C { }", "CA1825", "VC1000", "CS0168")]
+    [DataRow("public class CA1825 { }", "CA1825", "VC1000", "CA1825")]
+    [DataRow("/* CA1825", "CA1825", "VC1000", "CA1825")]
+    [DataRow("[System.Diagnostics.CodeAnalysis.SuppressMessage(\"Usage\", \"CA1825\",)] public class C { }", "\"CA1825\"", "VC1001", "CA1825")]
+    [DataRow("/// <summary>CA1825</summary>\npublic class C { }", "CA1825", "VC1000", "CA1825")]
+    [DataRow("// CA1825 Tracked-by: TODO\npublic class C { }", "CA1825", "VC1000", "CA1825")]
+    [DataRow("#pragma warning restore CA1825\npublic class C { }", "CA1825", "VC1001", "CA1825")]
+    [DataRow("#pragma warning disable CA1825\npublic class C { }", "CA1825", "VC1001", "CS0168")]
+    [DataRow("#pragma warning disable CA1825 // Justification: TODO\npublic class C { }", "CA1825", "VC1001", "CA1825")]
+    [DataRow("#if false\n#pragma warning disable CA1825\n#endif\npublic class C { }", "CA1825", "VC1001", "CA1825")]
+    [DataRow("#pragma warning disable CA1825\npublic class C { }", "CA", "VC1001", "CA1825")]
+    [DataRow("public class CA1825 { }", "CA1825", "VC1001", "CA1825")]
+    [DataRow("[Unknown(\"CA1825\")] public class C { }", "\"CA1825\"", "VC1001", "CA1825")]
+    [DataRow("[System.Obsolete(\"CA1825\")] public class C { }", "\"CA1825\"", "VC1001", "CA1825")]
+    [DataRow("[System.Diagnostics.CodeAnalysis.SuppressMessage(\"x\", \"CA1825\")] public class C { }", "\"CA1825\"", "VC1001", "CS0168")]
+    [DataRow("[System.Diagnostics.CodeAnalysis.SuppressMessage(\"x\", \"CA1825\", Justification=\"Reviewed\")] public class C { }", "\"CA1825\"", "VC1001", "CA1825")]
+    [DataRow("[System.Diagnostics.CodeAnalysis.SuppressMessage(\"x\", \"CA1825\", Justification=Missing)] public class C { }", "\"CA1825\"", "VC1001", "CA1825")]
+    [DataRow("[System.Diagnostics.CodeAnalysis.SuppressMessage(\"CA1825\", \"CS0168\")] public class C { }", "\"CA1825\"", "VC1001", "CA1825")]
     public async Task DeclinesUnsupportedOrStaleDiagnostics(string source, string location, string id, string? target)
     {
         using var harness = new CodeFixHarness();
@@ -61,7 +61,7 @@ public sealed class DebtSafetyTests
         var clean = harness.Document("class D { }", "D.cs", third.Project.Id);
         first = clean.Project.Solution.GetDocument(first.Id)!;
         var provider = new DiagnosticDebtCodeFixProvider();
-        var solution = await CodeFixHarness.FixAllAsync(provider, first, "IFX1000", scope);
+        var solution = await CodeFixHarness.FixAllAsync(provider, first, "VC1000", scope);
         var texts = new List<string>();
         foreach (var document in solution.Projects.SelectMany(project => project.Documents))
             texts.Add((await document.GetTextAsync()).ToString());
@@ -73,8 +73,8 @@ public sealed class DebtSafetyTests
 
     [TestMethod]
     [DataRow("unknown", FixAllScope.Document)]
-    [DataRow("IFX1000", FixAllScope.Custom)]
-    [DataRow("IFX1000", FixAllScope.Document)]
+    [DataRow("VC1000", FixAllScope.Custom)]
+    [DataRow("VC1000", FixAllScope.Document)]
     public async Task FixAllDeclinesUnknownKeyUnsupportedScopeAndNoChanges(string key, FixAllScope scope)
     {
         using var harness = new CodeFixHarness();
@@ -91,7 +91,7 @@ public sealed class DebtSafetyTests
         var document = harness.Document("// CA1825\nclass C { }");
         var provider = new DiagnosticDebtCodeFixProvider();
         using var cancellation = new CancellationTokenSource();
-        var context = new FixAllContext(document, provider, FixAllScope.Document, "IFX1000", provider.FixableDiagnosticIds, new CodeFixHarness.DebtDiagnosticProvider(), cancellation.Token);
+        var context = new FixAllContext(document, provider, FixAllScope.Document, "VC1000", provider.FixableDiagnosticIds, new CodeFixHarness.DebtDiagnosticProvider(), cancellation.Token);
         var action = (await provider.GetFixAllProvider().GetFixAsync(context))!;
         cancellation.Cancel();
         Func<Task> registration = async () => await provider.GetFixAllProvider().GetFixAsync(context);

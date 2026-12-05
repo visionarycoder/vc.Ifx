@@ -13,17 +13,17 @@ public sealed class Ifx1200NoAsyncVoidMethodCodeFixProviderTests
         using var harness = new CodeFixHarness();
         var document = harness.Document("class C { async void Run() { await System.Threading.Tasks.Task.Yield(); } }");
         var provider = new Ifx1200NoAsyncVoidMethodCodeFixProvider();
-        provider.FixableDiagnosticIds.Should().Equal(DiagnosticIds.Ifx1200NoAsyncVoidMethod);
+        provider.FixableDiagnosticIds.Should().Equal(DiagnosticIds.AsyncVoidMethodAnalyzer);
         provider.GetFixAllProvider().Should().BeNull();
-        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.Ifx1200NoAsyncVoidMethod, "Run(");
+        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.AsyncVoidMethodAnalyzer, "Run(");
         var action = (await CodeFixHarness.ActionsAsync(provider, document, diagnostic)).Single();
         action.Title.Should().Be("Change 'async void' to 'async Task'");
-        action.EquivalenceKey.Should().Be("Ifx.IFX1200.AsyncVoidToTask");
+        action.EquivalenceKey.Should().Be("Ifx.VC1200.AsyncVoidToTask");
         var changed = await CodeFixHarness.ApplyAsync(action, document);
         await CodeFixHarness.AssertCompilesAsync(changed);
         (await changed.GetTextAsync()).ToString().Should().Contain("using System.Threading.Tasks;").And.Contain("async Task Run()");
         (await CodeFixHarness.ActionsAsync(provider, changed,
-            await CodeFixHarness.DiagnosticAsync(changed, DiagnosticIds.Ifx1200NoAsyncVoidMethod, "Run("))).Should().BeEmpty();
+            await CodeFixHarness.DiagnosticAsync(changed, DiagnosticIds.AsyncVoidMethodAnalyzer, "Run("))).Should().BeEmpty();
     }
 
     [TestMethod]
@@ -32,7 +32,7 @@ public sealed class Ifx1200NoAsyncVoidMethodCodeFixProviderTests
         using var harness = new CodeFixHarness();
         var document = harness.Document("using System.Threading.Tasks;\nclass C { async void Run() { await Task.Yield(); } }");
         var action = (await CodeFixHarness.ActionsAsync(new Ifx1200NoAsyncVoidMethodCodeFixProvider(), document,
-            await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.Ifx1200NoAsyncVoidMethod, "Run("))).Single();
+            await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.AsyncVoidMethodAnalyzer, "Run("))).Single();
         var changed = await CodeFixHarness.ApplyAsync(action, document);
         await CodeFixHarness.AssertCompilesAsync(changed);
         var text = (await changed.GetTextAsync()).ToString();
@@ -47,7 +47,7 @@ public sealed class Ifx1200NoAsyncVoidMethodCodeFixProviderTests
         using var harness = new CodeFixHarness();
         var document = harness.Document(source);
         var action = (await CodeFixHarness.ActionsAsync(new Ifx1200NoAsyncVoidMethodCodeFixProvider(), document,
-            await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.Ifx1200NoAsyncVoidMethod, "Run("))).Single();
+            await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.AsyncVoidMethodAnalyzer, "Run("))).Single();
         var changed = await CodeFixHarness.ApplyAsync(action, document);
         await CodeFixHarness.AssertCompilesAsync(changed);
         (await changed.GetTextAsync()).ToString().Should().Contain("using System.Threading.Tasks;");
@@ -63,8 +63,8 @@ public sealed class Ifx1200NoAsyncVoidMethodCodeFixProviderTests
         foreach (var diagnostic in new[]
                  {
                      await CodeFixHarness.DiagnosticAsync(document, "OTHER", "Run("),
-                     await CodeFixHarness.DiagnosticAsync(other, DiagnosticIds.Ifx1200NoAsyncVoidMethod, "Run("),
-                     await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.Ifx1200NoAsyncVoidMethod, "class C {")
+                     await CodeFixHarness.DiagnosticAsync(other, DiagnosticIds.AsyncVoidMethodAnalyzer, "Run("),
+                     await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.AsyncVoidMethodAnalyzer, "class C {")
                  })
         {
             (await CodeFixHarness.ActionsAsync(provider, document, diagnostic)).Should().BeEmpty();
@@ -72,7 +72,7 @@ public sealed class Ifx1200NoAsyncVoidMethodCodeFixProviderTests
 
         var broken = harness.Document("class C { async void Run(");
         (await CodeFixHarness.ActionsAsync(provider, broken,
-            await CodeFixHarness.DiagnosticAsync(broken, DiagnosticIds.Ifx1200NoAsyncVoidMethod, "Run("))).Should().BeEmpty();
+            await CodeFixHarness.DiagnosticAsync(broken, DiagnosticIds.AsyncVoidMethodAnalyzer, "Run("))).Should().BeEmpty();
     }
 
     [TestMethod]
@@ -81,7 +81,7 @@ public sealed class Ifx1200NoAsyncVoidMethodCodeFixProviderTests
         using var harness = new CodeFixHarness();
         var document = harness.Document("class C { async void Run() { await System.Threading.Tasks.Task.Yield(); } }");
         var provider = new Ifx1200NoAsyncVoidMethodCodeFixProvider();
-        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.Ifx1200NoAsyncVoidMethod, "Run(");
+        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.AsyncVoidMethodAnalyzer, "Run(");
         var action = (await CodeFixHarness.ActionsAsync(provider, document, diagnostic)).Single();
         using var cancellation = new CancellationTokenSource();
         cancellation.Cancel();

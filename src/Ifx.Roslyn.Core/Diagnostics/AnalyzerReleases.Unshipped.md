@@ -4,5 +4,5 @@
 
 Rule ID | Category | Severity | Notes
 --------|----------|----------|-------
-IFX1000 | Maintainability | Info | Diagnostic references in comments require a disposition marker.
-IFX1001 | Maintainability | Warning | Diagnostic pragma suppressions require an explicit justification.
+VC1000 | Maintainability | Info | Diagnostic references in comments require a disposition marker.
+VC1001 | Maintainability | Warning | Diagnostic pragma suppressions require an explicit justification.

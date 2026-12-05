@@ -18,10 +18,10 @@ namespace vc.Ifx.Roslyn.CodeFixes.Providers;
 public sealed class Ifx1200NoAsyncVoidMethodCodeFixProvider : CodeFixProvider
 {
     private const string Title = "Change 'async void' to 'async Task'";
-    private const string EquivalenceKey = "Ifx.IFX1200.AsyncVoidToTask";
+    private const string EquivalenceKey = "Ifx.VC1200.AsyncVoidToTask";
 
     /// <inheritdoc />
-    public override ImmutableArray<string> FixableDiagnosticIds => [DiagnosticIds.Ifx1200NoAsyncVoidMethod];
+    public override ImmutableArray<string> FixableDiagnosticIds => [DiagnosticIds.AsyncVoidMethodAnalyzer];
 
     /// <inheritdoc />
     public override FixAllProvider? GetFixAllProvider() => null;
@@ -32,7 +32,7 @@ public sealed class Ifx1200NoAsyncVoidMethodCodeFixProvider : CodeFixProvider
         context.CancellationToken.ThrowIfCancellationRequested();
         var root = (await context.Document.GetSyntaxRootAsync(context.CancellationToken).ConfigureAwait(false))!;
         var diagnostic = context.Diagnostics[0];
-        if (diagnostic.Id != DiagnosticIds.Ifx1200NoAsyncVoidMethod ||
+        if (diagnostic.Id != DiagnosticIds.AsyncVoidMethodAnalyzer ||
             diagnostic.Location.SourceTree != root.SyntaxTree ||
             root.ContainsDiagnostics ||
             root is not CompilationUnitSyntax compilationUnit)

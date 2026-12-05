@@ -9,9 +9,9 @@ namespace vc.Ifx.UnitTests.Roslyn.Analyzers.Legacy;
 [TestClass]
 public sealed class LegacyExecutionTests
 {
-    public static IEnumerable<object[]> Rules => typeof(Ifx001Signature).Assembly.GetTypes()
+    public static IEnumerable<object[]> Rules => typeof(ProxyContractSignatureAnalyzer).Assembly.GetTypes()
         .Where(type => type.Namespace?.StartsWith("vc.Ifx.Roslyn.Analyzers.Rules", StringComparison.Ordinal) == true &&
-            (type.GetField("Rule") is not null || type.GetProperty("Rule") is not null || type == typeof(Ifx001Signature)))
+            (type.GetField("Rule") is not null || type.GetProperty("Rule") is not null || type == typeof(ProxyContractSignatureAnalyzer)))
         .OrderBy(type => type.Name, StringComparer.Ordinal)
         .Select(type => new object[] { type.Name });
 
@@ -23,18 +23,18 @@ public sealed class LegacyExecutionTests
     [TestMethod]
     public void OnlyReviewedAnalyzersAreAutomaticallyDiscoverable()
     {
-        string[] exported = typeof(Ifx001Signature).Assembly.GetTypes()
+        string[] exported = typeof(ProxyContractSignatureAnalyzer).Assembly.GetTypes()
             .Where(type => type.GetCustomAttributes(typeof(DiagnosticAnalyzerAttribute), false).Length != 0)
             .Select(type => type.Name).ToArray();
         CollectionAssert.AreEquivalent(
             new[]
             {
-                "Ifx001Signature",
+                "ProxyContractSignatureAnalyzer",
                 "DiagnosticDebtAnalyzer",
                 "MethodNestingAnalyzer",
-                "Ifx1200NoAsyncVoidMethod",
-                "Ifx1300NoSyncOverAsyncBlocking",
-                "Ifx1400NoUnderscorePrefixedIdentifier",
+                "AsyncVoidMethodAnalyzer",
+                "SyncOverAsyncBlockingAnalyzer",
+                "UnderscorePrefixedIdentifierAnalyzer",
                 "AvoidManualCachingAnalyzer",
                 "AvoidManualRetryLoopAnalyzer",
                 "AvoidManualJwtValidationAnalyzer",

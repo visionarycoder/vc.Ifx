@@ -95,7 +95,7 @@ Replace imports from `vc.Ifx.Primitives`, `vc.Ifx.Extensions` and `vc.Ifx.Provid
 
 Use `Money.Currency.Code` for the string code. Money uses the invariant text format `USD 12.34`. Migrate string currencies in JSON to a currency object with a code property. Month ordinals remain 1–12 with zero reserved for unknown.
 
-The gRPC method path and portable filter JSON remain unchanged. IFX002 now
+The gRPC method path and portable filter JSON remain unchanged. VC0002 now
 looks for a consumer-defined `vc.Ifx.Attributes.RefactorAttribute`.
 
 ## Agent harnesses

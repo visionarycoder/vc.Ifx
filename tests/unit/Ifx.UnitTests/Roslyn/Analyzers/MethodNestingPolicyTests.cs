@@ -21,11 +21,11 @@ public sealed class MethodNestingPolicyTests
     public async Task CountsControlStatementsAndNotSiblingOrPlainBlocks(string body, int expected)
     {
         string source = "class C { void Run() { " + body + " } }";
-        var settings = new Dictionary<string, string> { ["dotnet_code_quality.IFX1100.max_nesting_depth"] = "0" };
+        var settings = new Dictionary<string, string> { ["dotnet_code_quality.VC1100.max_nesting_depth"] = "0" };
         var diagnostics = await AnalyzerHarness.RunAsync(source, new MethodNestingAnalyzer(), settings);
         Assert.AreEqual(1, diagnostics.Length);
         Diagnostic diagnostic = diagnostics[0];
-        Assert.AreEqual("IFX1100", diagnostic.Id);
+        Assert.AreEqual("VC1100", diagnostic.Id);
         Assert.AreEqual("Run", source.Substring(diagnostic.Location.SourceSpan.Start, diagnostic.Location.SourceSpan.Length));
         Assert.AreEqual(DiagnosticSeverity.Warning, diagnostic.Severity);
         Assert.AreEqual($"Method 'Run' has control-flow nesting depth {expected} (maximum 0)", diagnostic.GetMessage());
@@ -34,7 +34,7 @@ public sealed class MethodNestingPolicyTests
         Assert.AreEqual(expected.ToString(System.Globalization.CultureInfo.InvariantCulture), diagnostic.Properties["MeasuredValue"]);
         Assert.AreEqual("0", diagnostic.Properties["Threshold"]);
         Assert.AreEqual("Maintainability", diagnostic.Descriptor.Category);
-        StringAssert.EndsWith(diagnostic.Descriptor.HelpLinkUri, "#ifx1100");
+        StringAssert.EndsWith(diagnostic.Descriptor.HelpLinkUri, "#vc1100");
     }
 
     [TestMethod]
@@ -52,7 +52,7 @@ public sealed class MethodNestingPolicyTests
     public async Task ThresholdHasStableBoundaryAndInvalidFallback(string? configured, int depth, int expected)
     {
         var settings = new Dictionary<string, string>();
-        if (configured is not null) settings["dotnet_code_quality.IFX1100.max_nesting_depth"] = configured;
+        if (configured is not null) settings["dotnet_code_quality.VC1100.max_nesting_depth"] = configured;
         string source = "class C { void Run() { " + string.Concat(Enumerable.Repeat("if (true) { ", depth))
             + string.Concat(Enumerable.Repeat("}", depth)) + " } }";
         Assert.AreEqual(expected, (await AnalyzerHarness.RunAsync(source, new MethodNestingAnalyzer(), settings)).Length);
@@ -78,7 +78,7 @@ public sealed class MethodNestingPolicyTests
             }
             """;
         Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, new MethodNestingAnalyzer(),
-            new() { ["dotnet_code_quality.IFX1100.max_nesting_depth"] = "0" })).Length);
+            new() { ["dotnet_code_quality.VC1100.max_nesting_depth"] = "0" })).Length);
     }
 
     [TestMethod]
@@ -89,6 +89,6 @@ public sealed class MethodNestingPolicyTests
     {
         string source = header + "class C { void Run() { if (true) {} } }";
         Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, new MethodNestingAnalyzer(),
-            new() { ["dotnet_code_quality.IFX1100.max_nesting_depth"] = "0" }, path)).Length);
+            new() { ["dotnet_code_quality.VC1100.max_nesting_depth"] = "0" }, path)).Length);
     }
 }

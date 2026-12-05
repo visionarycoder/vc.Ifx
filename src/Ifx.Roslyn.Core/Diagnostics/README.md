@@ -8,12 +8,12 @@ This project contains dependency-light constants and helpers that must be consis
 
 - `DiagnosticIdentifiers` defines analyzer IDs emitted by vc.Ifx Roslyn components.
 - `DiagnosticCategories` and `DiagnosticPropertyNames` define stable descriptor categories and diagnostic property keys.
-- `DiagnosticDescriptors.All` is an immutable, ID-ordered catalog of IFX1000 (Info) and IFX1001 (Warning). Both rules are enabled by default.
-- `DiagnosticIdPattern.Matcher` retains the original CA/CS-only matching behavior. `ReferenceMatcher` additionally recognizes four-digit IFX references and legacy IFX001 through IFX006, using ASCII digits. Neither matcher determines whether a diagnostic actually exists.
+- `DiagnosticDescriptors.All` is an immutable, ID-ordered catalog of VC1000 (Info) and VC1001 (Warning). Both rules are enabled by default.
+- `DiagnosticIdPattern.Matcher` recognizes CA and CS IDs. `ReferenceMatcher` also recognizes four-digit VC IDs and legacy IFX IDs with four ASCII digits or an ordinal from 001 to 006.
 
 ## Shared Diagnostic Contract
 
-The [diagnostic catalog](https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md) defines ownership, severity, help links, current remediation availability, and consumer handoff requirements. CA/CS diagnostics remain Microsoft-owned. IFX1000/1001 describe diagnostic debt rather than re-emitting those upstream diagnostics.
+The [diagnostic catalog](https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md) defines ownership, severity, help links, current remediation availability, and consumer handoff requirements. CA/CS diagnostics remain Microsoft-owned. VC1000/1001 describe diagnostic debt rather than re-emitting those upstream diagnostics.
 
 ```csharp
 Diagnostic diagnostic = Diagnostic.Create(
@@ -23,7 +23,7 @@ Diagnostic diagnostic = Diagnostic.Create(
     "CA1822");
 ```
 
-The property value and message argument are the referenced ID; `diagnostic.Id` is IFX1000. The caller provides the source location covering the reference. Existing analyzer/code-fix consumers remain compatible and can adopt the shared descriptor/key on handoff. IFX matching requires explicit consumer adoption and corresponding scope tests.
+The property value and message argument carry the referenced ID. The analyzer emits `VC1000` at the location of the reference.
 
 ## Compatibility and Verification
 

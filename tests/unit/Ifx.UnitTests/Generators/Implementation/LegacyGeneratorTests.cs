@@ -77,7 +77,7 @@ public sealed class LegacyGeneratorTests
     public void EnumerationOverflowReportsAtMemberWithoutGeneratorCrash(string type, string value)
     {
         var result = GeneratorHarness.Run(Header + $"[GenerateEnumeration(\"Status\")] public enum Code : {type} {{ Huge={value} }}", new EnumerationGenerator());
-        result.Diagnostics.Should().ContainSingle(diagnostic => diagnostic.Id == "GEN002" && diagnostic.Location.IsInSource);
+        result.Diagnostics.Should().ContainSingle(diagnostic => diagnostic.Id == "VC2200" && diagnostic.Location.IsInSource);
         result.Source.Should().BeEmpty();
     }
 
@@ -120,7 +120,7 @@ public sealed class LegacyGeneratorTests
     [TestMethod]
     [DataRow("namespace Target { public class RemoteOrder { public string Id { get; set; } = \"\"; } } namespace Source { [GenerateMapper(typeof(Target.RemoteOrder))] public class LocalOrder { public int Id { get; set; } } }")]
     [DataRow("namespace Target { public class RemoteOrder { public int Id { get; set; } } } namespace Source { [GenerateMapper(typeof(Target.RemoteOrder))] public class LocalOrder { } }")]
-    public void MapperReportsIncompatibleProperties(string source) => GeneratorHarness.Run(Header + source, new MapperGenerator()).Diagnostics.Should().Contain(diagnostic => diagnostic.Id == "GEN001");
+    public void MapperReportsIncompatibleProperties(string source) => GeneratorHarness.Run(Header + source, new MapperGenerator()).Diagnostics.Should().Contain(diagnostic => diagnostic.Id == "VC2100");
 
     [TestMethod]
     public void MapperWithoutAttributeProducesNoOutput() => GeneratorHarness.Run(Header + "public class LocalOrder { } public class RemoteOrder { }", new MapperGenerator()).Source.Should().BeEmpty();

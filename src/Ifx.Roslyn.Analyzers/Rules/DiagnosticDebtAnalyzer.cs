@@ -37,8 +37,8 @@ public sealed class DiagnosticDebtAnalyzer : DiagnosticAnalyzer
     private static void AnalyzeSyntaxTree(SyntaxTreeAnalysisContext context)
     {
         AnalyzerConfigOptions options = context.Options.AnalyzerConfigOptionsProvider.GetOptions(context.Tree);
-        bool comments = IsEnabled(options, "dotnet_code_quality.IFX1000.analyze_comments");
-        bool suppressions = IsEnabled(options, "dotnet_code_quality.IFX1001.analyze_suppressions");
+        bool comments = IsEnabled(options, "dotnet_code_quality.VC1000.analyze_comments");
+        bool suppressions = IsEnabled(options, "dotnet_code_quality.VC1001.analyze_suppressions");
         if (!comments && !suppressions)
         {
             return;
@@ -99,7 +99,7 @@ public sealed class DiagnosticDebtAnalyzer : DiagnosticAnalyzer
     private static void AnalyzeSuppressionAttribute(SyntaxNodeAnalysisContext context)
     {
         context.CancellationToken.ThrowIfCancellationRequested();
-        if (!IsEnabled(context.Options.AnalyzerConfigOptionsProvider.GetOptions(context.Node.SyntaxTree), "dotnet_code_quality.IFX1001.analyze_suppressions"))
+        if (!IsEnabled(context.Options.AnalyzerConfigOptionsProvider.GetOptions(context.Node.SyntaxTree), "dotnet_code_quality.VC1001.analyze_suppressions"))
         {
             return;
         }

@@ -27,7 +27,7 @@ public sealed class Ifx005ControllerAttributeOrderCodeFixProvider : CodeFixProvi
     ];
 
     /// <inheritdoc />
-    public override ImmutableArray<string> FixableDiagnosticIds => [DiagnosticIds.Ifx005ControllerAttributeOrder];
+    public override ImmutableArray<string> FixableDiagnosticIds => [DiagnosticIds.ControllerAttributeOrderRule];
 
     /// <inheritdoc />
     public override FixAllProvider? GetFixAllProvider() => null;
@@ -38,7 +38,7 @@ public sealed class Ifx005ControllerAttributeOrderCodeFixProvider : CodeFixProvi
         context.CancellationToken.ThrowIfCancellationRequested();
         var root = (await context.Document.GetSyntaxRootAsync(context.CancellationToken).ConfigureAwait(false))!;
         var diagnostic = context.Diagnostics[0];
-        if (diagnostic.Id != DiagnosticIds.Ifx005ControllerAttributeOrder || diagnostic.Location.SourceTree != root.SyntaxTree || root.ContainsDiagnostics)
+        if (diagnostic.Id != DiagnosticIds.ControllerAttributeOrderRule || diagnostic.Location.SourceTree != root.SyntaxTree || root.ContainsDiagnostics)
             return;
         var declaration = root.FindNode(diagnostic.Location.SourceSpan).FirstAncestorOrSelf<ClassDeclarationSyntax>();
         if (declaration == null || declaration.AttributeLists.Count < 2 || declaration.ContainsDirectives)
@@ -64,6 +64,6 @@ public sealed class Ifx005ControllerAttributeOrderCodeFixProvider : CodeFixProvi
         {
             token.ThrowIfCancellationRequested();
             return Task.FromResult(context.Document.WithSyntaxRoot(root.ReplaceNode(declaration, declaration.WithAttributeLists(SyntaxFactory.List(sorted)))));
-        }, "Ifx.IFX005.AttributeOrder"), diagnostic);
+        }, "Ifx.VC0005.AttributeOrder"), diagnostic);
     }
 }

@@ -18,7 +18,7 @@ CA1062 still comes from the host's Microsoft.CodeAnalysis.NetAnalyzers installat
 
 Only `Ifx.Roslyn.CodeFixes.dll` and its private `Ifx.Roslyn.Core.dll` ship as compiler
 extension binaries. The unused analyzer project reference and bundled analyzer DLL
-were removed after package consumers demonstrated duplicate IFX1000 diagnostics
+were removed after package consumers demonstrated duplicate VC1000 diagnostics
 when both packages were installed. Existing CodeFixes-only users who relied on that
 implicit analyzer must add the separate package. Provider APIs and actions are unchanged.
 
@@ -26,9 +26,9 @@ implicit analyzer must add the separate package. Provider APIs and actions are u
 
 `DiagnosticDebtCodeFixProvider` supports:
 
-- `IFX1000`: inserts a `Tracked-by:` scaffold inside an ordinary line/block comment
+- `VC1000`: inserts a `Tracked-by:` scaffold inside an ordinary line/block comment
   referencing a recognized CA, CS or IFX ID. XML documentation is left for manual editing.
-- `IFX1001`: adds justification to an existing active disable pragma or a resolved
+- `VC1001`: adds justification to an existing active disable pragma or a resolved
   framework `SuppressMessage`/`UnconditionalSuppressMessage` attribute. Attribute
   edits preserve argument syntax; no new suppression or wider scope is introduced.
 
@@ -48,7 +48,7 @@ encoding and line endings are preserved.
   method. Reject ref parameters, iterators, directives, existing guard-shaped code,
   unresolved parameter types and runtimes without the guard API. Null-input behavior
   changes deliberately, so no Fix All is offered. The SDK's actual analyzer is tested.
-- `IFX005`: reorder separate single-attribute lists containing only resolved ASP.NET
+- `VC0005`: reorder separate single-attribute lists containing only resolved ASP.NET
   `Authorize`, `AllowAnonymous`, `Route` and `ApiController` attributes. Metadata order
   changes require review. Preserve list trivia; reject directives, documentation
   trivia, unknown attributes and combined lists. Never remove scope/authorization.
