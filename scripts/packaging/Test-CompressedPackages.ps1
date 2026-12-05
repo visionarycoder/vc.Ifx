@@ -20,6 +20,7 @@ foreach ($project in $projects) {
     Invoke-DotNet @('pack', $project.FullName, '-c', 'Release', '--no-restore', '-o', $artifacts, '-m:1', '-p:BuildInParallel=false', '-p:GeneratePackageOnBuild=false', '-warnaserror', '-v:minimal')
     $archive = @(Get-ChildItem $artifacts -Filter '*.nupkg' | Where-Object Name -Match ('^' + [regex]::Escape($project.BaseName) + '\.\d+\.\d+\.\d+.*\.nupkg$'))
     if ($archive.Count -ne 1) { throw "Expected one package for $($project.BaseName)." }
+    if ($project.BaseName -eq 'Ifx') { $ifxVersion = $archive[0].BaseName.Substring('Ifx.'.Length) }
     Test-PackageArchive -Path $archive[0].FullName -PackageId $project.BaseName -ReadmePath (Join-Path $project.DirectoryName 'README.md') | Out-Host
     [IO.Compression.ZipFile]::ExtractToDirectory($archive[0].FullName, (Join-Path $artifacts $project.BaseName))
 }
@@ -31,7 +32,7 @@ Copy-Item (Join-Path $PSScriptRoot 'compiler-host/CompilerHost.csproj.template')
 Copy-Item (Join-Path $PSScriptRoot 'compiler-host/CompressedHost.cs.txt') (Join-Path $hostDirectory 'Program.cs')
 [xml] $versions = Get-Content (Join-Path $root 'Directory.Packages.props') -Raw
 $version = $versions.SelectSingleNode('//PackageVersion[@Include="Microsoft.CodeAnalysis.CSharp.Workspaces"]').Version
-Invoke-DotNet @('build', (Join-Path $hostDirectory 'CompilerHost.csproj'), '-c', 'Release', "-p:HostRoslynVersion=$version", '-m:1', '-p:BuildInParallel=false', '-warnaserror', '-v:minimal')
+Invoke-DotNet @('build', (Join-Path $hostDirectory 'CompilerHost.csproj'), '-c', 'Release', "-p:HostRoslynVersion=$version", "-p:IfxPackageVersion=$ifxVersion", "-p:IfxPackageSource=$artifacts", '-m:1', '-p:BuildInParallel=false', '-warnaserror', '-v:minimal')
 Invoke-DotNet @('exec', (Join-Path $hostDirectory 'bin/Release/net10.0/CompilerHost.dll'), $artifacts)
 & (Join-Path $PSScriptRoot 'Stage-ReleasePackages.ps1') -PackageDirectory $artifacts
 & (Join-Path $root 'tests/infrastructure/packaging/Test-ReleaseArtifactManifest.ps1') -Directory (Join-Path $artifacts 'release')

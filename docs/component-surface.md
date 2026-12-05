@@ -215,7 +215,7 @@ See the [runtime guide](../src/Ifx/README.md), [component contracts](../src/Ifx/
 
 | Type | Declared operations |
 | --- | --- |
-| [ProxyInterceptorExtensions](../src/Ifx/Hosting/AspNetCore/Proxies/Interceptors/ProxyInterceptorExtensions.cs) | `AddAuditingInterceptor`, `AddAuditSink`, `AddAuthorizationPolicy`, `AddCachingInterceptor`, `AddCorrelationInterceptor`, `AddJwtBearerEnricher`, `AddLoggingInterceptor`, `AddProxyCache`, `AddProxyInterceptors`, `AddResilienceInterceptor`, `AddRetryInterceptor`, `AddSecurityEnricher`, `AddSecurityInterceptor`, `AddTelemetryInterceptor` |
+| [ProxyInterceptorExtensions](../src/Ifx/Hosting/AspNetCore/Proxies/Interceptors/ProxyInterceptorExtensions.cs) | `AddAuditingInterceptor`, `AddAuditSink`, `AddAuthorizationPolicy`, `AddCacheHitAuditing`, `AddCachingInterceptor`, `AddCorrelationInterceptor`, `AddJwtBearerEnricher`, `AddLoggingInterceptor`, `AddProxyCache`, `AddProxyInterceptors`, `AddResilienceInterceptor`, `AddRetryInterceptor`, `AddSecurityEnricher`, `AddSecurityInterceptor`, `AddTelemetryInterceptor` |
 
 ## vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication
 

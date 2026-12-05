@@ -61,3 +61,12 @@ coverage, solution-wide warning-free builds, release packaging, and final Gate 1
 acceptance remain with Orchestrator. SQLite translation and collation evidence is
 not a portability guarantee for other database providers. These regressions do
 not exercise live socket behavior or real-service authentication.
+
+## SQL Server QuerySpec conformance
+
+The solution test run checks SQL Server translation without a database. Set
+`IFX_SQLSERVER_CONNECTION` to run the same test against SQL Server. The database
+login needs permission to create and drop the disposable conformance database.
+The release workflow provisions SQL Server and runs the execution checks before
+publishing. SQLite remains the regular execution baseline. Access components
+can use provider-specific EF Core extensions and own transaction isolation.

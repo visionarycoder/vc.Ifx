@@ -15,7 +15,8 @@ All 31 built-in implementations declare a public integer `Order`. The interface 
 
 Use `services.AddInterceptor<T>()` for individual policies. The first registration of a type selects its lifetime. Keep request-dependent collaborators in a request scope. Register only one retry owner for an operation.
 
-[AddProxyInterceptors](../../Hosting/AspNetCore/Proxies/Interceptors/ProxyInterceptorExtensions.cs) registers seven policies. Their execution order is security, telemetry, correlation, resilience, caching, logging and auditing. Timing requires separate registration. A cache hit bypasses inner logging and auditing. If a policy must observe every call, give it an earlier order than the cache.
+[AddProxyInterceptors](../../Hosting/AspNetCore/Proxies/Interceptors/ProxyInterceptorExtensions.cs) registers seven policies. Their execution order is security, telemetry, correlation, resilience, caching, logging and auditing. Timing requires separate registration. A cache hit bypasses inner logging and auditing by default.
+Register `AddCacheHitAuditing()` and set `ProxyContext.AuditCacheHits` for operations that require an audit record on a hit. These calls run authorization first and then audit around caching. Keep the authorization policy in the same proxy pipeline.
 
 ## Timing, metrics and tracing
 
