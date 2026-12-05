@@ -12,7 +12,7 @@
     <RestoreSources>$(IfxPackageSource);https://api.nuget.org/v3/index.json</RestoreSources>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Ifx" Version="[$(IfxPackageVersion)]" />
+    <PackageReference Include="vc.Ifx" Version="[$(IfxPackageVersion)]" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="$(HostRoslynVersion)" />
   </ItemGroup>
 </Project>

@@ -21,7 +21,8 @@ function Test-PackageArchive {
         [Parameter(Mandatory)][string] $PackageId,
         [Parameter(Mandatory)][string] $ReadmePath,
         [string[]] $RequiredDependencies = @(),
-        [string] $RepositoryUrl = 'https://github.com/visionarycoder/vc.Ifx'
+        [string] $RepositoryUrl = 'https://github.com/visionarycoder/vc.Ifx',
+        [string] $AssemblyName = $PackageId
     )
 
     $compilerExtensions = @('vc.Ifx.Analyzers', 'vc.Ifx.CodeFixes', 'vc.Ifx.Generators', 'Ifx.Roslyn.Analyzers', 'Ifx.Roslyn.CodeFixes', 'Ifx.Roslyn.Generators')
@@ -37,7 +38,7 @@ function Test-PackageArchive {
                 Assert-PackageRule (-not [string]::IsNullOrWhiteSpace($node.InnerText)) "Empty nuspec $name."
             }
         }
-        Assert-PackageRule ($metadata.id -eq $PackageId) 'Package identity differs from project name.'
+        Assert-PackageRule ($metadata.id -eq $PackageId) 'Package identity differs from the expected ID.'
         Assert-PackageRule ($metadata.readme -eq 'README.md') 'Expected package-root README.md.'
         Assert-PackageRule ((Read-ArchiveText $archive 'README.md') -ceq [IO.File]::ReadAllText($ReadmePath)) 'Package README differs from source README.'
         Assert-PackageRule ($metadata.license.type -eq 'expression' -and $metadata.license.InnerText -eq 'MIT') 'Expected MIT license expression.'
@@ -59,22 +60,22 @@ function Test-PackageArchive {
         foreach ($dependency in $RequiredDependencies) {
             Assert-PackageRule ($dependencies -contains $dependency) "Missing public dependency: $dependency"
         }
-        if ($PackageId -in $compilerExtensions) {
+        if ($AssemblyName -in $compilerExtensions) {
             Assert-PackageRule ($dependencies.Count -eq 0) 'Compiler extension exposes runtime package dependencies.'
             Assert-PackageRule (@($paths | Where-Object { $_ -match '^(lib|ref|runtimes)/' }).Count -eq 0) 'Compiler extension exposes runtime or reference assets.'
-            Assert-PackageRule ($paths -contains "analyzers/dotnet/cs/$PackageId.dll") 'Compiler extension is not in analyzers/dotnet/cs.'
-            $sharedName = if ($PackageId.StartsWith('vc.')) { 'vc.Ifx.Roslyn' } else { 'Ifx.Roslyn.Core' }
+            Assert-PackageRule ($paths -contains "analyzers/dotnet/cs/$AssemblyName.dll") 'Compiler extension is not in analyzers/dotnet/cs.'
+            $sharedName = if ($AssemblyName.StartsWith('vc.')) { 'vc.Ifx.Roslyn' } else { 'Ifx.Roslyn.Core' }
             Assert-PackageRule ($paths -contains "analyzers/dotnet/cs/$sharedName.dll") "Compiler extension is missing $sharedName dependency."
-            if ($PackageId -in @('vc.Ifx.CodeFixes', 'Ifx.Roslyn.CodeFixes')) {
-                $analyzerName = if ($PackageId.StartsWith('vc.')) { 'vc.Ifx.Analyzers.dll' } else { 'Ifx.Roslyn.Analyzers.dll' }
+            if ($AssemblyName -in @('vc.Ifx.CodeFixes', 'Ifx.Roslyn.CodeFixes')) {
+                $analyzerName = if ($AssemblyName.StartsWith('vc.')) { 'vc.Ifx.Analyzers.dll' } else { 'Ifx.Roslyn.Analyzers.dll' }
                 Assert-PackageRule (@($paths | Where-Object { [IO.Path]::GetFileName($_) -eq $analyzerName }).Count -eq 0) "Code fixes bundle $analyzerName and duplicate diagnostic execution; install the separate analyzer package."
             }
             Assert-PackageRule (@($paths | Where-Object { $_ -match '/Microsoft\.CodeAnalysis[^/]*\.dll$' }).Count -eq 0) 'Compiler extension bundles host Roslyn assemblies.'
         } else {
-            $frameworks = if ($PackageId -eq 'Ifx') { @('net10.0', 'net10.0-windows7.0') } elseif ($PackageId -in @('vc.Ifx.Roslyn', 'Ifx.Roslyn.Core')) { @('netstandard2.0') } else { @('net10.0') }
+            $frameworks = if ($AssemblyName -eq 'Ifx') { @('net10.0', 'net10.0-windows7.0') } elseif ($AssemblyName -in @('vc.Ifx.Roslyn', 'Ifx.Roslyn.Core')) { @('netstandard2.0') } else { @('net10.0') }
             foreach ($framework in $frameworks) {
-                Assert-PackageRule ($paths -contains "lib/$framework/$PackageId.dll") "Missing framework library assembly for $framework."
-                Assert-PackageRule ($paths -contains "lib/$framework/$PackageId.xml") "Missing XML API documentation for $framework."
+                Assert-PackageRule ($paths -contains "lib/$framework/$AssemblyName.dll") "Missing framework library assembly for $framework."
+                Assert-PackageRule ($paths -contains "lib/$framework/$AssemblyName.xml") "Missing XML API documentation for $framework."
             }
         }
     } finally { $archive.Dispose() }
@@ -83,8 +84,8 @@ function Test-PackageArchive {
     Assert-PackageRule (Test-Path -LiteralPath $symbolsPath) 'Missing snupkg symbol archive.'
     $symbols = [IO.Compression.ZipFile]::OpenRead([IO.Path]::GetFullPath($symbolsPath))
     try {
-        $pdbs = @($symbols.Entries | Where-Object { $_.FullName -like "*/$PackageId.pdb" })
-        $expectedPdbCount = if ($PackageId -eq 'Ifx') { 2 } else { 1 }
+        $pdbs = @($symbols.Entries | Where-Object { $_.FullName -like "*/$AssemblyName.pdb" })
+        $expectedPdbCount = if ($AssemblyName -eq 'Ifx') { 2 } else { 1 }
         Assert-PackageRule ($pdbs.Count -eq $expectedPdbCount) "Expected $expectedPdbCount package assembly PDB(s) in symbols archive."
         foreach ($pdb in $pdbs) {
             $stream = [IO.MemoryStream]::new()

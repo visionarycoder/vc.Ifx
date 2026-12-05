@@ -18,10 +18,11 @@ $projects = @($projects | Where-Object { [xml] $definition = Get-Content -Litera
 if ($projects.Count -ne 5) { throw 'Expected the five production packages after integration consolidation.' }
 foreach ($project in $projects) {
     Invoke-DotNet @('pack', $project.FullName, '-c', 'Release', '--no-restore', '-o', $artifacts, '-m:1', '-p:BuildInParallel=false', '-p:GeneratePackageOnBuild=false', '-warnaserror', '-v:minimal')
-    $archive = @(Get-ChildItem $artifacts -Filter '*.nupkg' | Where-Object Name -Match ('^' + [regex]::Escape($project.BaseName) + '\.\d+\.\d+\.\d+.*\.nupkg$'))
-    if ($archive.Count -ne 1) { throw "Expected one package for $($project.BaseName)." }
-    if ($project.BaseName -eq 'Ifx') { $ifxVersion = $archive[0].BaseName.Substring('Ifx.'.Length) }
-    Test-PackageArchive -Path $archive[0].FullName -PackageId $project.BaseName -ReadmePath (Join-Path $project.DirectoryName 'README.md') | Out-Host
+    $packageId = "vc.$($project.BaseName)"
+    $archive = @(Get-ChildItem $artifacts -Filter '*.nupkg' | Where-Object Name -Match ('^' + [regex]::Escape($packageId) + '\.\d+\.\d+\.\d+.*\.nupkg$'))
+    if ($archive.Count -ne 1) { throw "Expected one package for $packageId." }
+    if ($packageId -eq 'vc.Ifx') { $ifxVersion = $archive[0].BaseName.Substring($packageId.Length + 1) }
+    Test-PackageArchive -Path $archive[0].FullName -PackageId $packageId -AssemblyName $project.BaseName -ReadmePath (Join-Path $project.DirectoryName 'README.md') | Out-Host
     [IO.Compression.ZipFile]::ExtractToDirectory($archive[0].FullName, (Join-Path $artifacts $project.BaseName))
 }
 & (Join-Path $PSScriptRoot 'Test-PackageValidation.ps1') -RepositoryRoot $root -PackageDirectory $artifacts

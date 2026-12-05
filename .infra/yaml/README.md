@@ -99,12 +99,15 @@ Set the intended package version in repository configuration before creating a
 matching stable tag. Reusing a package version retains the existing
 `--skip-duplicate` publishing behavior and will not overwrite a published package.
 
-Repository administrators must configure **Instruction consistency** and **Framework quality gate** as
-required in branch protection/rulesets. Merely committing a workflow does not
-change those settings. Configure `NUGET_API_KEY` for NuGet.org releases and ensure
-GitHub Packages permits this repository's token to publish. Hosted runner access,
-fork-workflow approval policy, branch protections, and secret validity must be
-verified by the Orchestrator. No repository settings or secrets were changed here.
+Configure **Instruction consistency** and **Framework quality gate** as required
+checks in branch protection or rulesets. Grant the repository token publishing
+permissions for GitHub Packages.
+
+On NuGet.org, bind the Trusted Publishing policy to `visionarycoder/vc.Ifx` and
+`publish.yml`. Allow new packages and versions matching `vc.*`. The stable-tag
+job logs in as the NuGet profile `VisionaryCoder` and uses the short-lived key
+from the OIDC exchange. If the policy specifies an environment, set the same
+`environment` on the `publish-nuget` job before tagging.
 
 The other workflows remain independent: `vbd-analysis.yml` checks VBD/documentation
 automation; `verify-copilot-instructions.yml` checks instruction-file changes;

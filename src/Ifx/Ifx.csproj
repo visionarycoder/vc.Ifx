@@ -10,7 +10,7 @@
     <!-- Build Output -->
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <!-- Package Identity -->
-    <PackageId>Ifx</PackageId>
+    <PackageId>vc.Ifx</PackageId>
     <Authors>Ivan</Authors>
     <Company>VisionaryCoder / PraetorNexus</Company>
     <Product>vc.Ifx</Product>

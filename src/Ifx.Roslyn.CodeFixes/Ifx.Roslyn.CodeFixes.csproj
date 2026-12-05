@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <ImplicitUsings>disable</ImplicitUsings>
-    <PackageId>Ifx.Roslyn.CodeFixes</PackageId>
+    <PackageId>vc.Ifx.Roslyn.CodeFixes</PackageId>
     <Description>Workspace-based Ifx diagnostic fixes for IDE hosts.</Description>
     <PackageTags>ifx;roslyn;codefixes</PackageTags>
     <RepositoryUrl>https://github.com/visionarycoder/vc.Ifx</RepositoryUrl>
