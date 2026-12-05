@@ -50,3 +50,21 @@ Use `ReadHistory(address)` to read validated, ordered revisions of an individual
 For publications to a versioned destination, prefer `ConfirmPublication(requestId, destinationRevision, contentSha256)` after the protected host independently verifies the committed bytes at that destination revision. The confirmation and destination reference commit atomically. Identical retries return without changing the evidence; conflicting destination revisions, mismatched digests and out-of-order confirmations fail. `ReadPublicationRevision(requestId)` returns the stored reference or null when no evidence exists, including publications confirmed with the original one-argument API. A legacy confirmation may be supplemented only after independent verification. Call `Initialize()` before using the new API, including on an existing database.
 
 The journal is not a Git merge format, an authorization mechanism or a distributed transaction coordinator. Keep it on the runtime host. The consuming application owns event encoding, authentication, authority fencing, publication to protected repositories, artifact verification and recovery reconciliation. A Git revision reference recorded by this API is caller-supplied evidence, not independently authenticated by Ifx.
+
+
+### Local ownership fencing
+
+A protected host can establish a host-local generation using
+`AdvanceFence(address, expectedGeneration)`. Only the current expected
+generation can advance, and the compare-and-swap runs in SQLite. Fence updates
+stay outside the publication queue. Use `CommitIfCurrent` for an authorized
+mutation. The generation check, idempotent receipt, revision comparison, and
+publication enqueue share one transaction. A stale generation cannot commit or
+claim a successful retry. A protected reader can reconcile using `Receipt`.
+
+The host must authorize a handoff, obtain exclusive runtime ownership, and
+authenticate the caller before doing any of these operations. A new host must
+reconcile its state and pending effects before starting a fresh generation.
+`Commit` is available for unfenced streams and must stay outside the worker
+boundary. The SQLite fence applies to this database, not to network calls or
+a restored copy of the database.

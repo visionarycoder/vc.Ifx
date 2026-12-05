@@ -215,7 +215,7 @@ See the [runtime guide](../src/Ifx/README.md), [component contracts](../src/Ifx/
 
 | Type | Declared operations |
 | --- | --- |
-| [ProxyInterceptorExtensions](../src/Ifx/Hosting/AspNetCore/Proxies/Interceptors/ProxyInterceptorExtensions.cs) | `AddAuditingInterceptor`, `AddAuditSink`, `AddAuthorizationPolicy`, `AddCachingInterceptor`, `AddCorrelationInterceptor`, `AddJwtBearerEnricher`, `AddLoggingInterceptor`, `AddProxyCache`, `AddProxyInterceptors`, `AddResilienceInterceptor`, `AddRetryInterceptor`, `AddSecurityEnricher`, `AddSecurityInterceptor`, `AddTelemetryInterceptor` |
+| [ProxyInterceptorExtensions](../src/Ifx/Hosting/AspNetCore/Proxies/Interceptors/ProxyInterceptorExtensions.cs) | `AddAuditingInterceptor`, `AddAuditSink`, `AddAuthorizationPolicy`, `AddCacheHitAuditing`, `AddCachingInterceptor`, `AddCorrelationInterceptor`, `AddJwtBearerEnricher`, `AddLoggingInterceptor`, `AddProxyCache`, `AddProxyInterceptors`, `AddResilienceInterceptor`, `AddRetryInterceptor`, `AddSecurityEnricher`, `AddSecurityInterceptor`, `AddTelemetryInterceptor` |
 
 ## vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication
 
@@ -430,6 +430,37 @@ See the [runtime guide](../src/Ifx/README.md), [component contracts](../src/Ifx/
 | [HttpRemoteDispatcher](../src/Ifx/Pipeline/Dispatch/HttpRemoteDispatcher.cs) | `DispatchAsync` |
 | [LocalDispatcher](../src/Ifx/Pipeline/Dispatch/LocalDispatcher.cs) | `DispatchAsync` |
 
+## vc.Ifx.Pipeline.Interceptors.Authorization
+
+| Type | Declared operations |
+| --- | --- |
+| [AuthInterceptor](../src/Ifx/Pipeline/Interceptors/Authorization/AuthInterceptor.cs) | `InvokeAsync` |
+
+## vc.Ifx.Pipeline.Interceptors.Caching
+
+| Type | Declared operations |
+| --- | --- |
+| [CachingInterceptor](../src/Ifx/Pipeline/Interceptors/Caching/CachingInterceptor.cs) | `InvokeAsync` |
+
+## vc.Ifx.Pipeline.Interceptors.Logging
+
+| Type | Declared operations |
+| --- | --- |
+| [LoggingInterceptor](../src/Ifx/Pipeline/Interceptors/Logging/LoggingInterceptor.cs) | `InvokeAsync` |
+
+## vc.Ifx.Pipeline.Interceptors.Observability
+
+| Type | Declared operations |
+| --- | --- |
+| [MetricsInterceptor](../src/Ifx/Pipeline/Interceptors/Observability/MetricsInterceptor.cs) | `InvokeAsync` |
+| [TracingInterceptor](../src/Ifx/Pipeline/Interceptors/Observability/TracingInterceptor.cs) | `InvokeAsync` |
+
+## vc.Ifx.Pipeline.Interceptors.Resilience
+
+| Type | Declared operations |
+| --- | --- |
+| [ResilienceInterceptor](../src/Ifx/Pipeline/Interceptors/Resilience/ResilienceInterceptor.cs) | `DefaultPipeline`, `DefaultPolicy`, `InvokeAsync` |
+
 ## vc.Ifx.Pipeline.Observability
 
 | Type | Declared operations |
@@ -472,18 +503,6 @@ See the [runtime guide](../src/Ifx/README.md), [component contracts](../src/Ifx/
 | --- | --- |
 | [HttpProxyTransport](../src/Ifx/Proxy/Http/Transports/HttpProxyTransport.cs) | `SendCoreAsync` |
 | [HttpProxyTransportOptions](../src/Ifx/Proxy/Http/Transports/HttpProxyTransportOptions.cs) | `Validate` |
-
-## vc.Ifx.Proxy.Interceptors
-
-| Type | Declared operations |
-| --- | --- |
-| [AuthInterceptor](../src/Ifx/Proxy/Interceptors/AuthInterceptor.cs) | `InvokeAsync` |
-| [CachingInterceptor](../src/Ifx/Proxy/Interceptors/CachingInterceptor.cs) | `InvokeAsync` |
-| [LoggingInterceptor](../src/Ifx/Proxy/Interceptors/LoggingInterceptor.cs) | `InvokeAsync` |
-| [MetricsInterceptor](../src/Ifx/Proxy/Interceptors/MetricsInterceptor.cs) | `InvokeAsync` |
-| [OrderedInterceptor&lt;TInner&gt;](../src/Ifx/Proxy/Interceptors/OrderedInterceptor.cs) | `InvokeAsync` |
-| [ResilienceInterceptor](../src/Ifx/Proxy/Interceptors/ResilienceInterceptor.cs) | `DefaultPipeline`, `DefaultPolicy`, `InvokeAsync` |
-| [TracingInterceptor](../src/Ifx/Proxy/Interceptors/TracingInterceptor.cs) | `InvokeAsync` |
 
 ## vc.Ifx.Proxy.Interceptors.Auditing
 
@@ -582,7 +601,14 @@ See the [runtime guide](../src/Ifx/README.md), [component contracts](../src/Ifx/
 | [LoggingInterceptor](../src/Ifx/Proxy/Interceptors/Logging/LoggingInterceptor.cs) | `InvokeAsync` |
 | [LoggingInterceptorExtensions](../src/Ifx/Proxy/Interceptors/Logging/LoggingInterceptorExtensions.cs) | `AddLoggingInterceptor`, `AddLoggingInterceptors`, `AddTimingInterceptor` |
 | [NullLoggingInterceptor](../src/Ifx/Proxy/Interceptors/Logging/NullLoggingInterceptor.cs) | `InvokeAsync` |
-| [TimingInterceptor](../src/Ifx/Proxy/Interceptors/Logging/TimingInterceptor.cs) | `InvokeAsync` |
+
+## vc.Ifx.Proxy.Interceptors.Observability
+
+| Type | Declared operations |
+| --- | --- |
+| [NullTelemetryInterceptor](../src/Ifx/Proxy/Interceptors/Observability/NullTelemetryInterceptor.cs) | `InvokeAsync` |
+| [TelemetryInterceptor](../src/Ifx/Proxy/Interceptors/Observability/TelemetryInterceptor.cs) | `InvokeAsync` |
+| [TimingInterceptor](../src/Ifx/Proxy/Interceptors/Observability/TimingInterceptor.cs) | `InvokeAsync` |
 
 ## vc.Ifx.Proxy.Interceptors.QueryFiltering
 
@@ -599,16 +625,16 @@ See the [runtime guide](../src/Ifx/README.md), [component contracts](../src/Ifx/
 | [RateLimitingInterceptor](../src/Ifx/Proxy/Interceptors/Resilience/RateLimitingInterceptor.cs) | `Dispose`, `InvokeAsync` |
 | [ResilienceInterceptor](../src/Ifx/Proxy/Interceptors/Resilience/ResilienceInterceptor.cs) | `InvokeAsync` |
 
-## vc.Ifx.Proxy.Interceptors.Retries
+## vc.Ifx.Proxy.Interceptors.Resilience
 
 | Type | Declared operations |
 | --- | --- |
-| [CircuitBreakerInterceptor](../src/Ifx/Proxy/Interceptors/Retries/CircuitBreakerInterceptor.cs) | `InvokeAsync` |
-| [CircuitBreakerState](../src/Ifx/Proxy/Interceptors/Retries/CircuitBreakerState.cs) | — |
-| [NonRetryableTransportException](../src/Ifx/Proxy/Interceptors/Retries/NonRetryableTransportException.cs) | — |
-| [NullRetryInterceptor](../src/Ifx/Proxy/Interceptors/Retries/NullRetryInterceptor.cs) | `InvokeAsync` |
-| [RetryException](../src/Ifx/Proxy/Interceptors/Retries/RetryException.cs) | — |
-| [RetryInterceptor](../src/Ifx/Proxy/Interceptors/Retries/RetryInterceptor.cs) | `InvokeAsync` |
+| [CircuitBreakerInterceptor](../src/Ifx/Proxy/Interceptors/Resilience/CircuitBreakerInterceptor.cs) | `InvokeAsync` |
+| [CircuitBreakerState](../src/Ifx/Proxy/Interceptors/Resilience/CircuitBreakerState.cs) | — |
+| [NonRetryableTransportException](../src/Ifx/Proxy/Interceptors/Resilience/NonRetryableTransportException.cs) | — |
+| [NullRetryInterceptor](../src/Ifx/Proxy/Interceptors/Resilience/NullRetryInterceptor.cs) | `InvokeAsync` |
+| [RetryException](../src/Ifx/Proxy/Interceptors/Resilience/RetryException.cs) | — |
+| [RetryInterceptor](../src/Ifx/Proxy/Interceptors/Resilience/RetryInterceptor.cs) | `InvokeAsync` |
 
 ## vc.Ifx.Proxy.Interceptors.Security
 
@@ -620,13 +646,6 @@ See the [runtime guide](../src/Ifx/README.md), [component contracts](../src/Ifx/
 | [SecurityInterceptor](../src/Ifx/Proxy/Interceptors/Security/SecurityInterceptor.cs) | `InvokeAsync` |
 | [TenantContextEnricher](../src/Ifx/Proxy/Interceptors/Security/TenantContextEnricher.cs) | `EnrichAsync` |
 | [UserContextEnricher](../src/Ifx/Proxy/Interceptors/Security/UserContextEnricher.cs) | `EnrichAsync` |
-
-## vc.Ifx.Proxy.Interceptors.Telemetry
-
-| Type | Declared operations |
-| --- | --- |
-| [NullTelemetryInterceptor](../src/Ifx/Proxy/Interceptors/Telemetry/NullTelemetryInterceptor.cs) | `InvokeAsync` |
-| [TelemetryInterceptor](../src/Ifx/Proxy/Interceptors/Telemetry/TelemetryInterceptor.cs) | `InvokeAsync` |
 
 ## vc.Ifx.Querying
 
@@ -778,7 +797,7 @@ See the [runtime guide](../src/Ifx/README.md), [component contracts](../src/Ifx/
 | Type | Declared operations |
 | --- | --- |
 | [RecordRevision](../src/Ifx/Storage/Sqlite/RecordRevision.cs) | — |
-| [SqliteRevisionStore](../src/Ifx/Storage/Sqlite/SqliteRevisionStore.cs) | `Commit`, `ConfirmPublication`, `Initialize`, `NextPublication`, `Read`, `ReadHistory`, `ReadPublicationRevision`, `Receipt` |
+| [SqliteRevisionStore](../src/Ifx/Storage/Sqlite/SqliteRevisionStore.cs) | `AdvanceFence`, `Commit`, `CommitIfCurrent`, `ConfirmPublication`, `Initialize`, `NextPublication`, `Read`, `ReadFence`, `ReadHistory`, `ReadPublicationRevision`, `Receipt` |
 
 ## vc.Ifx.Storage.Table
 

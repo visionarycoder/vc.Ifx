@@ -18,7 +18,7 @@ using Polly.CircuitBreaker;
 using Polly.Retry;
 using System.Threading.RateLimiting;
 
-namespace vc.Ifx.Proxy.Interceptors;
+namespace vc.Ifx.Pipeline.Interceptors.Observability;
 
 /// <summary>Counts all completions and records one duration per operation.</summary>
 public sealed class MetricsInterceptor : IInterceptor

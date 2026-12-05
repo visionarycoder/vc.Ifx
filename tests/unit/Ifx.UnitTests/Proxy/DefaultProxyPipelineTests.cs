@@ -1,14 +1,52 @@
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
+using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
+using Polly;
 using vc.Ifx.Proxy;
+using vc.Ifx.Proxy.Exceptions;
+using vc.Ifx.Proxy.Interceptors.Observability;
+using vc.Ifx.Proxy.Interceptors.Resilience;
 
 namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public class DefaultProxyPipelineTests
 {
+    [TestMethod]
+    public async Task SendAsync_TimesAllAttemptsOnceWhenResilienceIsRegisteredFirst()
+    {
+        var context = new ProxyContext();
+        var completedMeasurements = new List<bool>();
+        var transport = new Mock<IProxyTransport>();
+        transport.Setup(item => item.SendCoreAsync<string>(context, It.IsAny<CancellationToken>()))
+            .Returns(() =>
+            {
+                completedMeasurements.Add(context.Metadata.ContainsKey("EndTime"));
+                return completedMeasurements.Count == 1
+                    ? Task.FromException<ProxyResponse<string>>(new RetryableTransportException("Retry"))
+                    : Task.FromResult(ProxyResponse<string>.Success("ok"));
+            });
+
+        var retry = new ResiliencePipelineBuilder().AddRetry(new()
+        {
+            ShouldHandle = new PredicateBuilder().Handle<RetryableTransportException>(),
+            MaxRetryAttempts = 1,
+            Delay = TimeSpan.Zero
+        }).Build();
+        var pipeline = new DefaultProxyPipeline(
+            [new ResilienceInterceptor(NullLogger<ResilienceInterceptor>.Instance, retry),
+             new TimingInterceptor(NullLogger<TimingInterceptor>.Instance)],
+            transport.Object);
+
+        var response = await pipeline.SendAsync<string>(context, CancellationToken.None);
+
+        response.IsSuccess.Should().BeTrue();
+        completedMeasurements.Should().Equal(false, false);
+        context.Metadata.Should().ContainKey("EndTime");
+    }
+
     [TestMethod]
     public void Constructor_WithValidInterceptorsAndTransport_ShouldCreateInstance()
     {

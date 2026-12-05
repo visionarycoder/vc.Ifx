@@ -1,6 +1,7 @@
 using vc.Ifx.Proxy.Exceptions;
 using Microsoft.Extensions.Logging;
 using Polly;
+using vc.Ifx.Resilience.Internal;
 
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.

@@ -25,8 +25,8 @@ public sealed class TimeOnlyRoundTripTests
     private static void AssertEquivalent<T>(Expression<Func<T, bool>> original, T[] values)
     {
         FilterNode node = ExpressionToFilterNode.Translate(original);
-        string json = JsonSerializer.Serialize<FilterNode>(node);
-        FilterNode restored = JsonSerializer.Deserialize<FilterNode>(json)!;
+        string json = JsonSerializer.Serialize(new FilterSpec<T>(original));
+        FilterNode restored = JsonSerializer.Deserialize<FilterSpec<T>>(json)!.ToFilterNode();
         Func<T, bool> expected = original.Compile();
         Func<T, bool> portable = FilterExpression.Create<T>(node).Compile();
         Func<T, bool> roundTrip = FilterExpression.Create<T>(restored).Compile();

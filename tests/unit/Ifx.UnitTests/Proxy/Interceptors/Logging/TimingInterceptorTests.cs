@@ -2,6 +2,7 @@
 using Moq;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Interceptors.Logging;
+using vc.Ifx.Proxy.Interceptors.Observability;
 
 namespace vc.Ifx.UnitTests.Proxy.Interceptors.Logging;
 

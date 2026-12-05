@@ -2,7 +2,10 @@ using Polly;
 using Polly.Retry;
 
 using vc.Ifx.Pipeline;
-using vc.Ifx.Proxy.Interceptors;
+using vc.Ifx.Pipeline.Interceptors.Authorization;
+using vc.Ifx.Pipeline.Interceptors.Caching;
+using vc.Ifx.Pipeline.Interceptors.Observability;
+using vc.Ifx.Pipeline.Interceptors.Resilience;
 using vc.Ifx.Proxy;
 using vc.Ifx;
 using vc.Ifx.Caching;

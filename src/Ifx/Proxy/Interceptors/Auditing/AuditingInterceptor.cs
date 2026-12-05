@@ -19,7 +19,10 @@ public sealed class AuditingInterceptor(ILogger<AuditingInterceptor> logger, IEn
     /// <inheritdoc />
     public int Order => 300;
 
-    public async Task<ProxyResponse<T>> InvokeAsync<T>(ProxyContext context, ProxyDelegate<T> next, CancellationToken cancellationToken = default)
+    public Task<ProxyResponse<T>> InvokeAsync<T>(ProxyContext context, ProxyDelegate<T> next, CancellationToken cancellationToken = default)
+        => context.IsAuditInProgress ? next(context, cancellationToken) : AuditAsync(context, next, cancellationToken);
+
+    internal async Task<ProxyResponse<T>> AuditAsync<T>(ProxyContext context, ProxyDelegate<T> next, CancellationToken cancellationToken)
     {
         string requestType = context.Request?.GetType().Name ?? "Unknown";
         string correlationId = context.Items.TryGetValue("CorrelationId", out object? corrId) ?

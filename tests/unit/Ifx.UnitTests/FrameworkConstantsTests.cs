@@ -12,7 +12,7 @@ public class FrameworkConstantsTests
     public void Version_ShouldHaveCorrectValue()
     {
         // Assert
-        GlobalConstants.Version.Should().Be("4.1.0");
+        GlobalConstants.Version.Should().Be("5.0.0");
     }
 
     [TestMethod]

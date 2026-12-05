@@ -31,8 +31,8 @@ public sealed class FluentFilterSpecTests
         var restored = JsonSerializer.Deserialize<FilterSpec<Row>>(JsonSerializer.Serialize(next))!;
         restored.Apply(Rows).Select(x => x.Id).Should().Equal(3, 4);
         restored.Predicate.ToString().Should().NotContain("Invoke");
-        var legacy = JsonSerializer.Deserialize<FilterSpec<Row>>(JsonSerializer.Serialize(filter.ToFilterNode()))!;
-        legacy.Apply(Rows).Should().Equal(filter.Apply(Rows));
+        Action readLegacy = () => JsonSerializer.Deserialize<FilterSpec<Row>>("""{"$type":"constant","Value":true}""");
+        readLegacy.Should().Throw<JsonException>();
     }
 
     [TestMethod]

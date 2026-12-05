@@ -7,6 +7,7 @@ using Microsoft.CodeAnalysis.CodeFixes;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Text;
+using vc.Ifx.Filtering;
 
 var artifacts = Path.GetFullPath(args[0]);
 var loader = new PackageLoader(artifacts);
@@ -16,6 +17,9 @@ void Require(bool value, string message)
     if (!value) throw new InvalidOperationException(message);
     Console.WriteLine("PASS: " + message);
 }
+
+var filter = FilterSpec<SampleRow>.Create().Where(row => row.Id > 1).Build();
+Require(filter.Apply(new[] { new SampleRow(1), new SampleRow(2) }).Single().Id == 2, "Candidate runtime was restored and executes through the package reference");
 
 var analyzerReference = new AnalyzerFileReference(ToolPath("Ifx.Roslyn.Analyzers"), loader);
 var analyzers = analyzerReference.GetAnalyzers(LanguageNames.CSharp);
@@ -64,6 +68,8 @@ Require((await changed.GetTextAsync()).ToString() != (await document.GetTextAsyn
 Require(!(await changed.Project.GetCompilationAsync())!.GetDiagnostics().Any(item => item.Severity == DiagnosticSeverity.Error),
     "Packaged code-fix action preserves compilation");
 Console.WriteLine("Compiler and standalone workspace smoke checks passed. Visual Studio UI acceptance is not asserted.");
+
+sealed record SampleRow(int Id);
 
 sealed class PackageLoader(string artifacts) : IAnalyzerAssemblyLoader
 {

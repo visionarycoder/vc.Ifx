@@ -9,9 +9,8 @@ using vc.Ifx.Proxy.Interceptors.Caching;
 using vc.Ifx.Proxy.Interceptors.Correlation;
 using vc.Ifx.Proxy.Interceptors.Logging;
 using vc.Ifx.Proxy.Interceptors.Resilience;
-using vc.Ifx.Proxy.Interceptors.Retries;
 using vc.Ifx.Proxy.Interceptors.Security;
-using vc.Ifx.Proxy.Interceptors.Telemetry;
+using vc.Ifx.Proxy.Interceptors.Observability;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
@@ -176,6 +175,14 @@ public static class ProxyInterceptorExtensions
         Infrastructure(services);
         services.AddInterceptor<AuditingInterceptor>();
         return services;
+    }
+
+    /// Registers auditing before caching for operations that set ProxyContext.AuditCacheHits.
+    public static IServiceCollection AddCacheHitAuditing(this IServiceCollection services)
+    {
+        services.AddAuditingInterceptor();
+        services.TryAddTransient<AuditingInterceptor>();
+        return services.AddInterceptor<CacheHitAuditingInterceptor>();
     }
 
     /// Adds an audit sink.

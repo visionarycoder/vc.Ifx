@@ -3,16 +3,9 @@ using System.Text.Json.Serialization;
 
 namespace vc.Ifx.Filtering;
 
-/// <summary>Writes versioned filters and reads both current and legacy node payloads.</summary>
+/// <summary>Reads and writes versioned portable filters.</summary>
 internal sealed class FilterSpecJsonConverterFactory : JsonConverterFactory
 {
-    private static readonly JsonSerializerOptions Wire = new()
-    {
-        RespectRequiredConstructorParameters = true,
-        UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
-        AllowDuplicateProperties = false
-    };
-
     public override bool CanConvert(Type typeToConvert) =>
         typeToConvert.IsGenericType && typeToConvert.GetGenericTypeDefinition() == typeof(FilterSpec<>);
 
@@ -28,11 +21,7 @@ internal sealed class FilterSpecJsonConverterFactory : JsonConverterFactory
             try
             {
                 using var document = JsonDocument.ParseValue(ref reader);
-                JsonElement root = document.RootElement;
-                FilterNode node = root.TryGetProperty("version", out _) ? FilterWire.Read(root, typeof(T))
-                    : root.Deserialize<FilterNode>(Wire)
-                    ?? throw new JsonException("A filter must contain a predicate.");
-                return FilterSpec<T>.FromFilterNode(node);
+                return FilterSpec<T>.FromFilterNode(FilterWire.Read(document.RootElement, typeof(T)));
             }
             catch (Exception error) when (error is ArgumentException or InvalidOperationException or
                 NotSupportedException or FormatException or OverflowException or InvalidCastException)

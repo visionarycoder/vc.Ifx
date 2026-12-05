@@ -52,6 +52,11 @@ public class ProxyContext
     /// Gets or sets the operation name.
     public string? OperationName { get; set; }
 
+    /// <summary>Requests auditing for cache hits when cache-hit auditing is registered.</summary>
+    public bool AuditCacheHits { get; set; }
+
+    internal bool IsAuditInProgress { get; set; }
+
     /// Gets or sets the result type.
     public Type? ResultType { get; set; }
 

@@ -1,6 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
 using vc.Ifx.Proxy;
-using vc.Ifx.Proxy.Interceptors;
 
 namespace vc.Ifx.UnitTests.Pipeline;
 
@@ -23,10 +22,8 @@ public sealed class InterceptorContractTests
             Assert.AreEqual(source.Token, token);
             return Task.FromResult(response);
         }, source.Token));
-        var ordered = new OrderedInterceptor<IInterceptor>(policy, -1);
-        Assert.IsFalse(ordered.HandlesRequestResilience);
-        Assert.AreEqual("direct", await ordered.InvokeAsync<ReadQuery, string?>(request, _ => Task.FromResult<string?>("direct")));
-        Assert.AreEqual("typed", await ordered.InvokeAsync<ReadQuery, string?>(request, (item, token) =>
+        Assert.AreEqual("direct", await policy.InvokeAsync<ReadQuery, string?>(request, _ => Task.FromResult<string?>("direct")));
+        Assert.AreEqual("typed", await policy.InvokeAsync<ReadQuery, string?>(request, (item, token) =>
         {
             Assert.AreSame(request, item);
             Assert.AreEqual(source.Token, token);
@@ -41,7 +38,6 @@ public sealed class InterceptorContractTests
     public void DefaultPolicyRejectsInvalidContinuations()
     {
         IInterceptor policy = new PassThrough();
-        Assert.ThrowsExactly<ArgumentNullException>(() => new OrderedInterceptor<IInterceptor>(null!, 1));
         Assert.ThrowsExactly<ArgumentNullException>(() => policy.InvokeAsync<string>(null!, (_, _) => throw new AssertFailedException()));
         Assert.ThrowsExactly<ArgumentNullException>(() => policy.InvokeAsync<string>(new ProxyContext(), null!));
         Assert.ThrowsExactly<ArgumentNullException>(() => policy.InvokeAsync<ReadQuery, string?>(null!, _ => throw new AssertFailedException()));
@@ -65,7 +61,13 @@ public sealed class InterceptorContractTests
         Assert.AreNotSame(policies[0], second.ServiceProvider.GetServices<IInterceptor>().First());
     }
 
-    public sealed class PassThrough : IInterceptor { }
+    public sealed class PassThrough : IInterceptor
+    {
+        public int Order => 0;
+    }
 
-    public sealed class Second : IInterceptor { }
+    public sealed class Second : IInterceptor
+    {
+        public int Order => 0;
+    }
 }
