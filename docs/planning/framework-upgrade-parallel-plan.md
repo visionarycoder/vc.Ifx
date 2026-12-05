@@ -13,16 +13,17 @@ Apply the current owner override and [repository instructions](../../AGENTS.md) 
 
 ### FilterSpec and QuerySpec correctness, 2026-12-04
 
-Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
 Owner: Codex (Ifx)
 Updated: 2026-12-04
 Notes: Fixed captured numeric conversions, cursor ties and EF query projection
 through public FilterSpec and QuerySpec entry points in 5.0.1. The 5.x wire
-contract is compatible. The Release build and 3,919 unit cases passed through
-the repository build wrapper and in-process MSTest runner. Nine SQLite
-integration scenarios passed using the existing fixture. Instruction
-consistency, front matter, solution inventory and C# layout checks passed.
-Hosted coverage and full integration checks are pending.
+contract is compatible. Release builds passed for both runtime targets with
+warnings as errors. The in-process MSTest runner passed 3,919 unit cases
+and nine SQLite integration scenarios. Reviewed the filtering, querying and
+versioning guidance against the changed behavior. The full solution, changed
+line and branch coverage, and package validation passed for implementation
+commit `dfb8c54`. [Quality run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47486014389) · [VBD run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47486014404)
 
 ### Suite runtime storage adoption, 2026-12-04
 
