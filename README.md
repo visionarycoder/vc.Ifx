@@ -11,6 +11,13 @@ FilterSpec preserves CLR conversions of captured values. QuerySpec cursor pages
 use the same string comparison for ordering and ties. EF projections retain
 registered includes and the query's tracking mode.
 
+### Temporal API
+
+Import `vc.Ifx.Temporal` for `IClock`. Use `Months.January` and the other named
+catalog values for calendar months. `Months.FromName` accepts full and abbreviated
+names, and `Months.FromOrdinal` looks up by number. `Month` carries the month data
+and can still be restored from its ordinal in existing JSON.
+
 ## Migrating to 5.0
 
 Declare `Order` on every custom `IInterceptor` and replace any

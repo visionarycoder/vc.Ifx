@@ -11,6 +11,16 @@ last_updated: 2026-12-04
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
 
+### Temporal catalog and clock, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-04
+Notes: Move the clock to Temporal, separate the month catalog from its DTO,
+and migrate repository callers and documentation. The owner confirmed that
+v5 has no consumers and directed keeping this change in v5. Review the
+intentional API changes before advancing the compatibility baseline.
+
 ### FilterSpec and QuerySpec correctness, 2026-12-04
 
 Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
