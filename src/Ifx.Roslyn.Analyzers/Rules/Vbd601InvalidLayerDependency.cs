@@ -37,7 +37,10 @@ public static class Vbd601InvalidLayerDependency
         {
             context.CancellationToken.ThrowIfCancellationRequested();
             var referencedName = referencedAssembly.Name;
-            if (!referencedName.StartsWith("Access.", System.StringComparison.Ordinal) && !referencedName.StartsWith("Engine.", System.StringComparison.Ordinal) && !referencedName.StartsWith("Manager.", System.StringComparison.Ordinal) && !referencedName.StartsWith("Client.", System.StringComparison.Ordinal)) continue;
+            var comparison = currentLayer == Layer.Client
+                ? System.StringComparison.OrdinalIgnoreCase
+                : System.StringComparison.Ordinal;
+            if (!referencedName.StartsWith("Access.", comparison) && !referencedName.StartsWith("Engine.", comparison) && !referencedName.StartsWith("Manager.", comparison) && !referencedName.StartsWith("Client.", comparison)) continue;
             var referencedLayer = ProjectAnalyzer.GetLayer(referencedName);
             if (referencedLayer == currentLayer) continue;
             if (!ProjectAnalyzer.IsLayerDependencyAllowed(currentLayer, referencedLayer))

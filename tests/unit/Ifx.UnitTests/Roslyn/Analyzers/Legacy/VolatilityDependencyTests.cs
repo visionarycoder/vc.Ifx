@@ -13,6 +13,8 @@ public sealed class VolatilityDependencyTests
     [DataRow("Vbd501ContractCannotDependOnService", "Access.Local.Contract", "Access.Remote.Service")]
     [DataRow("Vbd600StableDependsOnVolatile", "Access.Local.Contract", "Access.Remote.Service")]
     [DataRow("Vbd602ForbiddenDependencyDirection", "Access.Local.Service", "Manager.Remote.Service")]
+    [DataRow("Vbd602ForbiddenDependencyDirection", "Client.Local.WebApi", "Access.Remote.Contract")]
+    [DataRow("Vbd602ForbiddenDependencyDirection", "Client.Local.WebApi", "Engine.Remote.Contract")]
     [DataRow("Vbd700ServiceCannotDependOnOtherService", "Access.Local.Service", "Access.Remote.Service")]
     [DataRow("Vbd800OrmMustBeReferencedByServiceOnly", "Client.Local.WebApi", "Access.Remote.Orm")]
     public async Task MemberDependencyShapesAreRecognized(string rule, string assembly, string target)
@@ -98,7 +100,9 @@ public sealed class VolatilityDependencyTests
     [DataRow("Vbd202ManagerCannotDependOnAccess", "Engine.Local.Service", "Access.Remote.Service", "Client.Remote.WebApi", 0)]
     [DataRow("Vbd202ManagerCannotDependOnAccess", "Ifx.Core", "Access.Remote.Service", "Client.Remote.WebApi", 0)]
     [DataRow("Vbd601InvalidLayerDependency", "Access.Local.Service", "Engine.Remote.Service", "Client.Remote.WebApi", 2)]
-    [DataRow("Vbd601InvalidLayerDependency", "Client.Local.WebApi", "Access.Remote.Service", "Manager.Remote.Service", 0)]
+    [DataRow("Vbd601InvalidLayerDependency", "Client.Local.WebApi", "Access.Remote.Service", "Manager.Remote.Contract", 1)]
+    [DataRow("Vbd601InvalidLayerDependency", "Client.Local.WebApi", "access.Remote.Contract", "engine.Remote.Contract", 2)]
+    [DataRow("Vbd601InvalidLayerDependency", "Client.Local.WebApi", "Manager.Remote.Contract", "Ifx.Remote", 0)]
     [DataRow("Vbd601InvalidLayerDependency", "Access.Local.Tests", "Engine.Remote.Service", "Client.Remote.WebApi", 0)]
     [DataRow("Vbd601InvalidLayerDependency", "Unknown", "Engine.Remote.Service", "Client.Remote.WebApi", 0)]
     public async Task CompilationDependenciesUseProjectPolicy(string rule, string assembly, string first, string second, int expected)
