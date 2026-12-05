@@ -13,7 +13,6 @@ public static class DiagnosticIds
     // Manager rules (VC3200-VC3299)
     public const string ManagerBusinessLogicRule = "VC3200";
     public const string ManagerToManagerCallRule = "VC3201";
-    public const string ManagerAccessDependencyRule = "VC3202";
 
     // Engine rules (VC3300-VC3399)
     public const string EngineStateRule = "VC3300";

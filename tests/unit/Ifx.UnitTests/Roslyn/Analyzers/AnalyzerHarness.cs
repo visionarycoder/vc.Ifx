@@ -18,7 +18,8 @@ internal static class AnalyzerHarness
         Dictionary<string, string>? settings = null, string path = "Policy.cs", bool concurrent = true,
         CancellationToken cancellationToken = default, Action? onOptionsRead = null,
         ReportDiagnostic severity = ReportDiagnostic.Default, bool allowCompilerErrors = false,
-        string assemblyName = "PolicyTests", IEnumerable<MetadataReference>? additionalReferences = null)
+        string assemblyName = "PolicyTests", IEnumerable<MetadataReference>? additionalReferences = null,
+        Dictionary<string, string>? globalSettings = null)
     {
         SyntaxTree tree = CSharpSyntaxTree.ParseText(source, new CSharpParseOptions(LanguageVersion.CSharp14), path);
         ImmutableDictionary<string, ReportDiagnostic> severities = analyzer.SupportedDiagnostics
@@ -31,7 +32,7 @@ internal static class AnalyzerHarness
                 string.Join(Environment.NewLine, compilation.GetDiagnostics()));
         }
 
-        AnalyzerOptions options = new(ImmutableArray<AdditionalText>.Empty, new OptionsProvider(settings, onOptionsRead));
+        AnalyzerOptions options = new(ImmutableArray<AdditionalText>.Empty, new OptionsProvider(settings, onOptionsRead, globalSettings));
         CompilationWithAnalyzers driver = compilation.WithAnalyzers([analyzer],
             new CompilationWithAnalyzersOptions(options, null, concurrent, false, false));
         ImmutableArray<Diagnostic> diagnostics = await driver.GetAnalyzerDiagnosticsAsync(cancellationToken);
@@ -39,11 +40,11 @@ internal static class AnalyzerHarness
         return [.. diagnostics.OrderBy(diagnostic => diagnostic.Location.SourceSpan.Start).ThenBy(diagnostic => diagnostic.Id, StringComparer.Ordinal)];
     }
 
-    private sealed class OptionsProvider(Dictionary<string, string>? values, Action? onRead) : AnalyzerConfigOptionsProvider
+    private sealed class OptionsProvider(Dictionary<string, string>? values, Action? onRead, Dictionary<string, string>? globalValues) : AnalyzerConfigOptionsProvider
     {
         private readonly AnalyzerConfigOptions options = new DictionaryOptions(values ?? new());
 
-        public override AnalyzerConfigOptions GlobalOptions => new DictionaryOptions(new());
+        public override AnalyzerConfigOptions GlobalOptions => new DictionaryOptions(globalValues ?? new());
 
         public override AnalyzerConfigOptions GetOptions(SyntaxTree tree)
         {

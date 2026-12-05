@@ -93,14 +93,6 @@ public sealed class VolatilityDependencyTests
     [DataRow("VaultSingleVolatilityRule", "Ifx.Core", "Access.Remote.Service", "Engine.Remote.Service", 1)]
     [DataRow("VaultSingleVolatilityRule", "Ifx.Core", "Access.First.Service", "Access.Second.Service", 0)]
     [DataRow("VaultSingleVolatilityRule", "Client.App", "Access.Remote.Service", "Engine.Remote.Service", 0)]
-    [DataRow("ManagerAccessDependencyRule", "Manager.Local.Service", "Access.Remote.Service", "Engine.Remote.Service", 1)]
-    [DataRow("ManagerAccessDependencyRule", "Manager.Local.Tests", "Access.Remote.Service", "Client.Remote.WebApi", 0)]
-    [DataRow("ManagerAccessDependencyRule", "Engine.Local.Service", "Access.Remote.Service", "Client.Remote.WebApi", 0)]
-    [DataRow("ManagerAccessDependencyRule", "Ifx.Core", "Access.Remote.Service", "Client.Remote.WebApi", 0)]
-    [DataRow("InvalidLayerDependencyRule", "Access.Local.Service", "Engine.Remote.Service", "Client.Remote.WebApi", 2)]
-    [DataRow("InvalidLayerDependencyRule", "Client.Local.WebApi", "Access.Remote.Service", "Manager.Remote.Service", 0)]
-    [DataRow("InvalidLayerDependencyRule", "Access.Local.Tests", "Engine.Remote.Service", "Client.Remote.WebApi", 0)]
-    [DataRow("InvalidLayerDependencyRule", "Unknown", "Engine.Remote.Service", "Client.Remote.WebApi", 0)]
     public async Task CompilationDependenciesUseProjectPolicy(string rule, string assembly, string first, string second, int expected)
     {
         var references = new[] { LegacyHarness.Reference(first, "public class First {}"), LegacyHarness.Reference(second, "public class Second {}") };

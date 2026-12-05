@@ -38,7 +38,7 @@ The [v1 contract](../../docs/roslyn/minimal-api-generator-contract.md) defines s
 
 - Enumeration generation preserves both historical marker namespaces and defaults. Values must fit the Int32 base contract; `VC2200` reports an out-of-range member instead of crashing. Keyword fields are escaped and hint names include namespaces.
 - Interceptors preserve attribute aliases and defaults. Regression tests cover null service arrays, unmanaged constraints, namespace-qualified hint names and a derived method hiding a base property, alongside ordinary interface members and Task/ValueTask returns.
-- Mapper generation is opt-in via `[GenerateMapper(typeof(Target))]` on a source class, producing a reflection-free static `Map(source)` method in `vc.Ifx.Generated.Mappers`. `Bidirectional = true` also generates the reverse direction. `[MapFrom("Name")]` on a target property redirects it to a differently named source member; `[MapIgnore]` on a target property excludes it from the match requirement instead of failing the build. Every other unmatched or type-mismatched member reports `VC2100` at compile time.
+- Mapper generation is opt-in via `[GenerateMapper(typeof(Target))]` on a source class, producing a reflection-free static `Map(source)` method in `vc.Ifx.Generated.Mappers`. `Bidirectional = true` also generates the reverse direction. The generator uses public getters and setters on instance properties and skips indexers. Each source-to-target direction is emitted once. Colliding mapper names receive numbered suffixes ordered by fully qualified type names. `[MapFrom("Name")]` redirects a target property to a differently named source member and `[MapIgnore]` excludes it. Unmatched or type-mismatched writable members report `VC2100`.
 
 ## Verification
 

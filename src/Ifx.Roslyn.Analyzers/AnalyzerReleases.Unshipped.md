@@ -29,7 +29,6 @@ VC3101 | Architecture.Volatility | Warning | Vault types should not leak across 
 VC3102 | Architecture.Volatility | Error | Infrastructure projects should not depend on domain projects.
 VC3200 | Architecture | Warning | Manager layer methods should not contain business logic.
 VC3201 | Architecture | Warning | Managers should not call other managers.
-VC3202 | Architecture.Layers | Warning | Managers should not depend directly on Access projects.
 VC3300 | Architecture | Warning | Engines should remain stateless.
 VC3301 | Architecture | Error | Engines should not depend on managers.
 VC3400 | Architecture | Warning | Access projects should not depend on other Access projects.

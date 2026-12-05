@@ -32,6 +32,7 @@ public sealed class LegacyExecutionTests
                 "ProxyContractSignatureAnalyzer",
                 "DiagnosticDebtAnalyzer",
                 "MethodNestingAnalyzer",
+                "LayerDependencyAnalyzer",
                 "AsyncVoidMethodAnalyzer",
                 "SyncOverAsyncBlockingAnalyzer",
                 "UnderscorePrefixedIdentifierAnalyzer",

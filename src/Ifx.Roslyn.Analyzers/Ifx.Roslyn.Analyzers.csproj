@@ -22,6 +22,7 @@
     <AdditionalFiles Include="AnalyzerReleases.Shipped.md" />
     <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
     <None Update="README.md" Pack="true" PackagePath="/" />
+    <None Update="buildTransitive/vc.Ifx.Roslyn.Analyzers.targets" Pack="true" PackagePath="buildTransitive/vc.Ifx.Roslyn.Analyzers.targets" />
   </ItemGroup>
   <Target Name="PackCompilerExtension" DependsOnTargets="ResolveReferences">
     <ItemGroup>

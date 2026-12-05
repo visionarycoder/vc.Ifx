@@ -42,10 +42,10 @@ The boolean options default to true. The depth limit accepts invariant integers 
 
 ## Registered Scope and Validation
 
-The package exports nine analyzers for proxy signatures, diagnostic debt,
+The package exports ten analyzers for proxy signatures, diagnostic debt,
 control-flow nesting, async void methods, synchronous blocking, identifier naming
-and the three interceptor preferences. The VBD, security and legacy code-quality
-rules can be registered through their `Initialize` methods. Debt rule release
+the three interceptor preferences and [VBD layer dependencies](../../docs/roslyn/diagnostic-catalog.md#vbd-layer-dependencies).
+Other VBD, security and legacy code-quality rules have opt-in `Initialize` methods. Debt rule release
 metadata lives in `Ifx.Roslyn.Core`. The project targets `netstandard2.0` with C# 14.
 
 Legacy fixes include exact Task identities in proxy signatures, generic member/type usage normalization, source-order dependency traversal, compilation-reference support, correct nested namespace class counts, sibling-independent nesting, complete SQL concatenation operands, raw SQL interpolation detection and corrected security remediation text. Cancellation checks cover callback entry and growing semantic/dependency/report loops. The [catalog](https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy) documents each retained policy and its limitations; syntax-level security and immutability rules are not whole-program safety proofs.

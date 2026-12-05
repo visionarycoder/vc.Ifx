@@ -124,21 +124,38 @@ Owner/emitter for every row is vc.Ifx.Analyzers through retained opt-in Initiali
 | VC3102 | Architecture.Volatility | Error | Infrastructure declarations reference domain types; invert the dependency. |
 | VC3200 | Architecture | Warning | Manager contains inline domain computation; delegate that business decision to an Engine. |
 | VC3201 | Architecture | Warning | Manager calls a different Manager assembly; move cross-manager coordination to the appropriate boundary. |
-| VC3202 | Architecture.Layers | Warning | Manager references Access directly; use the Engine boundary. |
 | VC3300 | Architecture | Warning | Engine declares mutable instance fields or settable properties; remove per-call state. |
 | VC3301 | Architecture | Error | Engine base/interface/field/property references a Manager; invert the dependency. |
 | VC3400 | Architecture | Warning | Access references another Access assembly; separate access responsibilities. |
 | VC3500 | Architecture | Warning | Contract declares mutable fields/properties; use immutable values. |
 | VC3501 | Architecture.Volatility | Error | Contract declaration references Service implementation; keep stable contracts inward. |
 | VC3600 | Architecture.Volatility | Warning | Stable project declarations reference more volatile projects; move the dependency inward. |
-| VC3601 | Architecture.Layers | Warning | Assembly reference violates the legacy layer matrix; align layer ownership. |
+| VC3601 | Architecture.Layers | Warning | A direct project reference or an assembly used by the compilation violates the [VBD layer policy](#vbd-layer-dependencies). |
 | VC3602 | Architecture | Warning | Declared type dependency violates the same layer matrix; align layer ownership. |
 | VC3700 | Architecture.Volatility | Warning | Service declarations reference another Service; use stable contracts. |
 | VC3800 | Architecture.Volatility | Warning | ORM is referenced outside its owning Service; encapsulate the implementation. |
 
-Naming classification preserves precedence and case-insensitive matching from `ProjectAnalyzer`: Contract, Service, ORM, Infrastructure, WebApi, AzureFunctions, Benchmarks, Test, then Unknown. Test-like text does not override an earlier Service/Contract suffix. Legacy VC3202/601 retain case-sensitive domain prefix filtering; VC3602 uses the layer classifier directly. The layer matrix and volatility matrix are separately tested, not silently unified.
+Naming classification preserves precedence and case-insensitive matching from `ProjectAnalyzer`: Contract, Service, ORM, Infrastructure, WebApi, AzureFunctions, Benchmarks, Test, then Unknown. Test-like text does not override an earlier Service/Contract suffix. The layer matrix and volatility matrix are tested separately.
 
-VC3100/202/601 now inspect actual referenced assembly symbols, including compilation references, in ordinal name order. Compilation-level diagnostics remain applicable when the compilation contains generated files. Symbol/syntax rules exclude generated source. The seven shared dependency walkers cover base types, interfaces, fields, properties/indexers, method returns/parameters/constraints and events, recursively expanding arrays, pointers and generic arguments. They deduplicate types and select the first source-order violation per type. This is declaration dependency analysis, not invocation-body dependency analysis. VC3301 retains its narrower historical surface.
+VC3100 inspects referenced assembly symbols in ordinal name order. Compilation-level diagnostics remain applicable when the compilation contains generated files. Symbol and syntax rules exclude generated source. The seven shared dependency walkers cover base types, interfaces, fields, properties/indexers, method returns/parameters/constraints and events, recursively expanding arrays, pointers and generic arguments. They deduplicate types and select the first source-order violation per type. VC3301 retains its narrower historical surface.
+
+### VBD layer dependencies
+
+`LayerDependencyAnalyzer` runs in builds that load the analyzer package.
+It uses direct project references supplied by MSBuild and domain assemblies used
+by the compilation. An unused transitive assembly reference does not count as a
+direct dependency.
+
+| Layer | Allowed cross-layer domain dependencies |
+| --- | --- |
+| Client | Manager |
+| Manager | Engine, Access |
+| Engine | Access |
+| Access | None |
+
+Test projects are exempt. The policy also permits shared infrastructure and
+same-layer project references. `VC3202` is reserved for the retired
+Manager-to-Access rule.
 
 VC3200 preserves the bounded decimal/domain-member heuristic: decimal arithmetic, comparisons touching domain members on both sides, decimal aggregations and conditional projections are business-computation signals; framework/infrastructure-only composition is allowed. Lambda method symbols do not falsely count as domain members. Unresolved Manager calls are ignored by VC3201 rather than choosing an arbitrary compiler candidate. VC3300/500 check shallow field/property mutability; readonly fields, init-only properties and static state retain their existing treatment. They do not establish deep object immutability, and events are outside that state policy. VC3101 retains its permissive Test/Benchmark name matching; assembly naming alone is not a security boundary.
 

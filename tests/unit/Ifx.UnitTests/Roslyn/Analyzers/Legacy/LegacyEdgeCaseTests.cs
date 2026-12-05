@@ -62,8 +62,6 @@ public sealed class LegacyEdgeCaseTests
     [TestMethod]
     [DataRow("VaultSingleVolatilityRule", "Ifx.Local", "Access.Remote.Service", "Manager.Remote.Service", 1)]
     [DataRow("VaultSingleVolatilityRule", "Ifx.Local", "Access.Remote.Service", "Access.Other.Service", 0)]
-    [DataRow("ManagerAccessDependencyRule", "Manager.Local.Service", "Access.Remote.Service", "Manager.Remote.Service", 1)]
-    [DataRow("InvalidLayerDependencyRule", "Access.Local.Service", "Manager.Remote.Service", "Access.Other.Service", 1)]
     public async Task CompilationReferencesParticipateInDependencyPolicy(string rule, string assembly, string first, string second, int expected)
     {
         MetadataReference[] references = new[] { first, second }.Select(name =>
