@@ -24,7 +24,7 @@ restrict retries to operations whose repeat execution is safe. Configure token
 validation with the application's issuer, audience and signing-key requirements.
 The template intentionally supplies no authentication defaults or retry loop.
 
-IFX1500, IFX1501 and IFX1502 are disabled by default. Existing teams can explicitly
+VC1500, VC1501 and VC1502 are disabled by default. Existing teams can explicitly
 enable them in .editorconfig as optional interceptor preferences; they are not
 general Microsoft API prohibitions or proof that a component boundary is secure.
 Mandatory proxy boundary policies remain separate.

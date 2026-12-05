@@ -30,7 +30,7 @@ using var container = new ContainerConfiguration().WithAssembly(codeFixAssembly)
 var providers = container.GetExports<CodeFixProvider>().OrderBy(provider => provider.GetType().Name).ToArray();
 Require(providers.Select(provider => provider.GetType().Name).SequenceEqual(new[] {
     "Ca1062CodeFixProvider", "DiagnosticDebtCodeFixProvider", "Ifx005ControllerAttributeOrderCodeFixProvider" }), "MEF composes exactly the three supported CodeFixes exports");
-Require(providers.SelectMany(provider => provider.FixableDiagnosticIds).Order().SequenceEqual(new[] { "CA1062", "IFX005", "IFX1000", "IFX1001" }), "Exported diagnostic IDs match the frozen support matrix");
+Require(providers.SelectMany(provider => provider.FixableDiagnosticIds).Order().SequenceEqual(new[] { "CA1062", "VC0005", "VC1000", "VC1001" }), "Exported diagnostic IDs match the frozen support matrix");
 var retiredNames = new[] { "Ca1051", "Ca1303", "Ca1413", "Ca1704", "Ca1707", "Ca1801", "Ca1806", "Ca1812", "Ca1819", "Ca1822", "Ca1823", "Ca1824", "Ca1825", "Ca2207", "MSTest0017" };
 foreach (var name in retiredNames)
 {
@@ -43,7 +43,7 @@ foreach (var name in retiredNames)
 var analyzerLoader = new PackageLoadContext(analyzerDirectory);
 var analyzerAssembly = analyzerLoader.LoadFromAssemblyPath(Path.Combine(analyzerDirectory, "vc.Ifx.Analyzers.dll"));
 var analyzerTypes = analyzerAssembly.GetTypes().Where(type => type.GetCustomAttributes<DiagnosticAnalyzerAttribute>().Any()).OrderBy(type => type.Name).ToArray();
-Require(analyzerTypes.Select(type => type.Name).SequenceEqual(new[] { "DiagnosticDebtAnalyzer", "Ifx001Signature", "MethodNestingAnalyzer" }), "Separate analyzer package discovery matches its three declared exports");
+Require(analyzerTypes.Select(type => type.Name).SequenceEqual(new[] { "DiagnosticDebtAnalyzer", "ProxyContractSignatureAnalyzer", "MethodNestingAnalyzer" }), "Separate analyzer package discovery matches its three declared exports");
 var analyzers = analyzerTypes.Select(type => (DiagnosticAnalyzer)Activator.CreateInstance(type)!).ToImmutableArray();
 var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator)
     .Select(path => MetadataReference.CreateFromFile(path)).ToImmutableArray<MetadataReference>();
@@ -62,7 +62,7 @@ foreach (var source in cases)
     var document = workspace.AddDocument(project.Id, "Consumer.cs", SourceText.From(source));
     var compilation = (await document.Project.GetCompilationAsync())!;
     Require(!compilation.GetDiagnostics().Any(item => item.Severity == DiagnosticSeverity.Error), "Original workspace consumer compiles: " + source.Split('\n')[0]);
-    var diagnostic = (await compilation.WithAnalyzers(analyzers).GetAnalyzerDiagnosticsAsync()).Single(item => item.Id is "IFX1000" or "IFX1001");
+    var diagnostic = (await compilation.WithAnalyzers(analyzers).GetAnalyzerDiagnosticsAsync()).Single(item => item.Id is "VC1000" or "VC1001");
     var actions = new List<CodeAction>();
     await debt.RegisterCodeFixesAsync(new CodeFixContext(document, diagnostic, (action, diagnostics) => actions.Add(action), default));
     Require(actions.Count == 1, "Packaged debt provider offers one action: " + diagnostic.Id);
@@ -75,8 +75,8 @@ foreach (var source in cases)
 }
 
 var shared = loader.LoadFromAssemblyName(new AssemblyName("vc.Ifx.Roslyn"));
-Require(shared.GetType("vc.Ifx.Roslyn.DiagnosticIdentifiers", true)!.GetField("DiagnosticSuppressionRequiresJustification")!.GetRawConstantValue()!.Equals("IFX1001"),
-    "Extracted shared contract loads and matches IFX1001");
+Require(shared.GetType("vc.Ifx.Roslyn.DiagnosticIdentifiers", true)!.GetField("DiagnosticSuppressionRequiresJustification")!.GetRawConstantValue()!.Equals("VC1001"),
+    "Extracted shared contract loads and matches VC1001");
 foreach (var assembly in loader.Assemblies)
     Require(Path.GetDirectoryName(assembly.Location) == directory, "Private dependency loaded only from extracted package: " + assembly.GetName().Name);
 Require(loader.Assemblies.Select(assembly => assembly.GetName().Name).Order().SequenceEqual(new[] { "vc.Ifx.CodeFixes", "vc.Ifx.Roslyn" }), "CodeFixes loads only its two private framework DLLs");

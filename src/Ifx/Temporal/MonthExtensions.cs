@@ -8,10 +8,10 @@ public static class MonthExtensions
     public static Month Next(this Month month)
     {
         if (month.Ordinal == 0)
-            return Month.Unknown;
+            return Months.Unknown;
         if (month.Ordinal == 12)
-            return Month.January;
-        return new Month((month.Ordinal + 1) % 13);
+            return Months.January;
+        return Months.FromOrdinal(month.Ordinal + 1);
     }
 
     /// <summary>
@@ -20,10 +20,10 @@ public static class MonthExtensions
     public static Month Previous(this Month month)
     {
         if (month.Ordinal == 0)
-            return Month.Unknown;
+            return Months.Unknown;
         if (month.Ordinal == 1)
-            return Month.December;
-        return new Month(month.Ordinal - 1);
+            return Months.December;
+        return Months.FromOrdinal(month.Ordinal - 1);
     }
 
     /// <summary>
@@ -62,6 +62,6 @@ public static class MonthExtensions
     /// </summary>
     public static Month ToMonth(this DateTime date)
     {
-        return new Month(date.Month);
+        return Months.FromOrdinal(date.Month);
     }
 }

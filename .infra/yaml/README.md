@@ -36,8 +36,9 @@ the verified release tag beside each reference.
 
 ## API and query compatibility
 
-The quality gate builds the pinned [Ifx 5.0.1 source baseline](https://github.com/visionarycoder/vc.Ifx/tree/8c2fead6a174d04a0b816c6de5264d04239bdaad).
-It compares public APIs and parameter names on `net10.0` and
+The quality gate builds the pinned [Ifx 5.0.1 source baseline](https://github.com/visionarycoder/vc.Ifx/tree/b32fc478c56879090a39c69f3d366fa168ca4bdc).
+This pin establishes the temporal API before v5 consumer adoption.
+The gate compares public APIs and parameter names on `net10.0` and
 `net10.0-windows` through the baseline's major version. When adopting a new
 major baseline, update the revision in the composite action and review the
 [persisted FilterSpec fixture](../../tests/integration/Ifx.IntegrationTests/Fixtures/FilterSpec.5.0.1.json).

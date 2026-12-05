@@ -50,7 +50,7 @@ public sealed class CompilerEnvironmentTests
     {
         using var harness = new CodeFixHarness();
         var document = harness.Document("class C { }").WithSyntaxRoot(SyntaxFactory.IdentifierName("CA1825"));
-        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, "IFX1000", "CA1825", "CA1825");
+        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, "VC1000", "CA1825", "CA1825");
         (await CodeFixHarness.ActionsAsync(new DiagnosticDebtCodeFixProvider(), document, diagnostic)).Should().BeEmpty();
     }
 

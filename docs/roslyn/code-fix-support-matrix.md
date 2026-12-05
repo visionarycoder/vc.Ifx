@@ -11,7 +11,7 @@ Owner: CodeFixes contract; Gate 3 reconciliation: Nash; Updated: 2026-09-10
 Implemented bounded contract. Local implementation and catalog handoff are verified;
 repository-wide final acceptance remains In-flight with Orchestrator.
 This package consumes diagnostics; it never
-re-emits CA/CS diagnostics. Shared IFX1000/1001 IDs, descriptors and DiagnosticId
+re-emits CA/CS diagnostics. Shared VC1000/1001 IDs, descriptors and DiagnosticId
 property remain unchanged. The catalog and this matrix were reconciled together
 under the explicit Gate 3 documentation handoff.
 
@@ -19,16 +19,16 @@ under the explicit Gate 3 documentation handoff.
 
 | Diagnostic | Emitter | Provider | Fix All | Bounds / behavior risk | Test file |
 | --- | --- | --- | --- | --- | --- |
-| IFX1000 | vc.Ifx.Analyzers | DiagnosticDebtCodeFixProvider | Document/project/solution, deduplicated edits | Add an explicit TODO disposition scaffold inside an ordinary line/block comment; XML documentation requires manual editing. Never fabricate an issue, owner or decision; TODO remains diagnosed. Preserve comment/code boundaries, encoding and newlines. Low runtime risk. | DiagnosticDebtCodeFixTests.cs, DebtSafetyTests.cs |
-| IFX1001 | vc.Ifx.Analyzers | DiagnosticDebtCodeFixProvider | Document/project/solution, deduplicated edits | Add TODO justification to the existing pragma or resolved SuppressMessage/UnconditionalSuppressMessage attribute. Do not introduce suppression, expand its scope, or claim it is justified. Low runtime risk. | DiagnosticDebtCodeFixTests.cs |
-| IFX005 | vc.Ifx.Analyzers, opt-in legacy rule | Ifx005ControllerAttributeOrderCodeFixProvider | No | Single reviewed reorder of separate lists containing only framework Authorize, AllowAnonymous, Route, ApiController attributes; never remove authorization/scope metadata. No action across directives, documentation trivia, ambiguous lists or unresolved/lookalike attributes. Attribute metadata order changes, so this remains opt-in and single-diagnostic. | ActiveProviderTests.cs |
-| IFX1200 | vc.Ifx.Analyzers | Ifx1200NoAsyncVoidMethodCodeFixProvider | No | Changes `async void` to `async Task` on the diagnosed method only, adding a `System.Threading.Tasks` using directive when absent. Declines when the method no longer matches the reported async-void shape or the document has other syntax errors. Does not touch recognized event handlers, overrides, or interface implementations because the analyzer does not report those. | Ifx1200NoAsyncVoidMethodCodeFixProviderTests.cs |
-| IFX1400 | vc.Ifx.Analyzers | Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider | No | Solution-wide `Renamer.RenameSymbolAsync` rename stripping the identifier's leading underscore(s) for private fields, parameters, and locals. Declines on empty replacement names or a name collision with another member/parameter/local/local-function/pattern-designation in scope. | Ifx1400NoUnderscorePrefixedIdentifierCodeFixProviderTests.cs |
+| VC1000 | vc.Ifx.Analyzers | DiagnosticDebtCodeFixProvider | Document/project/solution, deduplicated edits | Add an explicit TODO disposition scaffold inside an ordinary line/block comment; XML documentation requires manual editing. Never fabricate an issue, owner or decision; TODO remains diagnosed. Preserve comment/code boundaries, encoding and newlines. Low runtime risk. | DiagnosticDebtCodeFixTests.cs, DebtSafetyTests.cs |
+| VC1001 | vc.Ifx.Analyzers | DiagnosticDebtCodeFixProvider | Document/project/solution, deduplicated edits | Add TODO justification to the existing pragma or resolved SuppressMessage/UnconditionalSuppressMessage attribute. Do not introduce suppression, expand its scope, or claim it is justified. Low runtime risk. | DiagnosticDebtCodeFixTests.cs |
+| VC0005 | vc.Ifx.Analyzers, opt-in legacy rule | Ifx005ControllerAttributeOrderCodeFixProvider | No | Single reviewed reorder of separate lists containing only framework Authorize, AllowAnonymous, Route, ApiController attributes; never remove authorization/scope metadata. No action across directives, documentation trivia, ambiguous lists or unresolved/lookalike attributes. Attribute metadata order changes, so this remains opt-in and single-diagnostic. | ActiveProviderTests.cs |
+| VC1200 | vc.Ifx.Analyzers | Ifx1200NoAsyncVoidMethodCodeFixProvider | No | Changes `async void` to `async Task` on the diagnosed method only, adding a `System.Threading.Tasks` using directive when absent. Declines when the method no longer matches the reported async-void shape or the document has other syntax errors. Does not touch recognized event handlers, overrides, or interface implementations because the analyzer does not report those. | Ifx1200NoAsyncVoidMethodCodeFixProviderTests.cs |
+| VC1400 | vc.Ifx.Analyzers | Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider | No | Solution-wide `Renamer.RenameSymbolAsync` rename stripping the identifier's leading underscore(s) for private fields, parameters, and locals. Declines on empty replacement names or a name collision with another member/parameter/local/local-function/pattern-designation in scope. | Ifx1400NoUnderscorePrefixedIdentifierCodeFixProviderTests.cs |
 | CA1062 | Microsoft.CodeAnalysis.NetAnalyzers | Ca1062CodeFixProvider | No | Explicit opt-in null guard for the sole resolved reference parameter in an ordinary block-bodied public method. Reject async/iterator/ref/value/error/nullable-optional ambiguity and pre-existing guards; require framework ThrowIfNull API. Preserve statements and evaluation order. Null inputs now throw ArgumentNullException earlier; callers must review. | ActiveProviderTests.cs, CompilerEnvironmentTests.cs |
 
 The CA1062 selection is based on the upstream [rule/fix inventory](https://raw.githubusercontent.com/dotnet/roslyn-analyzers/main/src/NetAnalyzers/Microsoft.CodeAnalysis.NetAnalyzers.md#ca1062-validate-arguments-of-public-methods),
 which lists no code fix. Recheck upstream support before future release expansion.
-IFX1300 (synchronous blocking on Task/ValueTask) remains analyzer-only by design: a mechanical rewrite from blocking calls to `await` can change execution context, exception flattening and calling-method signatures in ways that require human review.
+VC1300 (synchronous blocking on Task/ValueTask) remains analyzer-only by design: a mechanical rewrite from blocking calls to `await` can change execution context, exception flattening and calling-method signatures in ways that require human review.
 The local integration test loads the actual analyzer from the SDK pinned in
 `global.json`, verifies its CA1062 location, compiles the action result, and proves
 the upstream diagnostic disappears. No surrogate CA1062 emitter is used for this check.
@@ -88,8 +88,8 @@ the active providers. Global solution/package gates remain separately owned.
 ## Accepted Selection and Catalog Handoff
 
 Orchestrator accepted this bounded selection on 2026-09-10. The reconciled
-[diagnostic catalog](diagnostic-catalog.md) advertises only IFX1000/1001
-scaffolds with document/project/solution Fix All, bounded IFX005 reorder with no
+[diagnostic catalog](diagnostic-catalog.md) advertises only VC1000/1001
+scaffolds with document/project/solution Fix All, bounded VC0005 reorder with no
 Fix All, and CA1062 reviewed single guard with no Fix All. The 15 legacy rows above
 are retired/unexported, not automatic remediation. CA2207 is a withdrawn
 mismatch, not an enum fix; never relabel it as CA1008. No new CA/CS diagnostics
@@ -108,7 +108,7 @@ transitive package dependency. No provider source or action changed in this fix.
 Orchestrator accepted the package-owner evidence on 2026-09-10: 48 host checks,
 19 validator checks, six compiler probes and two fresh-cache NuGet consumers passed
 in run `b096e65d29104d539734b3e9247c8502`. CodeFixes-only composition does not
-implicitly emit IFX; combined installation emits IFX1000 once. This is delegated
+implicitly emit IFX; combined installation emits VC1000 once. This is delegated
 package evidence, not a new run by Gate 3 or proof of every IDE host.
 
 ## Local Verification Results

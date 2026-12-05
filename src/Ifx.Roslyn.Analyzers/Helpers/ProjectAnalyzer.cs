@@ -164,7 +164,7 @@ public static class ProjectAnalyzer
     /// Dependency rules:
     /// - Same layer dependencies are allowed (e.g., Access.Advantage → Access.Storage)
     /// - Infrastructure can be used by any layer
-    /// - Client can depend on: Manager, Engine, Access
+    /// - Client can depend on Manager
     /// - Manager can depend on: Engine, Access
     /// - Engine can depend on: Access only
     /// - Access cannot depend on Engine or Manager (unidirectional dependency)
@@ -184,9 +184,9 @@ public static class ProjectAnalyzer
         if (to == Layer.Infrastructure)
             return true;
 
-        // Client can depend on Manager, Engine, Access
+        // Clients call Managers.
         if (from == Layer.Client)
-            return to is Layer.Manager or Layer.Engine or Layer.Access;
+            return to == Layer.Manager;
 
         // Manager can depend on Engine and Access
         if (from == Layer.Manager)

@@ -37,13 +37,13 @@ public sealed class Ifx1400NoUnderscorePrefixedIdentifierCodeFixProviderTests
         document = second.Project.Solution.GetDocument(document.Id)!;
         second = document.Project.Solution.GetDocument(second.Id)!;
         var provider = new Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider();
-        provider.FixableDiagnosticIds.Should().Equal(DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier);
+        provider.FixableDiagnosticIds.Should().Equal(DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer);
         provider.GetFixAllProvider().Should().BeNull();
-        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier, "_state");
+        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer, "_state");
         var action = (await CodeFixHarness.ActionsAsync(provider, document, diagnostic)).Single();
 
         action.Title.Should().Be("Remove underscore prefix from '_state'");
-        action.EquivalenceKey.Should().Be("Ifx.IFX1400.RemoveUnderscorePrefix");
+        action.EquivalenceKey.Should().Be("Ifx.VC1400.RemoveUnderscorePrefix");
 
         var changedSolution = await ApplySolutionAsync(action);
         var changed = changedSolution.GetDocument(document.Id)!;
@@ -59,7 +59,7 @@ public sealed class Ifx1400NoUnderscorePrefixedIdentifierCodeFixProviderTests
         using var harness = new CodeFixHarness();
         var document = harness.Document("class C { int Run(int _value) { return _value + 1; } }");
         var provider = new Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider();
-        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier, "_value");
+        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer, "_value");
         var action = (await CodeFixHarness.ActionsAsync(provider, document, diagnostic)).Single();
         var changed = await CodeFixHarness.ApplyAsync(action, document);
 
@@ -73,7 +73,7 @@ public sealed class Ifx1400NoUnderscorePrefixedIdentifierCodeFixProviderTests
         using var harness = new CodeFixHarness();
         var document = harness.Document("class C { int Value { get { int _result = 1; return _result; } } }");
         var provider = new Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider();
-        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier, "_result");
+        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer, "_result");
         var action = (await CodeFixHarness.ActionsAsync(provider, document, diagnostic)).Single();
         var changed = await CodeFixHarness.ApplyAsync(action, document);
 
@@ -87,7 +87,7 @@ public sealed class Ifx1400NoUnderscorePrefixedIdentifierCodeFixProviderTests
         using var harness = new CodeFixHarness();
         var document = harness.Document("class C { System.Func<int, int> Increment = (_value) => _value + 1; }");
         var provider = new Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider();
-        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier, "_value");
+        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer, "_value");
         var action = (await CodeFixHarness.ActionsAsync(provider, document, diagnostic)).Single();
         var changed = await CodeFixHarness.ApplyAsync(action, document);
 
@@ -106,8 +106,8 @@ public sealed class Ifx1400NoUnderscorePrefixedIdentifierCodeFixProviderTests
         foreach (var diagnostic in new[]
                  {
                      await CodeFixHarness.DiagnosticAsync(document, "OTHER", "_value"),
-                     await CodeFixHarness.DiagnosticAsync(other, DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier, "_value"),
-                     await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier, "class C {")
+                     await CodeFixHarness.DiagnosticAsync(other, DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer, "_value"),
+                     await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer, "class C {")
                  })
         {
             (await CodeFixHarness.ActionsAsync(provider, document, diagnostic)).Should().BeEmpty();
@@ -115,7 +115,7 @@ public sealed class Ifx1400NoUnderscorePrefixedIdentifierCodeFixProviderTests
 
         var broken = harness.Document("class C { int Run(int _value)");
         (await CodeFixHarness.ActionsAsync(provider, broken,
-            await CodeFixHarness.DiagnosticAsync(broken, DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier, "_value"))).Should().BeEmpty();
+            await CodeFixHarness.DiagnosticAsync(broken, DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer, "_value"))).Should().BeEmpty();
     }
 
     [TestMethod]
@@ -124,11 +124,11 @@ public sealed class Ifx1400NoUnderscorePrefixedIdentifierCodeFixProviderTests
         using var harness = new CodeFixHarness();
         var empty = harness.Document("class C { void Run() { int __ = 0; System.Console.WriteLine(__); } }");
         (await CodeFixHarness.ActionsAsync(new Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider(), empty,
-            await CodeFixHarness.DiagnosticAsync(empty, DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier, "__"))).Should().BeEmpty();
+            await CodeFixHarness.DiagnosticAsync(empty, DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer, "__"))).Should().BeEmpty();
 
         var collision = harness.Document("class C { int Run(int _value, int value) { return _value + value; } }");
         (await CodeFixHarness.ActionsAsync(new Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider(), collision,
-            await CodeFixHarness.DiagnosticAsync(collision, DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier, "_value"))).Should().BeEmpty();
+            await CodeFixHarness.DiagnosticAsync(collision, DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer, "_value"))).Should().BeEmpty();
     }
 
     [TestMethod]
@@ -144,7 +144,7 @@ public sealed class Ifx1400NoUnderscorePrefixedIdentifierCodeFixProviderTests
         using var harness = new CodeFixHarness();
         var document = harness.Document(source);
         (await CodeFixHarness.ActionsAsync(new Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider(), document,
-            await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier, marker))).Should().BeEmpty();
+            await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer, marker))).Should().BeEmpty();
     }
 
     [TestMethod]
@@ -153,7 +153,7 @@ public sealed class Ifx1400NoUnderscorePrefixedIdentifierCodeFixProviderTests
         using var harness = new CodeFixHarness();
         var document = harness.Document("class C { int Run(int _value) { return _value; } }");
         var provider = new Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider();
-        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier, "_value");
+        var diagnostic = await CodeFixHarness.DiagnosticAsync(document, DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer, "_value");
         var action = (await CodeFixHarness.ActionsAsync(provider, document, diagnostic)).Single();
         using var cancellation = new CancellationTokenSource();
         cancellation.Cancel();

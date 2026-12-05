@@ -141,7 +141,7 @@ does not reference the net10.0 marker assembly from netstandard2.0. Generated co
 uses the consumer's ASP.NET Core APIs. Integration with WebApi occurs through host
 configuration, avoiding runtime references back into the generator.
 
-## IFX1100 Reporting Compatibility
+## VC1100 Reporting Compatibility
 
 Compared the two reporting documents with `MethodNestingAnalyzer`, reporting's
 `SourceMetrics`/`ReportEngine`, and their existing tests on 2026-09-09. The reporting
@@ -153,10 +153,10 @@ needed for the published metric contract.
 | SARIF metric fields | Exact: `MetricName=ControlFlowNestingDepth`, `MetricVersion=ifx-control-nesting-v1`, invariant string `MeasuredValue` and `Threshold`. Reporting reads direct properties and Roslyn's nested `properties.customProperties`. |
 | Measurement over the common scope | Identical stack traversal of ordinary block-bodied methods: body starts at zero; if, switch statement, for, both foreach forms, while, do and try increment depth. Siblings do not accumulate. Else-if adds another if; catch/finally retain the enclosing try depth. |
 | Nested functions | Both prune local functions and anonymous functions; their branches/nesting are not attributed to the enclosing method. |
-| Threshold | Analyzer defaults to 4 and reports only above its per-file configured 0..64 limit. Reporting independently labels nesting above 4 `Review`. With analyzer limit 8, depth 5 is a reporting Review but emits no IFX1100; with limit 2, depth 3 emits IFX1100 but is not a reporting Review. This is intentional, not contradictory evidence. |
-| Method population | Reporting measures all ordinary methods, including expression bodies, and reports null/Unknown for bodyless declarations. IFX1100 only visits block-bodied methods and only emits threshold violations. Missing diagnostics cannot supply complete metrics or imply zero. |
-| Generated population | IFX1100 uses Roslyn generated-code classification/configuration; reporting uses its explicit file/member exclusions and Compile manifest. Reporting does not consume per-tree analyzer configuration. Population equivalence is not promised; compare the same handwritten source and symbols. |
-| Other metrics | Reporting's `ifx-method-source-v1` includes its own decision/physical-line/parameter metrics. It is neither CA1502 nor legacy CQ104; nesting is the compatible submetric, not an assertion that the complete policy versions are interchangeable. |
+| Threshold | Analyzer defaults to 4 and reports only above its per-file configured 0..64 limit. Reporting independently labels nesting above 4 `Review`. With analyzer limit 8, depth 5 is a reporting Review but emits no VC1100; with limit 2, depth 3 emits VC1100 but is not a reporting Review. This is intentional, not contradictory evidence. |
+| Method population | Reporting measures all ordinary methods, including expression bodies, and reports null/Unknown for bodyless declarations. VC1100 only visits block-bodied methods and only emits threshold violations. Missing diagnostics cannot supply complete metrics or imply zero. |
+| Generated population | VC1100 uses Roslyn generated-code classification/configuration; reporting uses its explicit file/member exclusions and Compile manifest. Reporting does not consume per-tree analyzer configuration. Population equivalence is not promised; compare the same handwritten source and symbols. |
+| Other metrics | Reporting's `ifx-method-source-v1` includes its own decision/physical-line/parameter metrics. It is neither CA1502 nor legacy VC1604; nesting is the compatible submetric, not an assertion that the complete policy versions are interchangeable. |
 
 Verification: `pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Filter 'FullyQualifiedName~MethodNestingPolicyTests|FullyQualifiedName~Reporting.ReportEngineTests'`
 passed 35/35 tests, no skips. Evidence:

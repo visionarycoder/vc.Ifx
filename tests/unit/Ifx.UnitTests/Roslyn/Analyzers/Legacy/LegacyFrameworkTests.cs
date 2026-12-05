@@ -14,7 +14,7 @@ public sealed class LegacyFrameworkTests
     {
         string source = "namespace vc.Ifx.Attributes { public enum Kind { First, Second } public class RefactorAttribute : System.Attribute { public RefactorAttribute(" + parameters + ") {} } } " +
             "[vc.Ifx.Attributes.Refactor(" + arguments + ")] class C {}";
-        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx002Refactor"));
+        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("RefactorRequiredRule"));
         Assert.AreEqual(1, diagnostics.Length);
         Assert.AreEqual($"C - Submitted by {owner}: {reason}", diagnostics[0].GetMessage());
     }
@@ -28,7 +28,7 @@ public sealed class LegacyFrameworkTests
     [DataRow("struct S {}", 0)]
     public async Task ClassPerFilePolicyIgnoresNestedClassesAndOtherTypeKinds(string source, int expected)
     {
-        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx006SingleClassPerFile"));
+        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("SingleClassPerFileRule"));
         Assert.AreEqual(expected, diagnostics.Length);
         if (expected == 1) StringAssert.Contains(diagnostics[0].GetMessage(), "2 top-level classes");
     }
@@ -50,7 +50,7 @@ public sealed class LegacyFrameworkTests
                 public void Run() { used = Value; Work<int>(); System.Action group = Group; }
             }
             """;
-        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx003UnusedPrivateMember"));
+        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("UnusedPrivateMemberRule"));
         CollectionAssert.AreEquivalent(new[] { "unused", "Dead" }, diagnostics.Select(d => source.Substring(d.Location.SourceSpan.Start, d.Location.SourceSpan.Length)).ToArray());
     }
 
@@ -71,7 +71,7 @@ public sealed class LegacyFrameworkTests
                 object Nest() => new Container.Nested();
             }
             """;
-        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx004UnusedType"));
+        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("UnusedTypeRule"));
         Assert.AreEqual(1, diagnostics.Length);
         StringAssert.Contains(diagnostics[0].GetMessage(), "Unused");
     }
@@ -80,7 +80,7 @@ public sealed class LegacyFrameworkTests
     public async Task PrivateNestedTypesAreCandidatesButProtectedTypesAreNot()
     {
         const string source = "public class C { private class Dead {} protected class Extensible {} private class Used {} object Run() => new Used(); }";
-        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx004UnusedType"));
+        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("UnusedTypeRule"));
         Assert.AreEqual(1, diagnostics.Length);
         StringAssert.Contains(diagnostics[0].GetMessage(), "Dead");
     }
@@ -107,7 +107,7 @@ public sealed class LegacyFrameworkTests
                 }
             }
             """;
-        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx004UnusedType"))).Length);
+        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("UnusedTypeRule"))).Length);
     }
 
     [TestMethod]
@@ -121,7 +121,7 @@ public sealed class LegacyFrameworkTests
     {
         string name = ns.Contains("UnitTesting", StringComparison.Ordinal) ? "TestClass" : "Discover";
         string source = $"namespace {ns} {{ class {name}Attribute : System.Attribute {{}} }} [{ns}.{name}] class C {{}}";
-        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx004UnusedType"))).Length);
+        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("UnusedTypeRule"))).Length);
     }
 
     [TestMethod]
@@ -142,8 +142,8 @@ public sealed class LegacyFrameworkTests
             class RequiredScopeAttribute : System.Attribute {}
             ATTRIBUTES class C : Microsoft.AspNetCore.Mvc.ControllerBase {}
             """.Replace("ATTRIBUTES", attributes, StringComparison.Ordinal);
-        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Ifx005ControllerAttributeOrder"));
+        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("ControllerAttributeOrderRule"));
         Assert.AreEqual(expected, diagnostics.Length);
-        if (expected == 1) Assert.AreEqual("IFX005", diagnostics[0].Id);
+        if (expected == 1) Assert.AreEqual("VC0005", diagnostics[0].Id);
     }
 }

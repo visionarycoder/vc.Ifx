@@ -40,7 +40,7 @@ expected ones. Duplicate expected packages, evidence or coverage modules are err
 ## Metrics and Analyzer Coordination
 
 Coordination request for Nash (01a089a4-9b1d-7c01-b186-8b108591f32b): retain the
-existing IFX1100 SARIF properties `MetricName=ControlFlowNestingDepth`,
+existing VC1100 SARIF properties `MetricName=ControlFlowNestingDepth`,
 `MetricVersion=ifx-control-nesting-v1`, `MeasuredValue`, and `Threshold`.
 Direct task messaging is unavailable to this worker; Orchestrator must relay this
 request and confirm compatibility. The reporting package does not infer complete
@@ -57,7 +57,7 @@ have unknown cyclomatic, nesting and method-length values (parameter count is kn
   non-default switch label/arm, conditional expression, `&&`, `||`, and `??`.
   This syntax policy is not advertised as Microsoft's CA1502 or a CFG metric.
 - Nesting: maximum nested if, switch, for, foreach, while, do and try statements,
-  excluding nested functions; body starts at zero. This matches IFX1100's
+  excluding nested functions; body starts at zero. This matches VC1100's
   `ifx-control-nesting-v1`, not the legacy CQ block-depth helper.
 - Method length: inclusive physical line span of the body/expression, including
   comments and blank lines in that span; not statement count or logical LOC.

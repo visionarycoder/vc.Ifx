@@ -118,7 +118,7 @@ public sealed class InternalBranchCoverageTests
         var model = compilation.GetSemanticModel(tree);
         var method = (MethodDeclarationSyntax)tree.GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>().Single();
         var symbol = model.GetDeclaredSymbol(method)!;
-        var invoke = GetStaticMethod(typeof(vc.Ifx.Roslyn.Analyzers.Rules.Ifx1200NoAsyncVoidMethod), "IsRecognizedEventHandler");
+        var invoke = GetStaticMethod(typeof(vc.Ifx.Roslyn.Analyzers.Rules.AsyncVoidMethodAnalyzer), "IsRecognizedEventHandler");
 
         Invoke<bool>(invoke, symbol, compilation, CancellationToken.None).Should().BeFalse();
     }
@@ -139,7 +139,7 @@ public sealed class InternalBranchCoverageTests
         var tree = compilation.SyntaxTrees.Single();
         var model = compilation.GetSemanticModel(tree);
         var methods = tree.GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>().ToArray();
-        var invoke = GetStaticMethod(typeof(vc.Ifx.Roslyn.Analyzers.Rules.Ifx1200NoAsyncVoidMethod), "IsRecognizedEventHandler");
+        var invoke = GetStaticMethod(typeof(vc.Ifx.Roslyn.Analyzers.Rules.AsyncVoidMethodAnalyzer), "IsRecognizedEventHandler");
 
         Invoke<bool>(invoke, model.GetDeclaredSymbol(methods[0])!, compilation, CancellationToken.None).Should().BeFalse();
         Invoke<bool>(invoke, model.GetDeclaredSymbol(methods[1])!, compilation, CancellationToken.None).Should().BeFalse();
@@ -156,9 +156,9 @@ public sealed class InternalBranchCoverageTests
         var valueTaskType = compilation.GetTypeByMetadataName("System.Threading.Tasks.ValueTask")!;
         var genericValueTaskType = compilation.GetTypeByMetadataName("System.Threading.Tasks.ValueTask`1")!;
         var stringType = compilation.GetSpecialType(SpecialType.System_String);
-        var exact = GetStaticMethod(typeof(vc.Ifx.Roslyn.Analyzers.Rules.Ifx1300NoSyncOverAsyncBlocking), "IsExactType");
-        var constructed = GetStaticMethod(typeof(vc.Ifx.Roslyn.Analyzers.Rules.Ifx1300NoSyncOverAsyncBlocking), "IsConstructedFrom");
-        var taskLike = GetStaticMethod(typeof(vc.Ifx.Roslyn.Analyzers.Rules.Ifx1300NoSyncOverAsyncBlocking), "IsTaskLikeType");
+        var exact = GetStaticMethod(typeof(vc.Ifx.Roslyn.Analyzers.Rules.SyncOverAsyncBlockingAnalyzer), "IsExactType");
+        var constructed = GetStaticMethod(typeof(vc.Ifx.Roslyn.Analyzers.Rules.SyncOverAsyncBlockingAnalyzer), "IsConstructedFrom");
+        var taskLike = GetStaticMethod(typeof(vc.Ifx.Roslyn.Analyzers.Rules.SyncOverAsyncBlockingAnalyzer), "IsTaskLikeType");
 
         Invoke<bool>(exact, taskType, taskType).Should().BeTrue();
         Invoke<bool>(exact, stringType, taskType).Should().BeFalse();
@@ -199,7 +199,7 @@ public sealed class InternalBranchCoverageTests
         var root = CSharpSyntaxTree.ParseText(source, new CSharpParseOptions(LanguageVersion.CSharp14)).GetRoot();
         var variables = root.DescendantNodes().OfType<VariableDeclaratorSyntax>().ToArray();
         var detached = SyntaxFactory.VariableDeclarator("orphan");
-        var invoke = GetStaticMethod(typeof(vc.Ifx.Roslyn.Analyzers.Rules.Ifx1400NoUnderscorePrefixedIdentifier), "IsLocalVariable");
+        var invoke = GetStaticMethod(typeof(vc.Ifx.Roslyn.Analyzers.Rules.UnderscorePrefixedIdentifierAnalyzer), "IsLocalVariable");
 
         Invoke<bool>(invoke, variables.Single(variable => variable.Identifier.ValueText == "local")).Should().BeTrue();
         Invoke<bool>(invoke, variables.Single(variable => variable.Identifier.ValueText == "counter")).Should().BeTrue();

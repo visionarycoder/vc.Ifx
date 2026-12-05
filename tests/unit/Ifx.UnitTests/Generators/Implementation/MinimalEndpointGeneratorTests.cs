@@ -54,7 +54,7 @@ public sealed class MinimalEndpointGeneratorTests
     public void InvalidRouteOrMethodGetsDeclarationDiagnostic(string route, string method)
     {
         var result = Run($"internal static class H {{ [GenerateEndpoint({route}, {method})] internal static string Read() => \"ok\"; }}");
-        AssertDiagnostic(result, "IFX2000");
+        AssertDiagnostic(result, "VC2000");
         result.Source.Should().NotContain("global::H.Read");
     }
 
@@ -67,7 +67,7 @@ public sealed class MinimalEndpointGeneratorTests
     [DataRow("Tags = new string[] { null }")]
     [DataRow("Tags = new string[] { \" \" }")]
     public void InvalidNamedMetadataGetsDeclarationDiagnostic(string option) => AssertDiagnostic(Run(
-        $"internal static class H {{ [GenerateEndpoint(\"/\", \"GET\", {option})] internal static string Read() => \"ok\"; }}"), "IFX2000");
+        $"internal static class H {{ [GenerateEndpoint(\"/\", \"GET\", {option})] internal static string Read() => \"ok\"; }}"), "VC2000");
 
     [TestMethod]
     [DataRow("public string Read() => \"ok\";")]
@@ -89,18 +89,18 @@ public sealed class MinimalEndpointGeneratorTests
     [DataRow("public static string Read() => \"ok\"; public static string Read(int x) => \"ok\";")]
     [DataRow("public static string Read(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, int l, int m, int n, int o, int p, int q) => \"ok\";")]
     public void UnsupportedSignaturesAreDiagnosed(string method) => AssertDiagnostic(Run(
-        $"public class H {{ [GenerateEndpoint(\"/\", \"GET\")] {method} }}"), "IFX2001");
+        $"public class H {{ [GenerateEndpoint(\"/\", \"GET\")] {method} }}"), "VC2001");
 
     [TestMethod]
     [DataRow("file static class H")]
     [DataRow("public static class H<T>")]
     [DataRow("public interface H")]
     public void UnsupportedContainersAreDiagnosed(string type) => AssertDiagnostic(Run(
-        $"{type} {{ [GenerateEndpoint(\"/\", \"GET\")] public static string Read() => \"ok\"; }}"), "IFX2001");
+        $"{type} {{ [GenerateEndpoint(\"/\", \"GET\")] public static string Read() => \"ok\"; }}"), "VC2001");
 
     [TestMethod]
     public void PrivateNestedContainerIsDiagnosed() => AssertDiagnostic(Run(
-        "public class Outer { private class H { [GenerateEndpoint(\"/\", \"GET\")] public static string Read() => \"ok\"; } }"), "IFX2001");
+        "public class Outer { private class H { [GenerateEndpoint(\"/\", \"GET\")] public static string Read() => \"ok\"; } }"), "VC2001");
 
     [TestMethod]
     [DataRow("Task<string>", "Task.FromResult(\"ok\")")]
@@ -114,13 +114,13 @@ public sealed class MinimalEndpointGeneratorTests
 
     [TestMethod]
     public void DeclaredPayloadDelegateIsRejected() => AssertDiagnostic(Run(
-        "internal static class H { [GenerateEndpoint(\"/\", \"GET\")] public static Func<int> Read() => () => 1; }"), "IFX2006");
+        "internal static class H { [GenerateEndpoint(\"/\", \"GET\")] public static Func<int> Read() => () => 1; }"), "VC2006");
 
     [TestMethod]
     public void UnboundDelegateParameterDiagnosticPointsToParameter()
     {
         var result = Run("internal static class H { [GenerateEndpoint(\"/\", \"GET\")] public static string Read(Func<int> action) => action().ToString(); }");
-        var diagnostic = result.Diagnostics.Single(diagnostic => diagnostic.Id == "IFX2006");
+        var diagnostic = result.Diagnostics.Single(diagnostic => diagnostic.Id == "VC2006");
         diagnostic.Location.SourceTree!.GetText().ToString(diagnostic.Location.SourceSpan).Should().Contain("action");
     }
 
@@ -138,7 +138,7 @@ public sealed class MinimalEndpointGeneratorTests
     [DataRow("AllowAnonymous = true", "[Microsoft.AspNetCore.Authorization.Authorize]")]
     [DataRow("RequireAuthorization = true", "[Microsoft.AspNetCore.Authorization.AllowAnonymous]")]
     public void ConflictingAuthorizationIsDiagnosed(string options, string additionalAttribute) => AssertDiagnostic(Run(
-        $"internal static class H {{ {additionalAttribute} [GenerateEndpoint(\"/\", \"GET\", {options})] public static string Read() => \"ok\"; }}"), "IFX2004");
+        $"internal static class H {{ {additionalAttribute} [GenerateEndpoint(\"/\", \"GET\", {options})] public static string Read() => \"ok\"; }}"), "VC2004");
 
     [TestMethod]
     public void AllMetadataEmitsInStableOrderAndCompiles()
@@ -165,7 +165,7 @@ public sealed class MinimalEndpointGeneratorTests
     public void DuplicateOrEquivalentRoutesRejectEveryParticipant(string first, string second)
     {
         var result = Run($"internal static class H {{ [GenerateEndpoint(\"{first}\", \"GET\")] public static string A() => \"a\"; [GenerateEndpoint(\"{second}\", \"get\")] public static string B() => \"b\"; }}");
-        result.Diagnostics.Should().HaveCount(2).And.OnlyContain(d => d.Id == "IFX2002" && d.AdditionalLocations.Count == 1);
+        result.Diagnostics.Should().HaveCount(2).And.OnlyContain(d => d.Id == "VC2002" && d.AdditionalLocations.Count == 1);
         result.Source.Should().NotContain("global::H.A").And.NotContain("global::H.B");
     }
 
@@ -174,7 +174,7 @@ public sealed class MinimalEndpointGeneratorTests
     {
         Run("internal static class H { [GenerateEndpoint(\"/\", \"GET\")] public static string A() => \"a\"; [GenerateEndpoint(\"/\", \"POST\")] public static string B() => \"b\"; }").AssertCompiles();
         var result = Run("internal static class H { [GenerateEndpoint(\"/a\", \"GET\", Name=\"Same\")] public static string A() => \"a\"; [GenerateEndpoint(\"/b\", \"GET\", Name=\"Same\")] public static string B() => \"b\"; }");
-        result.Diagnostics.Should().HaveCount(2).And.OnlyContain(d => d.Id == "IFX2003");
+        result.Diagnostics.Should().HaveCount(2).And.OnlyContain(d => d.Id == "VC2003");
     }
 
     [TestMethod]
@@ -183,13 +183,13 @@ public sealed class MinimalEndpointGeneratorTests
         Run("internal class H { }").AssertCompiles();
         GeneratorHarness.Run(Header + "internal class H { }", new MinimalEndpointGenerator(), hosting: false).Source.Should().BeEmpty();
         var result = GeneratorHarness.Run(Header + "internal class H { [GenerateEndpoint(\"/\", \"GET\")] public static string Read() => \"ok\"; }", new MinimalEndpointGenerator(), hosting: false);
-        AssertDiagnostic(result, "IFX2005");
+        AssertDiagnostic(result, "VC2005");
         result.Source.Should().BeEmpty();
     }
 
     [TestMethod]
     public void RegistryCollisionReportsWithoutEmitting() => AssertDiagnostic(Run(
-        "namespace vc.Ifx.Generated { internal static class IfxEndpointRouteBuilderExtensions { } } internal class H { [GenerateEndpoint(\"/\", \"GET\")] public static string Read() => \"ok\"; }"), "IFX2007");
+        "namespace vc.Ifx.Generated { internal static class IfxEndpointRouteBuilderExtensions { } } internal class H { [GenerateEndpoint(\"/\", \"GET\")] public static string Read() => \"ok\"; }"), "VC2007");
 
     [TestMethod]
     public void ReorderingInputAndChangingUnrelatedSyntaxKeepsOutputStable()
@@ -251,7 +251,7 @@ public sealed class MinimalEndpointGeneratorTests
     public void HostingTypeWithoutUsableMethodIsDiagnosed(string modifiers) => AssertDiagnostic(Run($$"""
         namespace Microsoft.AspNetCore.Builder { public class EndpointRouteBuilderExtensions { {{modifiers}} void MapMethods() { } } }
         internal static class H { [GenerateEndpoint("/", "GET")] public static string Read() => "ok"; }
-        """), "IFX2005");
+        """), "VC2005");
 
     [TestMethod]
     [DataRow("Name=42")]
@@ -274,16 +274,16 @@ public sealed class MinimalEndpointGeneratorTests
             }
             internal static class H { [GenerateEndpoint("/", "GET", {{option}})] public static string Read() => "ok"; }
             """, new MinimalEndpointGenerator(), includeAttributes: false);
-        AssertDiagnostic(result, "IFX2000");
+        AssertDiagnostic(result, "VC2000");
         result.Source.Should().NotContain("global::H.Read");
     }
 
     [TestMethod]
     public void CustomAwaitableAndDelegateArrayAreRejected()
     {
-        AssertDiagnostic(Run("internal static class H { [GenerateEndpoint(\"/\", \"GET\")] public static string Read(this string value) => value; }"), "IFX2001");
-        AssertDiagnostic(Run("internal class Awaitable { public int GetAwaiter() => 1; } internal static class H { [GenerateEndpoint(\"/\", \"GET\")] public static Awaitable Read() => new(); }"), "IFX2001");
-        AssertDiagnostic(Run("internal static class H { [GenerateEndpoint(\"/\", \"GET\")] public static Func<int>[] Read() => new Func<int>[0]; }"), "IFX2006");
+        AssertDiagnostic(Run("internal static class H { [GenerateEndpoint(\"/\", \"GET\")] public static string Read(this string value) => value; }"), "VC2001");
+        AssertDiagnostic(Run("internal class Awaitable { public int GetAwaiter() => 1; } internal static class H { [GenerateEndpoint(\"/\", \"GET\")] public static Awaitable Read() => new(); }"), "VC2001");
+        AssertDiagnostic(Run("internal static class H { [GenerateEndpoint(\"/\", \"GET\")] public static Func<int>[] Read() => new Func<int>[0]; }"), "VC2006");
     }
 
     private static GeneratorHarness.Result Run(string source) => GeneratorHarness.Run(Header + source, new MinimalEndpointGenerator());

@@ -18,7 +18,7 @@ namespace vc.Ifx.Roslyn.CodeFixes.Providers;
 public sealed class Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider : CodeFixProvider
 {
     /// <inheritdoc />
-    public override ImmutableArray<string> FixableDiagnosticIds => [DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier
+    public override ImmutableArray<string> FixableDiagnosticIds => [DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer
     ];
 
     /// <inheritdoc />
@@ -30,7 +30,7 @@ public sealed class Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider : CodeF
         context.CancellationToken.ThrowIfCancellationRequested();
         var root = (await context.Document.GetSyntaxRootAsync(context.CancellationToken).ConfigureAwait(false))!;
         var diagnostic = context.Diagnostics[0];
-        if (diagnostic.Id != DiagnosticIds.Ifx1400NoUnderscorePrefixedIdentifier || diagnostic.Location.SourceTree != root.SyntaxTree || root.ContainsDiagnostics)
+        if (diagnostic.Id != DiagnosticIds.UnderscorePrefixedIdentifierAnalyzer || diagnostic.Location.SourceTree != root.SyntaxTree || root.ContainsDiagnostics)
         {
             return;
         }
@@ -59,7 +59,7 @@ public sealed class Ifx1400NoUnderscorePrefixedIdentifierCodeFixProvider : CodeF
         context.RegisterCodeFix(CodeAction.Create(
             "Remove underscore prefix from '" + symbol.Name + "'",
             cancellationToken => RenameAsync(context.Document.Project.Solution, symbol, replacementName, cancellationToken),
-            "Ifx.IFX1400.RemoveUnderscorePrefix"), diagnostic);
+            "Ifx.VC1400.RemoveUnderscorePrefix"), diagnostic);
     }
 
     private static bool CanRename(ISymbol symbol) => symbol switch

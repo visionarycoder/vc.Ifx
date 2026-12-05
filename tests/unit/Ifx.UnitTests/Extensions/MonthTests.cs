@@ -11,16 +11,17 @@ public class MonthTests
     #region Constructor Tests
 
     [TestMethod]
-    public void DefaultConstructor_ShouldCreateUnknownMonth()
+    public void Unknown_ShouldHaveZeroOrdinal()
     {
         // Arrange & Act
-        var month = new Month();
+        var month = Months.Unknown;
 
         // Assert
-        month.Name.Should().Be(Month.Unknown.Name);
+        month.Name.Should().Be("Unknown");
         month.Ordinal.Should().Be(0);
         month.Index.Should().Be(-1);
         month.Abbrv.Should().Be("Unk");
+        Months.Empty.Should().BeSameAs(month);
     }
 
     [TestMethod]
@@ -76,10 +77,10 @@ public class MonthTests
     [DataRow("October", 10)]
     [DataRow("November", 11)]
     [DataRow("December", 12)]
-    public void ConstructorWithValidLongName_ShouldCreateCorrectMonth(string name, int expectedOrdinal)
+    public void FromNameWithValidLongName_ShouldGetCorrectMonth(string name, int expectedOrdinal)
     {
         // Arrange & Act
-        var month = new Month(name);
+        var month = Months.FromName(name);
 
         // Assert
         month.Name.Should().Be(name);
@@ -88,6 +89,7 @@ public class MonthTests
     }
 
     [TestMethod]
+    [DataRow("Unk", "Unknown", 0)]
     [DataRow("Jan", "January", 1)]
     [DataRow("Feb", "February", 2)]
     [DataRow("Mar", "March", 3)]
@@ -100,10 +102,10 @@ public class MonthTests
     [DataRow("Oct", "October", 10)]
     [DataRow("Nov", "November", 11)]
     [DataRow("Dec", "December", 12)]
-    public void ConstructorWithValidShortName_ShouldCreateCorrectMonth(string shortName, string expectedLongName, int expectedOrdinal)
+    public void FromNameWithValidShortName_ShouldGetCorrectMonth(string shortName, string expectedLongName, int expectedOrdinal)
     {
         // Arrange & Act
-        var month = new Month(shortName);
+        var month = Months.FromName(shortName);
 
         // Assert
         month.Name.Should().Be(expectedLongName);
@@ -112,10 +114,10 @@ public class MonthTests
     }
 
     [TestMethod]
-    public void ConstructorWithNullName_ShouldThrowArgumentNullException()
+    public void FromNameWithNullName_ShouldThrowArgumentNullException()
     {
         // Arrange & Act & Assert
-        Func<Month> action = () => new Month((string)null!);
+        Func<Month> action = () => Months.FromName(null!);
         action.Should().Throw<ArgumentNullException>()
             .WithParameterName("name");
     }
@@ -125,10 +127,10 @@ public class MonthTests
     [DataRow("")]
     [DataRow("13th")]
     [DataRow("NotAMonth")]
-    public void ConstructorWithInvalidName_ShouldThrowArgumentOutOfRangeException(string invalidName)
+    public void FromNameWithInvalidName_ShouldThrowArgumentOutOfRangeException(string invalidName)
     {
         // Arrange & Act & Assert
-        Func<Month> action = () => new Month(invalidName);
+        Func<Month> action = () => Months.FromName(invalidName);
         action.Should().Throw<ArgumentOutOfRangeException>()
             .WithParameterName("name")
             .WithMessage($"Name is not a valid month name: {invalidName}*");
@@ -142,10 +144,10 @@ public class MonthTests
     public void Name_ShouldReturnCorrectValue()
     {
         // Arrange
-        var month = new Month(Month.January);
+        var month = Months.January;
 
         // Act & Assert
-        month.Name.Should().Be(Month.January.Name);
+        month.Name.Should().Be(Months.January.Name);
     }
 
     [TestMethod]
@@ -172,7 +174,7 @@ public class MonthTests
     public void Abbrv_ShouldReturnFirstThreeCharacters()
     {
         // Arrange
-        var month = new Month(Month.January);
+        var month = Months.January;
 
         // Act & Assert
         month.Abbrv.Should().Be("Jan");
@@ -182,7 +184,7 @@ public class MonthTests
     public void Abbrv_ForUnknown_ShouldReturnFirstThreeCharacters()
     {
         // Arrange
-        var month = new Month();
+        var month = Months.Unknown;
 
         // Act & Assert
         month.Abbrv.Should().Be("Unk");
@@ -196,26 +198,26 @@ public class MonthTests
     public void ToString_ShouldReturnName()
     {
         // Arrange
-        var month = new Month(Month.March);
+        var month = Months.March;
 
         // Act
         string result = month.ToString();
 
         // Assert
-        result.Should().Be(Month.March.Name);
+        result.Should().Be(Months.March.Name);
     }
 
     [TestMethod]
     public void ToString_ForUnknown_ShouldReturnUnknown()
     {
         // Arrange
-        var month = new Month();
+        var month = Months.Unknown;
 
         // Act
         string result = month.ToString();
 
         // Assert
-        result.Should().Be(Month.Unknown.Name);
+        result.Should().Be(Months.Unknown.Name);
     }
 
     #endregion
@@ -225,8 +227,8 @@ public class MonthTests
     [TestMethod]
     public void FullAndAbbreviatedNamesShareEachCalendarMonth()
     {
-        Month[] full = [Month.January, Month.February, Month.March, Month.April, Month.May, Month.June, Month.July, Month.August, Month.September, Month.October, Month.November, Month.December];
-        Month[] abbreviated = [Month.Jan, Month.Feb, Month.Mar, Month.Apr, Month.May, Month.Jun, Month.Jul, Month.Aug, Month.Sep, Month.Oct, Month.Nov, Month.Dec];
+        Month[] full = [Months.January, Months.February, Months.March, Months.April, Months.May, Months.June, Months.July, Months.August, Months.September, Months.October, Months.November, Months.December];
+        Month[] abbreviated = [Months.Jan, Months.Feb, Months.Mar, Months.Apr, Months.May, Months.Jun, Months.Jul, Months.Aug, Months.Sep, Months.Oct, Months.Nov, Months.Dec];
 
         for (int index = 0; index < full.Length; index++)
         {
@@ -241,32 +243,32 @@ public class MonthTests
     public void Constants_ShouldHaveCorrectValues()
     {
         // Assert - Test all month constants
-        Month.Unknown.Name.Should().Be("Unknown");
-        Month.January.Name.Should().Be("January");
-        Month.February.Name.Should().Be("February");
-        Month.March.Name.Should().Be("March");
-        Month.April.Name.Should().Be("April");
-        Month.May.Name.Should().Be("May");
-        Month.June.Name.Should().Be("June");
-        Month.July.Name.Should().Be("July");
-        Month.August.Name.Should().Be("August");
-        Month.September.Name.Should().Be("September");
-        Month.October.Name.Should().Be("October");
-        Month.November.Name.Should().Be("November");
-        Month.December.Name.Should().Be("December");
+        Months.Unknown.Name.Should().Be("Unknown");
+        Months.January.Name.Should().Be("January");
+        Months.February.Name.Should().Be("February");
+        Months.March.Name.Should().Be("March");
+        Months.April.Name.Should().Be("April");
+        Months.May.Name.Should().Be("May");
+        Months.June.Name.Should().Be("June");
+        Months.July.Name.Should().Be("July");
+        Months.August.Name.Should().Be("August");
+        Months.September.Name.Should().Be("September");
+        Months.October.Name.Should().Be("October");
+        Months.November.Name.Should().Be("November");
+        Months.December.Name.Should().Be("December");
 
         // Short month constants
-        Month.Jan.Abbrv.Should().Be("Jan");
-        Month.Feb.Abbrv.Should().Be("Feb");
-        Month.Mar.Abbrv.Should().Be("Mar");
-        Month.Apr.Abbrv.Should().Be("Apr");
-        Month.Jun.Abbrv.Should().Be("Jun");
-        Month.Jul.Abbrv.Should().Be("Jul");
-        Month.Aug.Abbrv.Should().Be("Aug");
-        Month.Sep.Abbrv.Should().Be("Sep");
-        Month.Oct.Abbrv.Should().Be("Oct");
-        Month.Nov.Abbrv.Should().Be("Nov");
-        Month.Dec.Abbrv.Should().Be("Dec");
+        Months.Jan.Abbrv.Should().Be("Jan");
+        Months.Feb.Abbrv.Should().Be("Feb");
+        Months.Mar.Abbrv.Should().Be("Mar");
+        Months.Apr.Abbrv.Should().Be("Apr");
+        Months.Jun.Abbrv.Should().Be("Jun");
+        Months.Jul.Abbrv.Should().Be("Jul");
+        Months.Aug.Abbrv.Should().Be("Aug");
+        Months.Sep.Abbrv.Should().Be("Sep");
+        Months.Oct.Abbrv.Should().Be("Oct");
+        Months.Nov.Abbrv.Should().Be("Nov");
+        Months.Dec.Abbrv.Should().Be("Dec");
     }
 
     #endregion
@@ -278,23 +280,23 @@ public class MonthTests
     {
         // Test first valid value
         var firstMonth = new Month(0);
-        firstMonth.Name.Should().Be(Month.Unknown.Name);
+        firstMonth.Name.Should().Be(Months.Unknown.Name);
         firstMonth.Ordinal.Should().Be(0);
 
         // Test last valid value
         var lastMonth = new Month(12);
-        lastMonth.Name.Should().Be(Month.December.Name);
+        lastMonth.Name.Should().Be(Months.December.Name);
         lastMonth.Ordinal.Should().Be(12);
     }
 
     [TestMethod]
-    public void Constructor_WithCaseSensitiveNames_ShouldThrowForIncorrectCase()
+    public void FromName_WithCaseSensitiveNames_ShouldThrowForIncorrectCase()
     {
         // Arrange & Act & Assert
-        Func<Month> action = () => new Month("january"); // lowercase
+        Func<Month> action = () => Months.FromName("january"); // lowercase
         action.Should().Throw<ArgumentOutOfRangeException>();
 
-        Func<Month> action2 = () => new Month("JANUARY"); // uppercase
+        Func<Month> action2 = () => Months.FromName("JANUARY"); // uppercase
         action2.Should().Throw<ArgumentOutOfRangeException>();
     }
 

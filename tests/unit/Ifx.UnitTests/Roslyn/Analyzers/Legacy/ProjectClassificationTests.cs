@@ -66,7 +66,7 @@ public sealed class ProjectClassificationTests
     public void LayerMatrixMatchesPublishedCompatibilityPolicy()
     {
         // Rows/columns: Unknown, Access, Engine, Manager, Client, Infrastructure.
-        string[] rows = ["111111", "010001", "011001", "011101", "011111", "111111"];
+        string[] rows = ["111111", "010001", "011001", "011101", "000111", "111111"];
         foreach (Layer from in Enum.GetValues<Layer>())
             foreach (Layer to in Enum.GetValues<Layer>())
                 Assert.AreEqual(rows[(int)from][(int)to] == '1', ProjectAnalyzer.IsLayerDependencyAllowed(from, to), $"{from} -> {to}");

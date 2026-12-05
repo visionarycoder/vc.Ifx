@@ -1,78 +1,76 @@
 namespace vc.Ifx.Roslyn.Core;
 
 /// <summary>
-/// Diagnostic IDs for architecture analyzers
-/// VBD = Volatility-Based Decomposition
+/// Diagnostic IDs grouped by framework rule family.
 /// </summary>
 public static class DiagnosticIds
 {
-    // Infrastructure/Vault rules (VBD100-199)
-    public const string Vbd100VaultSingleVolatility = "VBD100";
-    public const string Vbd101VaultNoLeakage = "VBD101";
-    public const string Vbd102InfrastructureCannotDependOnDomain = "VBD102";
+    // Infrastructure and vault rules (VC3100-VC3199)
+    public const string Vbd100VaultSingleVolatility = "VC3100";
+    public const string VaultTypeLeakageRule = "VC3101";
+    public const string InfrastructureDomainDependencyRule = "VC3102";
 
-    // Manager layer rules (VBD200-299)
-    public const string Vbd200ManagerNoBusinessLogic = "VBD200";
-    public const string Vbd201ManagerNoManagerCalls = "VBD201";
-    public const string Vbd202ManagerCannotDependOnAccess = "VBD202";
+    // Manager rules (VC3200-VC3299)
+    public const string ManagerBusinessLogicRule = "VC3200";
+    public const string ManagerToManagerCallRule = "VC3201";
 
-    // Engine rules (VBD300-399)
-    public const string Vbd300EngineStateless = "VBD300";
-    public const string Vbd301EngineCannotDependOnManager = "VBD301";
+    // Engine rules (VC3300-VC3399)
+    public const string EngineStateRule = "VC3300";
+    public const string Vbd301EngineCannotDependOnManager = "VC3301";
 
-    // Interface rules (VBD400-499)
-    public const string Vbd400NoAccessToAccessCalls = "VBD400";
+    // Access rules (VC3400-VC3499)
+    public const string AccessToAccessDependencyRule = "VC3400";
 
-    // Contract rules (VBD500-599)
-    public const string Vbd500ContractImmutable = "VBD500";
-    public const string Vbd501ContractCannotDependOnService = "VBD501";
+    // Contract rules (VC3500-VC3599)
+    public const string Vbd500ContractImmutable = "VC3500";
+    public const string ContractServiceDependencyRule = "VC3501";
 
-    // General dependency direction rules (VBD600-699)
-    public const string Vbd600StableDependsOnVolatile = "VBD600";
-    public const string Vbd601InvalidLayerDependency = "VBD601";
-    public const string Vbd602ForbiddenDependencyDirection = "VBD602";
+    // Dependency direction rules (VC3600-VC3699)
+    public const string StableToVolatileDependencyRule = "VC3600";
+    public const string InvalidLayerDependencyRule = "VC3601";
+    public const string ForbiddenDependencyDirectionRule = "VC3602";
 
-    // Service implementation rules (VBD700-799)
-    public const string Vbd700ServiceCannotDependOnOtherService = "VBD700";
+    // Service implementation rules (VC3700-VC3799)
+    public const string ServiceToServiceDependencyRule = "VC3700";
 
-    // ORM/Data access rules (VBD800-899)
-    public const string Vbd800OrmMustBeReferencedByServiceOnly = "VBD800";
+    // Data access rules (VC3800-VC3899)
+    public const string OrmServiceBoundaryRule = "VC3800";
 
-    public const string IncorrectNamespaceForProject = "VBD900";
+    public const string IncorrectNamespaceForProject = "VC3900";
 
-    // Security rules (SEC001-099)
-    public const string Sec001SqlInjectionVector = "SEC001";
-    public const string Sec002LoggingSqlInjectionVector = "SEC002";
+    // Unsafe input and injection rules (VC4000-VC4099)
+    public const string Sec001SqlInjectionVector = "VC4001";
+    public const string Sec002LoggingSqlInjectionVector = "VC4002";
 
-    // IFX rules
-    public const string Ifx001ProxyContractSignature = "IFX001";
-    public const string Ifx002RefactorRequired = "IFX002";
-    public const string Ifx003UnusedPrivateMember = "IFX003";
-    public const string Ifx004UnusedType = "IFX004";
-    public const string Ifx005ControllerAttributeOrder = "IFX005";
-    public const string Ifx006SingleClassPerFile = "IFX006";
+    // Framework contracts and conventions (VC0001-VC0999)
+    public const string Ifx001ProxyContractSignature = "VC0001";
+    public const string Ifx002RefactorRequired = "VC0002";
+    public const string UnusedPrivateMemberRule = "VC0003";
+    public const string UnusedTypeRule = "VC0004";
+    public const string ControllerAttributeOrderRule = "VC0005";
+    public const string SingleClassPerFileRule = "VC0006";
 
-    // Code Quality
-    public const string Cq100MethodTooLong = "CQ100";
-    public const string Cq101TooManyParameters = "CQ101";
-    public const string Cq102TooDeepNesting = "CQ102";
-    public const string Cq103TooManyLocals = "CQ103";
-    public const string Cq104TooComplex = "CQ104";
+    // Complexity and size limits (VC1600-VC1699)
+    public const string MethodStatementLimitRule = "VC1600";
+    public const string MethodParameterLimitRule = "VC1601";
+    public const string BlockNestingLimitRule = "VC1602";
+    public const string Cq103TooManyLocals = "VC1603";
+    public const string Cq104TooComplex = "VC1604";
 
-    // Reliability rules (IFX1200-1299)
-    public const string Ifx1200NoAsyncVoidMethod = "IFX1200";
+    // Reliability rules (VC1200-1299)
+    public const string AsyncVoidMethodAnalyzer = "VC1200";
 
-    // Reliability rules (IFX1300-1399)
-    public const string Ifx1300NoSyncOverAsyncBlocking = "IFX1300";
+    // Reliability rules (VC1300-1399)
+    public const string SyncOverAsyncBlockingAnalyzer = "VC1300";
 
-    // Naming/Design rules (IFX1400-1499)
-    public const string Ifx1400NoUnderscorePrefixedIdentifier = "IFX1400";
+    // Naming/Design rules (VC1400-1499)
+    public const string UnderscorePrefixedIdentifierAnalyzer = "VC1400";
 
-    // Maintainability rules (IFX1100-1199)
-    public const string Ifx1100MethodNestingExceedsPolicy = "IFX1100";
+    // Maintainability rules (VC1100-1199)
+    public const string Ifx1100MethodNestingExceedsPolicy = "VC1100";
 
-    // Interceptor-avoidance rules (IFX1500-1599)
-    public const string Ifx1500AvoidManualCaching = "IFX1500";
-    public const string Ifx1501AvoidManualRetryLoop = "IFX1501";
-    public const string Ifx1502AvoidManualJwtValidation = "IFX1502";
+    // Interceptor-avoidance rules (VC1500-1599)
+    public const string Ifx1500AvoidManualCaching = "VC1500";
+    public const string Ifx1501AvoidManualRetryLoop = "VC1501";
+    public const string Ifx1502AvoidManualJwtValidation = "VC1502";
 }

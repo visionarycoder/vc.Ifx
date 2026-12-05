@@ -8,13 +8,13 @@ public sealed class VolatilityDependencyTests
     private const string RemoteSource = "namespace Remote { public class Item {} public struct Value {} public interface I {} public delegate void Handler(); }";
 
     [TestMethod]
-    [DataRow("Vbd102InfrastructureCannotDependOnDomain", "Ifx.Core", "Access.Data.Contract")]
-    [DataRow("Vbd400NoAccessToAccessCalls", "Access.Local.Service", "Access.Remote.Service")]
-    [DataRow("Vbd501ContractCannotDependOnService", "Access.Local.Contract", "Access.Remote.Service")]
-    [DataRow("Vbd600StableDependsOnVolatile", "Access.Local.Contract", "Access.Remote.Service")]
-    [DataRow("Vbd602ForbiddenDependencyDirection", "Access.Local.Service", "Manager.Remote.Service")]
-    [DataRow("Vbd700ServiceCannotDependOnOtherService", "Access.Local.Service", "Access.Remote.Service")]
-    [DataRow("Vbd800OrmMustBeReferencedByServiceOnly", "Client.Local.WebApi", "Access.Remote.Orm")]
+    [DataRow("InfrastructureDomainDependencyRule", "Ifx.Core", "Access.Data.Contract")]
+    [DataRow("AccessToAccessDependencyRule", "Access.Local.Service", "Access.Remote.Service")]
+    [DataRow("ContractServiceDependencyRule", "Access.Local.Contract", "Access.Remote.Service")]
+    [DataRow("StableToVolatileDependencyRule", "Access.Local.Contract", "Access.Remote.Service")]
+    [DataRow("ForbiddenDependencyDirectionRule", "Access.Local.Service", "Manager.Remote.Service")]
+    [DataRow("ServiceToServiceDependencyRule", "Access.Local.Service", "Access.Remote.Service")]
+    [DataRow("OrmServiceBoundaryRule", "Client.Local.WebApi", "Access.Remote.Orm")]
     public async Task MemberDependencyShapesAreRecognized(string rule, string assembly, string target)
     {
         var reference = LegacyHarness.Reference(target, RemoteSource);
@@ -38,18 +38,18 @@ public sealed class VolatilityDependencyTests
             var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule(rule), assemblyName: assembly, additionalReferences: [reference]);
             Assert.AreEqual(1, diagnostics.Length, $"{rule}: {source}");
             Assert.IsTrue(diagnostics[0].Location.IsInSource);
-            StringAssert.Contains(diagnostics[0].GetMessage(), rule == "Vbd602ForbiddenDependencyDirection" ? "forbidden type" : target);
+            StringAssert.Contains(diagnostics[0].GetMessage(), rule == "ForbiddenDependencyDirectionRule" ? "forbidden type" : target);
         }
     }
 
     [TestMethod]
-    [DataRow("Vbd102InfrastructureCannotDependOnDomain", "Ifx.Core")]
-    [DataRow("Vbd400NoAccessToAccessCalls", "Access.Local.Service")]
-    [DataRow("Vbd501ContractCannotDependOnService", "Access.Local.Contract")]
-    [DataRow("Vbd600StableDependsOnVolatile", "Access.Local.Contract")]
-    [DataRow("Vbd602ForbiddenDependencyDirection", "Access.Local.Service")]
-    [DataRow("Vbd700ServiceCannotDependOnOtherService", "Access.Local.Service")]
-    [DataRow("Vbd800OrmMustBeReferencedByServiceOnly", "Client.Local.WebApi")]
+    [DataRow("InfrastructureDomainDependencyRule", "Ifx.Core")]
+    [DataRow("AccessToAccessDependencyRule", "Access.Local.Service")]
+    [DataRow("ContractServiceDependencyRule", "Access.Local.Contract")]
+    [DataRow("StableToVolatileDependencyRule", "Access.Local.Contract")]
+    [DataRow("ForbiddenDependencyDirectionRule", "Access.Local.Service")]
+    [DataRow("ServiceToServiceDependencyRule", "Access.Local.Service")]
+    [DataRow("OrmServiceBoundaryRule", "Client.Local.WebApi")]
     public async Task CompleteAllowedGraphDoesNotProduceViolations(string rule, string assembly)
     {
         var reference = LegacyHarness.Reference("Unclassified.Library", RemoteSource);
@@ -85,29 +85,21 @@ public sealed class VolatilityDependencyTests
     public async Task OrmOwnershipNormalizesCompoundSuffixes(string assembly, string target, int expected)
     {
         var reference = LegacyHarness.Reference(target, RemoteSource);
-        Assert.AreEqual(expected, (await AnalyzerHarness.RunAsync("class C { Remote.Item item; }", LegacyHarness.Rule("Vbd800OrmMustBeReferencedByServiceOnly"),
+        Assert.AreEqual(expected, (await AnalyzerHarness.RunAsync("class C { Remote.Item item; }", LegacyHarness.Rule("OrmServiceBoundaryRule"),
             assemblyName: assembly, additionalReferences: [reference])).Length);
     }
 
     [TestMethod]
-    [DataRow("Vbd100SingleVault", "Ifx.Core", "Access.Remote.Service", "Engine.Remote.Service", 1)]
-    [DataRow("Vbd100SingleVault", "Ifx.Core", "Access.First.Service", "Access.Second.Service", 0)]
-    [DataRow("Vbd100SingleVault", "Client.App", "Access.Remote.Service", "Engine.Remote.Service", 0)]
-    [DataRow("Vbd202ManagerCannotDependOnAccess", "Manager.Local.Service", "Access.Remote.Service", "Engine.Remote.Service", 1)]
-    [DataRow("Vbd202ManagerCannotDependOnAccess", "Manager.Local.Tests", "Access.Remote.Service", "Client.Remote.WebApi", 0)]
-    [DataRow("Vbd202ManagerCannotDependOnAccess", "Engine.Local.Service", "Access.Remote.Service", "Client.Remote.WebApi", 0)]
-    [DataRow("Vbd202ManagerCannotDependOnAccess", "Ifx.Core", "Access.Remote.Service", "Client.Remote.WebApi", 0)]
-    [DataRow("Vbd601InvalidLayerDependency", "Access.Local.Service", "Engine.Remote.Service", "Client.Remote.WebApi", 2)]
-    [DataRow("Vbd601InvalidLayerDependency", "Client.Local.WebApi", "Access.Remote.Service", "Manager.Remote.Service", 0)]
-    [DataRow("Vbd601InvalidLayerDependency", "Access.Local.Tests", "Engine.Remote.Service", "Client.Remote.WebApi", 0)]
-    [DataRow("Vbd601InvalidLayerDependency", "Unknown", "Engine.Remote.Service", "Client.Remote.WebApi", 0)]
+    [DataRow("VaultSingleVolatilityRule", "Ifx.Core", "Access.Remote.Service", "Engine.Remote.Service", 1)]
+    [DataRow("VaultSingleVolatilityRule", "Ifx.Core", "Access.First.Service", "Access.Second.Service", 0)]
+    [DataRow("VaultSingleVolatilityRule", "Client.App", "Access.Remote.Service", "Engine.Remote.Service", 0)]
     public async Task CompilationDependenciesUseProjectPolicy(string rule, string assembly, string first, string second, int expected)
     {
         var references = new[] { LegacyHarness.Reference(first, "public class First {}"), LegacyHarness.Reference(second, "public class Second {}") };
         var diagnostics = await AnalyzerHarness.RunAsync("class C {}", LegacyHarness.Rule(rule), assemblyName: assembly, additionalReferences: references);
         Assert.AreEqual(expected, diagnostics.Length, rule);
         Assert.IsTrue(diagnostics.All(diagnostic => diagnostic.Location == Location.None));
-        if (rule == "Vbd100SingleVault" && expected == 1)
+        if (rule == "VaultSingleVolatilityRule" && expected == 1)
         {
             StringAssert.Contains(diagnostics[0].GetMessage(), "Access: Access.Remote.Service, Engine: Engine.Remote.Service");
             var reversed = await AnalyzerHarness.RunAsync("class C {}", LegacyHarness.Rule(rule), assemblyName: assembly, additionalReferences: references.Reverse());
@@ -123,9 +115,9 @@ public sealed class VolatilityDependencyTests
     public async Task VaultFriendAssembliesRequireTestIntent(string friend, int expected)
     {
         string source = $"[assembly: System.Runtime.CompilerServices.InternalsVisibleTo(\"{friend}\")] class C {{}}";
-        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Vbd101VaultNoLeakage"), assemblyName: "Ifx.Core");
+        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("VaultTypeLeakageRule"), assemblyName: "Ifx.Core");
         Assert.AreEqual(expected, diagnostics.Length);
         if (expected == 1) StringAssert.Contains(diagnostics[0].GetMessage(), friend);
-        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Vbd101VaultNoLeakage"), assemblyName: "Client.App")).Length);
+        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("VaultTypeLeakageRule"), assemblyName: "Client.App")).Length);
     }
 }

@@ -45,8 +45,8 @@ public sealed class ManagerPolicyTests
     public async Task DistinguishesDomainComputationFromOrchestration(string member, int expected)
     {
         string source = Domain + "abstract class C { " + member + " }";
-        Assert.AreEqual(expected, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Vbd200ManagerNoBusinessLogic"), assemblyName: "Manager.Local.Service")).Length, member);
-        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Vbd200ManagerNoBusinessLogic"), assemblyName: "Engine.Local.Service")).Length);
+        Assert.AreEqual(expected, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("ManagerBusinessLogicRule"), assemblyName: "Manager.Local.Service")).Length, member);
+        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("ManagerBusinessLogicRule"), assemblyName: "Engine.Local.Service")).Length);
     }
 
     [TestMethod]
@@ -62,7 +62,7 @@ public sealed class ManagerPolicyTests
     public async Task IncompleteCodeDoesNotCrashManagerAnalysis(string body, int expected)
     {
         string source = Domain + "class C { object Run(Data a) { " + body + " } }";
-        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Vbd200ManagerNoBusinessLogic"), assemblyName: "Manager.Local.Service", allowCompilerErrors: true);
+        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("ManagerBusinessLogicRule"), assemblyName: "Manager.Local.Service", allowCompilerErrors: true);
         // Unresolved selector parameters do not acquire a domain identity.
         Assert.AreEqual(expected, diagnostics.Length);
     }
@@ -71,7 +71,7 @@ public sealed class ManagerPolicyTests
     public async Task InfrastructureAssemblyCalculationsAreAllowed()
     {
         var reference = LegacyHarness.Reference("vc.Ifx.Values", "namespace Infra { public static class Values { public static decimal Amount => 1; } }");
-        var diagnostics = await AnalyzerHarness.RunAsync("class C { decimal Run() => Infra.Values.Amount + 1; }", LegacyHarness.Rule("Vbd200ManagerNoBusinessLogic"), assemblyName: "Manager.Local.Service", additionalReferences: [reference]);
+        var diagnostics = await AnalyzerHarness.RunAsync("class C { decimal Run() => Infra.Values.Amount + 1; }", LegacyHarness.Rule("ManagerBusinessLogicRule"), assemblyName: "Manager.Local.Service", additionalReferences: [reference]);
         Assert.AreEqual(0, diagnostics.Length);
     }
 
@@ -82,7 +82,7 @@ public sealed class ManagerPolicyTests
     [DataRow("decimal[] Values; decimal Run() => Values.Sum();", 1)]
     public async Task AggregationSelectorAndReceiverPolicies(string members, int expected)
     {
-        Assert.AreEqual(expected, (await AnalyzerHarness.RunAsync(Domain + "class C { " + members + " }", LegacyHarness.Rule("Vbd200ManagerNoBusinessLogic"), assemblyName: "Manager.Local.Service")).Length);
+        Assert.AreEqual(expected, (await AnalyzerHarness.RunAsync(Domain + "class C { " + members + " }", LegacyHarness.Rule("ManagerBusinessLogicRule"), assemblyName: "Manager.Local.Service")).Length);
     }
 
     [TestMethod]
@@ -96,13 +96,13 @@ public sealed class ManagerPolicyTests
     {
         var reference = LegacyHarness.Reference(target, "namespace Remote { public static class Manager { public static void Work() {} } }");
         string source = "abstract class C { " + method + " } static class Local { public static void Work() {} }";
-        Assert.AreEqual(expected, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Vbd201ManagerNoManagerCalls"), assemblyName: "Manager.Local.Service", additionalReferences: [reference])).Length);
-        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Vbd201ManagerNoManagerCalls"), additionalReferences: [reference])).Length);
+        Assert.AreEqual(expected, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("ManagerToManagerCallRule"), assemblyName: "Manager.Local.Service", additionalReferences: [reference])).Length);
+        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("ManagerToManagerCallRule"), additionalReferences: [reference])).Length);
     }
 
     [TestMethod]
     public async Task MissingManagerCallSymbolsDoNotThrow()
     {
-        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync("class C { void Run() { Missing(); } }", LegacyHarness.Rule("Vbd201ManagerNoManagerCalls"), assemblyName: "Manager.Local.Service", allowCompilerErrors: true)).Length);
+        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync("class C { void Run() { Missing(); } }", LegacyHarness.Rule("ManagerToManagerCallRule"), assemblyName: "Manager.Local.Service", allowCompilerErrors: true)).Length);
     }
 }

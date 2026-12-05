@@ -77,7 +77,7 @@ public sealed class LegacyGeneratorTests
     public void EnumerationOverflowReportsAtMemberWithoutGeneratorCrash(string type, string value)
     {
         var result = GeneratorHarness.Run(Header + $"[GenerateEnumeration(\"Status\")] public enum Code : {type} {{ Huge={value} }}", new EnumerationGenerator());
-        result.Diagnostics.Should().ContainSingle(diagnostic => diagnostic.Id == "GEN002" && diagnostic.Location.IsInSource);
+        result.Diagnostics.Should().ContainSingle(diagnostic => diagnostic.Id == "VC2200" && diagnostic.Location.IsInSource);
         result.Source.Should().BeEmpty();
     }
 
@@ -106,6 +106,53 @@ public sealed class LegacyGeneratorTests
     }
 
     [TestMethod]
+    public void MapperSeparatesCollidingQualifiedNames()
+    {
+        var result = GeneratorHarness.Run(Header + """
+            namespace A.B { [GenerateMapper(typeof(Target.Dto))] public class Source { public int Id { get; set; } } }
+            namespace A_B { [GenerateMapper(typeof(Target.Dto))] public class Source { public int Id { get; set; } } }
+            namespace Target { public class Dto { public int Id { get; set; } } }
+            """, new MapperGenerator());
+
+        result.AssertCompiles();
+        result.Run.Results[0].GeneratedSources.Select(source => source.HintName).Should().BeEquivalentTo(
+            new[] { "A_B_SourceToTarget_DtoMapper_1.g.cs", "A_B_SourceToTarget_DtoMapper_2.g.cs" });
+    }
+
+    [TestMethod]
+    public void MapperEmitsEachDirectionOnceForRepeatedDeclarations()
+    {
+        var result = GeneratorHarness.Run(Header + """
+            [GenerateMapper(typeof(Destination), Bidirectional = true)]
+            [GenerateMapper(typeof(Destination))]
+            public class Origin { public int Id { get; set; } }
+            [GenerateMapper(typeof(Origin))]
+            public class Destination { public int Id { get; set; } }
+            """, new MapperGenerator());
+
+        result.AssertCompiles();
+        result.Run.Results[0].GeneratedSources.Should().HaveCount(2);
+    }
+
+    [TestMethod]
+    public void MapperSkipsInaccessibleTargetSettersAndIndexers()
+    {
+        var result = GeneratorHarness.Run(Header + """
+            [GenerateMapper(typeof(Destination))]
+            public class Origin { public int Id { get; set; } public int this[int index] => index; }
+            public class BaseDestination { public int Id { get; set; } }
+            public class Destination : BaseDestination
+            {
+                public new int Id { get; private set; }
+                public int this[int index] { get => index; set { } }
+            }
+            """, new MapperGenerator());
+
+        result.AssertCompiles();
+        result.Source.Should().NotContain("Id = source.Id");
+    }
+
+    [TestMethod]
     public void MapperTreatsExplicitFalseBidirectionalOptionAsOneWay()
     {
         var result = GeneratorHarness.Run(Header + """
@@ -120,7 +167,7 @@ public sealed class LegacyGeneratorTests
     [TestMethod]
     [DataRow("namespace Target { public class RemoteOrder { public string Id { get; set; } = \"\"; } } namespace Source { [GenerateMapper(typeof(Target.RemoteOrder))] public class LocalOrder { public int Id { get; set; } } }")]
     [DataRow("namespace Target { public class RemoteOrder { public int Id { get; set; } } } namespace Source { [GenerateMapper(typeof(Target.RemoteOrder))] public class LocalOrder { } }")]
-    public void MapperReportsIncompatibleProperties(string source) => GeneratorHarness.Run(Header + source, new MapperGenerator()).Diagnostics.Should().Contain(diagnostic => diagnostic.Id == "GEN001");
+    public void MapperReportsIncompatibleProperties(string source) => GeneratorHarness.Run(Header + source, new MapperGenerator()).Diagnostics.Should().Contain(diagnostic => diagnostic.Id == "VC2100");
 
     [TestMethod]
     public void MapperWithoutAttributeProducesNoOutput() => GeneratorHarness.Run(Header + "public class LocalOrder { } public class RemoteOrder { }", new MapperGenerator()).Source.Should().BeEmpty();

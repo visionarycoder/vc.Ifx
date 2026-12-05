@@ -20,7 +20,7 @@ public sealed class LegacySecurityAndMetricsTests
     public async Task RawSqlRuleDoesNotMissLeadingOrInterpolatedInput(string argument, int expected)
     {
         string source = $"class C {{ void Run(string input) {{ FromSqlRaw({argument}); Other(); }} void FromSqlRaw(string sql) {{}} void Other() {{}} }}";
-        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Sec001SqlInjection"));
+        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("SqlInjectionRule"));
         Assert.AreEqual(expected, diagnostics.Length);
         if (expected != 0) StringAssert.Contains(diagnostics[0].GetMessage(), "FromSqlRaw");
     }
@@ -28,7 +28,7 @@ public sealed class LegacySecurityAndMetricsTests
     [TestMethod]
     public async Task EmptyRawSqlArgumentsAreNotInvented()
     {
-        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync("class C { void Run() { FromSqlRaw(); } void FromSqlRaw() {} }", LegacyHarness.Rule("Sec001SqlInjection"))).Length);
+        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync("class C { void Run() { FromSqlRaw(); } void FromSqlRaw() {} }", LegacyHarness.Rule("SqlInjectionRule"))).Length);
     }
 
     [TestMethod]
@@ -50,16 +50,16 @@ public sealed class LegacySecurityAndMetricsTests
                 void Other(string value) { }
             }
             """.Replace("BODY", body, StringComparison.Ordinal);
-        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Sec002ControllerLoggingInjection"));
+        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("ControllerLoggingInjectionRule"));
         Assert.AreEqual(expected, diagnostics.Length);
-        if (expected != 0) Assert.AreEqual("SEC002", diagnostics[0].Id);
+        if (expected != 0) Assert.AreEqual("VC4002", diagnostics[0].Id);
     }
 
     [TestMethod]
     public async Task ControllerExpressionAndBodylessMethodsAreHandled()
     {
         const string source = "class ApiControllerAttribute : System.Attribute {} [ApiController] abstract class C { public abstract void Run(); void Other() => Run(); }";
-        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("Sec002ControllerLoggingInjection"))).Length);
+        Assert.AreEqual(0, (await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("ControllerLoggingInjectionRule"))).Length);
     }
 
     [TestMethod]
@@ -87,22 +87,22 @@ public sealed class LegacySecurityAndMetricsTests
     }
 
     [TestMethod]
-    [DataRow("Cq100MethodTooLong", 80, 81)]
-    [DataRow("Cq101TooManyParameters", 5, 6)]
-    [DataRow("Cq102TooDeepNesting", 4, 5)]
-    [DataRow("Cq103TooManyLocalVariables", 10, 11)]
-    [DataRow("Cq104TooHighCyclomaticComplexity", 10, 11)]
+    [DataRow("MethodStatementLimitRule", 80, 81)]
+    [DataRow("MethodParameterLimitRule", 5, 6)]
+    [DataRow("BlockNestingLimitRule", 4, 5)]
+    [DataRow("MethodLocalVariableLimitRule", 10, 11)]
+    [DataRow("CyclomaticComplexityRule", 10, 11)]
     public async Task LegacyQualityRulesHaveInclusiveThresholds(string rule, int boundary, int violation)
     {
         foreach (int value in new[] { boundary, violation })
         {
-            string parameters = rule == "Cq101TooManyParameters" ? string.Join(",", Enumerable.Range(0, value).Select(index => $"int p{index}")) : "";
+            string parameters = rule == "MethodParameterLimitRule" ? string.Join(",", Enumerable.Range(0, value).Select(index => $"int p{index}")) : "";
             string body = rule switch
             {
-                "Cq100MethodTooLong" => string.Concat(Enumerable.Repeat("System.GC.KeepAlive(null);", value)),
-                "Cq103TooManyLocalVariables" => string.Join("", Enumerable.Range(0, value).Select(index => $"int v{index}=0;")),
-                "Cq102TooDeepNesting" => new string('{', value - 1) + new string('}', value - 1),
-                "Cq104TooHighCyclomaticComplexity" => string.Concat(Enumerable.Repeat("if (true) {}", value - 1)),
+                "MethodStatementLimitRule" => string.Concat(Enumerable.Repeat("System.GC.KeepAlive(null);", value)),
+                "MethodLocalVariableLimitRule" => string.Join("", Enumerable.Range(0, value).Select(index => $"int v{index}=0;")),
+                "BlockNestingLimitRule" => new string('{', value - 1) + new string('}', value - 1),
+                "CyclomaticComplexityRule" => string.Concat(Enumerable.Repeat("if (true) {}", value - 1)),
                 _ => ""
             };
             var diagnostics = await AnalyzerHarness.RunAsync($"class C {{ void Run({parameters}) {{ {body} }} }}", LegacyHarness.Rule(rule));

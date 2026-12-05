@@ -19,7 +19,7 @@ Use [ComponentResponse](Component/ComponentResponse.cs) and [ComponentResponse<T
 | `vc.Ifx.Component.ComponentBase<T>` | Provides a logger and a disposal lifecycle. |
 | `vc.Ifx.Errors.ErrorCollection` and `FaultCollection` | Supply `ErrorsCollection` and `FaultsCollection` on a response. |
 | `vc.Ifx.Component.ComponentResult` and `ComponentResult<T>` | Represent a success or a failure with a message and optional exception. Check `IsSuccess` before consuming `Value`. |
-| `vc.Ifx.Time.IClock` | Exposes `UtcNow` for code that needs a replaceable clock. |
+| [`vc.Ifx.Temporal.IClock`](Temporal/IClock.cs) | Exposes `UtcNow` for code that needs a replaceable clock. |
 
 [ComponentResult<T>](Component/ComponentResultOfT.cs) supports `Match`, `Map` and `MapAsync`. Mapping preserves failures without invoking the mapper. Successful nullable results can contain null. Keep exception details inside the application boundary.
 
@@ -28,7 +28,7 @@ Use [ComponentResponse](Component/ComponentResponse.cs) and [ComponentResponse<T
 - [Identity<T>](Identification/Identity.cs) rejects empty GUIDs. `New()` creates a version 7 GUID and `NewRandom()` creates a version 4 GUID. Register `IdentityJsonConverterFactory` when the wire format requires a scalar GUID.
 - [EntityIdentifier<TEntity,TKey>](Identification/EntityIdentifier.cs) preserves raw persistence keys. Use `Create` for validated application input.
 - [NonEmptyText](Text/NonEmptyText.cs) preserves whitespace. [NonEmptyText<T>](Text/NonEmptyTextOfT.cs) trims it. Both reject blank input.
-- [Month](Temporal/Month.cs) provides full and abbreviated aliases. `January` and `Jan` refer to the same instance. `Ordinal` runs from 1 to 12 for calendar months, `Index` runs from 0 to 11 and `Unknown` has ordinal 0.
+- [Month](Temporal/Month.cs) carries a name, abbreviation and ordinal. [Months](Temporal/Months.cs) holds the twelve calendar months in `All` and provides ordinal and name lookup. `Months.January` and `Months.Jan` refer to the same instance. `Ordinal` runs from 1 to 12, `Index` runs from 0 to 11 and `Months.Unknown` has ordinal 0.
 - [Money](Finance/Money.cs) belongs to `vc.Ifx.Finance`. Numeric constraints live in `vc.Ifx.Numerics`.
 
 Use [pipeline requests](Pipeline/IRequest.cs) for typed dispatch. The [interceptor contract](IInterceptor.cs) accepts both typed and proxy continuations.

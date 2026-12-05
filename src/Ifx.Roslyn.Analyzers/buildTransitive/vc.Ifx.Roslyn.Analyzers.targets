@@ -1,0 +1,15 @@
+<Project>
+  <ItemGroup>
+    <CompilerVisibleProperty Include="IfxDirectProjectReferences" />
+  </ItemGroup>
+  <Target Name="CollectIfxDirectProjectReferences"
+          BeforeTargets="IncludeTransitiveProjectReferences;GenerateMSBuildEditorConfigFileCore">
+    <ItemGroup>
+      <_IfxDirectProjectReference Include="@(ProjectReference)"
+                                  Condition="'%(ProjectReference.ReferenceOutputAssembly)' != 'false'" />
+    </ItemGroup>
+    <PropertyGroup>
+      <IfxDirectProjectReferences>@(_IfxDirectProjectReference->'%(Filename)', '|')</IfxDirectProjectReferences>
+    </PropertyGroup>
+  </Target>
+</Project>

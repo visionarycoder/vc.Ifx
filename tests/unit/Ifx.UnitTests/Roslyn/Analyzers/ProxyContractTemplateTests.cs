@@ -22,7 +22,7 @@ public sealed class ProxyContractTemplateTests
             [vc.Ifx.Proxy.ProxyContract]
             public interface IComponent { {{returnType}} ExecuteAsync(Request request, CancellationToken cancellationToken); }
             """;
-        var diagnostics = await AnalyzerHarness.RunAsync(source, new Ifx001Signature(),
+        var diagnostics = await AnalyzerHarness.RunAsync(source, new ProxyContractSignatureAnalyzer(),
             additionalReferences: [MetadataReference.CreateFromFile(typeof(vc.Ifx.Proxy.ProxyContractAttribute).Assembly.Location)]);
         diagnostics.Length.Should().Be(expected);
     }

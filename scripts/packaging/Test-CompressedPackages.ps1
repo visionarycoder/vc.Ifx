@@ -29,6 +29,27 @@ foreach ($project in $projects) {
 # Use a clean external host without project references to the checkout.
 $hostDirectory = Join-Path ([IO.Path]::GetTempPath()) ('ifx-package-host-' + [Guid]::NewGuid().ToString('N'))
 $null = New-Item -ItemType Directory -Path $hostDirectory
+$layerTargets = Join-Path $artifacts 'Ifx.Roslyn.Analyzers/buildTransitive/vc.Ifx.Roslyn.Analyzers.targets'
+$layerProbe = Join-Path $hostDirectory 'LayerTargets.proj'
+@'
+<Project>
+  <ItemGroup>
+    <ProjectReference Include="Manager.Probe.Service.csproj" />
+    <ProjectReference Include="Access.BuildOnly.Service.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <Import Project="$(LayerTargets)" />
+  <Target Name="IncludeTransitiveProjectReferences">
+    <ItemGroup>
+      <ProjectReference Include="Engine.Transitive.Service.csproj" />
+    </ItemGroup>
+  </Target>
+  <Target Name="GenerateMSBuildEditorConfigFileCore" DependsOnTargets="IncludeTransitiveProjectReferences">
+    <Error Condition="'$(IfxDirectProjectReferences)' != 'Manager.Probe.Service'"
+           Text="Expected only the direct Manager reference. Found $(IfxDirectProjectReferences)." />
+  </Target>
+</Project>
+'@ | Set-Content -LiteralPath $layerProbe
+Invoke-DotNet @('msbuild', $layerProbe, "-p:LayerTargets=$layerTargets", '-t:GenerateMSBuildEditorConfigFileCore', '-m:1', '-nologo')
 Copy-Item (Join-Path $PSScriptRoot 'compiler-host/CompilerHost.csproj.template') (Join-Path $hostDirectory 'CompilerHost.csproj')
 Copy-Item (Join-Path $PSScriptRoot 'compiler-host/CompressedHost.cs.txt') (Join-Path $hostDirectory 'Program.cs')
 [xml] $versions = Get-Content (Join-Path $root 'Directory.Packages.props') -Raw

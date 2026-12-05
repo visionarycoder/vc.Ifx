@@ -94,9 +94,9 @@ delegate values directly used as body/response payloads) receive an error, but
 arbitrary DTO serialization and custom converters require consumer tests.
 
 Gate 3 scope acceptance (2026-09-10): this is the accepted v1 interpretation of
-the plan's non-serializable-contract diagnostic item. IFX2001 rejects declared
+the plan's non-serializable-contract diagnostic item. VC2001 rejects declared
 unsupported signature shapes, recursively through arrays/generic type arguments;
-IFX2006 rejects declared delegates and delegate arrays on non-service parameters
+VC2006 rejects declared delegates and delegate arrays on non-service parameters
 or the unwrapped response. It does not recursively inspect DTO members or generic
 collection payloads such as List<Action>. Those shapes, custom converters and
 serializer configuration require consumer tests, not universal static proof.
@@ -181,14 +181,14 @@ catalog, with release tracking in the generator project.
 
 | ID | Title | Source location / trigger |
 | --- | --- | --- |
-| IFX2000 | Invalid endpoint declaration | Attribute argument: missing/blank/invalid route template or metadata, invalid method, null/invalid tags or incompatible marker metadata types. |
-| IFX2001 | Unsupported endpoint handler | Method identifier: inaccessible, nonstatic, generic, overloaded or other unsupported signature. |
-| IFX2002 | Duplicate endpoint route | Attribute on every duplicate method/route participant; other participants are additional locations. |
-| IFX2003 | Duplicate endpoint name | Name argument on every duplicate explicit name participant. |
-| IFX2004 | Conflicting endpoint authorization | Endpoint attribute when marker settings conflict with one another or method authorization metadata. |
-| IFX2005 | Missing endpoint hosting reference | Endpoint attribute when required ASP.NET types/extensions are unavailable. |
-| IFX2006 | Unsupported endpoint payload | Offending parameter's symbol location or method return-type syntax for declared delegate/delegate-array payloads; service-bound parameters are exempt. Other unsupported signature shapes use IFX2001. |
-| IFX2007 | Generated registry name collision | Endpoint attribute when the generated registry name conflicts with a user declaration. |
+| VC2000 | Invalid endpoint declaration | Attribute argument: missing/blank/invalid route template or metadata, invalid method, null/invalid tags or incompatible marker metadata types. |
+| VC2001 | Unsupported endpoint handler | Method identifier: inaccessible, nonstatic, generic, overloaded or other unsupported signature. |
+| VC2002 | Duplicate endpoint route | Attribute on every duplicate method/route participant; other participants are additional locations. |
+| VC2003 | Duplicate endpoint name | Name argument on every duplicate explicit name participant. |
+| VC2004 | Conflicting endpoint authorization | Endpoint attribute when marker settings conflict with one another or method authorization metadata. |
+| VC2005 | Missing endpoint hosting reference | Endpoint attribute when required ASP.NET types/extensions are unavailable. |
+| VC2006 | Unsupported endpoint payload | Offending parameter's symbol location or method return-type syntax for declared delegate/delegate-array payloads; service-bound parameters are exempt. Other unsupported signature shapes use VC2001. |
+| VC2007 | Generated registry name collision | Endpoint attribute when the generated registry name conflicts with a user declaration. |
 
 Help links use this document's `#duplicate-policy-and-diagnostics` anchor. Diagnostic
 messages identify the validation problem; locations prefer arguments, method

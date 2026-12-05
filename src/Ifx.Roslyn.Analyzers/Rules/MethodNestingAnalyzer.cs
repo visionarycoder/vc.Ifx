@@ -23,7 +23,7 @@ public sealed class MethodNestingAnalyzer : DiagnosticAnalyzer
         "Method '{0}' has control-flow nesting depth {1} (maximum {2})",
         DiagnosticCategories.Maintainability, DiagnosticSeverity.Warning, isEnabledByDefault: true,
         description: "Limit nested control-flow statements in ordinary method bodies, excluding nested functions.",
-        helpLinkUri: "https://github.com/visionarycoder/Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#ifx1100");
+        helpLinkUri: "https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#vc1100");
 
     /// <inheritdoc />
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [Rule];
@@ -47,7 +47,7 @@ public sealed class MethodNestingAnalyzer : DiagnosticAnalyzer
 
         AnalyzerConfigOptions options = context.Options.AnalyzerConfigOptionsProvider.GetOptions(method.SyntaxTree);
         int limit = 4;
-        if (options.TryGetValue("dotnet_code_quality.IFX1100.max_nesting_depth", out string? text)
+        if (options.TryGetValue("dotnet_code_quality.VC1100.max_nesting_depth", out string? text)
             && int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int configured)
             && configured >= 0 && configured <= 64)
         {
