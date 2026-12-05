@@ -11,6 +11,14 @@ last_updated: 2026-12-04
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
 
+### Coding standards and changed coverage enforcement, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex
+Updated: 2026-12-04
+Notes: Make AGENTS.md the entry point for standards and gates, document scoped
+overrides, and enforce changed executable line and branch coverage in PR CI.
+
 ### Ifx 4.0.1 documentation, layout and interceptor review, 2026-12-04
 
 Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete

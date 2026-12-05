@@ -27,6 +27,7 @@ param(
     [Parameter(ParameterSetName = 'Build')][switch] $NoRestore,
     [Parameter(ParameterSetName = 'Coverage')]
     [Parameter(ParameterSetName = 'FullCoverage')][switch] $ReportOnly,
+    [Parameter(ParameterSetName = 'FullCoverage')][string] $ChangedSince,
     [ValidateSet('Debug', 'Release')][string] $Configuration = 'Debug',
     [switch] $WarningsAsErrors,
     [ValidateRange(1, 3600)][int] $LockTimeoutSeconds = 1200
@@ -57,7 +58,10 @@ try {
         $coverageArguments = @{ Configuration = $Configuration; NoBuild = $NoBuild; ReportOnly = $ReportOnly; WarningsAsErrors = $WarningsAsErrors }
         if ($TestSourceScope) { $coverageArguments.TestSourceScope = $TestSourceScope }
         if ($TestPackage) { $coverageArguments.TestPackage = $TestPackage }
-        if ($FullCoverage) { $coverageArguments.Full = $true }
+        if ($FullCoverage) {
+            $coverageArguments.Full = $true
+            if ($ChangedSince) { $coverageArguments.ChangedSince = $ChangedSince }
+        }
         else {
             $coverageArguments.Package = $CoveragePackage
             if ($Filter) { $coverageArguments.Filter = $Filter }

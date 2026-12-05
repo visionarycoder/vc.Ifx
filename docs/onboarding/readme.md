@@ -60,10 +60,8 @@ for report I/O. Tests and benchmarks remain supporting projects.
 
 ## Coverage And Release Acceptance
 
-The owner removed mandatory exact 100% coverage and report-provenance gates on
-2026-11-08. The release workflow builds and runs every solution test project,
-checks dependency boundaries, validates packages and isolated compiler consumers,
-and verifies release versions and artifact hashes before publication. Coverage and
-reporting remain optional diagnostics. Their legacy full-evidence scripts retain
-old inventory assumptions and are not release requirements. Local checks do not
-establish hosted workflow execution or publication.
+[AGENTS.md](../../AGENTS.md) lists coding and quality defaults and the checks
+that enforce them. The PR coverage check requires hits on changed executable
+lines and branch points. The full coverage report tracks package totals.
+The release workflow validates project boundaries, builds and tests the
+solution, and checks isolated package consumers and artifact hashes.

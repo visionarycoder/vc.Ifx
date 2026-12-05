@@ -10,7 +10,8 @@ param(
     [ValidateSet('Debug', 'Release')][string] $Configuration = 'Debug',
     [switch] $NoBuild,
     [switch] $WarningsAsErrors,
-    [switch] $ReportOnly
+    [switch] $ReportOnly,
+    [Parameter(ParameterSetName = 'Full')][string] $ChangedSince
 )
 
 Set-StrictMode -Version Latest
@@ -110,6 +111,18 @@ try {
         @{ sha256 = $buildIdentity.sha256; restoredOutputsVerified = $true } | ConvertTo-Json |
             Set-Content -LiteralPath (Join-Path $runRoot 'build-identity-verified.json') -Encoding utf8
     }
-    & (Join-Path $PSScriptRoot 'Test-CoverageReport.ps1') -CoveragePath $previousJson -ExpectedPackage $expected -OutputDirectory $runRoot -ReportOnly:$ReportOnly
+    & (Join-Path $PSScriptRoot 'Test-CoverageReport.ps1') -CoveragePath $previousJson -ExpectedPackage $expected -OutputDirectory $runRoot -ReportOnly:($ReportOnly -or [bool] $ChangedSince)
+    if ($ChangedSince) {
+        $summary = Get-Content -LiteralPath (Join-Path $runRoot 'summary.json') -Raw | ConvertFrom-Json
+        if (@($summary.packages | Where-Object status -in @('MissingModule', 'NoExecutableLines')).Count -gt 0) {
+            throw 'Changed coverage requires executable coverage data for every expected package.'
+        }
+        Push-Location $repoRoot
+        try {
+            & python (Join-Path $PSScriptRoot 'Test-ChangedCoverage.py') $previousJson $ChangedSince | Tee-Object -FilePath (Join-Path $runRoot 'changed-coverage.txt')
+            if ($LASTEXITCODE -ne 0) { throw 'Changed executable line or branch coverage failed.' }
+        }
+        finally { Pop-Location }
+    }
 }
 finally { $coverageLock.Dispose() }

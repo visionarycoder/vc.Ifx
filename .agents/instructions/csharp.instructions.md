@@ -19,7 +19,7 @@ Provide domain-aware heuristics for generating clean, modern, testable C# code u
 
 ## Naming & Structure
 - PascalCase for public types/members; camelCase for parameters & locals; no underscore prefixes.
-- One type per file (exception: small related record types).
+- One top-level type per file. Keep nested declarations with their owner.
 - Namespace mirrors folder structure.
 - Avoid generic or ambiguous names (e.g., `Helper`, `Manager`).
 
