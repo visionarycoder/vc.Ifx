@@ -5,6 +5,15 @@
 
 vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for application teams. It is a library and tooling repository; it does not contain an application host. Consumers select and reference the packages their applications require.
 
+## Migrating to 5.0
+
+Declare `Order` on every custom `IInterceptor` and replace any
+`OrderedInterceptor<T>` wrapper with the priority on the implementation.
+The typed and proxy pipelines apply the same stable ascending order. Proxy
+timing measures the complete call, including retries. Convert legacy FilterSpec
+JSON before upgrading. Update imports for the
+[interceptor namespace changes](src/Ifx/Proxy/Interceptors/README.md#migrating-from-4x).
+
 ## Changes in 4.2.0
 
 Operations can opt in to auditing authorized cache hits. Release checks exercise
@@ -36,7 +45,7 @@ Version 4 changes public type identities and the storage contract. Rebuild consu
 | `Querying.PageRequest`, `Querying.Serialization.FilterNode` | Use `OffsetPageRequest` and `SerializedFilterNode`. Page-number requests remain in Pagination. Cursor requests still use `CursorRequest`. |
 | Blocking calls on `IStorageProvider` | Await the corresponding Async method. LocalStorageProvider retains synchronous local operations. |
 
-Lower Order values wrap higher ones. The default is zero and ties preserve registration order.
+Lower Order values wrap higher ones. Ties preserve registration order.
 Override the typed request overload, the proxy overload or both. A policy forwards calls on paths it does not implement.
 Keep authorization ahead of caching. Typed resilience runs inside timing and metrics so retries count as one logical operation.
 Set `HandlesRequestResilience` on custom typed retry policies to prevent accidental duplication.
@@ -108,7 +117,7 @@ All startup hooks direct agents to the repository's canonical guidance in [AGENT
 
 The shared compiler package and assembly have moved from `Ifx.Roslyn` to `Ifx.Roslyn.Core`. Update direct references and imports to `vc.Ifx.Roslyn.Core` and `vc.Ifx.Roslyn.Core.Diagnostics`, then rebuild. Analyzer, generator, code fix and reporting project names are unchanged.
 
-The centrally configured package version is **4.2.0** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
+The centrally configured package version is **5.0.0** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
 
 ## Consume a package
 
@@ -116,7 +125,7 @@ Add the package reference that matches your application. For example:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Ifx" Version="4.2.0" />
+  <PackageReference Include="Ifx" Version="5.0.0" />
 </ItemGroup>
 ```
 

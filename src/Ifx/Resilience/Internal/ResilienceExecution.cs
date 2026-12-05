@@ -1,6 +1,6 @@
 using Polly;
 
-namespace vc.Ifx.Proxy.Interceptors;
+namespace vc.Ifx.Resilience.Internal;
 
 internal static class ResilienceExecution
 {

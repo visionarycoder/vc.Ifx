@@ -17,7 +17,7 @@ Document properties:
 
 - `schemaVersion`: currently 1.
 - `workflowName`: name of the workflow to run.
-- `scope`: optional persisted `vc.Ifx.Filtering.FilterNode` JSON (uses `$type`).
+- `scope`: optional versioned `FilterSpec<T>` JSON.
 - `workflows`: Microsoft RulesEngine workflow objects containing `Rules`.
 
 `Scope` is a `FilterSpec<T>`; `ApplyTo(QuerySpec<T>)` composes the same

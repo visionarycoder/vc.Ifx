@@ -1,7 +1,7 @@
 // Copyright (c) 2025 Ifx. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
-namespace vc.Ifx.Proxy.Interceptors.Retries;
+namespace vc.Ifx.Proxy.Interceptors.Resilience;
 
 /// <summary>
 /// Null object pattern implementation of retry interceptor that performs no operations.

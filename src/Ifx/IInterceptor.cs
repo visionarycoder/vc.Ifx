@@ -7,7 +7,7 @@ namespace vc.Ifx;
 public interface IInterceptor
 {
     /// <summary>Lower values run first. Equal values preserve registration order.</summary>
-    int Order => 0;
+    int Order { get; }
 
     /// <summary>True if this policy owns retry or resilience for typed requests.</summary>
     bool HandlesRequestResilience => false;

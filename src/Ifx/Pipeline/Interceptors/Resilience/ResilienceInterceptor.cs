@@ -1,8 +1,9 @@
 using vc.Ifx.Pipeline;
 using Polly;
+using vc.Ifx.Resilience.Internal;
 using Polly.Retry;
 
-namespace vc.Ifx.Proxy.Interceptors;
+namespace vc.Ifx.Pipeline.Interceptors.Resilience;
 
 /// <summary>Executes exactly one application-supplied resilience policy.</summary>
 public sealed class ResilienceInterceptor : IInterceptor

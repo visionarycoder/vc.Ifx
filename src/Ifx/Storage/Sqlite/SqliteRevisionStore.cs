@@ -20,6 +20,8 @@ public sealed class SqliteRevisionStore(DbConnection connection)
             CREATE INDEX IF NOT EXISTS IfxPending ON IfxRevisions(Sequence) WHERE Published=0;
             CREATE TABLE IF NOT EXISTS IfxPublicationEvidence (
                 RequestId TEXT PRIMARY KEY NOT NULL, DestinationRevision TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS IfxRevisionFences (
+                Address TEXT PRIMARY KEY NOT NULL, Generation INTEGER NOT NULL);
             """);
         command.ExecuteNonQuery();
     }
@@ -55,8 +57,57 @@ public sealed class SqliteRevisionStore(DbConnection connection)
         return ReadOne(command);
     }
 
+    /// <summary>Read the current host-local fence generation. An absent fence returns zero.</summary>
+    public long ReadFence(string fenceAddress)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(fenceAddress);
+        return ReadFence(fenceAddress, null);
+    }
+
+    /// <summary>Advance a host-local fence by compare-and-swap. The host authorizes the handoff.</summary>
+    public long AdvanceFence(string fenceAddress, long expectedGeneration)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(fenceAddress);
+        ArgumentOutOfRangeException.ThrowIfNegative(expectedGeneration);
+        long next = checked(expectedGeneration + 1);
+        using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
+        if (ReadFence(fenceAddress, transaction) != expectedGeneration)
+            throw new DBConcurrencyException("Fence generation changed. Reconcile ownership before retry.");
+
+        using var command = Command("""
+            INSERT INTO IfxRevisionFences(Address,Generation) VALUES(@address,@next)
+            ON CONFLICT(Address) DO UPDATE SET Generation=excluded.Generation
+            """, transaction, ("address", fenceAddress), ("next", next));
+        command.ExecuteNonQuery();
+        transaction.Commit();
+        return next;
+    }
+
+    private long ReadFence(string fenceAddress, DbTransaction? transaction)
+    {
+        using var command = Command("SELECT Generation FROM IfxRevisionFences WHERE Address=@address",
+            transaction, ("address", fenceAddress));
+        return command.ExecuteScalar() is long generation ? generation : 0;
+    }
+
     /// <summary>Zero expects absence. An identical retry returns its original receipt even after later commits.</summary>
     public RecordRevision Commit(string address, long expectedRevision, string requestId, string content)
+        => CommitCore(address, expectedRevision, requestId, content, null, 0);
+
+    /// <summary>
+    /// Commit only while the required host-local fence generation is current in the same database.
+    /// The caller owns authentication and authorization.
+    /// </summary>
+    public RecordRevision CommitIfCurrent(string fenceAddress, long requiredGeneration,
+        string address, long expectedRevision, string requestId, string content)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(fenceAddress);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(requiredGeneration);
+        return CommitCore(address, expectedRevision, requestId, content, fenceAddress, requiredGeneration);
+    }
+
+    private RecordRevision CommitCore(string address, long expectedRevision, string requestId, string content,
+        string? fenceAddress, long requiredGeneration)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(address);
         ArgumentException.ThrowIfNullOrWhiteSpace(requestId);
@@ -66,6 +117,9 @@ public sealed class SqliteRevisionStore(DbConnection connection)
         string hash = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(content)));
         var receipt = new RecordRevision(address, next, requestId, content, hash);
         using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
+        if (fenceAddress is not null && ReadFence(fenceAddress, transaction) != requiredGeneration)
+            throw new DBConcurrencyException("Fence generation changed. Reconcile ownership before retry.");
+
         using var lookup = ByRequest(requestId, transaction);
         if (ReadOne(lookup) is { } previous)
         {

@@ -4,7 +4,8 @@ using vc.Ifx;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using vc.Ifx.Pipeline;
-using vc.Ifx.Proxy.Interceptors;
+using vc.Ifx.Pipeline.Interceptors.Logging;
+using vc.Ifx.Pipeline.Interceptors.Observability;
 using vc.Ifx.Pipeline.Observability;
 
 namespace vc.Ifx.UnitTests.Observability;

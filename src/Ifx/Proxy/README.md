@@ -9,7 +9,7 @@ last_updated: 2026-12-04
 
 The Ifx runtime composes transport-independent invocation policies around one replaceable transport.
 Register policies with `AddInterceptor<T>()` and the scoped pipeline with `AddProxyPipeline()`.
-The shared vc.Ifx.IInterceptor contract exposes Order. Lower values run first and the default is zero.
+The shared vc.Ifx.IInterceptor contract requires Order. Lower values run first and ties preserve registration order.
 Ties preserve registration order. A policy can replace the per-call ProxyContext passed to the next delegate.
 The transport receives that context. Keep scoped dependencies within a request scope.
 

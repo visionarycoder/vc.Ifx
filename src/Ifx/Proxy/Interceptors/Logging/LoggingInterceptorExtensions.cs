@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
 using vc.Ifx.Logging;
+using vc.Ifx.Proxy.Interceptors.Observability;
 
 namespace vc.Ifx.Proxy.Interceptors.Logging;
 

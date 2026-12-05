@@ -206,7 +206,7 @@ public sealed class FilteringQueryingSqliteIntegrationTests
     }
 
     private static PortableNode Roundtrip(FilterSpec<Row> filter) =>
-        JsonSerializer.Deserialize<PortableNode>(JsonSerializer.Serialize(filter.ToFilterNode()))!;
+        JsonSerializer.Deserialize<FilterSpec<Row>>(JsonSerializer.Serialize(filter))!.ToFilterNode();
 
     private static Row[] SeedRows() =>
     [

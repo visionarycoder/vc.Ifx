@@ -46,6 +46,8 @@ public class PipelineBenchmarks
 
     private sealed class PassThrough : IInterceptor
     {
+        public int Order => 0;
+
         public Task<TResponse> InvokeAsync<TRequest, TResponse>(TRequest request, Func<TRequest, Task<TResponse>> next)
             where TRequest : IRequest<TResponse> => next(request);
 

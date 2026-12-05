@@ -2,7 +2,7 @@ using System.Net;
 using Polly;
 using Polly.CircuitBreaker;
 using Polly.Retry;
-using vc.Ifx.Proxy.Interceptors;
+using vc.Ifx.Pipeline.Interceptors.Resilience;
 
 namespace vc.Ifx.UnitTests.Pipeline;
 

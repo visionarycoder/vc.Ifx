@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "workflowName": "Foundations",
   "scope": {
-    "$type": "condition",
-    "Path": "InScope",
-    "Operator": 0,
-    "Value": "True"
+    "version": 1,
+    "property": "InScope",
+    "operator": "Equal",
+    "value": true
   },
   "workflows": [
     {

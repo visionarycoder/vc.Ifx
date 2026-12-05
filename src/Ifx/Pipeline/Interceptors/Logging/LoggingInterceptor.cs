@@ -18,7 +18,7 @@ using Polly.CircuitBreaker;
 using Polly.Retry;
 using System.Threading.RateLimiting;
 
-namespace vc.Ifx.Proxy.Interceptors;
+namespace vc.Ifx.Pipeline.Interceptors.Logging;
 
 /// <summary>Records scoped lifecycle diagnostics without logging request payloads.</summary>
 public sealed class LoggingInterceptor : IInterceptor

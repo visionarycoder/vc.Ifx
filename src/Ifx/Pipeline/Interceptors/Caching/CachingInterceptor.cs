@@ -1,7 +1,7 @@
 using vc.Ifx.Caching;
 using vc.Ifx.Pipeline;
 
-namespace vc.Ifx.Proxy.Interceptors;
+namespace vc.Ifx.Pipeline.Interceptors.Caching;
 
 /// <summary>Caches Query-suffixed requests using application-selected identity-aware keys.</summary>
 public sealed class CachingInterceptor : IInterceptor

@@ -1,7 +1,10 @@
 using System.ComponentModel;
 using vc.Ifx;
 using vc.Ifx.Pipeline;
-using vc.Ifx.Proxy.Interceptors;
+using vc.Ifx.Pipeline.Interceptors.Authorization;
+using vc.Ifx.Pipeline.Interceptors.Logging;
+using vc.Ifx.Pipeline.Interceptors.Observability;
+using vc.Ifx.Pipeline.Interceptors.Resilience;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
 using vc.Ifx.Configuration;
