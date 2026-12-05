@@ -75,17 +75,18 @@ public sealed class FilteringQueryingSqliteIntegrationTests
     }
 
     [TestMethod]
-    public async Task FluentJsonFilterUsesParametersAndPreservesLiteralWildcards()
+    public async Task FilterSpec501PayloadUsesParametersAndPreservesLiteralWildcards()
     {
         await using var database = await Database.CreateAsync();
         database.Context.Rows.Add(new Row { Id = 7, Name = "Al%_end", Score = 12, Bucket = 1 });
         await database.Context.SaveChangesAsync();
         database.Commands.Reads = 0;
-        var text = Filter.For<Row>().StartsWith(x => x.Name, "Al").Contains(x => x.Name, "%_")
-            .EndsWith(x => x.Name, "end").Build();
-        var filter = Filter.For<Row>().In(x => x.Bucket, new[] { 1, 2 }).GreaterThan(x => x.Score, 9)
-            .And(text).Build();
-        var restored = JsonSerializer.Deserialize<FilterSpec<Row>>(JsonSerializer.Serialize(filter))!;
+        using Stream fixture = typeof(FilteringQueryingSqliteIntegrationTests).Assembly
+            .GetManifestResourceStream("Ifx.IntegrationTests.FilterSpec.5.0.1.json")!;
+        using var payload = JsonDocument.Parse(fixture);
+        var restored = payload.RootElement.Deserialize<FilterSpec<Row>>()!;
+        Assert.IsTrue(JsonElement.DeepEquals(payload.RootElement, JsonSerializer.SerializeToElement(restored)));
+
         var query = QuerySpec<Row>.For(database.Context.Rows).Where(restored).ToQueryable().Select(x => x.Id);
         string sql = query.ToQueryString();
         StringAssert.Contains(sql, "WHERE");

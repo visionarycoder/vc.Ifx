@@ -19,12 +19,44 @@ jobs:
   instructions:
     name: Instruction consistency
     runs-on: ubuntu-24.04
+    outputs:
+      sql-server-required: ${{ steps.query-changes.outputs.required }}
     steps:
       - name: Check out framework candidate
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: vc.Ifx
+          fetch-depth: 0
           persist-credentials: false
+      - name: Determine whether the pull request needs SQL Server
+        id: query-changes
+        if: github.event_name == 'pull_request'
+        working-directory: vc.Ifx
+        shell: pwsh
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          $paths = @(
+            ':(glob)src/Ifx/Filtering/**/*.cs'
+            ':(glob)src/Ifx/Querying/**/*.cs'
+            '.json/schemas/queryfilter.schema.json'
+            'src/Ifx/Ifx.csproj'
+            'Directory.Packages.props'
+            'Directory.Build.props'
+            'Directory.Build.targets'
+            'global.json'
+            'NuGet.config'
+            '.github/workflows/publish.yml'
+            'scripts/Invoke-FrameworkTests.ps1'
+            'tests/integration/Ifx.IntegrationTests/Ifx.IntegrationTests.csproj'
+            'tests/integration/Ifx.IntegrationTests/FilteringQueryingSqliteIntegrationTests.cs'
+            'tests/integration/Ifx.IntegrationTests/Fixtures/FilterSpec.5.0.1.json'
+            'tests/integration/Ifx.IntegrationTests/QuerySpecSqlServerIntegrationTests.cs'
+          )
+          $changes = @(git diff --name-only $env:PR_BASE_SHA HEAD -- @paths)
+          if ($LASTEXITCODE -ne 0) { throw 'Could not determine whether query conformance is required.' }
+          $required = ($changes.Count -gt 0).ToString().ToLowerInvariant()
+          "required=$required" >> $env:GITHUB_OUTPUT
       - name: Check out adopted skill library
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -95,7 +127,8 @@ jobs:
     needs: instructions
     if: >-
       github.event_name == 'workflow_dispatch' || github.event_name == 'merge_group' ||
-      github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+      github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') ||
+      (github.event_name == 'pull_request' && needs.instructions.outputs.sql-server-required == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:

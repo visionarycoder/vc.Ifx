@@ -30,6 +30,14 @@ runs:
         ./scripts/Invoke-FrameworkTests.ps1 -Project vc.Ifx.slnx -Configuration Release -NoBuild -NoRestore -LsiEvidence -WarningsAsErrors
         if ($LASTEXITCODE -ne 0) { throw 'Bound solution tests failed.' }
 
+    - name: Verify public APIs against Ifx 5.0.1
+      shell: pwsh
+      run: |
+        $baseline = Join-Path $env:RUNNER_TEMP 'ifx-api-baseline'
+        git worktree add --detach $baseline 8c2fead6a174d04a0b816c6de5264d04239bdaad
+        if ($LASTEXITCODE -ne 0) { throw 'Could not check out the Ifx 5.0.1 baseline.' }
+        ./scripts/compatibility/Test-IfxApiCompatibility.ps1 -BaselineRoot $baseline
+
     - name: Report solution coverage and enforce changed line and branch coverage
       if: github.event_name == 'pull_request'
       shell: pwsh
