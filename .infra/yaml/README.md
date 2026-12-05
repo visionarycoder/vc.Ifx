@@ -9,7 +9,7 @@ the build/test/coverage/pack definition without a second pipeline implementation
 
 ## Events And Permissions
 
-The **Instruction consistency** job checks every branch push, pull request, merge group, release tag and manual run. It resolves skill references against the vc.Agentic commit pinned in the workflow. Review that commit when adopting a new skill baseline. The quality gate depends on this check. Publication requires both jobs to succeed on the same candidate.
+The **Instruction consistency** job checks every branch push, pull request, merge group, release tag and manual run. It resolves skill references against the vc.Agentic commit pinned in the workflow. Review that commit when adopting a new skill baseline. The quality gate depends on this check. Publication requires instruction consistency, quality and SQL Server conformance to succeed on the same candidate.
 
 | Event | Quality gate | Publishing |
 | --- | --- | --- |
@@ -33,6 +33,20 @@ The default token has `contents: read`. Only the publish job receives
 No cloud identity, Azure credentials, deployment environment, or self-hosted
 runner is required. Third-party action references are immutable commit SHAs with
 the verified release tag beside each reference.
+
+## API and query compatibility
+
+The quality gate builds the pinned [Ifx 5.0.1 source baseline](https://github.com/visionarycoder/vc.Ifx/tree/8c2fead6a174d04a0b816c6de5264d04239bdaad).
+It compares public APIs and parameter names on `net10.0` and
+`net10.0-windows` through the baseline's major version. When adopting a new
+major baseline, update the revision in the composite action and review the
+[persisted FilterSpec fixture](../../tests/integration/Ifx.IntegrationTests/Fixtures/FilterSpec.5.0.1.json).
+The SQLite integration test reads that payload, verifies its round trip and
+checks the matching rows and parameterized query.
+
+Live SQL Server conformance runs on pull requests affecting filtering, querying,
+query conformance tests, or their build and dependency configuration. It also
+runs for merge queues, pushes to main, release tags and manual runs.
 
 ## Quality Sequence
 

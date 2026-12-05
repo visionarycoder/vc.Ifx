@@ -1,0 +1,21 @@
+<Project>
+  <Target Name="GetIfxCompatibilityReferences"
+          DependsOnTargets="ResolveReferences"
+          Returns="@(ReferencePath)" />
+
+  <Target Name="ValidateIfxApiCompatibility"
+          DependsOnTargets="ResolveReferences;CollectApiCompatInputs">
+    <MSBuild Projects="$(IfxApiBaselineRoot)/src/Ifx/Ifx.csproj"
+             Targets="GetIfxCompatibilityReferences"
+             BuildInParallel="false">
+      <Output TaskParameter="TargetOutputs" ItemName="IfxBaselineReference" />
+    </MSBuild>
+    <ValidateAssembliesTask
+        LeftAssemblies="$(IfxApiBaselineRoot)/src/Ifx/bin/Release/$(TargetFramework)/Ifx.dll"
+        RightAssemblies="$(TargetPath)"
+        LeftAssembliesReferences="@(IfxBaselineReference->'%(FullPath)', ',')"
+        RightAssembliesReferences="@(ReferencePath->'%(FullPath)', ',')"
+        RoslynAssembliesPath="$(RoslynAssembliesPath)"
+        EnableRuleCannotChangeParameterName="true" />
+  </Target>
+</Project>

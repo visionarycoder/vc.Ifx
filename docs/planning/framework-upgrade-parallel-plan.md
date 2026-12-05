@@ -25,6 +25,19 @@ versioning guidance against the changed behavior. The full solution, changed
 line and branch coverage, and package validation passed for implementation
 commit `dfb8c54`. [Quality run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47486014389) · [VBD run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47486014404)
 
+### Ifx compatibility and SQL Server pull request checks, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-04
+Notes: Compare both runtime targets against the 5.0.1 public API, exercise
+persisted FilterSpec JSON from that release, and run live SQL Server
+conformance on pull requests that can change query behavior. Both local API
+comparisons passed. The Windows API check detected a deliberately omitted
+MSMQ API. Nine SQLite scenarios passed, including the saved payload, and
+SQL Server path selection passed for query changes and a docs-only change.
+Review the hosted quality and SQL Server checks before acceptance.
+
 ### Suite runtime storage adoption, 2026-12-04
 
 Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete

@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <EmbeddedResource Include="Fixtures/FilterSpec.5.0.1.json" LogicalName="Ifx.IntegrationTests.FilterSpec.5.0.1.json" />
     <ProjectReference Include="../../../src/Ifx.Roslyn.Core/Ifx.Roslyn.Core.csproj" />
 
     <ProjectReference Include="../../../src/Ifx/Ifx.csproj" />
