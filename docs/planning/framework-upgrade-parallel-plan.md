@@ -11,6 +11,18 @@ last_updated: 2026-12-05
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
 
+### ASP.NET Core and .NET MAUI exception handling, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (host exception handling)
+Updated: 2026-12-05
+Notes: Integrate [PR #41](https://github.com/visionarycoder/vc.Ifx/pull/41) with
+the 5.0.2 baseline and validate the 5.1.0 package in ASP.NET Core and MAUI
+consumers. The [earlier draft run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47486517465)
+passed at `e7965e8`. The resumed candidate requires fresh package, host and
+compatibility checks. Verify the mobile dependency graph with a Release
+Android consumer and record platform support from verified results.
+
 ### Temporal catalog and clock, 2026-12-04
 
 Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
