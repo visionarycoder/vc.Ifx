@@ -20,8 +20,10 @@ Notes: Integrate [PR #41](https://github.com/visionarycoder/vc.Ifx/pull/41) with
 the 5.0.2 baseline and validate the 5.1.0 package in ASP.NET Core and MAUI
 consumers. The [earlier draft run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47486517465)
 passed at `e7965e8`. The resumed candidate requires fresh package, host and
-compatibility checks. Verify the mobile dependency graph with a Release
-Android consumer and record platform support from verified results.
+compatibility checks. The Android asset uses the mobile build's dependency
+group. Verify it in a clean Release MAUI consumer. Apple target builds exposed
+trim-analysis issues in the shared runtime and need a separate qualification
+pass with iOS and Mac Catalyst hosts.
 
 ### Temporal catalog and clock, 2026-12-04
 

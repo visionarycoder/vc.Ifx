@@ -9,7 +9,8 @@ last_updated: 2026-12-04
 
 Install `vc.Ifx` for the runtime and its integrations. Release packages include
 `net10.0`, `net10.0-windows` and `net10.0-android` assets. ASP.NET Core hosting
-is available in the server and Windows assets. MSMQ is available on Windows.
+and Kafka integration are available in the server and Windows assets. MSMQ is
+available on Windows.
 Use the [repository guide](../../README.md) for package versions, compiler tooling
 and migration notes.
 

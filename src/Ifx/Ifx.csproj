@@ -39,7 +39,7 @@
     <PackageReference Include="Microsoft.Maui.Core" />
     <PackageReference Include="FluentFTP" />
     <PackageReference Include="AWSSDK.S3" />
-    <PackageReference Include="Confluent.Kafka" />
+    <PackageReference Include="Confluent.Kafka" Condition="'$(IfxIsMobile)' != 'true'" />
     <PackageReference Include="Google.Protobuf" />
     <PackageReference Include="Grpc.Net.Client" />
     <PackageReference Include="Grpc.Net.ClientFactory" />
@@ -67,7 +67,7 @@
   </ItemGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" Condition="'$(IfxIsMobile)' != 'true'" />
-    <Compile Remove="Hosting/AspNetCore/**/*.cs" Condition="'$(IfxIsMobile)' == 'true'" />
+    <Compile Remove="Hosting/AspNetCore/**/*.cs;Messaging/Kafka/**/*.cs" Condition="'$(IfxIsMobile)' == 'true'" />
     <Using Include="System.Diagnostics.CodeAnalysis" />
     <Using Include="System.Diagnostics.Activity" Alias="Activity" Condition="'$(IfxTargetPlatform)' == 'android'" />
     <Using Include="System.Globalization" />
@@ -92,4 +92,7 @@
   <ItemGroup>
     <Compile Include="../Ifx.Roslyn.Generators/Attributes/*.cs" Link="Generators/Attributes/%(Filename)%(Extension)" />
   </ItemGroup>
+  <!-- Resolve workload-generated constants when build provenance re-evaluates compiler settings. -->
+  <Target Name="PrepareIfxAndroidBuildSettings" BeforeTargets="GetIfxBuildSettings"
+          DependsOnTargets="AndroidPrepareForBuild" Condition="'$(IfxTargetPlatform)' == 'android'" />
 </Project>

@@ -84,6 +84,7 @@ function Test-PackageArchive {
                     $androidDependencies = "*[local-name()='dependencies']/$group"
                     Assert-PackageRule ($null -ne $metadata.SelectSingleNode("$androidDependencies/*[local-name()='dependency'][@id='Microsoft.Maui.Core']")) 'Missing MAUI dependency in Android assets.'
                     Assert-PackageRule ($null -eq $metadata.SelectSingleNode("$androidDependencies/*[local-name()='dependency'][@id='OpenTelemetry.Instrumentation.AspNetCore']")) 'ASP.NET Core instrumentation leaked into Android dependencies.'
+                    Assert-PackageRule ($null -eq $metadata.SelectSingleNode("$androidDependencies/*[local-name()='dependency'][@id='Confluent.Kafka']")) 'Kafka native dependencies leaked into Android assets.'
                     $androidFrameworkReference = $metadata.SelectSingleNode("*[local-name()='frameworkReferences']/$group/*[local-name()='frameworkReference'][@name='Microsoft.AspNetCore.App']")
                     Assert-PackageRule ($null -eq $androidFrameworkReference) 'ASP.NET Core shared runtime leaked into Android framework references.'
                 }
