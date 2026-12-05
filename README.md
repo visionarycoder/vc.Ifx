@@ -115,15 +115,15 @@ All startup hooks direct agents to the repository's canonical guidance in [AGENT
 
 | Package | Purpose | Target framework |
 | --- | --- | --- |
-| [Ifx](src/Ifx/README.md) | Runtime framework and provider integrations, including Azure and Windows MSMQ | `net10.0`; `net10.0-windows` |
-| [Ifx.Roslyn.Core](src/Ifx.Roslyn.Core/README.md) | Shared compiler-tooling contracts and models | `netstandard2.0` |
-| [Ifx.Roslyn.Analyzers](src/Ifx.Roslyn.Analyzers/README.md) | C# static analysis | `netstandard2.0` |
-| [Ifx.Roslyn.CodeFixes](src/Ifx.Roslyn.CodeFixes/README.md) | IDE fixes for supported analyzer diagnostics | `netstandard2.0` |
-| [Ifx.Roslyn.Generators](src/Ifx.Roslyn.Generators/README.md) | C# source generation | `netstandard2.0` |
+| [vc.Ifx](src/Ifx/README.md) | Runtime framework and provider integrations, including Azure and Windows MSMQ | `net10.0`; `net10.0-windows` |
+| [vc.Ifx.Roslyn.Core](src/Ifx.Roslyn.Core/README.md) | Shared compiler-tooling contracts and models | `netstandard2.0` |
+| [vc.Ifx.Roslyn.Analyzers](src/Ifx.Roslyn.Analyzers/README.md) | C# static analysis | `netstandard2.0` |
+| [vc.Ifx.Roslyn.CodeFixes](src/Ifx.Roslyn.CodeFixes/README.md) | IDE fixes for supported analyzer diagnostics | `netstandard2.0` |
+| [vc.Ifx.Roslyn.Generators](src/Ifx.Roslyn.Generators/README.md) | C# source generation | `netstandard2.0` |
 
-The shared compiler package and assembly have moved from `Ifx.Roslyn` to `Ifx.Roslyn.Core`. Update direct references and imports to `vc.Ifx.Roslyn.Core` and `vc.Ifx.Roslyn.Core.Diagnostics`, then rebuild. Analyzer, generator, code fix and reporting project names are unchanged.
+Update existing package references to the IDs above. The shared compiler contracts package is `vc.Ifx.Roslyn.Core`. Use `vc.Ifx.Roslyn.Core` and `vc.Ifx.Roslyn.Core.Diagnostics` for its source imports.
 
-The centrally configured package version is **5.0.1** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
+The centrally configured package version is **5.0.1** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `vc.Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
 
 ## Consume a package
 
@@ -131,11 +131,11 @@ Add the package reference that matches your application. For example:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Ifx" Version="5.0.1" />
+  <PackageReference Include="vc.Ifx" Version="5.0.1" />
 </ItemGroup>
 ```
 
-The main-branch workflow publishes validated packages to GitHub Packages. Stable version tags publish to NuGet.org. Configure the appropriate package source and credentials for your environment; see the [packaging guide](docs/packaging/README.md).
+The main-branch workflow publishes validated packages to GitHub Packages. Stable version tags publish to NuGet.org through Trusted Publishing. See the [release checklist](docs/reviews/release-checklist.md) and [packaging guide](docs/packaging/README.md).
 
 A local build writes packages to the repository's `.nupkgs/` directory. After building the package, register the feed in the consuming solution:
 

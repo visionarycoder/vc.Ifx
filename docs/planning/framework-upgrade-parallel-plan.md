@@ -27,7 +27,7 @@ commit `dfb8c54`. [Quality run](https://github.com/visionarycoder/vc.Ifx/actions
 
 ### Ifx compatibility and SQL Server pull request checks, 2026-12-04
 
-Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
 Owner: Codex (Ifx)
 Updated: 2026-12-04
 Notes: Compare both runtime targets against the 5.0.1 public API, exercise
@@ -36,7 +36,11 @@ conformance on pull requests that can change query behavior. Both local API
 comparisons passed. The Windows API check detected a deliberately omitted
 MSMQ API. Nine SQLite scenarios passed, including the saved payload, and
 SQL Server path selection passed for query changes and a docs-only change.
-Review the hosted quality and SQL Server checks before acceptance.
+The implementation commit `cc928b2` passed the
+[quality and live SQL Server checks](https://github.com/visionarycoder/vc.Ifx/actions/runs/47488782546)
+and [VBD validation](https://github.com/visionarycoder/vc.Ifx/actions/runs/47488782571).
+[PR #43](https://github.com/visionarycoder/vc.Ifx/pull/43) records verification
+of the combined changes with the package IDs and Trusted Publishing from PR #42.
 
 ### Suite runtime storage adoption, 2026-12-04
 
@@ -385,6 +389,17 @@ improvements, trimming/Native AOT, stronger behavioral tests and public document
 Its P2-00 handoff gate prevents implementation from overlapping this plan's active final
 verification. A primitives integration-package split has a separate major-version approval
 gate. This link does not change any current workstream's ownership or completion status.
+
+### Trusted NuGet publishing, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-04
+Notes: Align five package IDs with the vc.* publishing policy and use GitHub OIDC
+for stable NuGet.org releases. Local checks passed for package metadata in five
+source projects, 31 artifact-manifest regressions, workflow structure, and
+instruction consistency against pinned Agentic skills. Compiler consumption and
+hosted verification belong to the candidate CI run.
 
 ## Status Protocol
 
