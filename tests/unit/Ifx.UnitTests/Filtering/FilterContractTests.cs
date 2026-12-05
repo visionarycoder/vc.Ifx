@@ -56,9 +56,8 @@ public sealed class FilterContractTests
     [DynamicData(nameof(Predicates), DynamicDataSourceType.Method)]
     public void PortableRoundtripMatchesClrPredicate(Expression<Func<Item, bool>> predicate)
     {
-        FilterNode node = ExpressionToFilterNode.Translate(predicate);
-        string json = JsonSerializer.Serialize(node);
-        FilterNode restored = JsonSerializer.Deserialize<FilterNode>(json)!;
+        string json = JsonSerializer.Serialize(new FilterSpec<Item>(predicate));
+        FilterNode restored = JsonSerializer.Deserialize<FilterSpec<Item>>(json)!.ToFilterNode();
         Item[] items = Items();
         Item[] expected = items.Where(predicate.Compile()).ToArray();
         var strategy = new PocoFilterExecutionStrategy();

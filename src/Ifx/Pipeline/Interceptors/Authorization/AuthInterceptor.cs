@@ -1,6 +1,5 @@
 using vc.Ifx;
 using vc.Ifx.Component;
-using vc.Ifx.Pipeline;
 using vc.Ifx.Proxy.Exceptions;
 using vc.Ifx.Querying;
 using vc.Ifx.Querying.Serialization;
@@ -18,15 +17,18 @@ using Polly.CircuitBreaker;
 using Polly.Retry;
 using System.Threading.RateLimiting;
 
-namespace vc.Ifx.Proxy.Interceptors;
+using vc.Ifx.Pipeline;
+using vc.Ifx.Proxy;
 
-/// <summary>Records operation status and deterministically ends/disposes spans.</summary>
-public sealed class TracingInterceptor(ITracer tracer) : IInterceptor
+namespace vc.Ifx.Pipeline.Interceptors.Authorization;
+
+/// <summary>Authorizes before executing the continuation.</summary>
+public sealed class AuthInterceptor(IAuthorizationService auth) : IInterceptor
 {
-    private readonly ITracer tracer = tracer ?? throw new ArgumentNullException(nameof(tracer));
+    private readonly IAuthorizationService auth = auth ?? throw new ArgumentNullException(nameof(auth));
 
     /// <inheritdoc />
-    public int Order => 0;
+    public int Order => -200;
 
     /// <inheritdoc />
     public Task<TResponse> InvokeAsync<TRequest, TResponse>(TRequest request, Func<TRequest, Task<TResponse>> next)
@@ -38,30 +40,8 @@ public sealed class TracingInterceptor(ITracer tracer) : IInterceptor
         where TRequest : IRequest<TResponse>
     {
         PipelineGuard.Call(request, next, cancellationToken);
-        string name = typeof(TRequest).Name;
-        using var span = tracer.StartSpan(name);
-        try
-        {
-            span.SetTag("request.type", name);
-            span.SetTag("correlation.id", vc.Ifx.Pipeline.Correlation.CurrentId ?? Guid.NewGuid().ToString("N"));
-            var response = await next(request, cancellationToken).ConfigureAwait(false);
-            span.SetTag("status", "success");
-            return response;
-        }
-        catch (OperationCanceledException)
-        {
-            span.SetTag("status", "canceled");
-            throw;
-        }
-        catch (Exception exception)
-        {
-            span.SetTag("status", "error");
-            span.SetTag("error.message", exception.Message);
-            throw;
-        }
-        finally
-        {
-            span.End();
-        }
+        await auth.AuthorizeAsync(request, cancellationToken).ConfigureAwait(false);
+        cancellationToken.ThrowIfCancellationRequested();
+        return await next(request, cancellationToken).ConfigureAwait(false);
     }
 }

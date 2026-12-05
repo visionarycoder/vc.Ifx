@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Interceptors.Logging;
+using vc.Ifx.Proxy.Interceptors.Observability;
 using LoggingRegistration = vc.Ifx.Proxy.Interceptors.Logging.LoggingInterceptorExtensions;
 
 namespace vc.Ifx.UnitTests.Aggregator;

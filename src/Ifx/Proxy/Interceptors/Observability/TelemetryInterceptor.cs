@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 
 using System.Diagnostics;
 
-namespace vc.Ifx.Proxy.Interceptors.Telemetry;
+namespace vc.Ifx.Proxy.Interceptors.Observability;
 
 /// <summary>
 /// Telemetry interceptor that creates activities and tracks proxy operations.

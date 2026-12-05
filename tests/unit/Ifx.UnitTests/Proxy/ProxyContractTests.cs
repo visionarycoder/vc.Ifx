@@ -5,7 +5,7 @@ using Moq;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Exceptions;
 using vc.Ifx.Proxy.Interceptors.Caching;
-using vc.Ifx.Proxy.Interceptors.Retries;
+using vc.Ifx.Proxy.Interceptors.Resilience;
 
 namespace vc.Ifx.UnitTests.Proxy;
 
@@ -113,6 +113,8 @@ public sealed class ProxyContractTests
 
     private sealed class ReplacingInterceptor(ProxyContext replacement) : IInterceptor
     {
+        public int Order => 0;
+
         public Task<ProxyResponse<T>> InvokeAsync<T>(ProxyContext context, ProxyDelegate<T> next, CancellationToken cancellationToken = default)
             => next(replacement, cancellationToken);
     }

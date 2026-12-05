@@ -21,9 +21,8 @@ membership list travel as ordinary JSON.
 {"version":1,"operator":"And","conditions":[{"property":"IsOpen","operator":"Equal","value":true},{"property":"Id","operator":"In","values":[2,5]}]}
 ```
 
-The reader also accepts the earlier `$type` node contract. Upgrade readers first.
-Use `BuildNode()` or `ToFilterNode()` to emit legacy nodes during migration.
-Older readers cannot interpret new operations such as member comparisons.
+Ifx 5.0 reads and writes the versioned FilterSpec format. Convert any persisted
+`$type` filter payloads using a 4.x reader before upgrading.
 
 ```csharp
 using vc.Ifx.Filtering;

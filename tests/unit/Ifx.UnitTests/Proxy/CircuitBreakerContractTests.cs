@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Logging.Abstractions;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Exceptions;
-using vc.Ifx.Proxy.Interceptors.Retries;
+using vc.Ifx.Proxy.Interceptors.Resilience;
 
 namespace vc.Ifx.UnitTests.Proxy;
 

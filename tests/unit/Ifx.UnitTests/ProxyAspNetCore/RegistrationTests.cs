@@ -8,12 +8,11 @@ using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors;
 using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Authentication;
 using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Security;
 using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors.Security.Web;
-using vc.Ifx.Proxy.Interceptors;
 using vc.Ifx.Proxy.Interceptors.Auditing;
 using vc.Ifx.Proxy.Interceptors.Authentication;
 using vc.Ifx.Proxy.Interceptors.Authentication.Jwt;
 using vc.Ifx.Proxy.Interceptors.Caching;
-using vc.Ifx.Proxy.Interceptors.Retries;
+using vc.Ifx.Proxy.Interceptors.Resilience;
 using vc.Ifx.Proxy.Interceptors.Security;
 using vc.Ifx.Secrets;
 

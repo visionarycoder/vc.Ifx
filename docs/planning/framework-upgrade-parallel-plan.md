@@ -20,6 +20,25 @@ Notes: Verify a clean package consumer, make SQL Server an additional release
 gate, add per-operation cache-hit auditing, and exercise publication restart
 after delivery. The legacy FilterSpec wire removal is tracked in the 5.0 branch.
 
+### Durable SQLite revision fencing, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex
+Updated: 2026-12-04
+Notes: Add private generations and guarded revision commits. Verify a competing
+advance, stale retries, and publication isolation across independent connections.
+The coordinated runtime continues to own authenticated admission and effects.
+
+### Ifx 5.0 interceptor contract and layout, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex
+Updated: 2026-12-04
+Notes: Owner approved removing the order wrapper, requiring explicit order,
+and moving interceptors to their owning capabilities. Both default pipelines
+apply the shared stable order. Proxy timing wraps the built-in policies and
+covers retries. Record release verification against the candidate revision.
+
 ### Ifx 4.0.1 documentation, layout and interceptor review, 2026-12-04
 
 Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete

@@ -1,7 +1,11 @@
 using Microsoft.Extensions.Logging;
 using Polly;
 using vc.Ifx.Pipeline;
-using vc.Ifx.Proxy.Interceptors;
+using vc.Ifx.Pipeline.Interceptors.Authorization;
+using vc.Ifx.Pipeline.Interceptors.Caching;
+using vc.Ifx.Pipeline.Interceptors.Logging;
+using vc.Ifx.Pipeline.Interceptors.Observability;
+using vc.Ifx.Pipeline.Interceptors.Resilience;
 
 namespace vc.Ifx.UnitTests.Pipeline;
 

@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 using Polly;
 using Polly.CircuitBreaker;
 
-namespace vc.Ifx.Proxy.Interceptors.Retries;
+namespace vc.Ifx.Proxy.Interceptors.Resilience;
 
 /// <summary>Preserves consecutive-failure breaker semantics through Polly's compatibility policy.</summary>
 public sealed class CircuitBreakerInterceptor : IInterceptor

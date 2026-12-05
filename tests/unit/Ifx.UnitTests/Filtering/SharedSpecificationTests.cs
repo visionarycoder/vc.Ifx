@@ -12,11 +12,11 @@ public sealed class SharedSpecificationTests
     {
         int minimum = 2;
         var current = new FilterSpec<Row>(row => row.Id >= minimum && row.Name.StartsWith("a"));
-        string wire = JsonSerializer.Serialize(current.ToFilterNode());
+        string wire = JsonSerializer.Serialize(current);
         minimum = 100;
-        FilterNode restored = JsonSerializer.Deserialize<FilterNode>(wire)!;
+        FilterSpec<Row> restored = JsonSerializer.Deserialize<FilterSpec<Row>>(wire)!;
         Row[] rows = [new(1, "alpha"), new(2, "alpha"), new(3, "beta")];
-        FilterSpec<Row>.FromFilterNode(restored).Apply(rows).Should().Equal(rows[1]);
+        restored.Apply(rows).Should().Equal(rows[1]);
         wire.Should().NotContain("Expression").And.NotContain("IQueryable");
     }
 
