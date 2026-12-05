@@ -373,6 +373,17 @@ Its P2-00 handoff gate prevents implementation from overlapping this plan's acti
 verification. A primitives integration-package split has a separate major-version approval
 gate. This link does not change any current workstream's ownership or completion status.
 
+### Trusted NuGet publishing, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-04
+Notes: Align five package IDs with the vc.* publishing policy and use GitHub OIDC
+for stable NuGet.org releases. Local checks passed for package metadata in five
+source projects, 31 artifact-manifest regressions, workflow structure, and
+instruction consistency against pinned Agentic skills. Compiler consumption and
+hosted verification belong to the candidate CI run.
+
 ## Status Protocol
 
 Use exactly one active status per project or gate.

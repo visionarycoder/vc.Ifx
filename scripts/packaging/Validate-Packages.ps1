@@ -27,16 +27,18 @@ $projects = @(Get-ChildItem (Join-Path $RepositoryRoot 'src') -Recurse -Filter '
     Where-Object FullName -NotMatch '[/\\](bin|obj)[/\\]' | Sort-Object FullName)
 Assert-PackageRule ($projects.Count -gt 0) 'No source package projects discovered.'
 $projects = @($projects | Where-Object { [xml] $definition = Get-Content -LiteralPath $_.FullName -Raw; $null -eq $definition.SelectSingleNode('//IsPackable[text()="false"]') })
+$projectPackageIds = @($projects | ForEach-Object { "vc.$($_.BaseName)" })
 foreach ($id in $PackageId) {
-    Assert-PackageRule ($projects.BaseName -contains $id) "Unknown package: $id"
+    Assert-PackageRule ($projectPackageIds -contains $id) "Unknown package: $id"
 }
-if ($PackageId.Count -gt 0) { $projects = @($projects | Where-Object BaseName -In $PackageId) }
+if ($PackageId.Count -gt 0) { $projects = @($projects | Where-Object { "vc.$($_.BaseName)" -in $PackageId }) }
 
+$compilerExtensions = @('Ifx.Roslyn.Analyzers', 'Ifx.Roslyn.CodeFixes', 'Ifx.Roslyn.Generators')
 foreach ($project in $projects) {
     Write-Host "Checking $($project.BaseName)"
-    $evaluation = Invoke-DotNet @('msbuild', $project.FullName, '-getProperty:PackageId,PackageVersion,Description,PackageTags,PackageReadmeFile,PackageLicenseExpression,RepositoryUrl,IncludeSymbols,SymbolPackageFormat,PublishRepositoryUrl,IsPackable', '-getItem:ProjectReference,PackageReference') | ConvertFrom-Json
+    $evaluation = Invoke-DotNet @('msbuild', $project.FullName, '-getProperty:PackageId,PackageVersion,AssemblyName,Description,PackageTags,PackageReadmeFile,PackageLicenseExpression,RepositoryUrl,IncludeSymbols,SymbolPackageFormat,PublishRepositoryUrl,IsPackable', '-getItem:ProjectReference,PackageReference') | ConvertFrom-Json
     $properties = $evaluation.Properties
-    Assert-PackageRule ($properties.PackageId -eq $project.BaseName) "Incorrect PackageId: $($project.Name)"
+    Assert-PackageRule ($properties.PackageId -ceq "vc.$($project.BaseName)") "Incorrect PackageId: $($project.Name)"
     foreach ($property in @('Description', 'PackageTags', 'PackageReadmeFile', 'RepositoryUrl')) {
         Assert-PackageRule (-not [string]::IsNullOrWhiteSpace($properties.$property)) "Missing $property in $($project.Name)"
     }
@@ -46,12 +48,13 @@ foreach ($project in $projects) {
     Assert-PackageRule ($properties.PackageLicenseExpression -eq 'MIT') 'Expected MIT license expression.'
     Assert-PackageRule ($properties.IncludeSymbols -eq 'true' -and $properties.SymbolPackageFormat -eq 'snupkg' -and $properties.PublishRepositoryUrl -eq 'true') 'Source Link/symbol settings are disabled.'
     $publicDependencies = @()
+    $isCompilerExtension = $properties.AssemblyName -in $compilerExtensions
     foreach ($reference in $evaluation.Items.ProjectReference) {
-        $dependencyId = [IO.Path]::GetFileNameWithoutExtension($reference.FullPath)
-        Assert-PackageRule ($project.BaseName -eq 'vc.Ifx' -or $dependencyId -ne 'vc.Ifx') 'Small package references aggregator.'
-        if ($project.BaseName -notin @('vc.Ifx.Analyzers', 'vc.Ifx.CodeFixes', 'vc.Ifx.Generators', 'Ifx.Roslyn.Analyzers', 'Ifx.Roslyn.CodeFixes', 'Ifx.Roslyn.Generators')) { $publicDependencies += $dependencyId }
+        $dependencyId = "vc.$([IO.Path]::GetFileNameWithoutExtension($reference.FullPath))"
+        Assert-PackageRule ($properties.PackageId -eq 'vc.Ifx' -or $dependencyId -ne 'vc.Ifx') 'Small package references aggregator.'
+        if (-not $isCompilerExtension) { $publicDependencies += $dependencyId }
     }
-    if ($project.BaseName -notin @('vc.Ifx.Analyzers', 'vc.Ifx.CodeFixes', 'vc.Ifx.Generators', 'Ifx.Roslyn.Analyzers', 'Ifx.Roslyn.CodeFixes', 'Ifx.Roslyn.Generators')) {
+    if (-not $isCompilerExtension) {
         foreach ($reference in $evaluation.Items.PackageReference) {
             $privateAssets = $reference.PSObject.Properties['PrivateAssets']
             if ($null -eq $privateAssets -or $privateAssets.Value -ne 'all') { $publicDependencies += $reference.Identity }
@@ -62,7 +65,7 @@ foreach ($project in $projects) {
     }
     if (-not $MetadataOnly) {
         $archivePath = Join-Path $PackageDirectory "$($properties.PackageId).$($properties.PackageVersion).nupkg"
-        Test-PackageArchive -Path $archivePath -PackageId $properties.PackageId -ReadmePath $readmePath -RequiredDependencies $publicDependencies
+        Test-PackageArchive -Path $archivePath -PackageId $properties.PackageId -AssemblyName $properties.AssemblyName -ReadmePath $readmePath -RequiredDependencies $publicDependencies
     }
 }
 

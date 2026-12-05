@@ -2,7 +2,7 @@
 title: Branching Strategy Playbook
 doc_type: guide
 status: active
-last_updated: 2026-09-10
+last_updated: 2026-12-04
 ---
 
 # Branching Strategy Playbook
@@ -20,7 +20,7 @@ automatic alpha/preview/RC version derived from a branch name.
 | Manual dispatch | Complete quality job | None |
 | Push to main | Complete quality job | GitHub Packages |
 | Push of a matching stable vX.Y.Z tag | Complete quality job and version check | NuGet.org |
-| Push to another branch | No push trigger in this workflow | None |
+| Push to another branch | Instruction consistency | None |
 
 The tag trigger is broader than the release policy: the quality job rejects tags
 that are not stable `vX.Y.Z` or do not match every package's evaluated version.
@@ -50,12 +50,11 @@ Tags never assign or rewrite versions. Both feeds use `--skip-duplicate`, so
 reusing a version cannot overwrite an existing package. Choose a new version for
 changed package contents.
 
-Publication uses only validated archives from the same workflow run. The publishing
-job rechecks the exact manifest before publishing; it does not rebuild or execute
-repository scripts. GitHub Packages needs repository-token publishing permission;
-NuGet.org needs `NUGET_API_KEY`. Actual hosted execution, permissions, and required
-checks remain external acceptance items in the
-[local checkpoint](../planning/local-verification-20260910.md).
+Each publishing job rechecks the exact manifest of the archives validated in
+the same workflow run. The main-branch job uses the repository token for GitHub
+Packages. The stable-tag job uses Trusted Publishing to exchange its GitHub OIDC
+token for a short-lived NuGet.org API key. See the [release checklist](release-checklist.md)
+for the policy binding and release verification.
 
 ## Changelog
 
