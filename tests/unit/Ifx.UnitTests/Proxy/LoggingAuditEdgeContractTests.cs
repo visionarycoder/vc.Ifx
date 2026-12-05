@@ -1,15 +1,55 @@
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
+using vc.Ifx.Hosting.AspNetCore.Proxies.Interceptors;
 using vc.Ifx.Proxy;
 using vc.Ifx.Proxy.Interceptors.Auditing;
 using vc.Ifx.Proxy.Interceptors.Logging;
+using vc.Ifx.Proxy.Interceptors.Caching;
+using vc.Ifx.Proxy.Interceptors.Security;
 
 namespace vc.Ifx.UnitTests.Proxy;
 
 [TestClass]
 public sealed class LoggingAuditEdgeContractTests
 {
+    [TestMethod]
+    public async Task CacheHitAuditingRunsAfterAuthorizationAndRecordsEachOptedInCallOnce()
+    {
+        var response = ProxyResponse<string>.Success("cached");
+        var cache = new Mock<IProxyCache>();
+        cache.SetupSequence(provider => provider.GetAsync<string>("key", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(response).ReturnsAsync(response).ReturnsAsync((ProxyResponse<string>?)null);
+        var key = new Mock<ICacheKeyProvider>();
+        key.Setup(provider => provider.GenerateKey(It.IsAny<ProxyContext>())).Returns("key");
+        var policy = new Mock<ICachePolicyProvider>();
+        policy.Setup(provider => provider.GetPolicy(It.IsAny<ProxyContext>())).Returns(new CachePolicy());
+        policy.Setup(provider => provider.ShouldCache(It.IsAny<ProxyContext>())).Returns(true);
+        var authorization = new Mock<IProxyAuthorizationPolicy>();
+        authorization.Setup(provider => provider.IsAuthorizedAsync(It.IsAny<ProxyContext>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync((ProxyContext context, CancellationToken _) => context.OperationName != "denied");
+        var sink = new Mock<IAuditSink>();
+        var transport = new Mock<IProxyTransport>();
+        transport.Setup(item => item.SendCoreAsync<string>(It.IsAny<ProxyContext>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(ProxyResponse<string>.Success("transport"));
+        var services = new ServiceCollection();
+        services.AddSingleton(cache.Object).AddSingleton(key.Object).AddSingleton(policy.Object)
+            .AddSingleton(authorization.Object).AddSingleton(sink.Object).AddInterceptor<SecurityInterceptor>()
+            .AddCachingInterceptor().AddCacheHitAuditing().AddCacheHitAuditing();
+        using var provider = services.BuildServiceProvider();
+        var pipeline = new DefaultProxyPipeline(provider.GetServices<IInterceptor>(), transport.Object);
+
+        Assert.IsFalse((await pipeline.SendAsync<string>(new ProxyContext { OperationName = "denied", AuditCacheHits = true })).IsSuccess);
+        Assert.AreSame(response, await pipeline.SendAsync<string>(new ProxyContext()));
+        sink.Verify(item => item.WriteAsync(It.IsAny<AuditRecord>(), It.IsAny<CancellationToken>()), Times.Never);
+        Assert.AreSame(response, await pipeline.SendAsync<string>(new ProxyContext { AuditCacheHits = true }));
+        sink.Verify(item => item.WriteAsync(It.IsAny<AuditRecord>(), It.IsAny<CancellationToken>()), Times.Once);
+        Assert.IsTrue((await pipeline.SendAsync<string>(new ProxyContext { AuditCacheHits = true })).IsSuccess);
+        sink.Verify(item => item.WriteAsync(It.IsAny<AuditRecord>(), It.IsAny<CancellationToken>()), Times.Exactly(2));
+        transport.Verify(item => item.SendCoreAsync<string>(It.IsAny<ProxyContext>(), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
     [TestMethod]
     public async Task CancellationIsRecordedWithoutReplacingTheOriginalException()
     {

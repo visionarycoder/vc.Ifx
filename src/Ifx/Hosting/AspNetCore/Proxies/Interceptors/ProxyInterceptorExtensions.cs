@@ -178,6 +178,14 @@ public static class ProxyInterceptorExtensions
         return services;
     }
 
+    /// Registers auditing before caching for operations that set ProxyContext.AuditCacheHits.
+    public static IServiceCollection AddCacheHitAuditing(this IServiceCollection services)
+    {
+        services.AddAuditingInterceptor();
+        services.TryAddTransient<AuditingInterceptor>();
+        return services.AddInterceptor<CacheHitAuditingInterceptor>();
+    }
+
     /// Adds an audit sink.
     public static IServiceCollection AddAuditSink<TSink>(this IServiceCollection services)
         where TSink : class, IAuditSink

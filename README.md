@@ -5,6 +5,12 @@
 
 vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for application teams. It is a library and tooling repository; it does not contain an application host. Consumers select and reference the packages their applications require.
 
+## Changes in 4.2.0
+
+Operations can opt in to auditing authorized cache hits. Release checks exercise
+SQL Server query execution and restore the candidate package in a sample project.
+The integration suite covers journal recovery after delivery and before confirmation.
+
 ## Changes in 4.1.0
 
 The SQLite revision journal now supports ordered history reads and an additive evidence-aware publication confirmation. A caller can persist the independently verified destination revision alongside confirmation of the committed content digest in one transaction. Existing callers and namespaces are unchanged. See the [storage guide](src/Ifx/Storage/README.md).
@@ -102,7 +108,7 @@ All startup hooks direct agents to the repository's canonical guidance in [AGENT
 
 The shared compiler package and assembly have moved from `Ifx.Roslyn` to `Ifx.Roslyn.Core`. Update direct references and imports to `vc.Ifx.Roslyn.Core` and `vc.Ifx.Roslyn.Core.Diagnostics`, then rebuild. Analyzer, generator, code fix and reporting project names are unchanged.
 
-The centrally configured package version is **4.1.0** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
+The centrally configured package version is **4.2.0** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
 
 ## Consume a package
 
@@ -110,7 +116,7 @@ Add the package reference that matches your application. For example:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Ifx" Version="4.0.1" />
+  <PackageReference Include="Ifx" Version="4.2.0" />
 </ItemGroup>
 ```
 

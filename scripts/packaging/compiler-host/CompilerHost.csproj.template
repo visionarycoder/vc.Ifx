@@ -8,9 +8,11 @@
     <IsPackable>false</IsPackable>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
-    <RestoreSources>https://api.nuget.org/v3/index.json</RestoreSources>
+    <RestorePackagesPath>$(MSBuildProjectDirectory)/obj/packages</RestorePackagesPath>
+    <RestoreSources>$(IfxPackageSource);https://api.nuget.org/v3/index.json</RestoreSources>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Ifx" Version="[$(IfxPackageVersion)]" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="$(HostRoslynVersion)" />
   </ItemGroup>
 </Project>

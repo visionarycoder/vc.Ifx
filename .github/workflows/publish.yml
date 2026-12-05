@@ -90,12 +90,53 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  sql-server:
+    name: SQL Server query conformance
+    needs: instructions
+    if: >-
+      github.event_name == 'workflow_dispatch' || github.event_name == 'merge_group' ||
+      github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+      - name: Start SQL Server
+        shell: bash
+        run: |
+          password="Ifx!$(openssl rand -hex 16)"
+          echo "::add-mask::$password"
+          docker run --detach --name ifx-sql-server --publish 127.0.0.1:1433:1433 \
+            --env ACCEPT_EULA=Y --env "MSSQL_SA_PASSWORD=$password" \
+            mcr.microsoft.com/mssql/server:2022-latest
+          for attempt in {1..60}; do
+            if docker exec --env "SQLCMDPASSWORD=$password" ifx-sql-server \
+              /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q 'SELECT 1' >/dev/null 2>&1; then
+              echo "IFX_SQLSERVER_CONNECTION=Server=127.0.0.1,1433;User ID=sa;Password=$password;Encrypt=True;TrustServerCertificate=True" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs ifx-sql-server
+          exit 1
+      - name: Verify QuerySpec against SQL Server
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force .nupkgs | Out-Null
+          ./scripts/Invoke-FrameworkTests.ps1 -Configuration Release -WarningsAsErrors `
+            -Project tests/integration/Ifx.IntegrationTests/Ifx.IntegrationTests.csproj `
+            -Filter 'FullyQualifiedName~QuerySpecSqlServerIntegrationTests'
+
   publish:
     name: Publish validated packages
-    needs: [instructions, quality]
+    needs: [instructions, quality, sql-server]
     if: >-
       github.event_name == 'push' && needs.instructions.result == 'success' &&
-      needs.quality.result == 'success' &&
+      needs.quality.result == 'success' && needs.sql-server.result == 'success' &&
       (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-24.04
     timeout-minutes: 15

@@ -11,6 +11,15 @@ last_updated: 2026-12-04
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
 
+### Ifx 4.2 package, SQL Server, cache auditing and recovery, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex
+Updated: 2026-12-04
+Notes: Verify a clean package consumer, make SQL Server an additional release
+gate, add per-operation cache-hit auditing, and exercise publication restart
+after delivery. The legacy FilterSpec wire removal is tracked in the 5.0 branch.
+
 ### Ifx 4.0.1 documentation, layout and interceptor review, 2026-12-04
 
 Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete

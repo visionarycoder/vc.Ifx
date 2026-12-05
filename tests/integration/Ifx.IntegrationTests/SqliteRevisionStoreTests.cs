@@ -1,4 +1,6 @@
 using System.Data;
+using System.Security.Cryptography;
+using System.Text;
 using Microsoft.Data.Sqlite;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using vc.Ifx.Storage.Sqlite;
@@ -8,6 +10,70 @@ namespace vc.Ifx.IntegrationTests;
 [TestClass]
 public sealed class SqliteRevisionStoreTests
 {
+    [TestMethod]
+    public void RestartAfterDeliveryReusesDestinationRevisionAndConfirmsVerifiedContent()
+    {
+        var workspace = Directory.CreateTempSubdirectory("ifx-publication-");
+        try
+        {
+            string settings = new SqliteConnectionStringBuilder
+            {
+                DataSource = Path.Combine(workspace.FullName, "journal.db"),
+                Pooling = false
+            }.ToString();
+            string destination = Directory.CreateDirectory(Path.Combine(workspace.FullName, "destination")).FullName;
+            RecordRevision original;
+            using (var connection = new SqliteConnection(settings))
+            {
+                connection.Open();
+                var journal = new SqliteRevisionStore(connection);
+                journal.Initialize();
+                original = journal.Commit("stream", 0, "request", "delivered content");
+                using var legacySchema = connection.CreateCommand();
+                legacySchema.CommandText = "DROP TABLE IfxPublicationEvidence";
+                legacySchema.ExecuteNonQuery();
+                Deliver(journal.NextPublication()!, destination);
+                // Stop the host after delivery and before it can record confirmation.
+            }
+
+            using var reopened = new SqliteConnection(settings);
+            reopened.Open();
+            var restored = new SqliteRevisionStore(reopened);
+            restored.Initialize();
+            Assert.IsNull(restored.ReadPublicationRevision(original.RequestId));
+            var replay = restored.NextPublication()!;
+            Assert.AreEqual(original, replay);
+            Assert.AreEqual(original, restored.Commit("stream", 0, original.RequestId, original.Content));
+
+            string destinationRevision = Deliver(replay, destination);
+            string digest = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(destination, destinationRevision))));
+            Assert.AreEqual(original.Sha256, digest);
+            restored.ConfirmPublication(replay.RequestId, destinationRevision, digest);
+            restored.ConfirmPublication(replay.RequestId, destinationRevision, digest);
+            Assert.AreEqual(destinationRevision, restored.ReadPublicationRevision(replay.RequestId));
+            Assert.IsNull(restored.NextPublication());
+            CollectionAssert.AreEqual(new[] { destinationRevision }, Directory.GetFiles(destination).Select(Path.GetFileName).ToArray());
+        }
+        finally
+        {
+            workspace.Delete(recursive: true);
+        }
+    }
+
+    private static string Deliver(RecordRevision receipt, string destination)
+    {
+        string revision = receipt.RequestId + ".revision";
+        string path = Path.Combine(destination, revision);
+        if (!File.Exists(path))
+        {
+            using var output = new FileStream(path, FileMode.CreateNew, FileAccess.Write);
+            output.Write(Encoding.UTF8.GetBytes(receipt.Content));
+            output.Flush(flushToDisk: true);
+        }
+
+        return revision;
+    }
+
     [TestMethod]
     public void RestartPreservesHistoryReceiptsAndPublicationOrder()
     {
