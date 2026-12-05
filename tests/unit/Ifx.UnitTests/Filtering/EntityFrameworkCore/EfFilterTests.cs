@@ -2,7 +2,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Data.Sqlite;
 using System.Linq.Expressions;
 using vc.Ifx.Filtering;
+using vc.Ifx.Querying;
 using vc.Ifx.Querying.EntityFrameworkCore.Filtering;
+using vc.Ifx.Querying.EntityFrameworkCore.Specifications;
 
 namespace vc.Ifx.UnitTests.Filtering.EntityFrameworkCore;
 
@@ -92,6 +94,28 @@ public sealed class EfFilterTests
     }
 
     [TestMethod]
+    public async Task ProjectedEntitiesKeepRegisteredIncludesAndTracking()
+    {
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        await using var context = new CustomersContext(new DbContextOptionsBuilder<CustomersContext>().UseSqlite(connection).Options);
+        await context.Database.EnsureCreatedAsync();
+        context.Customers.AddRange(Data());
+        await context.SaveChangesAsync();
+        context.ChangeTracker.Clear();
+        var spec = QuerySpec<Customer>.For(context.Customers).Where(customer => customer.Id == 2)
+            .Include(customer => customer.Orders);
+
+        var projected = await spec.Select(customer => new { Entity = customer }).ToListAsync();
+        projected.Single().Entity.Orders.Select(order => order.Total).Should().Equal(100);
+        context.ChangeTracker.Entries().Should().BeEmpty();
+
+        var tracked = await spec.AsTracking().Select(customer => new { Entity = customer }).ToListAsync();
+        tracked.Single().Entity.Orders.Select(order => order.Total).Should().Equal(100);
+        context.ChangeTracker.Entries().Should().HaveCount(2);
+    }
+
+    [TestMethod]
     public async Task RelationalProviderTranslatesFiltersWithoutClientFallback()
     {
         await using var connection = new SqliteConnection("Data Source=:memory:");
@@ -127,6 +151,9 @@ public sealed class EfFilterTests
             .OrderBy(customer => customer.Id).Skip(1).Take(1);
         paged.ToQueryString().Should().Contain("LIMIT");
         (await paged.Select(customer => customer.Name).SingleAsync()).Should().Be("Beta");
+        var scalar = QuerySpec<int>.For(context.Customers.Select(customer => customer.Id))
+            .Where(id => id == 2).Select(id => id * 10);
+        (await scalar.ToListAsync()).Should().Equal(20);
         using var canceled = new CancellationTokenSource();
         canceled.Cancel();
         Func<Task> execute = () => paged.ToArrayAsync(canceled.Token);

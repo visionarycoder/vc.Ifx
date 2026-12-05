@@ -178,7 +178,7 @@ internal sealed class QueryPlan<T>
     /// <summary>
     /// Builds filter + seek predicate (if a cursor was supplied) + ordering, and applies
     /// <paramref name="take"/> as the lookahead limit. Internal so execution
-    /// extensions (e.g. <c>Ifx.FilterSpec.EntityFrameworkCore</c>) can layer provider-specific
+    /// extensions in EF Core can layer provider-specific
     /// concerns (<c>AsNoTracking</c>, <c>Include</c>, async execution) on top without duplicating
     /// the seek-predicate logic.
     /// </summary>
@@ -191,7 +191,7 @@ internal sealed class QueryPlan<T>
         return ToUnpagedQueryable().Take(take);
     }
 
-    private static Expression Compare(Expression member, Expression value, SortDirection direction)
+    private static BinaryExpression Compare(Expression member, Expression value, SortDirection direction)
     {
         if (member.Type == typeof(string) || member.Type == typeof(Guid))
         {
@@ -226,8 +226,10 @@ internal sealed class QueryPlan<T>
         Expression seek = Compare(members[^1], constants[^1], effective[^1].Direction);
         for (int i = effective.Count - 2; i >= 0; i--)
         {
-            Expression tie = Expression.AndAlso(Expression.Equal(members[i], constants[i]), seek);
-            seek = Expression.OrElse(Compare(members[i], constants[i], effective[i].Direction), tie);
+            BinaryExpression comparison = Compare(members[i], constants[i], effective[i].Direction);
+            // Use the ordering comparison for ties as well, including culture-sensitive strings.
+            Expression tie = Expression.AndAlso(Expression.Equal(comparison.Left, comparison.Right), seek);
+            seek = Expression.OrElse(comparison, tie);
         }
         return Expression.Lambda<Func<T, bool>>(seek, parameter);
     }
