@@ -9,6 +9,37 @@ namespace vc.Ifx.IntegrationTests;
 public sealed class SqliteRevisionStoreTests
 {
     [TestMethod]
+    public void GuardedCommitFencesStaleOwnersAcrossConnections()
+    {
+        using var first = new SqliteConnection("Data Source=guarded-revisions;Mode=Memory;Cache=Shared;Pooling=False");
+        first.Open();
+        using var second = new SqliteConnection(first.ConnectionString);
+        second.Open();
+        var store = new SqliteRevisionStore(first);
+        store.Initialize();
+        var successor = new SqliteRevisionStore(second);
+        Assert.AreEqual(0, store.ReadFence("authority"));
+        Assert.AreEqual(1, store.AdvanceFence("authority", 0));
+        Assert.Throws<DBConcurrencyException>(() => successor.AdvanceFence("authority", 0));
+        Assert.IsNull(store.NextPublication());
+        var receipt = store.CommitIfCurrent("authority", 1, "work", 0, "request-a", "accepted");
+        Assert.AreEqual(receipt, store.CommitIfCurrent("authority", 1, "work", 0, "request-a", "accepted"));
+
+        Assert.AreEqual(2, successor.AdvanceFence("authority", 1));
+        Assert.AreEqual(2, store.ReadFence("authority"));
+        Assert.AreEqual(receipt, successor.NextPublication());
+        Assert.Throws<DBConcurrencyException>(() =>
+            store.CommitIfCurrent("authority", 1, "work", 0, "request-a", "accepted"));
+        Assert.Throws<DBConcurrencyException>(() =>
+            store.CommitIfCurrent("authority", 1, "work", 1, "request-b", "stale"));
+        Assert.Throws<DBConcurrencyException>(() =>
+            store.CommitIfCurrent("missing", 1, "work", 1, "request-b", "missing"));
+        Assert.AreEqual(receipt, successor.Receipt("request-a"));
+        Assert.IsNull(successor.Receipt("request-b"));
+        Assert.AreEqual(2, successor.CommitIfCurrent("authority", 2, "work", 1, "request-b", "accepted").Revision);
+    }
+
+    [TestMethod]
     public void RestartPreservesHistoryReceiptsAndPublicationOrder()
     {
         string file = Path.GetTempFileName();
