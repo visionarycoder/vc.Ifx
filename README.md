@@ -5,6 +5,19 @@
 
 vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for application teams. It is a library and tooling repository; it does not contain an application host. Consumers select and reference the packages their applications require.
 
+## Changes in 5.0.2
+
+### Temporal API
+
+Import `vc.Ifx.Temporal` for `IClock`. Use `Months.January` and the other named
+catalog values for calendar months. `Months.FromName` accepts full and abbreviated
+names, and `Months.FromOrdinal` looks up by number. `Month` carries the month data
+and can still be restored from its ordinal in existing JSON.
+
+Roslyn diagnostics use four-digit `VC` IDs. `VC3601` checks VBD layer
+dependencies in consuming builds. Mapper generation handles name collisions
+and inaccessible setters. See the [diagnostic catalog](docs/roslyn/diagnostic-catalog.md).
+
 ## Changes in 5.0.1
 
 FilterSpec preserves CLR conversions of captured values. QuerySpec cursor pages
@@ -123,7 +136,7 @@ All startup hooks direct agents to the repository's canonical guidance in [AGENT
 
 Update existing package references to the IDs above. The shared compiler contracts package is `vc.Ifx.Roslyn.Core`. Use `vc.Ifx.Roslyn.Core` and `vc.Ifx.Roslyn.Core.Diagnostics` for its source imports.
 
-The centrally configured package version is **5.0.1** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `vc.Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
+The centrally configured package version is **5.0.2** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `vc.Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
 
 ## Consume a package
 
@@ -131,7 +144,7 @@ Add the package reference that matches your application. For example:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="vc.Ifx" Version="5.0.1" />
+  <PackageReference Include="vc.Ifx" Version="5.0.2" />
 </ItemGroup>
 ```
 

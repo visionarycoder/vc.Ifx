@@ -1,5 +1,5 @@
 using vc.Ifx;
-using vc.Ifx.Time;
+using vc.Ifx.Temporal;
 
 namespace vc.Ifx.UnitTests.Abstractions;
 

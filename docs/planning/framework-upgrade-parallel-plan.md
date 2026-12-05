@@ -2,7 +2,7 @@
 title: vc.Ifx Parallel Upgrade Plan
 doc_type: plan
 status: active
-last_updated: 2026-12-04
+last_updated: 2026-12-05
 ---
 
 # vc.Ifx Parallel Upgrade Plan
@@ -10,6 +10,18 @@ last_updated: 2026-12-04
 ## Goal
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
+
+### Temporal catalog and clock, 2026-12-04
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-05
+Notes: Moved the clock to Temporal, separated the month catalog from its DTO,
+and migrated repository callers and documentation. The owner directed keeping
+the pre-adoption changes in v5. The [quality run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47494661888)
+and [VBD validation](https://github.com/visionarycoder/vc.Ifx/actions/runs/47494661869)
+passed for `e0db8b7`. The combined candidate uses 5.0.2 and retains the pinned
+temporal API baseline. [PR #44](https://github.com/visionarycoder/vc.Ifx/pull/44)
 
 ### FilterSpec and QuerySpec correctness, 2026-12-04
 
@@ -44,14 +56,15 @@ of the combined changes with the package IDs and Trusted Publishing from PR #42.
 
 ### Framework rule names and numbers, 2026-12-04
 
-Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
 Owner: Codex (Ifx)
-Updated: 2026-12-04
-Notes: Give each framework diagnostic a four-digit VC ID in its rule family's
-range. Name rules after the behavior they check and migrate analyzer metadata,
-code fixes, configuration examples, tests and the diagnostic catalog.
-Fix mapper name collisions and inaccessible accessors, and enforce the agreed
-VBD layer dependencies in builds using the analyzer package.
+Updated: 2026-12-05
+Notes: Assigned four-digit VC IDs, named rules after their behavior and migrated
+analyzer metadata, code fixes, configuration examples, tests and documentation.
+Verified mapper collision and accessor fixes and the VBD layer rule in a
+package-installed consumer. The [quality run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47497971062)
+and [VBD validation](https://github.com/visionarycoder/vc.Ifx/actions/runs/47497971066)
+passed for `57583fb`. [PR #45](https://github.com/visionarycoder/vc.Ifx/pull/45)
 
 ### Suite runtime storage adoption, 2026-12-04
 
