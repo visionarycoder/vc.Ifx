@@ -68,3 +68,22 @@ reconcile its state and pending effects before starting a fresh generation.
 `Commit` is available for unfenced streams and must stay outside the worker
 boundary. The SQLite fence applies to this database, not to network calls or
 a restored copy of the database.
+
+### Suite runtime integration
+
+Use the [vc.Agentic delivery adapter](https://github.com/visionarycoder/vc.Agentic/tree/390f2f8ed4734315ec02913a8666ea8e5c01870f/samples/delivery)
+from the suite's adopted revision inside the protected Scribe host. Build it
+against the Ifx and Governance assemblies selected by the same framework lock.
+Keep one local delivery journal per suite across all worktrees. Only the host
+opens it. Other processes submit authenticated requests through the host.
+
+| Event | Host action |
+| --- | --- |
+| Installation or interrupted setup | Repeat `init` with the same suite and launch identity. Verify both intake receipts before activation. |
+| Authorized ownership handoff | Reconcile pending effects, then call `activate` with the observed generation. A lost response requires reconciliation before another advance. |
+| Work transition | Submit `advance` with the original request, independently observed controls and frozen evidence. Check the recorded revision on an uncertain result. |
+| Publication | Read `next`, deliver idempotently and verify the destination bytes independently before `confirm-at`. Compare `publication-revision` on retry. |
+
+[Messaging providers](../Messaging/README.md) can notify consumers of committed
+work. A transport acknowledgement alone cannot confirm publication. Keep the
+journal authoritative and deduplicate repeated notifications by request ID.

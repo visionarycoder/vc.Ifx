@@ -11,6 +11,15 @@ last_updated: 2026-12-04
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
 
+### Suite runtime storage adoption, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-04
+Notes: Reviewed the storage guide against SqliteRevisionStore and the delivery
+adapter. Local instruction, front matter, solution Markdown and C# layout checks
+passed, as did the Release runtime build. Documentation only. CI pending.
+
 ### Ifx 4.2 package, SQL Server, cache auditing and recovery, 2026-12-04
 
 Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
