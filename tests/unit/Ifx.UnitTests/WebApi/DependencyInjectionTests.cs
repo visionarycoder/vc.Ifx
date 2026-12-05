@@ -40,6 +40,27 @@ public sealed class DependencyInjectionTests
     }
 
     [TestMethod]
+    public void StandaloneRegistrationCoexistsWithWebApiWithoutDuplicatingTheHandler()
+    {
+        var services = new ServiceCollection().AddLogging();
+
+        Assert.AreSame(services, services.AddWebApiExceptionHandling(
+            options => options.Map<FormatException>(422, "Invalid content")));
+        services.AddWebApiExceptionHandling();
+
+        using var standalone = services.BuildServiceProvider();
+        standalone.GetServices<IExceptionHandler>().Should().ContainSingle().Which.Should().BeOfType<GlobalExceptionHandler>();
+        standalone.GetService<IWebApiResiliencePipelineFactory>().Should().BeNull();
+        standalone.GetRequiredService<IOptions<WebApiExceptionHandlingOptions>>().Value
+            .ExceptionMappings[typeof(FormatException)].StatusCode.Should().Be(422);
+
+        services.AddWebApi();
+        using var combined = services.BuildServiceProvider();
+        combined.GetServices<IExceptionHandler>().Should().ContainSingle().Which.Should().BeOfType<GlobalExceptionHandler>();
+        combined.GetRequiredService<IWebApiResiliencePipelineFactory>().Should().NotBeNull();
+    }
+
+    [TestMethod]
     public void ApplicationReplacementsAndConfigurationArePreserved()
     {
         var mapper = Mock.Of<IProblemDetailsExceptionMapper>();
@@ -80,6 +101,7 @@ public sealed class DependencyInjectionTests
     public void RegistrationAndMiddlewareRejectNull()
     {
         Assert.ThrowsExactly<ArgumentNullException>(() => WebApiServiceCollectionExtensions.AddWebApi(null!));
+        Assert.ThrowsExactly<ArgumentNullException>(() => WebApiServiceCollectionExtensions.AddWebApiExceptionHandling(null!));
         Assert.ThrowsExactly<ArgumentNullException>(() => WebApiServiceCollectionExtensions.UseWebApiExceptionHandling(null!));
     }
 }

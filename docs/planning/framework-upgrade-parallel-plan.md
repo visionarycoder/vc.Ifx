@@ -11,6 +11,22 @@ last_updated: 2026-12-04
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
 
+### ASP.NET Core and .NET MAUI exception handling, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (host exception handling)
+Updated: 2026-12-04
+Notes: Add standalone ASP.NET Core exception registration and MAUI exception
+reporting to the existing Ifx project and package. Parallel implementation owners
+are ASP.NET Core and MAUI. The independent test owner covers both host entry points.
+The Release build passed for both Ifx targets. The package and symbols validated,
+and a Windows MAUI app published against the packaged Ifx DLL. In-process MSTest
+passed 189 focused cases, and Coverlet reported zero uncovered changed lines or
+branches in the four measured source files. Reviewed the repository and scoped
+instructions against the host guides and API changes. The local VSTest data
+collector timed out, and offline restore blocked full solution verification.
+Hosted CI is pending. Mobile deployment requires a compatible package asset.
+
 ### Suite runtime storage adoption, 2026-12-04
 
 Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete

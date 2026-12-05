@@ -19,6 +19,7 @@ Install the `Ifx` NuGet package for the runtime and its integrations. The assemb
 | Dispatch a typed request locally or remotely | [Pipeline](Pipeline/README.md) and [gRPC](Transport/Grpc/README.md) |
 | Wrap transport calls in policies | [Proxy](Proxy/README.md), [interceptor inventory](Proxy/Interceptors/README.md) and [HTTP](Proxy/Http/README.md) |
 | Host endpoints or request-scoped adapters | [Web API](Hosting/AspNetCore/WebApi/README.md) and [ASP.NET Core proxies](Hosting/AspNetCore/Proxies/README.md) |
+| Report unhandled managed exceptions in a .NET MAUI app | [MAUI](Hosting/Maui/README.md) |
 | Read configuration and secrets | [Configuration](Configuration/ConfigurationProvider.cs), [Secrets](Secrets/README.md) and [Key Vault](Secrets/Azure/KeyVault/README.md) |
 | Exchange messages | [Messaging providers](Messaging/README.md) |
 | Read and write data | [Storage](Storage/README.md) and [archives](Archiving/README.md) |

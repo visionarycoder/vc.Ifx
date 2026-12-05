@@ -11,15 +11,30 @@ Register the ASP.NET Core exception middleware, HTTP status catalog and configur
 
 ## Hosting
 
+The default exception handler works with Minimal APIs and MVC controllers. It
+uses ASP.NET Core's exception middleware and produces Problem Details responses.
+
 ```csharp
 using vc.Ifx.Hosting.AspNetCore.WebApi.DependencyInjection;
 
-builder.Services.AddWebApi();
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddWebApiExceptionHandling();
+
 var app = builder.Build();
 app.UseWebApiExceptionHandling();
+app.MapGet("/", () => Results.Ok());
+app.Run();
 ```
 
-Register once. Defaults map ArgumentException to 400, UnauthorizedAccessException
+`AddWebApiExceptionHandling()` registers exception handling and Problem Details.
+`AddWebApi()` also registers the resilience services described below. Both use
+one default handler. Register application `IExceptionHandler` implementations
+first when they should handle specific exceptions before Ifx. The middleware
+emits native ASP.NET Core diagnostics for server errors handled by Ifx. An
+application can set `ExceptionHandlerOptions.SuppressDiagnosticsCallback` to
+choose its own diagnostics policy.
+
+Defaults map ArgumentException to 400, UnauthorizedAccessException
 to 403, and KeyNotFoundException to 404. Derived exceptions use the nearest mapped
 base type. Other failures return catalog 500 details. InvalidOperationException
 does not automatically mean 409; TimeoutException does not automatically mean
@@ -27,7 +42,7 @@ does not automatically mean 409; TimeoutException does not automatically mean
 statuses:
 
 ```csharp
-builder.Services.AddWebApi(options =>
+builder.Services.AddWebApiExceptionHandling(options =>
     options.Map<OrderConflictException>(409, "Conflict"));
 ```
 
@@ -56,7 +71,7 @@ were only assigned before throwing, default middleware fallback returns 500.
 
 Prefer normal authentication challenges, routing and protocol responses. For
 intentional exception mapping, register a trusted IProblemDetailsExceptionMapper
-before AddWebApi. During Map it can set the required headers AFTER reset from
+before the Ifx exception services. During Map it can set the required headers after reset from
 trusted host configuration, then return matching valid ProblemDetails. The
 application owns the actual schemes/protocols (including Connection: Upgrade
 where required for 426). No scheme is invented and no stale headers or framing
@@ -66,6 +81,26 @@ Started responses are left alone. HEAD writes no body. The registered Problem
 Details writer is preferred, with application/problem+json fallback. Writer
 failures propagate from the direct handler; ASP.NET owns surrounding exception
 middleware behavior. Caller/request cancellation is linked during writing.
+
+## Host setup
+
+- Register exception middleware before the downstream middleware and endpoints
+  it should cover. MVC hosts register `AddControllers()` and map controllers
+  with `MapControllers()`. Keep detailed exception output in trusted development
+  environments. [ASP.NET Core error handling](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling-api?view=aspnetcore-10.0)
+- Use endpoint validation and ordinary authentication challenges for expected
+  client errors. `UseStatusCodePages()` is available for otherwise empty error
+  responses. Add it before endpoints when the API contract calls for a body.
+  [Problem Details and validation](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling-api?view=aspnetcore-10.0)
+- Correlate the Problem Details `traceId` with request telemetry. Ifx provides
+  [OpenTelemetry registration](../Observability/IfxOpenTelemetryExtensions.cs)
+  for ASP.NET Core and outbound HTTP. Configure the OTLP destination and log
+  permissions in the host.
+- Expose separate liveness and readiness probes. Tag the Ifx cache, Kafka, and
+  S3 checks as readiness checks when the application depends on those services.
+  [Health checks](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/health-checks?view=aspnetcore-10.0)
+- Configure authorization, CORS, trusted proxies, and rate limits in the host
+  according to the endpoint and deployment requirements.
 
 ## Catalog
 

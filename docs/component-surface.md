@@ -244,7 +244,7 @@ See the [runtime guide](../src/Ifx/README.md), [component contracts](../src/Ifx/
 
 | Type | Declared operations |
 | --- | --- |
-| [WebApiServiceCollectionExtensions](../src/Ifx/Hosting/AspNetCore/WebApi/DependencyInjection/WebApiServiceCollectionExtensions.cs) | `AddWebApi`, `UseWebApiExceptionHandling` |
+| [WebApiServiceCollectionExtensions](../src/Ifx/Hosting/AspNetCore/WebApi/DependencyInjection/WebApiServiceCollectionExtensions.cs) | `AddWebApi`, `AddWebApiExceptionHandling`, `UseWebApiExceptionHandling` |
 
 ## vc.Ifx.Hosting.AspNetCore.WebApi.ExceptionHandling
 
@@ -273,6 +273,12 @@ See the [runtime guide](../src/Ifx/README.md), [component contracts](../src/Ifx/
 | [HttpResponseCatalog](../src/Ifx/Hosting/AspNetCore/WebApi/Responses/HttpResponseCatalog.cs) | `CanWriteBody`, `Get`, `TryGet` |
 | [HttpResponseDefinition](../src/Ifx/Hosting/AspNetCore/WebApi/Responses/HttpResponseDefinition.cs) | — |
 | [HttpRetryability](../src/Ifx/Hosting/AspNetCore/WebApi/Responses/HttpRetryability.cs) | — |
+
+## vc.Ifx.Hosting.Maui.ExceptionHandling
+
+| Type | Declared operations |
+| --- | --- |
+| [MauiExceptionHandlingExtensions](../src/Ifx/Hosting/Maui/ExceptionHandling/MauiExceptionHandlingExtensions.cs) | `UseIfxExceptionHandling` |
 
 ## vc.Ifx.Identification
 
