@@ -11,6 +11,20 @@ last_updated: 2026-12-04
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
 
+### FilterSpec and QuerySpec correctness, 2026-12-04
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-04
+Notes: Fixed captured numeric conversions, cursor ties and EF query projection
+through public FilterSpec and QuerySpec entry points in 5.0.1. The 5.x wire
+contract is compatible. Release builds passed for both runtime targets with
+warnings as errors. The in-process MSTest runner passed 3,919 unit cases
+and nine SQLite integration scenarios. Reviewed the filtering, querying and
+versioning guidance against the changed behavior. The full solution, changed
+line and branch coverage, and package validation passed for implementation
+commit `dfb8c54`. [Quality run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47486014389) · [VBD run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47486014404)
+
 ### Suite runtime storage adoption, 2026-12-04
 
 Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete

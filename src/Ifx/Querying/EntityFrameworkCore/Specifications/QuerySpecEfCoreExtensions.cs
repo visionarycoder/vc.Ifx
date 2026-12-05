@@ -34,7 +34,7 @@ public static class QuerySpecEfCoreExtensions
     }
 
     public static Task<List<TResult>> ToListAsync<T, TResult>(this QuerySpec<T, TResult> spec, CancellationToken cancellationToken = default) =>
-        spec.ToQueryable().ToListAsync(cancellationToken);
+        spec.ToQueryable(ProjectionPreparation<T>.Apply).ToListAsync(cancellationToken);
 
     public static Task<T?> FirstOrDefaultAsync<T>(this QuerySpec<T> spec, CancellationToken cancellationToken = default) where T : class =>
         Prepare(spec.ToQueryable(), spec).FirstOrDefaultAsync(cancellationToken);
@@ -150,5 +150,18 @@ public static class QuerySpecEfCoreExtensions
             query = (IQueryable<T>)generic.Invoke(null, [query, include])!;
         }
         return spec.Tracking == true ? query.AsTracking() : query.AsNoTracking();
+    }
+
+    private static IQueryable<T> PrepareProjection<T>(QuerySpec<T> spec) where T : class =>
+        Prepare(spec.ToQueryable(), spec);
+
+    private static class ProjectionPreparation<T>
+    {
+        // EF's include and tracking operators require reference types. Scalar sources can still be projected.
+        internal static readonly Func<QuerySpec<T>, IQueryable<T>> Apply = typeof(T).IsValueType
+            ? static spec => spec.ToQueryable()
+            : ((Func<QuerySpec<object>, IQueryable<object>>)PrepareProjection<object>).Method
+                .GetGenericMethodDefinition().MakeGenericMethod(typeof(T))
+                .CreateDelegate<Func<QuerySpec<T>, IQueryable<T>>>();
     }
 }

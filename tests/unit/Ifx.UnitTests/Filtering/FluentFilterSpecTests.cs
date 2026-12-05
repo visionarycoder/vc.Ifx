@@ -50,6 +50,31 @@ public sealed class FluentFilterSpecTests
     }
 
     [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void CapturedFloatingPointCastsRoundTripWithClrTruncation(bool checkedCast)
+    {
+        double threshold = 1.9;
+        FilterSpec<Row> filter = checkedCast
+            ? new(x => x.Id == checked((int)threshold))
+            : new(x => x.Id == (int)threshold);
+        var restored = JsonSerializer.Deserialize<FilterSpec<Row>>(JsonSerializer.Serialize(filter))!;
+
+        restored.Apply(Rows).Should().Equal(Rows[0]);
+    }
+
+    [TestMethod]
+    public void CapturedIntegralCastsRespectCheckedAndUncheckedOverflow()
+    {
+        long value = (long)uint.MaxValue + 2;
+        var filter = new FilterSpec<Row>(x => x.Id == unchecked((int)value));
+        Action checkedCast = () => new FilterSpec<Row>(x => x.Id == checked((int)value));
+
+        filter.Apply(Rows).Should().Equal(Rows[0]);
+        checkedCast.Should().Throw<OverflowException>();
+    }
+
+    [TestMethod]
     public void TypedQueryBranchesComposeWithoutChangingTheOriginal()
     {
         var first = Filter.For<Row>().Equal(x => x.Id, 1).Build();

@@ -1,5 +1,4 @@
 using System.Linq.Expressions;
-using vc.Ifx.Filtering;
 
 namespace vc.Ifx.Querying;
 
@@ -16,6 +15,9 @@ public sealed class QuerySpec<T, TResult>
     }
 
     public IQueryable<TResult> ToQueryable() => source.ToQueryable().Select(selector);
+
+    internal IQueryable<TResult> ToQueryable(Func<QuerySpec<T>, IQueryable<T>> prepareSource) =>
+        prepareSource(source).Select(selector);
 
     /// <summary>Applies the query shape before projecting.</summary>
     public IQueryable<TResult> Apply(IQueryable<T> query) => source.Apply(query).Select(selector);

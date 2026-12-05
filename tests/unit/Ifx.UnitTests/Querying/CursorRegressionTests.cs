@@ -1,3 +1,4 @@
+using System.Globalization;
 using vc.Ifx.Querying;
 
 namespace vc.Ifx.UnitTests.Querying;
@@ -31,6 +32,33 @@ public sealed class CursorRegressionTests
         changed.Should().Throw<FormatException>();
         Action offset = () => next.SkipItems(1).ToQueryable();
         offset.Should().Throw<InvalidOperationException>();
+    }
+
+    [TestMethod]
+    [DataRow(false)]
+    [DataRow(true)]
+    public void CursorUsesTheSameStringEquivalenceAsOrdering(bool descending)
+    {
+        CultureInfo previous = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
+            Row[] rows = [new(1, "Caf\u00e9", default), new(2, "Cafe\u0301", default)];
+            var query = QuerySpec<Row>.For(rows.AsQueryable()).UseKey(x => x.Id);
+            query = descending ? query.OrderByDescending(x => x.Name) : query.OrderBy(x => x.Name);
+
+            var first = query.ToCursorPage(1);
+            var second = query.AfterCursor(first.NextCursor).ToCursorPage(1);
+
+            first.Items.Should().Equal(rows[0]);
+            first.NextCursor.Should().NotBeNull();
+            second.Items.Should().Equal(rows[1]);
+            second.NextCursor.Should().BeNull();
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = previous;
+        }
     }
 
     [TestMethod]

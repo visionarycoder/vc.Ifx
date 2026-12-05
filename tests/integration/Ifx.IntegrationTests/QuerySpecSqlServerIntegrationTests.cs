@@ -36,6 +36,10 @@ public sealed class QuerySpecSqlServerIntegrationTests
         StringAssert.Contains(sql, "ORDER BY");
         StringAssert.Contains(sql, "FETCH NEXT");
 
+        string cursor = query.BuildCursor(new Entry { Id = 2, Reference = "INV%_A" });
+        string seekSql = query.AfterCursor(cursor).ToQueryable().ToQueryString();
+        StringAssert.Contains(seekSql, "[Id] >");
+
         if (connection is null)
             return; // The release workflow supplies the connection and exercises execution.
 

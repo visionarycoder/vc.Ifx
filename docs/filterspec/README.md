@@ -9,7 +9,7 @@ last_updated: 2026-12-04
 
 vc.Ifx.Filtering owns predicates and the portable FilterNode contract.
 vc.Ifx.Querying owns local query composition. Ifx includes the
-vc.Ifx.Querying.EntityFrameworkCore execution extensions.
+vc.Ifx.Querying.EntityFrameworkCore.Specifications execution extensions.
 
 ## Portable predicates
 
@@ -64,7 +64,8 @@ Both preserve earlier snapshots when the builder changes.
 | Query collections | Any, All, None, HasElements, `Where(x => x.Tags.Contains("priority"))` |
 
 The builder snapshots values when adding each clause. A directly constructed
-`new FilterSpec<T>(predicate)` freezes captured values immediately.
+`new FilterSpec<T>(predicate)` freezes captured values immediately. Built-in
+casts preserve CLR behavior, including truncation and checked overflow.
 `Between` includes both bounds by default. `OnDate` uses local calendar boundaries
 without a time zone conversion. Nested callbacks must add at least one predicate.
 Unsupported local expressions fail during translation. Typed JSON rejects missing
@@ -111,7 +112,7 @@ supports ToQueryable and provider execution extensions.
 ```csharp
 using vc.Ifx.Filtering;
 using vc.Ifx.Querying;
-using vc.Ifx.Querying.EntityFrameworkCore;
+using vc.Ifx.Querying.EntityFrameworkCore.Specifications;
 
 var specification = QuerySpec<Order>.For(db.Orders)
     .Where(received)
@@ -149,9 +150,10 @@ for an EF navigation chain. `AsSplitQuery()`, `TagWith()`, `AsTracking()`,
 can supply provider functions directly, such as a deployment-specific
 `EF.Functions.Collate` comparison. Keep provider expressions out of FilterSpec.
 
-ToListAsync applies includes and defaults to no tracking. FirstOrDefaultAsync and
-SingleOrDefaultAsync honor the same settings. SumAsync, AverageAsync, MinAsync and
-MaxAsync aggregate the composed page. A bound Select can execute with ToListAsync. ToPagedResultAsync executes
+ToListAsync applies includes and defaults to no tracking, including projections
+that retain entities. Use AsTracking to opt into tracking. FirstOrDefaultAsync
+and SingleOrDefaultAsync honor the same settings. SumAsync, AverageAsync,
+MinAsync and MaxAsync aggregate the composed page. ToPagedResultAsync executes
 page and count queries sequentially on the context; the count ignores pagination
 and honors filtering. These are two queries and do not promise a transactionally
 consistent snapshot. CountAsync and AnyAsync also ignore pagination.
@@ -174,7 +176,8 @@ var next = await QuerySpec<Order>.For(db.Orders)
 UseKey supplies a stable identity key and final tie-breaker. Cursor and offset
 paging cannot be combined. Use non-null keys and direct member paths. Tokens
 contain the sort paths, directions, types and values. Discard pre-upgrade cursors.
-Keep the same filter and provider collation between pages. Tokens are readable and
+For strings, seek ties follow the in-memory sort comparison or provider collation.
+Keep the same filter and collation or culture between pages. Tokens are readable and
 carry no authority. AfterCursor affects Apply, ToQueryable and materializers.
 CountAsync and AnyAsync respect the seek position and ignore offset and limit.
 Use `Page(new OffsetPageRequest(offset, size))` or `ToCursorPageAsync(new CursorRequest(size, token), ct)`.
