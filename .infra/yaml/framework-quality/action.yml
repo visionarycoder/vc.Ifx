@@ -30,12 +30,16 @@ runs:
         ./scripts/Invoke-FrameworkTests.ps1 -Project vc.Ifx.slnx -Configuration Release -NoBuild -NoRestore -LsiEvidence -WarningsAsErrors
         if ($LASTEXITCODE -ne 0) { throw 'Bound solution tests failed.' }
 
-    - name: Measure full solution line and branch coverage
+    - name: Report solution coverage and enforce changed line and branch coverage
       if: github.event_name == 'pull_request'
       shell: pwsh
+      env:
+        IFX_COVERAGE_BASE: ${{ github.event.pull_request.base.sha }}
       run: |
+        python ./tests/infrastructure/coverage/test_changed_coverage.py
+        if ($LASTEXITCODE -ne 0) { throw 'Changed coverage fixtures failed.' }
         ./tests/infrastructure/coverage/Test-CoverageInfrastructure.ps1
-        ./scripts/Invoke-FrameworkTests.ps1 -FullCoverage -Configuration Release -ReportOnly
+        ./scripts/Invoke-FrameworkTests.ps1 -FullCoverage -Configuration Release -ChangedSince $env:IFX_COVERAGE_BASE
         if ($LASTEXITCODE -ne 0) { throw 'Coverage measurement failed.' }
 
     - name: Validate LSI evidence writer

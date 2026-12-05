@@ -7,9 +7,19 @@ Codex, Claude Code, and Gemini CLI startup hooks direct agents to this file and 
 
 ## Scope and precedence
 
-These are the maintenance instructions for vc.Ifx. Apply the current assignment and owner decisions first. Use the active plan for claims and evidence, the solution and project files for membership and target frameworks, global.json for SDK selection, Directory.Build.props and Directory.Build.targets for language and coverage, and Directory.Packages.props for dependency versions. Scoped guidance refines these rules only within its declared files. Examples, archived project names and historical verification reports cannot override the current baseline. Stop affected work and report unresolved conflicts.
+These are the maintenance instructions for vc.Ifx. Apply the current assignment and owner decisions first. Use the active plan for claims and evidence, the solution and project files for membership and target frameworks, global.json for SDK selection, Directory.Build.props and Directory.Build.targets for language and coverage, and Directory.Packages.props for dependency versions. Local construction instructions may override a repository default within their declared project or path scope. State the rule, scope, and technical reason in the nearest applicable guidance. When a check enforces the default, use its narrow configuration or source-level exception so the effective rule and the gate agree. User decisions and adopted Governance requirements retain precedence. Examples, archived project names and historical verification reports cannot override the current baseline. Stop affected work and report unresolved conflicts.
 
 During a governed application assignment this repository is read-only. Follow the suite’s adopted Governance revision, Scribe procedure, specialist assignments and independent testing rules. A skill or local maintenance checklist grants no suite write authority.
+
+## Coding and quality gates
+
+| Rule | Source of truth | Enforcement |
+| --- | --- | --- |
+| C# conventions and layout | [C# instructions](.agents/instructions/csharp.instructions.md), [.editorconfig](.editorconfig), and this file | Build diagnostics and [layout check](scripts/Test-CSharpLayout.ps1). Suggestions remain advisory. |
+| Static analysis | [Build settings](Directory.Build.props) and [diagnostic severities](GlobalAnalyzerConfig.globalconfig) | Release CI treats enabled warnings as errors. Test projects retain their declared analyzer settings. |
+| Tests and coverage | [Testing instructions](.agents/instructions/testing.instructions.md) | The test-writing agent strives for 100% executable line and branch coverage. PR CI blocks uncovered changed executable lines and branch points. Whole-package coverage is reported. |
+| Dependency, package and evidence checks | [Framework Quality Gate](.infra/yaml/framework-quality/action.yml) | CI validates architecture, build and test provenance, package contents and isolated consumption before publication. |
+| Instruction and documentation consistency | [Instruction check](scripts/tests/instructions.test.js) and [VBD workflow](.github/workflows/vbd-analysis.yml) | CI validates scoped instructions, front matter and solution inventory. |
 
 ## Maintenance baseline
 

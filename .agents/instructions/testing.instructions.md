@@ -19,8 +19,10 @@ last_updated: 2026-12-04
 ## Scope
 Applies to test projects and matching test files. For governed suites, the TA owns verification design and independent Test Developers implement test changes. Repository maintenance follows [AGENTS.md](../../AGENTS.md).
 
-## Coverage & Complexity Policy (Long-Term)
-- **Code coverage: 100% required.** MSBuild defaults to `Threshold=100` (`line,branch`, `minimum`) in `Directory.Build.targets`. The serialized runner with `-FullCoverage` defers enforcement while merging results. Its final `scripts/coverage/Test-CoverageReport.ps1` check requires every expected package to have all executable lines and branches covered. A report-only run cannot establish acceptance. Ordinary test runs do not measure it. Add tests for new/changed code rather than lowering the threshold.
+## Coverage and complexity
+- **Coverage target.** The test-writing agent strives for 100% executable line and branch coverage. Exercise feasible cases using unit tests, and use integration tests for behavior that requires a real provider or platform.
+- **PR gate.** Every instrumented executable line and branch point on a changed source line needs a hit. The full package summary remains available for tracking existing gaps. Use `Invoke-FrameworkTests.ps1 -FullCoverage -Configuration Release -ChangedSince <base-commit>` on a committed candidate to reproduce the PR check. The whole-package defaults are `Threshold=100`, `line,branch`, and `minimum`. Use `-ReportOnly` without `-ChangedSince` to inspect whole-package coverage, or use `-FullCoverage` alone for the strict whole-package check.
+- **Local construction.** If a path cannot be exercised on a supported test host, document the specific reason and use the narrowest supported exclusion. Prefer `[ExcludeFromCodeCoverage(Justification = "...")]` on the affected member. Explain platform-only instrumented scope in the project guidance and record any separate verification. Default coverage targets still apply to the rest of the project.
 - **Cyclomatic complexity: follow best practices.** Enforced by `CA1502` at `dotnet_code_quality.CA1502.threshold = 10` (McCabe-recommended ceiling) in `GlobalAnalyzerConfig.globalconfig`. Refactor methods that exceed the threshold instead of suppressing the diagnostic.
 
 ## Unit Testing

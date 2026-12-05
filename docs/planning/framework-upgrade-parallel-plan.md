@@ -39,6 +39,14 @@ and moving interceptors to their owning capabilities. Both default pipelines
 apply the shared stable order. Proxy timing wraps the built-in policies and
 covers retries. Record release verification against the candidate revision.
 
+### Coding standards and changed coverage enforcement, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex
+Updated: 2026-12-04
+Notes: Make AGENTS.md the entry point for standards and gates, document scoped
+overrides, and enforce changed executable line and branch coverage in PR CI.
+
 ### Ifx 4.0.1 documentation, layout and interceptor review, 2026-12-04
 
 Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
