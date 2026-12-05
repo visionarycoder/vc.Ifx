@@ -7,7 +7,12 @@ last_updated: 2026-12-04
 
 # Ifx
 
-Install the `Ifx` NuGet package for the runtime and its integrations. The assembly targets `net10.0` and `net10.0-windows`. Only the Windows target includes MSMQ. Use the [repository guide](../../README.md) for package versions, compiler tooling and migration notes.
+Install `vc.Ifx` for the runtime and its integrations. Release packages include
+`net10.0`, `net10.0-windows` and `net10.0-android` assets. ASP.NET Core hosting
+and Kafka integration are available in the server and Windows assets. MSMQ is
+available on Windows.
+Use the [repository guide](../../README.md) for package versions, compiler tooling
+and migration notes.
 
 ## Choose a capability
 
@@ -19,6 +24,7 @@ Install the `Ifx` NuGet package for the runtime and its integrations. The assemb
 | Dispatch a typed request locally or remotely | [Pipeline](Pipeline/README.md) and [gRPC](Transport/Grpc/README.md) |
 | Wrap transport calls in policies | [Proxy](Proxy/README.md), [interceptor inventory](Proxy/Interceptors/README.md) and [HTTP](Proxy/Http/README.md) |
 | Host endpoints or request-scoped adapters | [Web API](Hosting/AspNetCore/WebApi/README.md) and [ASP.NET Core proxies](Hosting/AspNetCore/Proxies/README.md) |
+| Report unhandled managed exceptions in a .NET MAUI app | [MAUI](Hosting/Maui/README.md) |
 | Read configuration and secrets | [Configuration](Configuration/ConfigurationProvider.cs), [Secrets](Secrets/README.md) and [Key Vault](Secrets/Azure/KeyVault/README.md) |
 | Exchange messages | [Messaging providers](Messaging/README.md) |
 | Read and write data | [Storage](Storage/README.md) and [archives](Archiving/README.md) |

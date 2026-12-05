@@ -21,9 +21,16 @@ public sealed class GlobalExceptionHandler(
     IProblemDetailsService problemDetailsService,
     ILogger<GlobalExceptionHandler> logger) : IExceptionHandler
 {
+    // ASP.NET Core reports that a registered handler ran without identifying which one.
+    private static readonly object handledServerErrorKey = new();
+
     private readonly IProblemDetailsExceptionMapper exceptionMapper = exceptionMapper ?? throw new ArgumentNullException(nameof(exceptionMapper));
     private readonly IProblemDetailsService problemDetailsService = problemDetailsService ?? throw new ArgumentNullException(nameof(problemDetailsService));
     private readonly ILogger<GlobalExceptionHandler> logger = logger ?? throw new ArgumentNullException(nameof(logger));
+
+    internal static bool SuppressDiagnostics(ExceptionHandlerSuppressDiagnosticsContext context) =>
+        context.ExceptionHandledBy == ExceptionHandledType.ExceptionHandlerService &&
+        !context.HttpContext.Items.ContainsKey(handledServerErrorKey);
 
     /// <inheritdoc />
     public async ValueTask<bool> TryHandleAsync(
@@ -62,6 +69,11 @@ public sealed class GlobalExceptionHandler(
 
         problemDetails.Status = status;
         httpContext.Response.StatusCode = status;
+        if (status >= StatusCodes.Status500InternalServerError)
+        {
+            httpContext.Items[handledServerErrorKey] = true;
+        }
+
         if (!HttpResponseCatalog.CanWriteBody(status, httpContext.Request.Method))
         {
             return true;

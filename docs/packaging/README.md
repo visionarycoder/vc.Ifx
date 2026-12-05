@@ -46,8 +46,11 @@ packability and docs checks still run. `-SkipDocsCheck` skips only docs verifica
   license, repository URL, and commit are present.
 - Stable packages do not declare prerelease public dependencies.
 - Ordinary packages contain their DLL and XML documentation under their declared
-  framework. The consolidated `vc.Ifx` package contains both `net10.0` and
-  `net10.0-windows` assets; other packages contain their declared target.
+  framework. Published `vc.Ifx` packages contain `net10.0`,
+  `net10.0-windows` and `net10.0-android` assets. To include the Android asset
+  in a local verification run, set `IfxBuildAndroid=true` before running
+  `dotnet workload restore src/Ifx/Ifx.csproj --skip-manifest-update` and the
+  packaging commands above.
 - Ifx owns runtime and provider integrations. Roslyn packages remain separate
   compiler tooling packages. Test, benchmark, and intermediate build outputs do
   not appear in packages.
