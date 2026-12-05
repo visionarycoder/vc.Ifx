@@ -11,9 +11,9 @@ metadata; it never emits duplicate CA/CS diagnostics or infers application polic
 
 ## Installation Contract
 
-Install `Ifx.Roslyn.Analyzers` separately alongside `Ifx.Roslyn.CodeFixes` to receive IFX
-diagnostics and their available fixes. CodeFixes alone exports the supported fixes
-but does not emit IFX diagnostics or carry an implicit analyzer dependency.
+Install `vc.Ifx.Roslyn.Analyzers` alongside `vc.Ifx.Roslyn.CodeFixes` to receive
+`VC` diagnostics and their available fixes. The analyzer package emits the
+diagnostics and the code-fix package supplies the actions.
 CA1062 still comes from the host's Microsoft.CodeAnalysis.NetAnalyzers installation.
 
 Only `Ifx.Roslyn.CodeFixes.dll` and its private `Ifx.Roslyn.Core.dll` ship as compiler
@@ -27,7 +27,7 @@ implicit analyzer must add the separate package. Provider APIs and actions are u
 `DiagnosticDebtCodeFixProvider` supports:
 
 - `VC1000`: inserts a `Tracked-by:` scaffold inside an ordinary line/block comment
-  referencing a recognized CA, CS or IFX ID. XML documentation is left for manual editing.
+  referencing a recognized CA, CS, VC or legacy IFX ID. XML documentation is left for manual editing.
 - `VC1001`: adds justification to an existing active disable pragma or a resolved
   framework `SuppressMessage`/`UnconditionalSuppressMessage` attribute. Attribute
   edits preserve argument syntax; no new suppression or wider scope is introduced.

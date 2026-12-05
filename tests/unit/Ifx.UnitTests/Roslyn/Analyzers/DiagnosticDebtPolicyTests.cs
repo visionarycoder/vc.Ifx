@@ -53,6 +53,7 @@ public sealed class DiagnosticDebtPolicyTests
     [DataRow("#pragma warning disable CA1822 // Tracked-by: issue-42", "CA1822")]
     [DataRow("#pragma warning disable CA1822 // Justification: TODO", "CA1822")]
     [DataRow("#pragma warning disable CA1822 /* Justification: required signature */", "CA1822")]
+    [DataRow("#pragma warning disable VC3100", "VC3100")]
     public async Task PragmaReportsOnlyDisabledCode(string pragma, string referenced)
     {
         var diagnostics = await AnalyzerHarness.RunAsync(pragma + "\nclass C { }", new DiagnosticDebtAnalyzer());
@@ -67,7 +68,7 @@ public sealed class DiagnosticDebtPolicyTests
     [DataRow("#pragma warning disable CA1822 // Justification: required signature")]
     [DataRow("#pragma warning restore CA1822 // CS0168")]
     [DataRow("#pragma warning disable")]
-    [DataRow("#pragma warning disable VC3100")]
+    [DataRow("#pragma warning disable VBD100")]
     [DataRow("#pragma warning disable 0, 10000")]
     [DataRow("#if false\n// CA1822\n#pragma warning disable CS0168\n#endif")]
     public async Task PragmaScopeExcludesJustifiedAndUnsupportedForms(string pragma)
@@ -92,7 +93,8 @@ public sealed class DiagnosticDebtPolicyTests
     [DataRow("SuppressMessage", "\"CA1822\"", ", Justification = \"TODO: explain\"", 1)]
     [DataRow("SuppressMessage", "\"CA1822\"", ", Justification = \"required by API\"", 0)]
     [DataRow("SuppressMessage", "\"CA1822\"", ", Scope = \"member\", Justification = null", 1)]
-    [DataRow("SuppressMessage", "\"VC3100\"", "", 0)]
+    [DataRow("SuppressMessage", "\"VC3100\"", "", 1)]
+    [DataRow("SuppressMessage", "\"VBD100\"", "", 0)]
     [DataRow("SuppressMessage", "\"prefix CA1822\"", "", 0)]
     [DataRow("SuppressMessage", "null", "", 0)]
     public async Task SuppressionAttributesRequireRealConstantJustification(string name, string checkId, string named, int expected)
