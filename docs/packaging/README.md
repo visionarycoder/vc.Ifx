@@ -13,6 +13,9 @@ License and Source Link/symbol defaults are inherited from
 the infrastructure-owned build configuration. Package README content remains
 with the package owner; the packaging pass adds only missing mission statements.
 
+For clean restore and publish measurements and future provider boundaries,
+see [[package-footprint|Runtime package dependency footprint]].
+
 ## Commands
 
 Run from the repository root using PowerShell 7 and the .NET 10 SDK:
