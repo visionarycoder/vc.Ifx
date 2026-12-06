@@ -15,5 +15,5 @@ internal static class EndpointDiagnostics
 
     private static DiagnosticDescriptor Create(string id, string title) => new(
         id, title, "{0}", "Generation", DiagnosticSeverity.Error, true,
-        helpLinkUri: "https://github.com/visionarycoder/Ifx/blob/main/docs/roslyn/minimal-api-generator-contract.md#duplicate-policy-and-diagnostics");
+        helpLinkUri: "https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/minimal-api-generator-contract.md#duplicate-policy-and-diagnostics");
 }

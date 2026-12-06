@@ -18,7 +18,7 @@ public static class MethodParameterLimitRule
         category: "CodeQuality",
         defaultSeverity: DiagnosticSeverity.Warning,
         isEnabledByDefault: true,
-        helpLinkUri: "https://github.com/visionarycoder/Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-metrics-policy");
+        helpLinkUri: "https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-metrics-policy");
 
     public static void Initialize(AnalysisContext context)
     {

@@ -21,7 +21,7 @@ internal static class ControllerLoggingInjectionRule
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true,
         description: "Flags recognized controller parameter names and assignment aliases at logging sinks. This compatibility policy is not a complete taint analysis.",
-        helpLinkUri: "https://github.com/visionarycoder/Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-security-policy");
+        helpLinkUri: "https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-security-policy");
 
     public static void Initialize(AnalysisContext context)
     {

@@ -11,7 +11,7 @@ namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
 public static class ManagerToManagerCallRule
 {
-    public static readonly DiagnosticDescriptor Rule = new(DiagnosticIds.ManagerToManagerCallRule, "Managers cannot call other managers", "Manager '{0}' references another manager", "Architecture", DiagnosticSeverity.Warning, isEnabledByDefault: true, helpLinkUri: "https://github.com/visionarycoder/Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy");
+    public static readonly DiagnosticDescriptor Rule = new(DiagnosticIds.ManagerToManagerCallRule, "Managers cannot call other managers", "Manager '{0}' references another manager", "Architecture", DiagnosticSeverity.Warning, isEnabledByDefault: true, helpLinkUri: "https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy");
 
     public static void Initialize(AnalysisContext context)
     {

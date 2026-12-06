@@ -12,7 +12,7 @@ namespace vc.Ifx.Roslyn.Analyzers.Rules;
 /// </summary>
 public static class OrmServiceBoundaryRule
 {
-    public static readonly DiagnosticDescriptor Rule = new(id: DiagnosticIds.OrmServiceBoundaryRule, title: "ORM project should only be referenced by its corresponding Service project", messageFormat: "ORM project '{1}' should only be referenced by its Service project. Project '{0}' should not directly reference ORM implementations.", category: "Architecture.Volatility", defaultSeverity: DiagnosticSeverity.Warning, isEnabledByDefault: true, description: "ORM projects contain database-specific implementations and should be encapsulated within their Service layer. This prevents database concerns from leaking into higher layers.", helpLinkUri: "https://github.com/visionarycoder/Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy");
+    public static readonly DiagnosticDescriptor Rule = new(id: DiagnosticIds.OrmServiceBoundaryRule, title: "ORM project should only be referenced by its corresponding Service project", messageFormat: "ORM project '{1}' should only be referenced by its Service project. Project '{0}' should not directly reference ORM implementations.", category: "Architecture.Volatility", defaultSeverity: DiagnosticSeverity.Warning, isEnabledByDefault: true, description: "ORM projects contain database-specific implementations and should be encapsulated within their Service layer. This prevents database concerns from leaking into higher layers.", helpLinkUri: "https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy");
 
     public static void Initialize(AnalysisContext context)
     {

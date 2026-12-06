@@ -11,7 +11,7 @@ namespace vc.Ifx.Roslyn.Analyzers.Rules;
 /// </summary>
 public static class StableToVolatileDependencyRule
 {
-    public static readonly DiagnosticDescriptor Rule = new(id: DiagnosticIds.StableToVolatileDependencyRule, title: "Stable component cannot depend on more volatile component", messageFormat: "{0} project '{1}' cannot depend on {2} project '{3}'. Dependencies must flow from volatile to stable components.", category: "Architecture.Volatility", defaultSeverity: DiagnosticSeverity.Warning, isEnabledByDefault: true, description: "Dependencies should flow from volatile (frequently changing) to stable (rarely changing) components. This is the fundamental principle of Volatility-Based Decomposition.", helpLinkUri: "https://github.com/visionarycoder/Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy");
+    public static readonly DiagnosticDescriptor Rule = new(id: DiagnosticIds.StableToVolatileDependencyRule, title: "Stable component cannot depend on more volatile component", messageFormat: "{0} project '{1}' cannot depend on {2} project '{3}'. Dependencies must flow from volatile to stable components.", category: "Architecture.Volatility", defaultSeverity: DiagnosticSeverity.Warning, isEnabledByDefault: true, description: "Dependencies should flow from volatile (frequently changing) to stable (rarely changing) components. This is the fundamental principle of Volatility-Based Decomposition.", helpLinkUri: "https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy");
 
     public static void Initialize(AnalysisContext context)
     {

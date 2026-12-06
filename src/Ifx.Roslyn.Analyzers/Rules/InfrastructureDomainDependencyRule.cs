@@ -20,7 +20,7 @@ public static class InfrastructureDomainDependencyRule
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true,
         description: "Infrastructure projects (Ifx.*) are very stable and should not depend on volatile domain projects. This ensures infrastructure remains reusable across domains.",
-        helpLinkUri: "https://github.com/visionarycoder/Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy");
+        helpLinkUri: "https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy");
 
     public static void Initialize(AnalysisContext context)
     {

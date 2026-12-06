@@ -15,7 +15,7 @@ public static class VaultTypeLeakageRule
         category: "Architecture.Volatility",
         defaultSeverity: DiagnosticSeverity.Warning,
         isEnabledByDefault: true,
-        helpLinkUri: "https://github.com/visionarycoder/Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy",
+        helpLinkUri: "https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy",
         customTags: WellKnownDiagnosticTags.CompilationEnd);
 
     public static void Initialize(AnalysisContext context)
