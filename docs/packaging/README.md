@@ -2,7 +2,7 @@
 title: Package validation
 doc_type: readme
 status: active
-last_updated: 2026-12-04
+last_updated: 2026-12-05
 ---
 # Package validation
 
@@ -78,6 +78,32 @@ The validator tests accept five real packages and reject fourteen mutated archiv
 They retain mutation fixtures under the ignored artifacts directory. These tests
 do not measure framework line/branch coverage or substitute for analyzer/generator
 host execution and IDE code-fix discovery tests.
+
+## Runtime package consumers
+
+The publish workflow restores the validated `vc.Ifx` archive in three isolated
+consumers. Each consumes the exact manifest-verified archive from the quality job
+through an empty NuGet package cache. Both publication jobs require the consumers
+to pass. Pull requests that change only Markdown skip these jobs.
+
+| Consumer | Verification |
+| --- | --- |
+| ASP.NET Core | Publish a Release app and check Problem Details, trace ID, and redaction over an HTTP request. |
+| Windows MAUI | Publish a Windows x64 app and verify its startup registration with a real managed exception in a headless process. |
+| Android MAUI | Publish a trimmed Android x64 Release APK. Exercise the managed callback from the restored Android assembly on a desktop .NET host. |
+
+The Android build and desktop callback checks establish package compatibility.
+On-device startup and notification delivery require a separate emulator or
+physical-device run of the APK.
+
+To rerun a consumer against the retained validated package directory, provide
+the candidate revision and manifest SHA256 from the quality job. Install the
+target MAUI workload for the Windows or Android consumer.
+
+```powershell
+./scripts/packaging/Test-RuntimePackageConsumer.ps1 -Directory $validatedDirectory `
+    -Revision $revision -ManifestSha256 $manifestSha256 -Consumer AspNetCore
+```
 
 ## References
 

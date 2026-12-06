@@ -1,0 +1,6 @@
+namespace vc.Ifx.Packaging.RuntimeHost;
+
+internal sealed class ProbeManagedException() : Exception(ProbeManagedException.PrivateMessage)
+{
+    internal const string PrivateMessage = "synthetic private exception details";
+}

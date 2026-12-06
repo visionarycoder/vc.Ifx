@@ -1,0 +1,30 @@
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Microsoft.Maui.Hosting;
+using vc.Ifx.Hosting.Maui.ExceptionHandling;
+
+namespace vc.Ifx.Packaging.RuntimeHost;
+
+internal static class MauiExceptionProbe
+{
+    internal static void Fail(string reportPath)
+    {
+        var builder = MauiApp.CreateBuilder(useDefaults: false);
+        builder.Logging.ClearProviders().AddProvider(new ProbeLoggerProvider(message => File.AppendAllLines(reportPath, [message])));
+#pragma warning disable CA1416 // The desktop exercise of the Android asset uses only its managed MAUI callback.
+        builder.UseIfxExceptionHandling().UseIfxExceptionHandling();
+        using var app = builder.Build();
+        var reporterAssembly = typeof(MauiExceptionHandlingExtensions).Assembly;
+#pragma warning restore CA1416
+        var reporters = app.Services.GetServices<IMauiInitializeService>()
+            .Count(service => service.GetType().Assembly == reporterAssembly);
+        if (reporters != 1)
+            throw new InvalidOperationException($"Expected one startup reporter, found {reporters}.");
+
+        // Terminate before disposing the host so the process-wide subscription is active.
+        var worker = new Thread(static () => throw new ProbeManagedException());
+        worker.Start();
+        worker.Join();
+        throw new InvalidOperationException("The unhandled exception did not terminate the process.");
+    }
+}

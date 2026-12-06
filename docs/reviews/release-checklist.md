@@ -2,7 +2,7 @@
 title: Release Checklist
 doc_type: runbook
 status: active
-last_updated: 2026-12-04
+last_updated: 2026-12-05
 ---
 
 # Release Checklist
@@ -18,8 +18,9 @@ release operation; documentation updates do not authorize tagging or publishing.
   package's evaluated PackageVersion matches the planned stable vX.Y.Z tag.
 - [ ] Obtain a passing quality run for the intended commit, including full coverage,
   reports, tested-binary package validation, and exact archive manifest checks.
-- [ ] Verify the configured Ubuntu hosted job and any separately required platform
-  or IDE checks. The workflow does not provide an all-platform test matrix.
+- [ ] Verify the ASP.NET Core, Windows MAUI, and Android MAUI
+  [runtime package consumers](../packaging/README.md#runtime-package-consumers)
+  and record any separately required device or IDE checks.
 - [ ] Confirm required checks and GitHub Packages permissions. Verify the NuGet.org
   Trusted Publishing policy for `visionarycoder/vc.Ifx` and `publish.yml` allows
   new packages and versions matching `vc.*`.
