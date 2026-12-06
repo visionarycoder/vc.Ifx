@@ -13,6 +13,8 @@ public sealed class VolatilityDependencyTests
     [DataRow("ContractServiceDependencyRule", "Access.Local.Contract", "Access.Remote.Service")]
     [DataRow("StableToVolatileDependencyRule", "Access.Local.Contract", "Access.Remote.Service")]
     [DataRow("ForbiddenDependencyDirectionRule", "Access.Local.Service", "Manager.Remote.Service")]
+    [DataRow("ForbiddenDependencyDirectionRule", "Client.Local.WebApi", "Access.Remote.Contract")]
+    [DataRow("ForbiddenDependencyDirectionRule", "Client.Local.WebApi", "Engine.Remote.Contract")]
     [DataRow("ServiceToServiceDependencyRule", "Access.Local.Service", "Access.Remote.Service")]
     [DataRow("OrmServiceBoundaryRule", "Client.Local.WebApi", "Access.Remote.Orm")]
     public async Task MemberDependencyShapesAreRecognized(string rule, string assembly, string target)

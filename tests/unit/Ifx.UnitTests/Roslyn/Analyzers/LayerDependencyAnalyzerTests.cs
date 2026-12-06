@@ -9,7 +9,7 @@ public sealed class LayerDependencyAnalyzerTests
     [TestMethod]
     [DataRow("Client.Game.Maui", "Engine.Game.Service", 1)]
     [DataRow("Client.Game.Maui", "access.Game.Service", 1)]
-    [DataRow("Client.Game.Maui", "Manager.Game.Service", 0)]
+    [DataRow("Client.Game.Maui", "Manager.Game.Service|vc.Ifx", 0)]
     [DataRow("Manager.Game.Service", "Engine.Game.Service|Access.Game.Service", 0)]
     [DataRow("Access.Game.Service", "Engine.Game.Service|Client.Game.Maui", 2)]
     [DataRow("Engine.Game.Service", "vc.Ifx|External.Library", 0)]
