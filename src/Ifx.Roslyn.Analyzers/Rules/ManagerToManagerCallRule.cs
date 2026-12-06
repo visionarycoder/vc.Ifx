@@ -28,8 +28,8 @@ public static class ManagerToManagerCallRule
         context.CancellationToken.ThrowIfCancellationRequested();
         string source = context.Compilation.Assembly.Name;
         string destination = target.ContainingAssembly.Name;
-        if (ProjectAnalyzer.GetLayer(source) != Layer.Manager || ProjectAnalyzer.GetLayer(destination) != Layer.Manager
-            || ProjectAnalyzer.IsSameComponent(source, destination))
+        if (ProjectAnalyzer.GetLayer(source) != Layer.Manager || ProjectAnalyzer.GetProjectType(source) == ProjectType.Test
+            || ProjectAnalyzer.GetLayer(destination) != Layer.Manager || ProjectAnalyzer.IsSameComponent(source, destination))
             return;
 
         context.ReportDiagnostic(Diagnostic.Create(Rule, context.Operation.Syntax.GetLocation(), source));

@@ -155,7 +155,7 @@ direct dependency.
 | Engine | Access |
 | Access | None |
 
-Test projects are exempt from VC3601. Shared infrastructure and references within
+Test projects are exempt from VC3601 and VC3201. Shared infrastructure and references within
 the same named component are allowed. Component identity omits a final
 `.Contract`, `.Service`, or `.Orm` segment. A Manager can reference another Manager's
 public contract to send messages through the approved bus. The packaged VC3201

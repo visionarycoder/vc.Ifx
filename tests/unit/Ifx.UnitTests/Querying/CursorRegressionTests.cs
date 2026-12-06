@@ -88,6 +88,20 @@ public sealed class CursorRegressionTests
     }
 
     [TestMethod]
+    public void CursorContinuesAcrossEnumerationKeys()
+    {
+        SortRow[] rows = [new(2, SortDirection.Descending), new(1, SortDirection.Ascending)];
+        var query = QuerySpec<SortRow>.For(rows.AsQueryable()).OrderBy(row => row.Direction).UseKey(row => row.Id);
+        var first = query.ToCursorPage(1);
+
+        first.Items.Should().Equal(rows[1]);
+        first.NextCursor.Should().NotBeNull();
+        query.AfterCursor(first.NextCursor).ToCursorPage(1).Items.Should().Equal(rows[0]);
+    }
+
+    private sealed record SortRow(int Id, SortDirection Direction);
+
+    [TestMethod]
     public void OffsetsRequireOrderingWhenTheQueryIsBuilt()
     {
         var query = QuerySpec<Row>.For(Rows.AsQueryable());
