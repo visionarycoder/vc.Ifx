@@ -17,8 +17,9 @@ Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
 Owner: Codex (host exception handling)
 Updated: 2026-12-05
 Notes: Integrate [PR #41](https://github.com/visionarycoder/vc.Ifx/pull/41) with
-the 5.0.2 baseline and validate the 5.1.0 package in ASP.NET Core and MAUI
-consumers. The [earlier draft run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47486517465)
+the 5.0.2 baseline and validate the 5.0.3 package in ASP.NET Core and MAUI
+consumers. The owner selected a patch increment for this pre-adoption change.
+The [earlier draft run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47486517465)
 passed at `e7965e8`. The resumed candidate requires fresh package, host and
 compatibility checks. The Android asset uses the mobile build's dependency
 group. Verify it in a clean Release MAUI consumer. Apple target builds exposed

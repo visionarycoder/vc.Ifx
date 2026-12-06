@@ -11,7 +11,7 @@ public static class GlobalConstants
     /// <summary>
     /// The version of the Ifx.
     /// </summary>
-    public const string Version = "5.1.0";
+    public const string Version = "5.0.3";
 
     /// <summary>The configuration section for framework settings.</summary>
     public const string ConfigurationSection = "vc.IfxFramework";
