@@ -71,7 +71,9 @@ public sealed class PipelineIntegrationTests
             var activity = traces.Stopped.Single();
             Assert.AreEqual(outcome, activity.GetTagItem("status"));
             Assert.AreEqual(outcome == "success" ? ActivityStatusCode.Ok : outcome == "error" ? ActivityStatusCode.Error : ActivityStatusCode.Unset, activity.Status);
-            if (outcome == "error") Assert.AreEqual(failure.Message, activity.StatusDescription);
+            Assert.AreEqual(outcome == "error" ? typeof(InvalidOperationException).FullName : null, activity.GetTagItem("error.type"));
+            Assert.IsNull(activity.StatusDescription);
+            Assert.IsFalse(activity.TagObjects.Any(tag => Equals(tag.Value, failure.Message)));
             Assert.AreEqual(0, activity.Events.Count());
             Assert.AreEqual(1, metrics.Samples.Count(sample => sample.Instrument.Name == "requests_total"));
             var duration = metrics.Samples.Single(sample => sample.Instrument.Name == "request_duration_ms");

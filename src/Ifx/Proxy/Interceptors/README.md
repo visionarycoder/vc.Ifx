@@ -2,7 +2,7 @@
 title: Interceptor order and ownership
 doc_type: reference
 status: active
-last_updated: 2026-12-04
+last_updated: 2026-12-05
 ---
 
 # Interceptor order and ownership
@@ -28,6 +28,8 @@ Register `AddCacheHitAuditing()` and set `ProxyContext.AuditCacheHits` for opera
 | [TelemetryInterceptor](Observability/TelemetryInterceptor.cs) | Proxy activity tags for duration, success and errors | Trace transport operations across process boundaries. |
 
 Metrics and timing measure different stages and publish different outputs. A typed request can make several proxy calls. Do not add those durations together. Timing wraps the built-in proxy chain and records one duration for the entire call, including retries and retry delays. Proxy logging already includes duration. Enable timing separately when its metadata or thresholds add information.
+
+Built-in typed and proxy span instrumentation records failed operations with an error status and the `error.type` attribute. Thrown exceptions use their type name and unsuccessful proxy responses use `response_failed`. Use this attribute in queries and alerts that previously read `error.message` or `proxy.error`. Keep exception details in explicitly configured application diagnostics.
 
 ## Migrating from 4.x
 

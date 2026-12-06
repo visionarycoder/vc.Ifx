@@ -170,8 +170,9 @@ public sealed class InterceptorTests
             Assert.AreEqual(1, tracer.Span.Disposals);
             if (failure is null) Assert.AreEqual("parent", tracer.Span.Tags["correlation.id"]);
             else Assert.IsTrue(Guid.TryParseExact(tracer.Span.Tags["correlation.id"], "N", out var parsed));
-            if (failure is InvalidOperationException) Assert.AreEqual("failure", tracer.Span.Tags["error.message"]);
-            else Assert.IsFalse(tracer.Span.Tags.ContainsKey("error.message"));
+            if (failure is InvalidOperationException) Assert.AreEqual(typeof(InvalidOperationException).FullName, tracer.Span.Tags["error.type"]);
+            else Assert.IsFalse(tracer.Span.Tags.ContainsKey("error.type"));
+            Assert.IsFalse(tracer.Span.Tags.ContainsKey("error.message"));
         }
         Correlation.CurrentId = null;
         Assert.ThrowsExactly<ArgumentNullException>(() => new TracingInterceptor(null!));
