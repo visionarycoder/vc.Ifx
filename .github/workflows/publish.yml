@@ -246,6 +246,24 @@ jobs:
           ./scripts/packaging/Test-RuntimePackageConsumer.ps1 -Directory artifacts/validated `
             -Revision $env:PACKAGE_REVISION -ManifestSha256 $env:PACKAGE_MANIFEST_SHA256 -Consumer $env:RUNTIME_CONSUMER
 
+      - name: Enable hardware acceleration for the Android emulator
+        if: matrix.consumer == 'AndroidMaui'
+        shell: bash
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-ifx-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Verify MAUI startup and redacted exception reporting on Android
+        if: matrix.consumer == 'AndroidMaui'
+        uses: reactivecircus/android-emulator-runner@e89f39f1abbbd05b1113a29cf4db69e7540cae5a # v2.37.0
+        with:
+          api-level: 36
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: pwsh -NoProfile -File scripts/packaging/Test-MauiAndroidEmulator.ps1 -Apk "$IFX_ANDROID_PROBE_APK"
+
   quality-gate:
     name: Framework quality gate
     needs: [instructions, quality, runtime-consumers]
@@ -273,7 +291,7 @@ jobs:
     if: >-
       github.event_name == 'push' && needs.instructions.result == 'success' &&
       needs.quality.result == 'success' && needs.sql-server.result == 'success' &&
-      needs.runtime-consumers.result == 'success' && github.ref == 'refs/heads/main'
+      needs.runtime-consumers.result == 'success' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -338,22 +356,77 @@ jobs:
         with:
           global-json-file: artifacts/validated/global.json
 
-      - name: Publish main builds to GitHub Packages
+      - name: Publish and verify stable packages on GitHub Packages
         shell: pwsh
         working-directory: artifacts/validated
         env:
-          PACKAGE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PACKAGE_OWNER: ${{ github.repository_owner }}
-        run: |
+          PACKAGE_SOURCE: https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json
+          FEED_USERNAME: ${{ github.actor }}
+          PACKAGE_API_KEY: ${{ github.token }}
+        run: &push_verified_packages |
+          $ErrorActionPreference = 'Stop'
+          function Get-PackageEntryHashes([string] $Path) {
+              $archive = [IO.Compression.ZipFile]::OpenRead($Path)
+              try {
+                  foreach ($entry in $archive.Entries) {
+                      # NuGet.org adds a repository signature to the uploaded archive.
+                      if ($entry.FullName -ceq '.signature.p7s') { continue }
+                      $stream = $entry.Open()
+                      try { "$($entry.FullName) $([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream)))" }
+                      finally { $stream.Dispose() }
+                  }
+              }
+              finally { $archive.Dispose() }
+          }
+
+          if ([string]::IsNullOrWhiteSpace($env:PACKAGE_API_KEY)) { throw 'Publication credentials are missing.' }
+          $request = @{ TimeoutSec = 30 }
+          if ($env:FEED_USERNAME) {
+              $request.Authentication = 'Basic'
+              $password = ConvertTo-SecureString $env:PACKAGE_API_KEY -AsPlainText -Force
+              $request.Credential = [pscredential]::new($env:FEED_USERNAME, $password)
+          }
+          $source = [uri]$env:PACKAGE_SOURCE
+          $index = Invoke-RestMethod @request -Uri $source
+          $base = @($index.resources | Where-Object { $_.'@type' -eq 'PackageBaseAddress/3.0.0' })
+          if ($base.Count -ne 1) { throw 'Expected one package download endpoint for the feed.' }
+          $endpoint = [uri]$base[0].'@id'
+          if ($endpoint.Scheme -ne 'https' -or $endpoint.Authority -ne $source.Authority) { throw 'Unexpected package download origin.' }
+
           $manifest = Get-Content -LiteralPath 'package-manifest.json' -Raw | ConvertFrom-Json
           foreach ($package in $manifest.packages) {
-            dotnet nuget push $package.package.file --source "https://nuget.pkg.github.com/$env:PACKAGE_OWNER/index.json" --api-key $env:PACKAGE_TOKEN --skip-duplicate
-            if ($LASTEXITCODE -ne 0) { throw "GitHub Packages push failed for $($package.id)." }
+              dotnet nuget push $package.package.file --source $source.AbsoluteUri --api-key $env:PACKAGE_API_KEY --skip-duplicate
+              if ($LASTEXITCODE -ne 0) { throw "Push failed for $($package.id) on $($source.Host)." }
+          }
+          foreach ($package in $manifest.packages) {
+              $id = $package.id.ToLowerInvariant()
+              $version = $package.version
+              $download = "$($endpoint.AbsoluteUri.TrimEnd('/'))/$id/$version/$id.$version.nupkg"
+              $copy = Join-Path $env:RUNNER_TEMP "$id.$version.feed.nupkg"
+              $verified = $false
+              for ($attempt = 0; $attempt -lt 24; $attempt++) {
+                  $received = Invoke-WebRequest @request -Uri $download -OutFile $copy -PassThru -SkipHttpErrorCheck
+                  if ($received.StatusCode -eq 200) {
+                      $expected = @(Get-PackageEntryHashes $package.package.file)
+                      $actual = @(Get-PackageEntryHashes $copy)
+                      if (Compare-Object $expected $actual -CaseSensitive) {
+                          throw "$($source.Host) already serves different contents for $id $version."
+                      }
+                      Write-Host "Verified $id $version on $($source.Host) against revision $($manifest.revision)."
+                      $verified = $true
+                      break
+                  }
+                  if ($received.StatusCode -notin @(404, 429, 500, 502, 503, 504)) {
+                      throw "Download failed for $id $version with HTTP $($received.StatusCode)."
+                  }
+                  Start-Sleep -Seconds 5
+              }
+              if (-not $verified) { throw "$id $version did not become available on $($source.Host)." }
           }
 
   publish-nuget:
     name: Publish validated packages to NuGet.org
-    needs: [instructions, quality, sql-server, runtime-consumers]
+    needs: [instructions, quality, sql-server, runtime-consumers, publish]
     if: >-
       github.event_name == 'push' && needs.instructions.result == 'success' &&
       needs.quality.result == 'success' && needs.sql-server.result == 'success' &&
@@ -375,15 +448,10 @@ jobs:
         with:
           user: VisionaryCoder
 
-      - name: Publish stable releases to NuGet.org
+      - name: Publish and verify stable packages on NuGet.org
         shell: pwsh
         working-directory: artifacts/validated
         env:
-          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
-        run: |
-          if ([string]::IsNullOrWhiteSpace($env:NUGET_API_KEY)) { throw 'NuGet Trusted Publishing did not return an API key.' }
-          $manifest = Get-Content -LiteralPath 'package-manifest.json' -Raw | ConvertFrom-Json
-          foreach ($package in $manifest.packages) {
-            dotnet nuget push $package.package.file --source https://api.nuget.org/v3/index.json --api-key $env:NUGET_API_KEY --skip-duplicate
-            if ($LASTEXITCODE -ne 0) { throw "NuGet.org push failed for $($package.id)." }
-          }
+          PACKAGE_SOURCE: https://api.nuget.org/v3/index.json
+          PACKAGE_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+        run: *push_verified_packages

@@ -9,9 +9,9 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
-$publishedVersion = '5.0.3'
-$publishedMajor = ([version]$publishedVersion).Major
-$publishedRevision = 'e13d55210cc043638e2d29f431953c589647c6f5'
+# 5.0.4 was published to GitHub Packages before stable tags governed both feeds.
+$publishedVersion = '5.0.4'
+$publishedRevision = 'a1aeb06f5db3c30761305ade602834d89800bf5a'
 $repositoryUrl = 'https://github.com/visionarycoder/vc.Ifx'
 $packages = @(
     @{
@@ -31,6 +31,16 @@ $packages = @(
         Frameworks = [ordered]@{ 'netstandard2.0' = 'netstandard2.0' }
     }
 )
+foreach ($extension in @('Analyzers', 'Generators', 'CodeFixes')) {
+    $name = "Ifx.Roslyn.$extension"
+    $packages += @{
+        Id = "vc.$name"
+        Project = "src/$name/$name.csproj"
+        Assembly = "$name.dll"
+        Frameworks = [ordered]@{ 'netstandard2.0' = 'netstandard2.0' }
+        AssetDirectory = 'analyzers/dotnet/cs'
+    }
+}
 
 function Restore-PublishedPackages([string] $Directory) {
     if ([string]::IsNullOrWhiteSpace($env:IFX_PACKAGE_BASELINE_TOKEN) -or
@@ -86,7 +96,8 @@ function Export-PackageAssemblies(
             throw "Package identity or source revision mismatch in $ArchivePath."
         }
         foreach ($framework in $Package.Frameworks.Keys) {
-            $asset = "lib/$($Package.Frameworks[$framework])/$($Package.Assembly)"
+            $directoryInArchive = $Package['AssetDirectory'] ?? "lib/$($Package.Frameworks[$framework])"
+            $asset = "$directoryInArchive/$($Package.Assembly)"
             $entries = @($archive.Entries | Where-Object FullName -CEQ $asset)
             if ($entries.Count -ne 1) { throw "Expected one $asset entry in $ArchivePath." }
             $directory = Join-Path $Destination $framework
@@ -102,6 +113,26 @@ if ($LASTEXITCODE -ne 0 -or $revision -cnotmatch '\A[0-9a-f]{40}\z') { throw 'Ca
 $packageRoot = (Resolve-Path -LiteralPath $PackageDirectory).Path
 Import-Module (Join-Path $root 'scripts/packaging/PackageArtifactManifest.psm1') -Force
 $manifest = Test-PackageArtifactManifest -Directory $packageRoot -Revision $revision -ManifestSha256 $ManifestSha256
+$candidateVersions = @($manifest.packages | ForEach-Object { $_.version } | Select-Object -Unique)
+if ($candidateVersions.Count -ne 1) { throw 'Expected a shared candidate package version.' }
+$candidateVersion = [version]($candidateVersions[0] -split '-', 2)[0]
+
+# A release tag on this candidate has not been published yet. Use its predecessor.
+$tags = @(git -C $root tag --merged HEAD --list 'v[0-9]*' --sort=-version:refname)
+if ($LASTEXITCODE -ne 0) { throw 'Could not list stable releases reachable from the candidate.' }
+foreach ($tag in $tags) {
+    if ($tag -cnotmatch '^v(\d+\.\d+\.\d+)$') { continue }
+    $tagVersion = [version]$Matches[1]
+    if ($tagVersion -lt [version]$publishedVersion -or $tagVersion -gt $candidateVersion) { continue }
+    $tagRevision = (git -C $root rev-parse "refs/tags/$tag^{commit}").Trim()
+    if ($LASTEXITCODE -ne 0) { throw "Could not resolve release tag $tag." }
+    if ($tagRevision -ceq $revision) { continue }
+    $publishedVersion = $tagVersion.ToString()
+    $publishedRevision = $tagRevision
+    break
+}
+$publishedMajor = ([version]$publishedVersion).Major
+Write-Host "Published package baseline: $publishedVersion ($publishedRevision)."
 
 $tempRoot = (Resolve-Path -LiteralPath ([IO.Path]::GetTempPath())).Path
 $scratch = Join-Path $tempRoot "ifx-package-api-$([guid]::NewGuid().ToString('N'))"

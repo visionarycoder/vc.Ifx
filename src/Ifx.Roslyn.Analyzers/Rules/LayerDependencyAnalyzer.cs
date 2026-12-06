@@ -27,13 +27,14 @@ public sealed class LayerDependencyAnalyzer : DiagnosticAnalyzer
         helpLinkUri: "https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#vbd-layer-dependencies",
         customTags: WellKnownDiagnosticTags.CompilationEnd);
 
-    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [Rule];
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => [Rule, ManagerToManagerCallRule.Rule];
 
     public override void Initialize(AnalysisContext context)
     {
         context.EnableConcurrentExecution();
         context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
         context.RegisterCompilationAction(AnalyzeCompilation);
+        ManagerToManagerCallRule.Register(context);
     }
 
     private static void AnalyzeCompilation(CompilationAnalysisContext context)
@@ -54,7 +55,7 @@ public sealed class LayerDependencyAnalyzer : DiagnosticAnalyzer
         {
             context.CancellationToken.ThrowIfCancellationRequested();
             var referencedLayer = ProjectAnalyzer.GetLayer(name);
-            if (referencedLayer == Layer.Unknown || ProjectAnalyzer.IsLayerDependencyAllowed(currentLayer, referencedLayer))
+            if (referencedLayer == Layer.Unknown || ProjectAnalyzer.IsComponentDependencyAllowed(assemblyName, currentLayer, name, referencedLayer))
                 continue;
 
             context.ReportDiagnostic(Diagnostic.Create(Rule, Location.None, currentLayer, assemblyName, referencedLayer, name));

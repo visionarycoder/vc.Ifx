@@ -61,7 +61,7 @@ foreach ($project in @('tests/unit/Ifx.UnitTests/Ifx.UnitTests.csproj', 'tests/i
     if ($LASTEXITCODE -ne 0) { throw "MSBuild evaluation failed: $project" }
     $properties = ($evaluation | ConvertFrom-Json -AsHashtable).Properties
     $expectedProperties = @{
-        LangVersion = '14.0'; IsTestProject = 'true'; IsPackable = 'false'; GeneratePackageOnBuild = 'false'
+        LangVersion = 'preview'; IsTestProject = 'true'; IsPackable = 'false'; GeneratePackageOnBuild = 'false'
         GenerateDocumentationFile = 'false'; CollectCoverage = 'false'; Threshold = '100'
         ThresholdStat = 'minimum'; ThresholdType = 'line,branch'; ExcludeByAttribute = 'GeneratedCodeAttribute'
         SkipAutoProps = 'false'; ExcludeAssembliesWithoutSources = 'None'

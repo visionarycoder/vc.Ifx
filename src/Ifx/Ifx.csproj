@@ -8,7 +8,6 @@
     <!-- Language Features -->
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <LangVersion>preview</LangVersion>
     <NoWarn>$(NoWarn);CS8981</NoWarn>
     <!-- Build Output -->
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>

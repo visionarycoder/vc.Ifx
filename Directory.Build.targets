@@ -1,7 +1,7 @@
 <Project>
-  <!-- Applied after project properties, including legacy project-level preview settings. -->
+  <!-- Apply the shared language version after project properties. -->
   <PropertyGroup>
-    <LangVersion>14.0</LangVersion>
+    <LangVersion>preview</LangVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(IsTestProject)' == 'true'">

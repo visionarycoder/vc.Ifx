@@ -162,7 +162,7 @@ public sealed class QuerySpec<T>
         return Add(plan => plan.SkipItems(offset).TakeItems(size));
     }
 
-    /// <summary>Sets a nonnegative offset.</summary>
+    /// <summary>Sets a nonnegative offset. Executing a positive offset requires a sort order or stable key.</summary>
     public QuerySpec<T> SkipItems(int count)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(count);

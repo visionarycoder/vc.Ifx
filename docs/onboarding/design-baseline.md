@@ -79,7 +79,7 @@ expected values; do not derive the operational expected graph from a submission.
         "AssemblyName": "Example",
         "TargetFramework": "net10.0",
         "DefineConstants": "exact evaluated approved symbols",
-        "LangVersion": "14.0",
+        "LangVersion": "preview",
         "OutputType": "Library",
         "AllowUnsafeBlocks": "false",
         "Nullable": "enable",

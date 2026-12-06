@@ -107,7 +107,9 @@ Remediation: remove unnecessary suppression or state the concrete reason for ret
 | VC0005 | Design | Info | Controller attributes should be in preferred order | Reviewed single reorder of separate lists containing only resolved framework Authorize/AllowAnonymous/Route/ApiController attributes; no removal, ambiguous lists, directives or documentation trivia; metadata order changes, opt-in, no Fix All | [Inventory](#core-analyzer-rules) |
 | VC0006 | Design | Warning | Multiple top-level classes in single file | No provider; framework source-organization policy | [Inventory](#core-analyzer-rules) |
 
-Other analyzer-local families are VBD architecture rules, SEC security rules and CQ code-quality constants. Generator-local VC2100 (Mapping Error, Mapping, Error) and VC2200 (Enumeration value out of range, Generation, Error) have no fix or help link and are not shared descriptors. VC2200 rejects enumeration members outside the Int32 base contract; its source, release tracking and legacy-generator tests are already implemented. Gate 3 retains these existing generator IDs as an explicit legacy-prefix compatibility exception, not permission to allocate further GEN diagnostics. New framework diagnostics use IFX plus four digits; no ID is added or renumbered by this reconciliation.
+Analyzer rules cover VBD architecture, security, and code quality. Generators own
+VC2100 for mapping errors and VC2200 for values outside the Int32 enumeration
+contract. Allocate new framework diagnostics using the four-digit VC ranges above.
 
 VC0001 recognizes the shipped `vc.Ifx.Proxy.ProxyContractAttribute`. Ordinary interface methods must return Task or ValueTask, optionally generic, and take a request followed by a CancellationToken. VC0002 resolves the consumer-provided `vc.Ifx.Attributes.RefactorAttribute` and uses the documented defaults for missing reason or owner values.
 
@@ -153,9 +155,12 @@ direct dependency.
 | Engine | Access |
 | Access | None |
 
-Test projects are exempt. The policy also permits shared infrastructure and
-same-layer project references. `VC3202` is reserved for the retired
-Manager-to-Access rule.
+Test projects are exempt from VC3601 and VC3201. Shared infrastructure and references within
+the same named component are allowed. Component identity omits a final
+`.Contract`, `.Service`, or `.Orm` segment. A Manager can reference another Manager's
+public contract to send messages through the approved bus. The packaged VC3201
+rule reports direct calls and method references into other Manager components.
+`VC3202` remains reserved for the retired Manager-to-Access rule.
 
 VC3200 preserves the bounded decimal/domain-member heuristic: decimal arithmetic, comparisons touching domain members on both sides, decimal aggregations and conditional projections are business-computation signals; framework/infrastructure-only composition is allowed. Lambda method symbols do not falsely count as domain members. Unresolved Manager calls are ignored by VC3201 rather than choosing an arbitrary compiler candidate. VC3300/500 check shallow field/property mutability; readonly fields, init-only properties and static state retain their existing treatment. They do not establish deep object immutability, and events are outside that state policy. VC3101 retains its permissive Test/Benchmark name matching; assembly naming alone is not a security boundary.
 

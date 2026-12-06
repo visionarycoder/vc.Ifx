@@ -11,6 +11,15 @@ last_updated: 2026-12-05
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
 
+### Release integrity, architecture, and pagination, 2026-12-05
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-05
+Notes: Apply the owner-selected preview language mode and prepare 5.0.5.
+Verify versioned publication, component dependencies, deterministic paging,
+compatibility with 5.0.4, and the MAUI Android runtime probe.
+
 ### Library release hardening, 2026-12-05
 
 Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
