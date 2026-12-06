@@ -14,7 +14,7 @@ public static class ManagerBusinessLogicRule
 {
     public static readonly DiagnosticDescriptor Rule = new(
         id: DiagnosticIds.ManagerBusinessLogicRule,
-        title: "Managers must not contain business logic", "Manager '{0}' contains business logic", "Architecture", DiagnosticSeverity.Warning, isEnabledByDefault: true, helpLinkUri: "https://github.com/visionarycoder/Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy");
+        title: "Managers must not contain business logic", "Manager '{0}' contains business logic", "Architecture", DiagnosticSeverity.Warning, isEnabledByDefault: true, helpLinkUri: "https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy");
 
     public static void Initialize(AnalysisContext context)
     {

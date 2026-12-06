@@ -22,7 +22,7 @@ internal static class SqlInjectionRule
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true,
         description: "Flags non-literal SQL arguments at recognized raw SQL call names. This syntactic policy is not a complete security or data-flow analysis.",
-        helpLinkUri: "https://github.com/visionarycoder/Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-security-policy");
+        helpLinkUri: "https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-security-policy");
 
     public static void Initialize(AnalysisContext context)
     {

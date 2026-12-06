@@ -4,18 +4,10 @@ title: SAAM Ontology
 description: Wrap the Washington State SAAM RDF and OWL ontology when a prompt needs semantic modeling, validation queries, or Fabric-aligned ontology integration.
 doc_type: skill
 status: active
-last_updated: 2026-08-30
+last_updated: 2026-12-05
 target_audience: ai
 complexity: medium-high
 estimated_tokens: 1960
-prerequisites:
-  - ste-agent-writing-standard
-  - terminology-dictionary
-related_skills:
-  - ontology-design-patterns
-  - knowledge-graph-patterns
-  - semantic-modeling-standards
-  - wa-state-saam
 appliesTo: '**/*.{md,ttl,owl,rdf,jsonld,sparql,json,yml,yaml,cs}'
 tags:
   - saam
@@ -25,9 +17,8 @@ tags:
   - semantic-web
   - washington-state
 related_docs:
-  - ../../../docs/references/SAAM/Ontology/saam-core-turtle.txt
-  - ../../../docs/references/SAAM/Ontology/saam-fabric-semantic-model.json
-  - ../wa-state-saam/SKILL.md
+  - ontology/saam-core.ttl
+  - references/ontology-usage-guide.md
 source_paths:
   - .agents/skills/saam-ontology/ontology/saam-core.ttl
   - .agents/skills/saam-ontology/references/ontology-usage-guide.md
@@ -50,10 +41,10 @@ Agent applies this skill to the Washington State accounting ontology packaged in
 
 | Condition | Route |
 |---|---|
-| Prompt needs generic ontology design with no SAAM asset | Use `ontology-design-patterns` |
-| Prompt needs graph traversal or graph-store selection more than SAAM vocabulary reuse | Use `knowledge-graph-patterns` |
-| Prompt needs dimensional modeling only with no ontology contract | Use `semantic-modeling-standards` |
-| Prompt needs policy interpretation, AFRS coding, or statewide accounting rules without RDF or OWL work | Use `wa-state-saam` |
+| Prompt needs generic ontology design with no SAAM asset | Use the applicable ontology design guidance |
+| Prompt needs graph traversal or graph-store selection more than SAAM vocabulary reuse | Use the suite's graph design guidance |
+| Prompt needs dimensional modeling only with no ontology contract | Use the adopted dimensional modeling standards |
+| Prompt needs policy interpretation, AFRS coding, or statewide accounting rules without RDF or OWL work | Consult the applicable Washington State accounting guidance |
 
 ## Required Inputs
 
@@ -91,7 +82,7 @@ Agent applies this skill to the Washington State accounting ontology packaged in
 
 | Fabric Need | Ontology Anchor | Integration Pattern | Pass Target |
 |---|---|---|---|
-| Dimension table definition | `ontologyClass` values from the Fabric semantic-model JSON | Agent maps each Fabric table to a named ontology class. | Every curated dimension points to one ontology class. |
+| Dimension table definition | `ontologyClass` values from the consuming suite's semantic model | Agent maps each Fabric table to a named ontology class. | Every curated dimension points to one ontology class. |
 | Column semantics | `ontologyProperty` values in semantic-model columns | Agent maps key and attribute columns to ontology properties. | Each governed column references one ontology property or one documented derived term. |
 | Relationship design | Object properties such as `saam:hasAppropriation` and `saam:belongsToFund` | Agent projects RDF links into tabular foreign-key relationships. | Relationship names preserve source semantics. |
 | Hierarchy publication | `saam:ObjectCode` hierarchy and fund subtype hierarchy | Agent projects ontology hierarchy into Fabric hierarchies. | Fabric hierarchies reflect ontology structure. |
@@ -119,7 +110,7 @@ Agent applies this skill to the Washington State accounting ontology packaged in
 | Check | Test | Pass |
 |---|---|---|
 | Frontmatter validity | Run `npm run frontmatter:validate`. | Frontmatter validation returns exit code `0`. |
-| Ontology asset presence | Read `.agents/skills/saam-ontology/ontology/saam-core.ttl`. | File exists and matches the source TTL content. |
+| Ontology asset presence | Read `.agents/skills/saam-ontology/ontology/saam-core.ttl`. | The packaged Turtle file loads successfully. |
 | Namespace consistency | Review SPARQL prefixes and .NET namespace map. | Prefixes resolve to the shipped ontology IRIs. |
 | Concept coverage | Compare task terms to `Fund`, `Appropriation`, `ObjectCode`, `RevenueSource`, and `FinancialTransaction` guidance. | Each requested concept maps to a documented modeling or extension path. |
 | Fabric alignment | Review semantic-model mapping notes and sample queries. | Tables, columns, and relationships reuse ontology anchors. |

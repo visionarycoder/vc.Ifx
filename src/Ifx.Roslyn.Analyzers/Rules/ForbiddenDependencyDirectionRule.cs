@@ -7,7 +7,7 @@ namespace vc.Ifx.Roslyn.Analyzers.Rules;
 
 public static class ForbiddenDependencyDirectionRule
 {
-    public static readonly DiagnosticDescriptor Rule = new(DiagnosticIds.ForbiddenDependencyDirectionRule, "Forbidden dependency direction", "Type '{0}' depends on forbidden type '{1}'", "Architecture", DiagnosticSeverity.Warning, isEnabledByDefault: true, helpLinkUri: "https://github.com/visionarycoder/Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy");
+    public static readonly DiagnosticDescriptor Rule = new(DiagnosticIds.ForbiddenDependencyDirectionRule, "Forbidden dependency direction", "Type '{0}' depends on forbidden type '{1}'", "Architecture", DiagnosticSeverity.Warning, isEnabledByDefault: true, helpLinkUri: "https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy");
 
     public static void Initialize(AnalysisContext context)
     {

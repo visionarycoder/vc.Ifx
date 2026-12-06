@@ -12,7 +12,7 @@ namespace vc.Ifx.Roslyn.Analyzers.Rules;
 /// </summary>
 public static class ContractServiceDependencyRule
 {
-    public static readonly DiagnosticDescriptor Rule = new(id: DiagnosticIds.ContractServiceDependencyRule, title: "Contract project cannot depend on Service project", messageFormat: "Contract project '{0}' cannot depend on Service project '{1}'. Contracts are stable and should not depend on volatile implementations.", category: "Architecture.Volatility", defaultSeverity: DiagnosticSeverity.Error, isEnabledByDefault: true, description: "Contract projects define stable interfaces and should not depend on volatile service implementations. This violates the Stable Dependencies Principle.", helpLinkUri: "https://github.com/visionarycoder/Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy");
+    public static readonly DiagnosticDescriptor Rule = new(id: DiagnosticIds.ContractServiceDependencyRule, title: "Contract project cannot depend on Service project", messageFormat: "Contract project '{0}' cannot depend on Service project '{1}'. Contracts are stable and should not depend on volatile implementations.", category: "Architecture.Volatility", defaultSeverity: DiagnosticSeverity.Error, isEnabledByDefault: true, description: "Contract projects define stable interfaces and should not depend on volatile service implementations. This violates the Stable Dependencies Principle.", helpLinkUri: "https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy");
 
     public static void Initialize(AnalysisContext context)
     {

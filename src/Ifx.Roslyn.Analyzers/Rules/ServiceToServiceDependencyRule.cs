@@ -12,7 +12,7 @@ namespace vc.Ifx.Roslyn.Analyzers.Rules;
 /// </summary>
 public static class ServiceToServiceDependencyRule
 {
-    public static readonly DiagnosticDescriptor Rule = new(id: DiagnosticIds.ServiceToServiceDependencyRule, title: "Service project should not depend on other Service projects", messageFormat: "Service project '{0}' should not depend on Service project '{1}'. Services should depend on Contracts, not other Services.", category: "Architecture.Volatility", defaultSeverity: DiagnosticSeverity.Warning, isEnabledByDefault: true, description: "Service projects should depend on Contract interfaces, not on other Service implementations. This improves testability and reduces coupling.", helpLinkUri: "https://github.com/visionarycoder/Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy", customTags: WellKnownDiagnosticTags.CompilationEnd);
+    public static readonly DiagnosticDescriptor Rule = new(id: DiagnosticIds.ServiceToServiceDependencyRule, title: "Service project should not depend on other Service projects", messageFormat: "Service project '{0}' should not depend on Service project '{1}'. Services should depend on Contracts, not other Services.", category: "Architecture.Volatility", defaultSeverity: DiagnosticSeverity.Warning, isEnabledByDefault: true, description: "Service projects should depend on Contract interfaces, not on other Service implementations. This improves testability and reduces coupling.", helpLinkUri: "https://github.com/visionarycoder/vc.Ifx/blob/main/docs/roslyn/diagnostic-catalog.md#legacy-vbd-policy", customTags: WellKnownDiagnosticTags.CompilationEnd);
 
     public static void Initialize(AnalysisContext context)
     {

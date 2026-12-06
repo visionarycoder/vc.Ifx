@@ -2,21 +2,17 @@
 title: SAAM Ontology Usage Guide
 doc_type: reference
 status: active
-last_updated: 2026-08-30
+last_updated: 2026-12-05
 target_audience: ai
 complexity: high
 estimated_tokens: 4860
 prerequisites:
-  - ste-agent-writing-standard
-  - terminology-dictionary
   - saam-ontology
 related_docs:
   - ../SKILL.md
   - ../ontology/saam-core.ttl
-  - ../../../../docs/references/SAAM/Ontology/saam-fabric-semantic-model.json
 source_paths:
   - .agents/skills/saam-ontology/ontology/saam-core.ttl
-  - docs/references/SAAM/Ontology/saam-fabric-semantic-model.json
 tags:
   - saam
   - ontology
@@ -34,10 +30,7 @@ Agent uses this guide with `saam-ontology` for query authoring, validation desig
 | Asset | Role | Location |
 |---|---|---|
 | Core Turtle ontology | Canonical skill-packaged ontology asset | `../ontology/saam-core.ttl` |
-| Source Turtle ontology | Upstream source used for the packaged copy | `../../../docs/references/SAAM/Ontology/saam-core-turtle.txt` |
-| OWL serialization | Alternate XML serialization of the same ontology | `../../../docs/references/SAAM/Ontology/saam-core-owl.xml` |
-| JSON-LD serialization | Alternate linked-data projection | `../../../docs/references/SAAM/Ontology/saam-core-jsonld.json` |
-| Fabric semantic model | Tabular projection aligned to ontology terms | `../../../docs/references/SAAM/Ontology/saam-fabric-semantic-model.json` |
+| Fabric semantic model | Tabular projection aligned to ontology terms | Supply the consuming suite's semantic model when needed. |
 
 ## Namespace Bootstrap
 
@@ -483,6 +476,8 @@ ORDER BY ?tableName
 
 ## dotNetRDF Integration Patterns
 
+Run the examples from the vc.Ifx checkout root. Supply the suite's instance-data path as the first program argument for examples that load instance data.
+
 ### Load the ontology into a graph
 
 ```csharp
@@ -491,7 +486,7 @@ using VDS.RDF;
 using VDS.RDF.Parsing;
 
 var graph = new Graph();
-FileLoader.Load(graph, @"C:\dev\w\journal-loader\.agents\skills\saam-ontology\ontology\saam-core.ttl");
+FileLoader.Load(graph, ".agents/skills/saam-ontology/ontology/saam-core.ttl");
 
 Console.WriteLine($"Triples: {graph.Triples.Count}");
 ```
@@ -518,7 +513,7 @@ using VDS.RDF.Parsing;
 using VDS.RDF.Query;
 
 var graph = new Graph();
-FileLoader.Load(graph, @"C:\dev\w\journal-loader\.agents\skills\saam-ontology\ontology\saam-core.ttl");
+FileLoader.Load(graph, ".agents/skills/saam-ontology/ontology/saam-core.ttl");
 
 var queryText = @"
 PREFIX saam: <http://ontology.saam.wa.gov/saam#>
@@ -554,8 +549,8 @@ using VDS.RDF.Parsing;
 var schemaGraph = new Graph();
 var dataGraph = new Graph();
 
-FileLoader.Load(schemaGraph, @"C:\dev\w\journal-loader\.agents\skills\saam-ontology\ontology\saam-core.ttl");
-FileLoader.Load(dataGraph, @"C:\dev\w\journal-loader\data\saam-instance-data.ttl");
+FileLoader.Load(schemaGraph, ".agents/skills/saam-ontology/ontology/saam-core.ttl");
+FileLoader.Load(dataGraph, args[0]);
 
 var store = new TripleStore();
 store.Add(schemaGraph, true);
@@ -572,8 +567,8 @@ using VDS.RDF.Parsing;
 using VDS.RDF.Query;
 
 var graph = new Graph();
-FileLoader.Load(graph, @"C:\dev\w\journal-loader\.agents\skills\saam-ontology\ontology\saam-core.ttl");
-FileLoader.Load(graph, @"C:\dev\w\journal-loader\data\saam-instance-data.ttl");
+FileLoader.Load(graph, ".agents/skills/saam-ontology/ontology/saam-core.ttl");
+FileLoader.Load(graph, args[0]);
 
 var queryText = @"
 PREFIX saam: <http://ontology.saam.wa.gov/saam#>
