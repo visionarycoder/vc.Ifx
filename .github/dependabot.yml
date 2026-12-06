@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: "/"
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-patch
+    groups:
+      ef-core-servicing:
+        patterns:
+          - "Microsoft.EntityFrameworkCore*"
+          - "Microsoft.Extensions.Caching.Memory"
+          - "Microsoft.Extensions.DependencyInjection"
+          - "Microsoft.Extensions.Logging*"
+          - "Microsoft.Extensions.Options"
+          - "System.Security.Cryptography.Pkcs"
+        update-types:
+          - patch
+      nuget-patches:
+        patterns:
+          - "*"
+        update-types:
+          - patch
