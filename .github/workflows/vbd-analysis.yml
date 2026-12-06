@@ -21,26 +21,8 @@ on:
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/vbd-analysis.yml"
-  pull_request:
-    paths:
-      - "AGENTS.md"
-      - "Directory.Build.*"
-      - "Directory.Packages.props"
-      - "global.json"
-      - "scripts/tests/instructions.test.js"
-      - "scripts/vbd-artifacts.js"
-      - "scripts/tests/vbd-artifacts.test.js"
-      - "scripts/validate-frontmatter.js"
-      - "scripts/sync-solution-markdown.js"
-      - ".agents/**"
-      - ".github/**"
-      - "docs/**"
-      - "vc.Ifx.slnx"
-      - ".agents/skills/vbd-*/**"
-      - ".agents/prompts/vbd-*.prompt.md"
-      - "package.json"
-      - "package-lock.json"
-      - ".github/workflows/vbd-analysis.yml"
+  pull_request: {}
+  merge_group: {}
   workflow_dispatch: {}
 
 permissions:
