@@ -2,14 +2,19 @@
 title: Package validation
 doc_type: readme
 status: active
-last_updated: 2026-11-23
+last_updated: 2026-12-05
 ---
 # Package validation
 
 Each source project declares its package identity, description, tags, repository,
-and local README. License and Source Link/symbol defaults are inherited from
+and local README. The five NuGet package IDs use the `vc.Ifx` prefix.
+Archive validation checks the package ID and assembly name independently.
+License and Source Link/symbol defaults are inherited from
 the infrastructure-owned build configuration. Package README content remains
 with the package owner; the packaging pass adds only missing mission statements.
+
+For clean restore and publish measurements and future provider boundaries,
+see [[package-footprint|Runtime package dependency footprint]].
 
 ## Commands
 
@@ -19,7 +24,7 @@ Run from the repository root using PowerShell 7 and the .NET 10 SDK:
 pwsh -NoProfile -File scripts/packaging/Validate-Packages.ps1 -MetadataOnly
 
 # Targeted packing, then archive validation:
-./scripts/packaging/Validate-Packages.ps1 -Pack -PackageId Ifx.Roslyn.Core,Ifx.Roslyn.Analyzers,Ifx.Roslyn.CodeFixes,Ifx.Roslyn.Generators,Ifx
+./scripts/packaging/Validate-Packages.ps1 -Pack -PackageId vc.Ifx.Roslyn.Core,vc.Ifx.Roslyn.Analyzers,vc.Ifx.Roslyn.CodeFixes,vc.Ifx.Roslyn.Generators,vc.Ifx
 
 pwsh -NoProfile -File scripts/packaging/Test-PackageValidation.ps1
 
@@ -44,8 +49,11 @@ packability and docs checks still run. `-SkipDocsCheck` skips only docs verifica
   license, repository URL, and commit are present.
 - Stable packages do not declare prerelease public dependencies.
 - Ordinary packages contain their DLL and XML documentation under their declared
-  framework. The consolidated `Ifx` package contains both `net10.0` and
-  `net10.0-windows` assets; other packages contain their declared target.
+  framework. Published `vc.Ifx` packages contain `net10.0`,
+  `net10.0-windows` and `net10.0-android` assets. To include the Android asset
+  in a local verification run, set `IfxBuildAndroid=true` before running
+  `dotnet workload restore src/Ifx/Ifx.csproj --skip-manifest-update` and the
+  packaging commands above.
 - Ifx owns runtime and provider integrations. Roslyn packages remain separate
   compiler tooling packages. Test, benchmark, and intermediate build outputs do
   not appear in packages.
@@ -66,10 +74,56 @@ packability and docs checks still run. `-SkipDocsCheck` skips only docs verifica
   directories. Every recursive docs item has a relative display path. The docs
   project deliberately imports no SDK build targets; clean/pack are no-ops.
 
-The validator tests accept five real packages and reject thirteen mutated archives.
+The validator tests accept five real packages and reject fourteen mutated archives.
 They retain mutation fixtures under the ignored artifacts directory. These tests
 do not measure framework line/branch coverage or substitute for analyzer/generator
 host execution and IDE code-fix discovery tests.
+
+## Published API baseline
+
+The package job checks public APIs and parameter names within the major version
+for every runtime target and all four Roslyn packages. It compares the staged
+archives with those from the newest eligible stable tag reachable from the
+candidate. The verified GitHub Packages 5.0.4 revision is the baseline for
+versions without an eligible tag. The workflow verifies each archive's declared
+source revision. The isolated compiler host also checks packaged diagnostic IDs,
+severity, generated types, and code fixes.
+To reproduce the comparison with the released archives already downloaded,
+use the retained package directory, its manifest SHA256, and the same
+source revision used to build the candidate.
+
+```powershell
+./scripts/compatibility/Test-IfxPublishedPackageCompatibility.ps1 `
+    -PackageDirectory $validatedDirectory -ManifestSha256 $manifestSha256 `
+    -BaselinePackageDirectory $releasedDirectory
+```
+
+## Runtime package consumers
+
+The publish workflow restores the validated `vc.Ifx` archive in three isolated
+consumers. Each consumes the exact manifest-verified archive from the quality job
+through an empty NuGet package cache. The quality gate and both publication jobs
+require the applicable consumers to pass. Pull requests that change only
+Markdown skip these jobs.
+
+| Consumer | Verification |
+| --- | --- |
+| ASP.NET Core | Publish a Release app and check Problem Details, trace ID, and redaction over an HTTP request. |
+| Windows MAUI | Publish a Windows x64 app. Verify the packaged exception handler in a headless child process and after creating a native MAUI window. |
+| Android MAUI | Publish a trimmed Android x64 Release APK, exercise its managed callback assembly on a desktop host, and verify startup and one redacted terminal report on an Android emulator. |
+
+Run `scripts/packaging/Test-MauiAndroidEmulator.ps1 -Apk <path>` with an emulator
+or device attached through ADB to repeat Android runtime verification. Use the
+signed APK printed by the package consumer script.
+
+To rerun a consumer against the retained validated package directory, provide
+the candidate revision and manifest SHA256 from the quality job. Install the
+target MAUI workload for the Windows or Android consumer.
+
+```powershell
+./scripts/packaging/Test-RuntimePackageConsumer.ps1 -Directory $validatedDirectory `
+    -Revision $revision -ManifestSha256 $manifestSha256 -Consumer AspNetCore
+```
 
 ## References
 

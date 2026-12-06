@@ -37,7 +37,7 @@ try {
     Write-Host 'PASS: one documentation Project entry, no manual documentation File entries'
     $evaluation = Invoke-CheckedDotNet 'live-items' @('msbuild', $project, '-getItem:None,Compile,PackageReference,ProjectReference', '-getProperty:UsingMicrosoftNETSdk,TargetFramework,LangVersion,IsPackable,RestoreProjectStyle') | ConvertFrom-Json
     $properties = $evaluation.Properties
-    if ($properties.UsingMicrosoftNETSdk -ne 'true' -or $properties.TargetFramework -ne 'net10.0' -or $properties.LangVersion -ne '14.0' -or
+    if ($properties.UsingMicrosoftNETSdk -ne 'true' -or $properties.TargetFramework -ne 'net10.0' -or $properties.LangVersion -ne 'preview' -or
         $properties.IsPackable -ne 'false' -or $properties.RestoreProjectStyle -ne 'Unknown' -or $evaluation.Items.Compile.Count -or
         $evaluation.Items.PackageReference.Count -or $evaluation.Items.ProjectReference.Count) { throw 'Documentation project metadata or dependencies changed.' }
     $expected = @(Get-ChildItem $docs -Recurse -File -Force | Where-Object FullName -NE $project | ForEach-Object { [IO.Path]::GetRelativePath($docs, $_.FullName).Replace('\','/') })
@@ -74,7 +74,7 @@ try {
     <ImportDirectoryPackagesProps>false</ImportDirectoryPackagesProps>
   </PropertyGroup>
   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
-  <PropertyGroup><TargetFramework>net10.0</TargetFramework><LangVersion>14.0</LangVersion><IsPackable>false</IsPackable></PropertyGroup>
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><LangVersion>preview</LangVersion><IsPackable>false</IsPackable></PropertyGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 </Project>
 '@ | Set-Content -LiteralPath (Join-Path $runtime 'runtime.csproj') -Encoding utf8

@@ -21,8 +21,8 @@ It does not replace the compiler or Microsoft code-analysis packages. Those tool
 
 | ID | Severity | Meaning |
 | --- | --- | --- |
-| `IFX1000` | Info | A comment references `CA####` or `CS####` without a disposition marker. |
-| `IFX1001` | Warning | A `#pragma warning disable` suppression references `CA####` or `CS####` without justification. |
+| `VC1000` | Info | A comment references `CA####` or `CS####` without a disposition marker. |
+| `VC1001` | Warning | A `#pragma warning disable` suppression references `CA####` or `CS####` without justification. |
 
 ## Accepted Disposition Markers
 
@@ -63,8 +63,8 @@ Accepted:
 
 The code-fix package provides generic documentation fixes:
 
-- `IFX1000` adds `Tracked-by: TODO - record the issue, owner, or removal plan.`
-- `IFX1001` adds `Justification: TODO - explain why this diagnostic is intentionally suppressed.`
+- `VC1000` adds `Tracked-by: TODO - record the issue, owner, or removal plan.`
+- `VC1001` adds `Justification: TODO - explain why this diagnostic is intentionally suppressed.`
 
 The fix is intentionally conservative. It creates a visible review point instead of suppressing or changing behavior silently.
 

@@ -13,11 +13,10 @@ last_updated: 2026-11-08
 - The stable .NET SDK selected by [global.json](../../global.json): 10.0.401,
   with stable patch roll-forward and no preview SDKs.
 - Network access to the configured package feeds for dependency restore.
-- Optional: an IDE that supports the pinned SDK and C# 14.0. CLI verification
-  does not require an IDE.
+- Optional: an IDE that supports the selected SDK and its C# preview compiler.
 
 Runtime libraries target .NET 10. The four compiler-host libraries retain
-netstandard2.0 while using C# 14.0. Local framework tests do not require live Azure
+`netstandard2.0`. The shared build uses C# preview. Local framework tests do not require live Azure
 accounts, FTP credentials, or permission to publish packages.
 
 ## Clone And Verify Tools

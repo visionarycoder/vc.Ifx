@@ -5,6 +5,49 @@
 
 vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for application teams. It is a library and tooling repository; it does not contain an application host. Consumers select and reference the packages their applications require.
 
+## Changes in 5.0.5
+
+The shared build uses C# preview with the SDK selected in `global.json`.
+QuerySpec uses the sort order when seeking floating-point cursor pages and requires
+ordering for positive offsets. The packaged analyzer checks component references
+and prevents direct calls to sibling Managers. The release workflow verifies all
+five published package contracts and runs the trimmed Android MAUI consumer on
+an emulator.
+
+## Changes in 5.0.4
+
+Default interceptor telemetry records the exception type and error status.
+EF Core uses the 10.0.15 servicing release. The release gate compares packed
+assemblies with the published 5.0.3 APIs and tests the verified runtime package
+in clean ASP.NET Core and .NET MAUI consumers. See the
+[packaging checks and dependency measurements](docs/packaging/README.md).
+
+## Changes in 5.0.3
+
+Use `AddWebApiExceptionHandling()` to register standalone ASP.NET Core Problem
+Details handling. Use `UseIfxExceptionHandling()` during .NET MAUI startup to
+report unhandled managed exceptions. See the [Web API](src/Ifx/Hosting/AspNetCore/WebApi/README.md)
+and [MAUI](src/Ifx/Hosting/Maui/README.md) guides.
+
+## Changes in 5.0.2
+
+### Temporal API
+
+Import `vc.Ifx.Temporal` for `IClock`. Use `Months.January` and the other named
+catalog values for calendar months. `Months.FromName` accepts full and abbreviated
+names, and `Months.FromOrdinal` looks up by number. `Month` carries the month data
+and can still be restored from its ordinal in existing JSON.
+
+Roslyn diagnostics use four-digit `VC` IDs. `VC3601` checks VBD layer
+dependencies in consuming builds. Mapper generation handles name collisions
+and inaccessible setters. See the [diagnostic catalog](docs/roslyn/diagnostic-catalog.md).
+
+## Changes in 5.0.1
+
+FilterSpec preserves CLR conversions of captured values. QuerySpec cursor pages
+use the same string comparison for ordering and ties. EF projections retain
+registered includes and the query's tracking mode.
+
 ## Migrating to 5.0
 
 Declare `Order` on every custom `IInterceptor` and replace any
@@ -89,7 +132,7 @@ Replace imports from `vc.Ifx.Primitives`, `vc.Ifx.Extensions` and `vc.Ifx.Provid
 
 Use `Money.Currency.Code` for the string code. Money uses the invariant text format `USD 12.34`. Migrate string currencies in JSON to a currency object with a code property. Month ordinals remain 1–12 with zero reserved for unknown.
 
-The gRPC method path and portable filter JSON remain unchanged. IFX002 now
+The gRPC method path and portable filter JSON remain unchanged. VC0002 now
 looks for a consumer-defined `vc.Ifx.Attributes.RefactorAttribute`.
 
 ## Agent harnesses
@@ -109,15 +152,15 @@ All startup hooks direct agents to the repository's canonical guidance in [AGENT
 
 | Package | Purpose | Target framework |
 | --- | --- | --- |
-| [Ifx](src/Ifx/README.md) | Runtime framework and provider integrations, including Azure and Windows MSMQ | `net10.0`; `net10.0-windows` |
-| [Ifx.Roslyn.Core](src/Ifx.Roslyn.Core/README.md) | Shared compiler-tooling contracts and models | `netstandard2.0` |
-| [Ifx.Roslyn.Analyzers](src/Ifx.Roslyn.Analyzers/README.md) | C# static analysis | `netstandard2.0` |
-| [Ifx.Roslyn.CodeFixes](src/Ifx.Roslyn.CodeFixes/README.md) | IDE fixes for supported analyzer diagnostics | `netstandard2.0` |
-| [Ifx.Roslyn.Generators](src/Ifx.Roslyn.Generators/README.md) | C# source generation | `netstandard2.0` |
+| [vc.Ifx](src/Ifx/README.md) | Runtime framework and provider integrations, including Azure and Windows MSMQ | `net10.0`; `net10.0-windows`; `net10.0-android` |
+| [vc.Ifx.Roslyn.Core](src/Ifx.Roslyn.Core/README.md) | Shared compiler-tooling contracts and models | `netstandard2.0` |
+| [vc.Ifx.Roslyn.Analyzers](src/Ifx.Roslyn.Analyzers/README.md) | C# static analysis | `netstandard2.0` |
+| [vc.Ifx.Roslyn.CodeFixes](src/Ifx.Roslyn.CodeFixes/README.md) | IDE fixes for supported analyzer diagnostics | `netstandard2.0` |
+| [vc.Ifx.Roslyn.Generators](src/Ifx.Roslyn.Generators/README.md) | C# source generation | `netstandard2.0` |
 
-The shared compiler package and assembly have moved from `Ifx.Roslyn` to `Ifx.Roslyn.Core`. Update direct references and imports to `vc.Ifx.Roslyn.Core` and `vc.Ifx.Roslyn.Core.Diagnostics`, then rebuild. Analyzer, generator, code fix and reporting project names are unchanged.
+Update existing package references to the IDs above. The shared compiler contracts package is `vc.Ifx.Roslyn.Core`. Use `vc.Ifx.Roslyn.Core` and `vc.Ifx.Roslyn.Core.Diagnostics` for its source imports.
 
-The centrally configured package version is **5.0.0** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
+The centrally configured package version is **5.0.5** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `vc.Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
 
 ## Consume a package
 
@@ -125,11 +168,14 @@ Add the package reference that matches your application. For example:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Ifx" Version="5.0.0" />
+  <PackageReference Include="vc.Ifx" Version="5.0.5" />
 </ItemGroup>
 ```
 
-The main-branch workflow publishes validated packages to GitHub Packages. Stable version tags publish to NuGet.org. Configure the appropriate package source and credentials for your environment; see the [packaging guide](docs/packaging/README.md).
+A matching annotated release tag on `main` publishes the same validated packages
+to GitHub Packages and NuGet.org. Both jobs verify the contents served by their
+feed. See the [release checklist](docs/reviews/release-checklist.md) and
+[packaging guide](docs/packaging/README.md).
 
 A local build writes packages to the repository's `.nupkgs/` directory. After building the package, register the feed in the consuming solution:
 

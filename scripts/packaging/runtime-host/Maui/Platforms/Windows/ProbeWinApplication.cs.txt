@@ -1,0 +1,57 @@
+using Microsoft.Extensions.Logging;
+using Microsoft.Maui;
+using Microsoft.Maui.Hosting;
+using Microsoft.Maui.LifecycleEvents;
+using vc.Ifx.Hosting.Maui.ExceptionHandling;
+
+namespace vc.Ifx.Packaging.RuntimeHost;
+
+public sealed partial class ProbeWinApplication : MauiWinUIApplication
+{
+    private static string? windowReportPath;
+
+    public ProbeWinApplication()
+    {
+        if (windowReportPath is { } path)
+            UnhandledException += (_, args) => File.AppendAllLines(path,
+                [$"WinUI startup failed: {args.Exception.GetType().Name} (0x{args.Exception.HResult:X8})"]);
+        InitializeComponent();
+    }
+
+    [STAThread]
+    private static void Main(string[] args)
+    {
+        if (args is ["--window", var path])
+            windowReportPath = path;
+        else if (args.Length == 1)
+            MauiExceptionProbe.Fail(args[0]);
+
+        WinRT.ComWrappersSupport.InitializeComWrappers();
+        Microsoft.UI.Xaml.Application.Start(initialization =>
+        {
+            var queue = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+            SynchronizationContext.SetSynchronizationContext(new Microsoft.UI.Dispatching.DispatcherQueueSynchronizationContext(queue));
+            _ = new ProbeWinApplication();
+        });
+    }
+
+    protected override MauiApp CreateMauiApp()
+    {
+        var builder = MauiApp.CreateBuilder().UseMauiApp<ProbeApp>();
+        if (windowReportPath is { } path)
+        {
+            builder.Logging.AddProvider(new ProbeLoggerProvider(message => File.AppendAllLines(path, [message])));
+            builder.ConfigureLifecycleEvents(events => events.AddWindows(windows => windows.OnWindowCreated(window =>
+            {
+                if (!window.DispatcherQueue.TryEnqueue(() =>
+                {
+                    File.AppendAllLines(path, ["MAUI native window created."]);
+                    new Thread(static () => throw new ProbeManagedException()).Start();
+                }))
+                    throw new InvalidOperationException("The Windows dispatcher could not queue the exception probe.");
+            })));
+        }
+
+        return builder.UseIfxExceptionHandling().Build();
+    }
+}

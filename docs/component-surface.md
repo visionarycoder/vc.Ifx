@@ -244,7 +244,7 @@ See the [runtime guide](../src/Ifx/README.md), [component contracts](../src/Ifx/
 
 | Type | Declared operations |
 | --- | --- |
-| [WebApiServiceCollectionExtensions](../src/Ifx/Hosting/AspNetCore/WebApi/DependencyInjection/WebApiServiceCollectionExtensions.cs) | `AddWebApi`, `UseWebApiExceptionHandling` |
+| [WebApiServiceCollectionExtensions](../src/Ifx/Hosting/AspNetCore/WebApi/DependencyInjection/WebApiServiceCollectionExtensions.cs) | `AddWebApi`, `AddWebApiExceptionHandling`, `UseWebApiExceptionHandling` |
 
 ## vc.Ifx.Hosting.AspNetCore.WebApi.ExceptionHandling
 
@@ -273,6 +273,12 @@ See the [runtime guide](../src/Ifx/README.md), [component contracts](../src/Ifx/
 | [HttpResponseCatalog](../src/Ifx/Hosting/AspNetCore/WebApi/Responses/HttpResponseCatalog.cs) | `CanWriteBody`, `Get`, `TryGet` |
 | [HttpResponseDefinition](../src/Ifx/Hosting/AspNetCore/WebApi/Responses/HttpResponseDefinition.cs) | — |
 | [HttpRetryability](../src/Ifx/Hosting/AspNetCore/WebApi/Responses/HttpRetryability.cs) | — |
+
+## vc.Ifx.Hosting.Maui.ExceptionHandling
+
+| Type | Declared operations |
+| --- | --- |
+| [MauiExceptionHandlingExtensions](../src/Ifx/Hosting/Maui/ExceptionHandling/MauiExceptionHandlingExtensions.cs) | `UseIfxExceptionHandling` |
 
 ## vc.Ifx.Identification
 
@@ -816,8 +822,10 @@ See the [runtime guide](../src/Ifx/README.md), [component contracts](../src/Ifx/
 | [DateRange](../src/Ifx/Temporal/DateRange.cs) | `Contains`, `Overlaps`, `ToString` |
 | [DateTimeExtensions](../src/Ifx/Temporal/DateTimeExtensions.cs) | `GetDateOnly`, `GetPreviousWeekday`, `GetProceedingWeekday`, `GetStartOfWeek`, `IsWeekday`, `IsWeekend` |
 | [DateTimeRange](../src/Ifx/Temporal/DateTimeRange.cs) | `Contains`, `Deconstruct`, `IsCurrent`, `IsFuture`, `IsPast`, `Overlaps` |
+| [IClock](../src/Ifx/Temporal/IClock.cs) | — |
 | [Month](../src/Ifx/Temporal/Month.cs) | `ToString` |
 | [MonthExtensions](../src/Ifx/Temporal/MonthExtensions.cs) | `GetQuarter`, `IsInQuarter`, `IsSummerMonth`, `Next`, `Previous`, `ToMonth` |
+| [Months](../src/Ifx/Temporal/Months.cs) | `FromName`, `FromOrdinal` |
 | [UtcTimestamp](../src/Ifx/Temporal/UtcTimestamp.cs) | `Add`, `Now`, `ToString` |
 
 ## vc.Ifx.Text
@@ -827,12 +835,6 @@ See the [runtime guide](../src/Ifx/README.md), [component contracts](../src/Ifx/
 | [Code&lt;TOwner&gt;](../src/Ifx/Text/Code.cs) | `Create`, `Equals`, `GetHashCode`, `Parse`, `ToString`, `TryParse` |
 | [NonEmptyText](../src/Ifx/Text/NonEmptyText.cs) | `ToString`, `TryCreate` |
 | [NonEmptyText&lt;TOwner&gt;](../src/Ifx/Text/NonEmptyTextOfT.cs) | `Create`, `Equals`, `GetHashCode`, `Parse`, `ToString`, `TryParse` |
-
-## vc.Ifx.Time
-
-| Type | Declared operations |
-| --- | --- |
-| [IClock](../src/Ifx/Time/IClock.cs) | — |
 
 ## vc.Ifx.Transport.Grpc.Dispatch
 

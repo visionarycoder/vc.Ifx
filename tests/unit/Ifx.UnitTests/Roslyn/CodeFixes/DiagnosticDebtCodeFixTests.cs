@@ -41,13 +41,13 @@ public sealed class DiagnosticDebtCodeFixTests
         using var harness = new CodeFixHarness();
         var document = harness.Document("// CA1825 CS0168\n#pragma warning disable CA1825, CS0168\npublic class C { }\n");
         var provider = new DiagnosticDebtCodeFixProvider();
-        var diagnostic = (await CodeFixHarness.DebtAsync(document)).First(d => d.Id == "IFX1000");
+        var diagnostic = (await CodeFixHarness.DebtAsync(document)).First(d => d.Id == "VC1000");
         var action = (await CodeFixHarness.ActionsAsync(provider, document, diagnostic)).Single();
         var solution = await CodeFixHarness.FixAllAsync(provider, document, action.EquivalenceKey!);
         var changed = solution.GetDocument(document.Id)!;
         (await changed.GetTextAsync()).ToString().Split("Tracked-by:").Should().HaveCount(2);
         await CodeFixHarness.AssertCompilesAsync(changed);
-        diagnostic = (await CodeFixHarness.DebtAsync(changed)).First(d => d.Id == "IFX1001");
+        diagnostic = (await CodeFixHarness.DebtAsync(changed)).First(d => d.Id == "VC1001");
         action = (await CodeFixHarness.ActionsAsync(provider, changed, diagnostic)).Single();
         solution = await CodeFixHarness.FixAllAsync(provider, changed, action.EquivalenceKey!);
         (await solution.GetDocument(document.Id)!.GetTextAsync()).ToString().Split("Justification:").Should().HaveCount(2);

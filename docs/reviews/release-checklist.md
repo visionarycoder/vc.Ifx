@@ -2,7 +2,7 @@
 title: Release Checklist
 doc_type: runbook
 status: active
-last_updated: 2026-09-10
+last_updated: 2026-12-05
 ---
 
 # Release Checklist
@@ -18,27 +18,28 @@ release operation; documentation updates do not authorize tagging or publishing.
   package's evaluated PackageVersion matches the planned stable vX.Y.Z tag.
 - [ ] Obtain a passing quality run for the intended commit, including full coverage,
   reports, tested-binary package validation, and exact archive manifest checks.
-- [ ] Verify the configured Ubuntu hosted job and any separately required platform
-  or IDE checks. The workflow does not provide an all-platform test matrix.
-- [ ] Confirm required-check settings, publishing permissions, and NUGET_API_KEY.
+- [ ] Verify the ASP.NET Core, Windows MAUI, and Android MAUI
+  [runtime package consumers](../packaging/README.md#runtime-package-consumers)
+  and record any separately required device or IDE checks.
+- [ ] Confirm required checks and GitHub Packages permissions. Verify the NuGet.org
+  Trusted Publishing policy for `visionarycoder/vc.Ifx` and `publish.yml` allows
+  new packages and versions matching `vc.*`.
 - [ ] Update affected package documentation, architecture decisions, and release
   notes. Update best practices or the dated radar only when a review warrants it.
 - [ ] Obtain release approval and record the exact commit and version.
 
 ## Tag And Publish
 
-- [ ] Create and push an annotated stable vX.Y.Z tag on the approved commit.
+- [ ] Create and push an annotated stable vX.Y.Z tag on the approved main revision.
 - [ ] Verify the tag's quality job passes, including exact package-version matching.
-- [ ] Verify the publishing job validates the same-run archive manifest and publishes
-  the intended packages and symbols to NuGet.org.
-- [ ] Check package availability and versions. Duplicate versions are skipped, not
-  overwritten; a successful job alone does not prove changed contents replaced an
-  existing version.
-- [ ] Retain build, coverage, report, and package-manifest evidence.
+- [ ] Verify the GitHub Packages and NuGet.org jobs consume the same validated
+  archives and confirm the package contents that each feed serves. NuGet.org
+  uses Trusted Publishing and receives the symbol archives.
+- [ ] Retain build, coverage, report, and package verification evidence.
 
-A main push publishes to GitHub Packages after quality passes. A stable tag
-publishes to NuGet.org only. Neither action derives package versions from the branch
-or tag.
+A push to main retains validated packages as workflow artifacts. The annotated
+release tag triggers publication to both feeds. Reusing a version succeeds only
+when the downloaded package contents match the staged archive.
 
 ## After Publication
 

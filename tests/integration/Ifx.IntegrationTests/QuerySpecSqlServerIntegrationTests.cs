@@ -36,6 +36,14 @@ public sealed class QuerySpecSqlServerIntegrationTests
         StringAssert.Contains(sql, "ORDER BY");
         StringAssert.Contains(sql, "FETCH NEXT");
 
+        string cursor = query.BuildCursor(new Entry { Id = 2, Reference = "INV%_A" });
+        string seekSql = query.AfterCursor(cursor).ToQueryable().ToQueryString();
+        StringAssert.Contains(seekSql, "[Id] >");
+
+        var byScore = QuerySpec<Entry>.For(database.Entries).OrderBy(row => row.Score).UseKey(row => row.Id);
+        var afterScore = byScore.AfterCursor(byScore.BuildCursor(new Entry { Id = 2, Score = 0 }));
+        StringAssert.Contains(afterScore.ToQueryable().ToQueryString(), "[Score]");
+
         if (connection is null)
             return; // The release workflow supplies the connection and exercises execution.
 
@@ -59,6 +67,9 @@ public sealed class QuerySpecSqlServerIntegrationTests
             CollectionAssert.AreEqual(new[] { 110.00m }, second.Items.Select(row => row.Amount).ToArray());
             CollectionAssert.AreEqual(new[] { 1, 2, 3 }, first.Items.Concat(second.Items).Select(row => row.Id).ToArray());
             Assert.IsNull(second.NextCursor);
+
+            var scorePage = await afterScore.ToCursorPageAsync(2);
+            CollectionAssert.AreEqual(new[] { 3, 4 }, scorePage.Items.Select(row => row.Id).ToArray());
         }
         finally
         {
@@ -81,6 +92,7 @@ public sealed class QuerySpecSqlServerIntegrationTests
     {
         public int Id { get; set; }
         public decimal Amount { get; set; }
+        public double Score { get; set; }
         public DateOnly Posted { get; set; }
         public string? Reference { get; set; }
     }

@@ -178,7 +178,7 @@ internal sealed class QueryPlan<T>
     /// <summary>
     /// Builds filter + seek predicate (if a cursor was supplied) + ordering, and applies
     /// <paramref name="take"/> as the lookahead limit. Internal so execution
-    /// extensions (e.g. <c>Ifx.FilterSpec.EntityFrameworkCore</c>) can layer provider-specific
+    /// extensions in EF Core can layer provider-specific
     /// concerns (<c>AsNoTracking</c>, <c>Include</c>, async execution) on top without duplicating
     /// the seek-predicate logic.
     /// </summary>
@@ -191,20 +191,22 @@ internal sealed class QueryPlan<T>
         return ToUnpagedQueryable().Take(take);
     }
 
-    private static Expression Compare(Expression member, Expression value, SortDirection direction)
+    private static BinaryExpression Compare(Expression member, Expression value, SortDirection direction)
     {
-        if (member.Type == typeof(string) || member.Type == typeof(Guid))
+        Type type = member.Type;
+        if (type == typeof(string) || type == typeof(Guid) || type == typeof(double) || type == typeof(float))
         {
-            member = member.Type == typeof(string)
+            // CompareTo uses the same order as LINQ for floating-point keys, including NaN ties.
+            member = type == typeof(string)
                 ? Expression.Call(typeof(string), nameof(string.Compare), Type.EmptyTypes, member, value)
-                : Expression.Call(member, nameof(Guid.CompareTo), Type.EmptyTypes, value);
+                : Expression.Call(member, nameof(IComparable.CompareTo), Type.EmptyTypes, value);
             value = Expression.Constant(0);
         }
         else if (member.Type.IsEnum)
         {
-            Type type = Enum.GetUnderlyingType(member.Type);
-            member = Expression.Convert(member, type);
-            value = Expression.Convert(value, type);
+            Type underlying = Enum.GetUnderlyingType(type);
+            member = Expression.Convert(member, underlying);
+            value = Expression.Convert(value, underlying);
         }
         return direction == SortDirection.Ascending ? Expression.GreaterThan(member, value) : Expression.LessThan(member, value);
     }
@@ -226,8 +228,10 @@ internal sealed class QueryPlan<T>
         Expression seek = Compare(members[^1], constants[^1], effective[^1].Direction);
         for (int i = effective.Count - 2; i >= 0; i--)
         {
-            Expression tie = Expression.AndAlso(Expression.Equal(members[i], constants[i]), seek);
-            seek = Expression.OrElse(Compare(members[i], constants[i], effective[i].Direction), tie);
+            BinaryExpression comparison = Compare(members[i], constants[i], effective[i].Direction);
+            // Use the ordering comparison for ties as well, including culture-sensitive strings.
+            Expression tie = Expression.AndAlso(Expression.Equal(comparison.Left, comparison.Right), seek);
+            seek = Expression.OrElse(comparison, tie);
         }
         return Expression.Lambda<Func<T, bool>>(seek, parameter);
     }
@@ -286,6 +290,8 @@ internal sealed class QueryPlan<T>
     /// </summary>
     public IQueryable<T> ToQueryable()
     {
+        if (skip is > 0 && ordering.Count == 0 && key is null)
+            throw new InvalidOperationException("Pagination requires explicit ordering.");
         if (take.HasValue) ValidatePage(take.Value);
         IQueryable<T> query = ToUnpagedQueryable();
         if (skip is > 0) query = query.Skip(skip.Value);

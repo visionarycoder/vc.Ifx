@@ -162,9 +162,9 @@ public static class ProjectAnalyzer
     /// Checks if a layer dependency is allowed according to the architecture's layer flow rules.
     ///
     /// Dependency rules:
-    /// - Same layer dependencies are allowed (e.g., Access.Advantage → Access.Storage)
+    /// - Same-layer references require an assembly-level component check.
     /// - Infrastructure can be used by any layer
-    /// - Client domain dependencies must target Manager
+    /// - Client can depend on Manager
     /// - Manager can depend on: Engine, Access
     /// - Engine can depend on: Access only
     /// - Access cannot depend on Engine or Manager (unidirectional dependency)
@@ -176,7 +176,7 @@ public static class ProjectAnalyzer
     /// <returns>True if the layer dependency is allowed, false otherwise</returns>
     public static bool IsLayerDependencyAllowed(Layer from, Layer to)
     {
-        // Same layer is allowed (e.g., Access.Advantage.Service -> Access.Advantage.Contract)
+        // This matrix answers layer policy. Same-layer dependencies also need component identity.
         if (from == to)
             return true;
 
@@ -184,7 +184,7 @@ public static class ProjectAnalyzer
         if (to == Layer.Infrastructure)
             return true;
 
-        // Clients enter the domain through Managers.
+        // Clients call Managers.
         if (from == Layer.Client)
             return to == Layer.Manager;
 
@@ -201,6 +201,30 @@ public static class ProjectAnalyzer
             return false;
 
         return true;
+    }
+
+    internal static bool IsComponentDependencyAllowed(string source, Layer sourceLayer, string target, Layer targetLayer)
+    {
+        if (sourceLayer != targetLayer)
+            return IsLayerDependencyAllowed(sourceLayer, targetLayer);
+
+        // Managers can reference a sibling's public contract for messages through the approved bus.
+        return IsSameComponent(source, target)
+            || (targetLayer == Layer.Manager && GetProjectType(target) == ProjectType.Contract);
+    }
+
+    internal static bool IsSameComponent(string source, string target) =>
+        string.Equals(GetComponentName(source), GetComponentName(target), StringComparison.OrdinalIgnoreCase);
+
+    private static string GetComponentName(string assemblyName)
+    {
+        int separator = assemblyName.LastIndexOf('.');
+        string role = assemblyName.Substring(separator + 1);
+        return role.Equals("Service", StringComparison.OrdinalIgnoreCase)
+            || role.Equals("Contract", StringComparison.OrdinalIgnoreCase)
+            || role.Equals("Orm", StringComparison.OrdinalIgnoreCase)
+            ? assemblyName.Substring(0, separator)
+            : assemblyName;
     }
 
     /// <summary>

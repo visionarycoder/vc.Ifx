@@ -208,15 +208,16 @@ public static class ExpressionToFilterNode
             member.Expression is null ? null : Evaluate(member.Expression)),
         NewArrayExpression { NodeType: ExpressionType.NewArrayInit } array => array.Expressions.Select(Evaluate).ToArray(),
         UnaryExpression { NodeType: ExpressionType.Convert or ExpressionType.ConvertChecked, Method: null } conversion =>
-            ConvertValue(Evaluate(conversion.Operand), conversion.Type),
+            EvaluateConversion(conversion),
         _ => throw Unsupported(expression)
     };
 
-    private static object? ConvertValue(object? value, Type type)
+    private static object? EvaluateConversion(UnaryExpression conversion)
     {
-        if (value is null || type.IsInstanceOfType(value)) return value;
-        Type target = Nullable.GetUnderlyingType(type) ?? type;
-        return target.IsEnum ? Enum.ToObject(target, value) : Convert.ChangeType(value, target, CultureInfo.InvariantCulture);
+        // Snapshot the operand before interpreting the original built-in CLR conversion.
+        var operand = Expression.Constant(Evaluate(conversion.Operand), conversion.Operand.Type);
+        return Expression.Lambda<Func<object?>>(Expression.Convert(conversion.Update(operand), typeof(object)))
+            .Compile(preferInterpretation: true)();
     }
 
     internal static string? Format(object? value) => value switch

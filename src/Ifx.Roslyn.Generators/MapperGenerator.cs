@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -23,7 +24,7 @@ public sealed class MapperGenerator : IIncrementalGenerator
     private const string MapFromAttributeFullName = AttributeNamespace + ".MapFromAttribute";
     private const string MapIgnoreAttributeFullName = AttributeNamespace + ".MapIgnoreAttribute";
 
-    private static readonly DiagnosticDescriptor MappingError = new("GEN001", "Mapping error", "{0}", "Mapping", DiagnosticSeverity.Error, true);
+    private static readonly DiagnosticDescriptor MappingError = new("VC2100", "Mapping error", "{0}", "Mapping", DiagnosticSeverity.Error, true);
 
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
@@ -33,7 +34,9 @@ public sealed class MapperGenerator : IIncrementalGenerator
             (ctx, cancellationToken) => CreateDeclarations(ctx, cancellationToken))
             .SelectMany((declarations, _) => declarations);
 
-        context.RegisterSourceOutput(declarations, Emit);
+        var directions = declarations.Collect().SelectMany(static (items, cancellationToken) =>
+            ResolveDirections(items, cancellationToken));
+        context.RegisterSourceOutput(directions, Emit);
     }
 
     private static ImmutableArray<MapperDeclaration> CreateDeclarations(GeneratorAttributeSyntaxContext context, CancellationToken cancellationToken)
@@ -56,16 +59,45 @@ public sealed class MapperGenerator : IIncrementalGenerator
         return declarations.ToImmutable();
     }
 
-    private static void Emit(SourceProductionContext context, MapperDeclaration declaration)
+    private static ImmutableArray<MapperDirection> ResolveDirections(
+        ImmutableArray<MapperDeclaration> declarations, CancellationToken cancellationToken)
     {
-        var forward = BuildDirection(context, declaration.Source, declaration.Target, declaration.Location);
-        AddSource(context, declaration.Source, declaration.Target, forward);
-
-        if (declaration.Bidirectional)
+        var directions = new List<MapperDirection>();
+        foreach (var declaration in declarations)
         {
-            var reverse = BuildDirection(context, declaration.Target, declaration.Source, declaration.Location);
-            AddSource(context, declaration.Target, declaration.Source, reverse);
+            cancellationToken.ThrowIfCancellationRequested();
+            directions.Add(new(declaration.Source, declaration.Target, declaration.Location));
+            if (declaration.Bidirectional)
+            {
+                directions.Add(new(declaration.Target, declaration.Source, declaration.Location));
+            }
         }
+
+        var namedDirections = ImmutableArray.CreateBuilder<MapperDirection>();
+        var uniqueDirections = directions.GroupBy(item => (item.SourceName, item.TargetName))
+            .Select(group => group.First());
+        foreach (var group in uniqueDirections.GroupBy(item => item.ClassName, StringComparer.Ordinal))
+        {
+            var ordered = group.OrderBy(item => item.SourceName, StringComparer.Ordinal)
+                .ThenBy(item => item.TargetName, StringComparer.Ordinal).ToArray();
+            for (int index = 0; index < ordered.Length; index++)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var direction = ordered[index];
+                if (ordered.Length > 1)
+                {
+                    direction.ClassName += "_" + (index + 1).ToString(CultureInfo.InvariantCulture);
+                }
+                namedDirections.Add(direction);
+            }
+        }
+        return namedDirections.ToImmutable();
+    }
+
+    private static void Emit(SourceProductionContext context, MapperDirection direction)
+    {
+        var assignments = BuildDirection(context, direction.Source, direction.Target, direction.Location);
+        AddSource(context, direction, assignments);
     }
 
     private static string BuildDirection(SourceProductionContext context, INamedTypeSymbol source, INamedTypeSymbol target, Location location)
@@ -100,12 +132,12 @@ public sealed class MapperGenerator : IIncrementalGenerator
         return assignments.ToString();
     }
 
-    private static void AddSource(SourceProductionContext context, INamedTypeSymbol source, INamedTypeSymbol target, string assignments)
+    private static void AddSource(SourceProductionContext context, MapperDirection direction, string assignments)
     {
-        var sourceName = source.ToDisplayString();
-        var targetName = target.ToDisplayString();
-        var className = $"{Sanitize(source)}To{Sanitize(target)}Mapper";
-        var isSourceReferenceType = source.IsReferenceType;
+        var sourceName = direction.Source.ToDisplayString();
+        var targetName = direction.Target.ToDisplayString();
+        var className = direction.ClassName;
+        var isSourceReferenceType = direction.Source.IsReferenceType;
 
         var code = new StringBuilder();
         code.AppendLine("// <auto-generated />");
@@ -133,12 +165,15 @@ public sealed class MapperGenerator : IIncrementalGenerator
     }
 
     private static Dictionary<string, IPropertySymbol> ReadableProperties(INamedTypeSymbol type) =>
-        AllProperties(type).Where(p => !p.IsStatic && p.GetMethod is not null && p.DeclaredAccessibility == Accessibility.Public)
-            .GroupBy(p => p.Name).ToDictionary(g => g.Key, g => g.First());
+        VisibleProperties(type).Where(p => p.GetMethod?.DeclaredAccessibility == Accessibility.Public)
+            .ToDictionary(p => p.Name);
 
     private static IEnumerable<IPropertySymbol> WritableProperties(INamedTypeSymbol type) =>
-        AllProperties(type).Where(p => !p.IsStatic && p.SetMethod is not null && p.DeclaredAccessibility == Accessibility.Public)
-            .GroupBy(p => p.Name).Select(g => g.First());
+        VisibleProperties(type).Where(p => p.SetMethod?.DeclaredAccessibility == Accessibility.Public);
+
+    private static IEnumerable<IPropertySymbol> VisibleProperties(INamedTypeSymbol type) =>
+        AllProperties(type).GroupBy(p => p.Name).Select(g => g.First())
+            .Where(p => !p.IsStatic && !p.IsIndexer && p.DeclaredAccessibility == Accessibility.Public);
 
     private static IEnumerable<IPropertySymbol> AllProperties(INamedTypeSymbol type)
     {
@@ -171,6 +206,16 @@ public sealed class MapperGenerator : IIncrementalGenerator
 
     private static string Sanitize(INamedTypeSymbol type) =>
         type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat).Replace("global::", string.Empty).Replace('.', '_');
+
+    private sealed class MapperDirection(INamedTypeSymbol source, INamedTypeSymbol target, Location location)
+    {
+        public INamedTypeSymbol Source { get; } = source;
+        public INamedTypeSymbol Target { get; } = target;
+        public Location Location { get; } = location;
+        public string SourceName { get; } = source.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+        public string TargetName { get; } = target.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+        public string ClassName { get; set; } = $"{Sanitize(source)}To{Sanitize(target)}Mapper";
+    }
 
     private sealed class MapperDeclaration(INamedTypeSymbol source, INamedTypeSymbol target, bool bidirectional, Location location)
     {

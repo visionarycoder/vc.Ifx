@@ -18,11 +18,11 @@ public static class DiagnosticIdPattern
     public static readonly Regex Matcher = new Regex(Pattern, RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     /// <summary>
-    /// Matches uppercase CA/CS identifiers with four ASCII digits, IFX identifiers with
-    /// four ASCII digits, and the existing legacy IFX001 through IFX006 identifiers.
+    /// Matches uppercase CA, CS, and VC identifiers with four ASCII digits and
+    /// legacy IFX references with four ASCII digits or an ordinal from 001 to 006.
     /// </summary>
     /// <remarks>This recognizes references, not whether a diagnostic has an emitter.</remarks>
-    public const string ReferencePattern = @"\b(?:(?:CA|CS|IFX)[0-9]{4}|IFX00[1-6])\b";
+    public const string ReferencePattern = @"\b(?:(?:CA|CS|VC)[0-9]{4}|IFX(?:[0-9]{4}|00[1-6]))\b";
 
     /// <summary>Gets the opt-in matcher for upstream and Ifx diagnostic references.</summary>
     /// <remarks>The existing <see cref="Matcher"/> remains CA/CS-only for compatibility.</remarks>

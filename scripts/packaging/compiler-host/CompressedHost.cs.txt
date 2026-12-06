@@ -24,6 +24,8 @@ Require(filter.Apply(new[] { new SampleRow(1), new SampleRow(2) }).Single().Id =
 var analyzerReference = new AnalyzerFileReference(ToolPath("Ifx.Roslyn.Analyzers"), loader);
 var analyzers = analyzerReference.GetAnalyzers(LanguageNames.CSharp);
 Require(analyzers.Length > 0, "Packaged analyzers are discoverable");
+Require(File.Exists(Path.Combine(artifacts, "Ifx.Roslyn.Analyzers", "buildTransitive", "vc.Ifx.Roslyn.Analyzers.targets")),
+    "Packaged analyzer supplies direct project references to the compiler");
 var generatorReference = new AnalyzerFileReference(ToolPath("Ifx.Roslyn.Generators"), loader);
 var generators = generatorReference.GetGenerators(LanguageNames.CSharp);
 Require(generators.Length == 4, "All four packaged generators are discoverable");
@@ -33,9 +35,27 @@ Require(!loader.Context.Assemblies.Any(assembly => assembly.GetReferencedAssembl
 var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator)
     .Select(path => MetadataReference.CreateFromFile(path)).ToList();
 references.Add(MetadataReference.CreateFromFile(Path.Combine(artifacts, "Ifx", "lib", "net10.0", "Ifx.dll")));
-var parse = new CSharpParseOptions(LanguageVersion.CSharp14);
+var parse = new CSharpParseOptions(LanguageVersion.Preview);
+var engine = CSharpCompilation.Create("Engine.Probe.Service",
+    [CSharpSyntaxTree.ParseText("public class EngineDependency { }", parse)], references,
+    new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+using var engineImage = new MemoryStream();
+Require(engine.Emit(engineImage).Success, "Engine dependency fixture compiles");
+var engineReference = MetadataReference.CreateFromImage(engineImage.ToArray());
+var client = CSharpCompilation.Create("Client.Probe.WebApi",
+    [CSharpSyntaxTree.ParseText("public class Client { public EngineDependency Dependency { get; } = new(); }", parse)],
+    references.Append(engineReference), new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+var clientDiagnostics = await client.WithAnalyzers(analyzers).GetAnalyzerDiagnosticsAsync();
+Require(clientDiagnostics.Count(item => item.Id == "VC3601" && item.Severity == DiagnosticSeverity.Warning) == 1,
+    "Packaged analyzer reports forbidden Client dependencies as VC3601 warnings");
+var engineDiagnostics = await client.WithAssemblyName("Engine.Other.Service").WithAnalyzers(analyzers).GetAnalyzerDiagnosticsAsync();
+Require(engineDiagnostics.Count(item => item.Id == "VC3601" && item.Severity == DiagnosticSeverity.Warning) == 1,
+    "Packaged analyzer reports sibling Engine dependencies as VC3601 warnings");
+var managerDiagnostics = await client.WithAssemblyName("Manager.Probe.Service").WithAnalyzers(analyzers).GetAnalyzerDiagnosticsAsync();
+Require(managerDiagnostics.All(item => item.Id != "VC3601"), "Packaged analyzer permits Manager use of an Engine");
+
 var compilation = CSharpCompilation.Create("PackageConsumer",
-    [CSharpSyntaxTree.ParseText("using vc.Ifx.Roslyn.Generators.Attributes; [GenerateEnumeration(\"State\")] public enum StateSpecification { Ready, Busy }", parse)],
+    [CSharpSyntaxTree.ParseText("using vc.Ifx.Roslyn.Generators.Attributes; [GenerateEnumeration(\"State\")] public enum StateSpecification { Ready, Busy } public static class StateConsumer { public static State Ready => State.Ready; public static State Busy => State.Busy; }", parse)],
     references, new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 GeneratorDriver driver = CSharpGeneratorDriver.Create(generators, parseOptions: parse);
 driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out var updated, out var diagnostics);
@@ -51,7 +71,7 @@ var project = workspace.AddProject("FixConsumer", LanguageNames.CSharp)
     .WithMetadataReferences(references);
 var document = project.AddDocument("Consumer.cs", SourceText.From("// CA1825\npublic class Consumer { }"));
 var consumer = (await document.Project.GetCompilationAsync())!;
-var debt = (await consumer.WithAnalyzers(analyzers).GetAnalyzerDiagnosticsAsync()).Single(item => item.Id == "IFX1000");
+var debt = (await consumer.WithAnalyzers(analyzers).GetAnalyzerDiagnosticsAsync()).Single(item => item.Id == "VC1000");
 Require(debt.Severity == DiagnosticSeverity.Info, "Packaged analyzer reports the expected diagnostic");
 
 var fixes = loader.LoadFromPath(ToolPath("Ifx.Roslyn.CodeFixes"));

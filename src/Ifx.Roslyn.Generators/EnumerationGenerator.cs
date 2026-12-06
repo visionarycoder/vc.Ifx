@@ -21,7 +21,7 @@ public sealed class EnumerationGenerator : IIncrementalGenerator
     private const string GeneratedAttributeFullName = GeneratedAttributeNamespace + "." + AttributeName;
     private const string AttributeFullName = AttributeNamespace + "." + AttributeName;
 
-    private static readonly DiagnosticDescriptor ValueOutOfRange = new("GEN002", "Enumeration value out of range",
+    private static readonly DiagnosticDescriptor ValueOutOfRange = new("VC2200", "Enumeration value out of range",
         "Enumeration member '{0}' must fit System.Int32 for the enumeration base contract", "Generation", DiagnosticSeverity.Error, true);
 
     public void Initialize(IncrementalGeneratorInitializationContext context)

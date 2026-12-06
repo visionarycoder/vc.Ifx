@@ -1,8 +1,12 @@
 #Requires -Version 7.0
 Set-StrictMode -Version Latest
 
-function ConvertTo-IfxCanonicalSetting([string] $Value) {
-    return [string]::Join(';', @($Value -split '[;\r\n]+' | Where-Object { $_ -ne '' }))
+function ConvertTo-IfxCanonicalSetting([string] $Value, [string] $Name) {
+    [string[]] $parts = @($Value -split '[;\r\n]+' | Where-Object { $_ -ne '' })
+    if ($Name -ceq 'DefineConstants') {
+        [Array]::Sort($parts, [StringComparer]::Ordinal)
+    }
+    return [string]::Join(';', $parts)
 }
 
 function Read-IfxFileIdentities([string] $Path) {
@@ -34,7 +38,7 @@ function Complete-IfxBuildProvenance {
     $projects = @(foreach ($directory in Get-ChildItem -LiteralPath (Join-Path $BuildDirectory 'build-inventory') -Directory -Recurse | Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'settings') } | Sort-Object FullName) {
         $settings = [ordered]@{}
         foreach ($file in Get-ChildItem -LiteralPath (Join-Path $directory.FullName 'settings') -File | Sort-Object Name) {
-            $settings[$file.BaseName] = ConvertTo-IfxCanonicalSetting (Get-Content -LiteralPath $file.FullName -Raw)
+            $settings[$file.BaseName] = ConvertTo-IfxCanonicalSetting (Get-Content -LiteralPath $file.FullName -Raw) $file.BaseName
         }
         if (-not $settings['ProjectPath'] -or -not $settings['TargetPath'] -or $settings['Configuration'] -cne $Configuration) { throw "Incomplete build settings: $directory" }
         $inputs = @(Read-IfxFileIdentities (Join-Path $directory.FullName 'inputs.txt'))
@@ -117,7 +121,9 @@ function Assert-IfxBuildProvenance {
             if ($LASTEXITCODE -ne 0) { throw "Cannot evaluate current build settings: $($project.name)" }
             $current = $json | ConvertFrom-Json
             foreach ($setting in $current.Items.IfxBuildSetting) {
-                if ((ConvertTo-IfxCanonicalSetting $setting.Value) -cne $project.settings.($setting.Identity)) { throw "Changed build setting $($setting.Identity): $($project.name)" }
+                $currentValue = ConvertTo-IfxCanonicalSetting $setting.Value $setting.Identity
+                $recordedValue = ConvertTo-IfxCanonicalSetting $project.settings.($setting.Identity) $setting.Identity
+                if ($currentValue -cne $recordedValue) { throw "Changed build setting $($setting.Identity): $($project.name)" }
             }
             $recordedCompile = @($project.compilePaths | Where-Object { $_ -notmatch '[/\\](obj|bin)[/\\]' } | Sort-Object -Unique)
             $currentCompile = @($current.Items.Compile | ForEach-Object FullPath | Where-Object { $_ -notmatch '[/\\](obj|bin)[/\\]' } | Sort-Object -Unique)

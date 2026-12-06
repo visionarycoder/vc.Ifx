@@ -134,7 +134,7 @@ public sealed class ReportEngineTests
     {
         object[] results =
         [
-            new { ruleId = "IFX1100", level = "warning", message = new { text = "A|<B> & `C`\r\n" }, properties = new { customProperties = new { MetricName = "ControlFlowNestingDepth", MetricVersion = "ifx-control-nesting-v1", MeasuredValue = "5", Threshold = "4" } } },
+            new { ruleId = "VC1100", level = "warning", message = new { text = "A|<B> & `C`\r\n" }, properties = new { customProperties = new { MetricName = "ControlFlowNestingDepth", MetricVersion = "ifx-control-nesting-v1", MeasuredValue = "5", Threshold = "4" } } },
             new { ruleId = "error", level = "error", message = new { text = "suppressed" }, suppressions = new[] { new { status = "accepted" } } },
             new { ruleId = "note", level = "note", message = new { text = "note" }, properties = new { MetricName = "M" }, suppressions = new[] { new { kind = "inSource" } } },
             new { ruleId = "none", level = "none", message = new { text = "none" }, properties = new { other = 1 }, suppressions = Array.Empty<object>() }
@@ -144,7 +144,7 @@ public sealed class ReportEngineTests
 
         FrameworkReport report = ReportEngine.Create(Request(sarif: Log(results)));
         Assert.IsTrue(report.Passed);
-        DiagnosticFact metric = report.Packages[0].Diagnostics.Single(diagnostic => diagnostic.RuleId == "IFX1100");
+        DiagnosticFact metric = report.Packages[0].Diagnostics.Single(diagnostic => diagnostic.RuleId == "VC1100");
         Assert.AreEqual("ControlFlowNestingDepth", metric.MetricName);
         Assert.AreEqual("ifx-control-nesting-v1", metric.MetricVersion);
         Assert.AreEqual("5", metric.MeasuredValue);

@@ -19,12 +19,57 @@ jobs:
   instructions:
     name: Instruction consistency
     runs-on: ubuntu-24.04
+    outputs:
+      sql-server-required: ${{ steps.query-changes.outputs.required }}
+      runtime-consumers-required: ${{ steps.consumer-changes.outputs.required }}
     steps:
       - name: Check out framework candidate
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: vc.Ifx
+          fetch-depth: 0
           persist-credentials: false
+      - name: Determine whether the pull request needs SQL Server
+        id: query-changes
+        if: github.event_name == 'pull_request'
+        working-directory: vc.Ifx
+        shell: pwsh
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          $paths = @(
+            ':(glob)src/Ifx/Filtering/**/*.cs'
+            ':(glob)src/Ifx/Querying/**/*.cs'
+            '.json/schemas/queryfilter.schema.json'
+            'src/Ifx/Ifx.csproj'
+            'Directory.Packages.props'
+            'Directory.Build.props'
+            'Directory.Build.targets'
+            'global.json'
+            'NuGet.config'
+            '.github/workflows/publish.yml'
+            'scripts/Invoke-FrameworkTests.ps1'
+            'tests/integration/Ifx.IntegrationTests/Ifx.IntegrationTests.csproj'
+            'tests/integration/Ifx.IntegrationTests/FilteringQueryingSqliteIntegrationTests.cs'
+            'tests/integration/Ifx.IntegrationTests/Fixtures/FilterSpec.5.0.1.json'
+            'tests/integration/Ifx.IntegrationTests/QuerySpecSqlServerIntegrationTests.cs'
+          )
+          $changes = @(git diff --name-only $env:PR_BASE_SHA HEAD -- @paths)
+          if ($LASTEXITCODE -ne 0) { throw 'Could not determine whether query conformance is required.' }
+          $required = ($changes.Count -gt 0).ToString().ToLowerInvariant()
+          "required=$required" >> $env:GITHUB_OUTPUT
+      - name: Determine whether to run the runtime package consumers
+        id: consumer-changes
+        if: github.event_name == 'pull_request'
+        working-directory: vc.Ifx
+        shell: pwsh
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          $changes = @(git diff --name-only $env:PR_BASE_SHA HEAD -- . ':(exclude,icase,glob)**/*.md')
+          if ($LASTEXITCODE -ne 0) { throw 'Could not determine whether runtime consumer verification is required.' }
+          $required = ($changes.Count -gt 0).ToString().ToLowerInvariant()
+          "required=$required" >> $env:GITHUB_OUTPUT
       - name: Check out adopted skill library
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,7 +81,7 @@ jobs:
         run: node vc.Ifx/scripts/tests/instructions.test.js vc.Agentic
 
   quality:
-    name: Framework quality gate
+    name: Build and verify packages
     needs: instructions
     if: >-
       github.event_name != 'push' || github.ref == 'refs/heads/main' ||
@@ -48,12 +93,14 @@ jobs:
       verification_evidence_sha256: ${{ steps.gate.outputs.verification_evidence_sha256 }}
     permissions:
       contents: read
+      packages: read
     env:
       DOTNET_NOLOGO: 'true'
       DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
       ContinuousIntegrationBuild: 'true'
       TreatWarningsAsErrors: 'true'
       NuGetAuditMode: all
+      IfxBuildAndroid: 'true'
     steps:
       - name: Checkout source without persisted credentials
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -65,6 +112,9 @@ jobs:
         uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
         with:
           global-json-file: global.json
+
+      - name: Restore the Android workload for the runtime package
+        run: dotnet workload restore src/Ifx/Ifx.csproj --skip-manifest-update
 
       - name: Initialize local NuGet source
         run: mkdir -p .nupkgs
@@ -95,7 +145,8 @@ jobs:
     needs: instructions
     if: >-
       github.event_name == 'workflow_dispatch' || github.event_name == 'merge_group' ||
-      github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+      github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') ||
+      (github.event_name == 'pull_request' && needs.instructions.outputs.sql-server-required == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -131,13 +182,116 @@ jobs:
             -Project tests/integration/Ifx.IntegrationTests/Ifx.IntegrationTests.csproj `
             -Filter 'FullyQualifiedName~QuerySpecSqlServerIntegrationTests'
 
+  runtime-consumers:
+    name: Runtime package consumer (${{ matrix.consumer }})
+    needs: [instructions, quality]
+    if: github.event_name != 'pull_request' || needs.instructions.outputs.runtime-consumers-required == 'true'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - consumer: AspNetCore
+            os: ubuntu-24.04
+            workload: ''
+          - consumer: WindowsMaui
+            os: windows-2025
+            workload: maui-windows
+          - consumer: AndroidMaui
+            os: ubuntu-24.04
+            workload: maui-android
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - &download_validated_packages
+        name: Download packages from this successful quality run
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: validated-packages-${{ github.sha }}
+          path: artifacts/validated
+
+      - name: Install the repository SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+
+      - name: Install the MAUI workload
+        if: matrix.workload != ''
+        shell: pwsh
+        env:
+          MAUI_WORKLOAD: ${{ matrix.workload }}
+        run: dotnet workload install $env:MAUI_WORKLOAD --source https://api.nuget.org/v3/index.json --skip-manifest-update
+
+      - name: Select Java 21 for the Android build
+        if: matrix.consumer == 'AndroidMaui'
+        shell: pwsh
+        run: |
+          if (-not $env:JAVA_HOME_21_X64) { throw 'The Android consumer requires the runner JDK 21.' }
+          "JAVA_HOME=$env:JAVA_HOME_21_X64" >> $env:GITHUB_ENV
+
+      - name: Verify runtime package in a clean app
+        shell: pwsh
+        env:
+          PACKAGE_REVISION: ${{ github.sha }}
+          PACKAGE_MANIFEST_SHA256: ${{ needs.quality.outputs.manifest-sha256 }}
+          RUNTIME_CONSUMER: ${{ matrix.consumer }}
+          NuGetAuditMode: all
+        run: |
+          ./scripts/packaging/Test-RuntimePackageConsumer.ps1 -Directory artifacts/validated `
+            -Revision $env:PACKAGE_REVISION -ManifestSha256 $env:PACKAGE_MANIFEST_SHA256 -Consumer $env:RUNTIME_CONSUMER
+
+      - name: Enable hardware acceleration for the Android emulator
+        if: matrix.consumer == 'AndroidMaui'
+        shell: bash
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-ifx-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Verify MAUI startup and redacted exception reporting on Android
+        if: matrix.consumer == 'AndroidMaui'
+        uses: reactivecircus/android-emulator-runner@e89f39f1abbbd05b1113a29cf4db69e7540cae5a # v2.37.0
+        with:
+          api-level: 36
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: pwsh -NoProfile -File scripts/packaging/Test-MauiAndroidEmulator.ps1 -Apk "$IFX_ANDROID_PROBE_APK"
+
+  quality-gate:
+    name: Framework quality gate
+    needs: [instructions, quality, runtime-consumers]
+    if: >-
+      always() && (github.event_name != 'push' || github.ref == 'refs/heads/main' ||
+      startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require successful package and consumer checks
+        shell: bash
+        env:
+          PACKAGE_RESULT: ${{ needs.quality.result }}
+          CONSUMER_RESULT: ${{ needs.runtime-consumers.result }}
+          CONSUMERS_REQUIRED: ${{ github.event_name != 'pull_request' || needs.instructions.outputs.runtime-consumers-required == 'true' }}
+        run: |
+          printf 'Package verification result is %s\n' "$PACKAGE_RESULT"
+          printf 'Runtime consumer result is %s (required: %s)\n' "$CONSUMER_RESULT" "$CONSUMERS_REQUIRED"
+          [[ "$PACKAGE_RESULT" == success ]]
+          [[ "$CONSUMER_RESULT" == success || ( "$CONSUMERS_REQUIRED" == false && "$CONSUMER_RESULT" == skipped ) ]]
+
   publish:
-    name: Publish validated packages
-    needs: [instructions, quality, sql-server]
+    name: Publish validated packages to GitHub Packages
+    needs: [instructions, quality, sql-server, runtime-consumers]
     if: >-
       github.event_name == 'push' && needs.instructions.result == 'success' &&
       needs.quality.result == 'success' && needs.sql-server.result == 'success' &&
-      (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+      needs.runtime-consumers.result == 'success' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -145,13 +299,10 @@ jobs:
       actions: read
       packages: write
     steps:
-      - name: Download packages from this successful quality run
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: validated-packages-${{ github.sha }}
-          path: artifacts/validated
+      - *download_validated_packages
 
-      - name: Verify downloaded archive inventory before installing SDK or publishing
+      - &verify_validated_packages
+        name: Verify downloaded archive inventory before installing SDK or publishing
         shell: pwsh
         env:
           PACKAGE_REVISION: ${{ github.sha }}
@@ -199,35 +350,108 @@ jobs:
           }
           $null = Test-PackageArtifactManifest -Directory 'artifacts/validated' -Revision $env:PACKAGE_REVISION -ManifestSha256 $env:PACKAGE_MANIFEST_SHA256
 
-      - name: Install the validated repository SDK
+      - &install_validated_sdk
+        name: Install the validated repository SDK
         uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
         with:
           global-json-file: artifacts/validated/global.json
 
-      - name: Publish main builds to GitHub Packages
-        if: github.ref == 'refs/heads/main'
+      - name: Publish and verify stable packages on GitHub Packages
         shell: pwsh
         working-directory: artifacts/validated
         env:
-          PACKAGE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PACKAGE_OWNER: ${{ github.repository_owner }}
-        run: |
-          $manifest = Get-Content -LiteralPath 'package-manifest.json' -Raw | ConvertFrom-Json
-          foreach ($package in $manifest.packages) {
-            dotnet nuget push $package.package.file --source "https://nuget.pkg.github.com/$env:PACKAGE_OWNER/index.json" --api-key $env:PACKAGE_TOKEN --skip-duplicate
-            if ($LASTEXITCODE -ne 0) { throw "GitHub Packages push failed for $($package.id)." }
+          PACKAGE_SOURCE: https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json
+          FEED_USERNAME: ${{ github.actor }}
+          PACKAGE_API_KEY: ${{ github.token }}
+        run: &push_verified_packages |
+          $ErrorActionPreference = 'Stop'
+          function Get-PackageEntryHashes([string] $Path) {
+              $archive = [IO.Compression.ZipFile]::OpenRead($Path)
+              try {
+                  foreach ($entry in $archive.Entries) {
+                      # NuGet.org adds a repository signature to the uploaded archive.
+                      if ($entry.FullName -ceq '.signature.p7s') { continue }
+                      $stream = $entry.Open()
+                      try { "$($entry.FullName) $([Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($stream)))" }
+                      finally { $stream.Dispose() }
+                  }
+              }
+              finally { $archive.Dispose() }
           }
 
-      - name: Publish stable releases to NuGet.org
-        if: startsWith(github.ref, 'refs/tags/v')
+          if ([string]::IsNullOrWhiteSpace($env:PACKAGE_API_KEY)) { throw 'Publication credentials are missing.' }
+          $request = @{ TimeoutSec = 30 }
+          if ($env:FEED_USERNAME) {
+              $request.Authentication = 'Basic'
+              $password = ConvertTo-SecureString $env:PACKAGE_API_KEY -AsPlainText -Force
+              $request.Credential = [pscredential]::new($env:FEED_USERNAME, $password)
+          }
+          $source = [uri]$env:PACKAGE_SOURCE
+          $index = Invoke-RestMethod @request -Uri $source
+          $base = @($index.resources | Where-Object { $_.'@type' -eq 'PackageBaseAddress/3.0.0' })
+          if ($base.Count -ne 1) { throw 'Expected one package download endpoint for the feed.' }
+          $endpoint = [uri]$base[0].'@id'
+          if ($endpoint.Scheme -ne 'https' -or $endpoint.Authority -ne $source.Authority) { throw 'Unexpected package download origin.' }
+
+          $manifest = Get-Content -LiteralPath 'package-manifest.json' -Raw | ConvertFrom-Json
+          foreach ($package in $manifest.packages) {
+              dotnet nuget push $package.package.file --source $source.AbsoluteUri --api-key $env:PACKAGE_API_KEY --skip-duplicate
+              if ($LASTEXITCODE -ne 0) { throw "Push failed for $($package.id) on $($source.Host)." }
+          }
+          foreach ($package in $manifest.packages) {
+              $id = $package.id.ToLowerInvariant()
+              $version = $package.version
+              $download = "$($endpoint.AbsoluteUri.TrimEnd('/'))/$id/$version/$id.$version.nupkg"
+              $copy = Join-Path $env:RUNNER_TEMP "$id.$version.feed.nupkg"
+              $verified = $false
+              for ($attempt = 0; $attempt -lt 24; $attempt++) {
+                  $received = Invoke-WebRequest @request -Uri $download -OutFile $copy -PassThru -SkipHttpErrorCheck
+                  if ($received.StatusCode -eq 200) {
+                      $expected = @(Get-PackageEntryHashes $package.package.file)
+                      $actual = @(Get-PackageEntryHashes $copy)
+                      if (Compare-Object $expected $actual -CaseSensitive) {
+                          throw "$($source.Host) already serves different contents for $id $version."
+                      }
+                      Write-Host "Verified $id $version on $($source.Host) against revision $($manifest.revision)."
+                      $verified = $true
+                      break
+                  }
+                  if ($received.StatusCode -notin @(404, 429, 500, 502, 503, 504)) {
+                      throw "Download failed for $id $version with HTTP $($received.StatusCode)."
+                  }
+                  Start-Sleep -Seconds 5
+              }
+              if (-not $verified) { throw "$id $version did not become available on $($source.Host)." }
+          }
+
+  publish-nuget:
+    name: Publish validated packages to NuGet.org
+    needs: [instructions, quality, sql-server, runtime-consumers, publish]
+    if: >-
+      github.event_name == 'push' && needs.instructions.result == 'success' &&
+      needs.quality.result == 'success' && needs.sql-server.result == 'success' &&
+      needs.runtime-consumers.result == 'success' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - *download_validated_packages
+      - *verify_validated_packages
+      - *install_validated_sdk
+
+      - name: Log in to NuGet.org with Trusted Publishing
+        id: nuget-login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: VisionaryCoder
+
+      - name: Publish and verify stable packages on NuGet.org
         shell: pwsh
         working-directory: artifacts/validated
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
-        run: |
-          if ([string]::IsNullOrWhiteSpace($env:NUGET_API_KEY)) { throw 'NUGET_API_KEY is not configured.' }
-          $manifest = Get-Content -LiteralPath 'package-manifest.json' -Raw | ConvertFrom-Json
-          foreach ($package in $manifest.packages) {
-            dotnet nuget push $package.package.file --source https://api.nuget.org/v3/index.json --api-key $env:NUGET_API_KEY --skip-duplicate
-            if ($LASTEXITCODE -ne 0) { throw "NuGet.org push failed for $($package.id)." }
-          }
+          PACKAGE_SOURCE: https://api.nuget.org/v3/index.json
+          PACKAGE_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+        run: *push_verified_packages

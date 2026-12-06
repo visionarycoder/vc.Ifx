@@ -30,6 +30,14 @@ runs:
         ./scripts/Invoke-FrameworkTests.ps1 -Project vc.Ifx.slnx -Configuration Release -NoBuild -NoRestore -LsiEvidence -WarningsAsErrors
         if ($LASTEXITCODE -ne 0) { throw 'Bound solution tests failed.' }
 
+    - name: Verify public APIs against Ifx 5.0.1
+      shell: pwsh
+      run: |
+        $baseline = Join-Path $env:RUNNER_TEMP 'ifx-api-baseline'
+        git worktree add --detach $baseline b32fc478c56879090a39c69f3d366fa168ca4bdc
+        if ($LASTEXITCODE -ne 0) { throw 'Could not check out the Ifx 5.0.1 baseline.' }
+        ./scripts/compatibility/Test-IfxApiCompatibility.ps1 -BaselineRoot $baseline
+
     - name: Report solution coverage and enforce changed line and branch coverage
       if: github.event_name == 'pull_request'
       shell: pwsh
@@ -55,13 +63,25 @@ runs:
       shell: pwsh
       run: ./scripts/Invoke-FrameworkTests.ps1 -BuildOnly -Project scripts/packaging/CompilerHostSmoke.proj -Configuration Release -WarningsAsErrors
 
+    - name: Verify all five packed APIs against the published baseline
+      shell: pwsh
+      env:
+        IFX_PACKAGE_BASELINE_TOKEN: ${{ github.token }}
+        IFX_CANDIDATE_MANIFEST_SHA256: ${{ steps.packages.outputs.manifest-sha256 }}
+      run: |
+        ./scripts/compatibility/Test-IfxPublishedPackageCompatibility.ps1 `
+          -PackageDirectory $env:IFX_PACKAGE_UPLOAD_DIRECTORY -ManifestSha256 $env:IFX_CANDIDATE_MANIFEST_SHA256
+
     - name: Verify stable release tag matches package versions
       if: startsWith(github.ref, 'refs/tags/v')
       shell: pwsh
       env:
         RELEASE_TAG: ${{ github.ref_name }}
       run: |
-        if ($env:RELEASE_TAG -notmatch '^v\d+\.\d+\.\d+$') { throw 'NuGet releases require a stable vX.Y.Z tag.' }
+        if ($env:RELEASE_TAG -cnotmatch '^v\d+\.\d+\.\d+$') { throw 'Releases require a stable vX.Y.Z tag.' }
+        if ((git cat-file -t "refs/tags/$env:RELEASE_TAG") -cne 'tag') { throw 'A stable release requires an annotated tag.' }
+        git merge-base --is-ancestor $env:GITHUB_SHA refs/remotes/origin/main
+        if ($LASTEXITCODE -ne 0) { throw 'The release revision must be in main history.' }
         $manifest = Get-Content -LiteralPath (Join-Path $env:IFX_PACKAGE_UPLOAD_DIRECTORY 'package-manifest.json') -Raw | ConvertFrom-Json
         foreach ($package in $manifest.packages) {
           if ($package.version -cne $env:RELEASE_TAG.Substring(1)) { throw "$($package.id) version does not match the release tag." }

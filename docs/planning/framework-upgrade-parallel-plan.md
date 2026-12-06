@@ -2,7 +2,7 @@
 title: vc.Ifx Parallel Upgrade Plan
 doc_type: plan
 status: active
-last_updated: 2026-12-04
+last_updated: 2026-12-05
 ---
 
 # vc.Ifx Parallel Upgrade Plan
@@ -11,15 +11,94 @@ last_updated: 2026-12-04
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
 
-### Client layer enforcement, 2026-12-04
+### Release integrity, architecture, and pagination, 2026-12-05
 
 Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
 Owner: Codex (Ifx)
+Updated: 2026-12-05
+Notes: Apply the owner-selected preview language mode and prepare 5.0.5.
+Verify versioned publication, component dependencies, deterministic paging,
+compatibility with 5.0.4, and the MAUI Android runtime probe.
+
+### Library release hardening, 2026-12-05
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-05
+Notes: Verify main branch protections, default telemetry privacy, published
+package compatibility and host consumers, dependency footprint, and
+servicing updates. Merge the verified topic commits into the release branch
+and publish them together as the owner-directed patch version 5.0.4.
+
+### ASP.NET Core and .NET MAUI exception handling, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (host exception handling)
+Updated: 2026-12-05
+Notes: Integrate [PR #41](https://github.com/visionarycoder/vc.Ifx/pull/41) with
+the 5.0.2 baseline and validate the 5.0.3 package in ASP.NET Core and MAUI
+consumers. The owner selected a patch increment for this pre-adoption change.
+The [earlier draft run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47486517465)
+passed at `e7965e8`. The resumed candidate requires fresh package, host and
+compatibility checks. The Android asset uses the mobile build's dependency
+group. Verify it in a clean Release MAUI consumer. Apple target builds exposed
+trim-analysis issues in the shared runtime and need a separate qualification
+pass with iOS and Mac Catalyst hosts.
+
+### Temporal catalog and clock, 2026-12-04
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-05
+Notes: Moved the clock to Temporal, separated the month catalog from its DTO,
+and migrated repository callers and documentation. The owner directed keeping
+the pre-adoption changes in v5. The [quality run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47494661888)
+and [VBD validation](https://github.com/visionarycoder/vc.Ifx/actions/runs/47494661869)
+passed for `e0db8b7`. The combined candidate uses 5.0.2 and retains the pinned
+temporal API baseline. [PR #44](https://github.com/visionarycoder/vc.Ifx/pull/44)
+
+### FilterSpec and QuerySpec correctness, 2026-12-04
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex (Ifx)
 Updated: 2026-12-04
-Notes: Align the existing layer helper and Roslyn diagnostics with the
-Client-to-Manager boundary exercised by Framework Q49. The Release unit suite
-passed 3,917 tests with warnings treated as errors. The C# layout check passed.
-Changed-line coverage and CI acceptance are tracked on the candidate.
+Notes: Fixed captured numeric conversions, cursor ties and EF query projection
+through public FilterSpec and QuerySpec entry points in 5.0.1. The 5.x wire
+contract is compatible. Release builds passed for both runtime targets with
+warnings as errors. The in-process MSTest runner passed 3,919 unit cases
+and nine SQLite integration scenarios. Reviewed the filtering, querying and
+versioning guidance against the changed behavior. The full solution, changed
+line and branch coverage, and package validation passed for implementation
+commit `dfb8c54`. [Quality run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47486014389) · [VBD run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47486014404)
+
+### Ifx compatibility and SQL Server pull request checks, 2026-12-04
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-04
+Notes: Compare both runtime targets against the 5.0.1 public API, exercise
+persisted FilterSpec JSON from that release, and run live SQL Server
+conformance on pull requests that can change query behavior. Both local API
+comparisons passed. The Windows API check detected a deliberately omitted
+MSMQ API. Nine SQLite scenarios passed, including the saved payload, and
+SQL Server path selection passed for query changes and a docs-only change.
+The implementation commit `cc928b2` passed the
+[quality and live SQL Server checks](https://github.com/visionarycoder/vc.Ifx/actions/runs/47488782546)
+and [VBD validation](https://github.com/visionarycoder/vc.Ifx/actions/runs/47488782571).
+[PR #43](https://github.com/visionarycoder/vc.Ifx/pull/43) records verification
+of the combined changes with the package IDs and Trusted Publishing from PR #42.
+
+### Framework rule names and numbers, 2026-12-04
+
+Status: [ ] Ready [ ] In-flight [ ] Blocked [x] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-05
+Notes: Assigned four-digit VC IDs, named rules after their behavior and migrated
+analyzer metadata, code fixes, configuration examples, tests and documentation.
+Verified mapper collision and accessor fixes and the VBD layer rule in a
+package-installed consumer. The [quality run](https://github.com/visionarycoder/vc.Ifx/actions/runs/47497971062)
+and [VBD validation](https://github.com/visionarycoder/vc.Ifx/actions/runs/47497971066)
+passed for `57583fb`. [PR #45](https://github.com/visionarycoder/vc.Ifx/pull/45)
 
 ### Suite runtime storage adoption, 2026-12-04
 
@@ -368,6 +447,17 @@ improvements, trimming/Native AOT, stronger behavioral tests and public document
 Its P2-00 handoff gate prevents implementation from overlapping this plan's active final
 verification. A primitives integration-package split has a separate major-version approval
 gate. This link does not change any current workstream's ownership or completion status.
+
+### Trusted NuGet publishing, 2026-12-04
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-04
+Notes: Align five package IDs with the vc.* publishing policy and use GitHub OIDC
+for stable NuGet.org releases. Local checks passed for package metadata in five
+source projects, 31 artifact-manifest regressions, workflow structure, and
+instruction consistency against pinned Agentic skills. Compiler consumption and
+hosted verification belong to the candidate CI run.
 
 ## Status Protocol
 

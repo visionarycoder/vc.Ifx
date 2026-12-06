@@ -6,7 +6,7 @@ namespace vc.Ifx.Roslyn.Analyzers.Helpers;
 
 /// <summary>
 /// Shared helper methods for controller-level security analysis.
-/// Used by SEC001/SEC002 rules and other controller-focused analyzers.
+/// Used by VC4001/VC4002 rules and other controller-focused analyzers.
 /// </summary>
 internal static class ControllerSecurityHelpers
 {
