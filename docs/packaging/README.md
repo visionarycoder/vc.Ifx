@@ -109,7 +109,7 @@ Markdown skip these jobs.
 | Consumer | Verification |
 | --- | --- |
 | ASP.NET Core | Publish a Release app and check Problem Details, trace ID, and redaction over an HTTP request. |
-| Windows MAUI | Publish a Windows x64 app and verify its startup registration with a real managed exception in a headless process. |
+| Windows MAUI | Publish a Windows x64 app. Verify the packaged exception handler in a headless child process and after creating a native MAUI window. |
 | Android MAUI | Publish a trimmed Android x64 Release APK, exercise its managed callback assembly on a desktop host, and verify startup and one redacted terminal report on an Android emulator. |
 
 Run `scripts/packaging/Test-MauiAndroidEmulator.ps1 -Apk <path>` with an emulator

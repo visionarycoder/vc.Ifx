@@ -38,7 +38,7 @@ try {
         $propertiesJson = & dotnet msbuild $projectPath '-getProperty:TargetFramework,LangVersion,IsPackable,GeneratePackageOnBuild' '-m:1' '-p:BuildInParallel=false'
         if ($LASTEXITCODE -ne 0) { throw "Benchmark evaluation failed: $name" }
         $properties = ($propertiesJson | ConvertFrom-Json).Properties
-        if ($properties.TargetFramework -ne 'net10.0' -or $properties.LangVersion -ne '14.0' -or $properties.IsPackable -ne 'false' -or $properties.GeneratePackageOnBuild -ne 'false') {
+        if ($properties.TargetFramework -ne 'net10.0' -or $properties.LangVersion -ne 'preview' -or $properties.IsPackable -ne 'false' -or $properties.GeneratePackageOnBuild -ne 'false') {
             throw "Benchmark metadata violates stable/non-packable rules: $name"
         }
         & dotnet build $projectPath '-c' 'Release' '-m:1' '-p:BuildInParallel=false' '-p:GeneratePackageOnBuild=false' '-warnaserror' '-v:minimal' 2>&1 |

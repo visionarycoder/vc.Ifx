@@ -32,14 +32,23 @@ function Copy-ProbeFiles([string] $Name, [string] $ProjectDirectory) {
     }
 }
 
-function Test-MauiCallback([string] $Assembly, [string] $ReportPath) {
-    $dotnet = Get-Command dotnet -CommandType Application -TotalCount 1 -ErrorAction Stop
-    $start = [Diagnostics.ProcessStartInfo]::new($dotnet.Source)
+function Test-MauiCallback([string] $Assembly, [string] $ReportPath, [switch] $NativeWindows) {
+    $callback = 'Critical AppDomain ProbeManagedException terminating=True redacted=True'
+    if ($NativeWindows) {
+        $start = [Diagnostics.ProcessStartInfo]::new([IO.Path]::ChangeExtension($Assembly, 'exe'))
+        $arguments = @('--window', $ReportPath)
+        $expected = @('MAUI native window created.', $callback)
+    } else {
+        $dotnet = Get-Command dotnet -CommandType Application -TotalCount 1 -ErrorAction Stop
+        $start = [Diagnostics.ProcessStartInfo]::new($dotnet.Source)
+        $arguments = @('exec', $Assembly, $ReportPath)
+        $expected = @($callback)
+    }
     $start.WorkingDirectory = Split-Path -Parent $Assembly
     $start.UseShellExecute = $false
     $start.CreateNoWindow = $true
     $start.RedirectStandardError = $true
-    foreach ($argument in @('exec', $Assembly, $ReportPath)) { $start.ArgumentList.Add($argument) }
+    foreach ($argument in $arguments) { $start.ArgumentList.Add($argument) }
     $process = [Diagnostics.Process]::Start($start)
     try {
         $stderr = $process.StandardError.ReadToEndAsync()
@@ -48,8 +57,7 @@ function Test-MauiCallback([string] $Assembly, [string] $ReportPath) {
             throw 'MAUI managed callback probe timed out.'
         }
         $reports = @(if (Test-Path -LiteralPath $ReportPath) { Get-Content -LiteralPath $ReportPath })
-        if ($process.ExitCode -eq 0 -or $reports.Count -ne 1 -or
-            $reports[0] -cne 'Critical AppDomain ProbeManagedException terminating=True redacted=True') {
+        if ($process.ExitCode -eq 0 -or ($reports -join "`n") -cne ($expected -join "`n")) {
             throw "Expected one redacted terminal MAUI report. Exit $($process.ExitCode). Reports: $($reports -join ', '). $($stderr.GetAwaiter().GetResult())"
         }
         Write-Host "MAUI startup delivered one redacted terminal AppDomain callback (child exit $($process.ExitCode))."
@@ -182,6 +190,9 @@ try {
         Invoke-DotNet @('exec', $assembly)
     } else {
         Test-MauiCallback $assembly (Join-Path $root 'maui-report.log')
+        if ($Consumer -eq 'WindowsMaui') {
+            Test-MauiCallback $assembly (Join-Path $root 'windows-maui-report.log') -NativeWindows
+        }
     }
 } finally {
     Pop-Location
