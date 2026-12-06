@@ -30,19 +30,16 @@ release operation; documentation updates do not authorize tagging or publishing.
 
 ## Tag And Publish
 
-- [ ] Create and push an annotated stable vX.Y.Z tag on the approved commit.
+- [ ] Create and push an annotated stable vX.Y.Z tag on the approved main revision.
 - [ ] Verify the tag's quality job passes, including exact package-version matching.
-- [ ] Verify the NuGet.org job checks the same-run archive manifest, exchanges its
-  GitHub OIDC token through Trusted Publishing, and publishes the intended packages
-  and symbols.
-- [ ] Check package availability and versions. Duplicate versions are skipped, not
-  overwritten; a successful job alone does not prove changed contents replaced an
-  existing version.
-- [ ] Retain build, coverage, report, and package-manifest evidence.
+- [ ] Verify the GitHub Packages and NuGet.org jobs consume the same validated
+  archives and confirm the package contents that each feed serves. NuGet.org
+  uses Trusted Publishing and receives the symbol archives.
+- [ ] Retain build, coverage, report, and package verification evidence.
 
-A main push publishes to GitHub Packages after quality passes. A stable tag
-publishes to NuGet.org only. Neither action derives package versions from the branch
-or tag.
+A push to main retains validated packages as workflow artifacts. The annotated
+release tag triggers publication to both feeds. Reusing a version succeeds only
+when the downloaded package contents match the staged archive.
 
 ## After Publication
 

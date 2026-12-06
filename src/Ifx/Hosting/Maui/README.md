@@ -10,7 +10,9 @@ last_updated: 2026-12-04
 The `vc.Ifx` release package provides managed exception reporting for .NET 10
 MAUI apps targeting Windows or Android. A local package build includes the
 Android asset when built with `IfxBuildAndroid=true` and the Android workload
-installed. See the [packaging guide](../../../../docs/packaging/README.md).
+installed. The package workflow installs the trimmed Android release probe on an
+emulator and checks startup and exception reporting. See the
+[[../../../../docs/packaging/README|packaging guide]].
 
 In `MauiProgram.CreateMauiApp()`, register the managed exception reporter before
 building the app. Configure an application logging provider to collect the

@@ -81,10 +81,13 @@ host execution and IDE code-fix discovery tests.
 
 ## Published API baseline
 
-The package job compares the staged DLLs against the GitHub Packages archives
-published from Ifx 5.0.3. The comparison covers every runtime target and
-`vc.Ifx.Roslyn.Core`. It checks public API and parameter name compatibility
-within the major version and verifies both archives' source revisions.
+The package job checks public APIs and parameter names within the major version
+for every runtime target and all four Roslyn packages. It compares the staged
+archives with those from the newest eligible stable tag reachable from the
+candidate. The verified GitHub Packages 5.0.4 revision is the baseline for
+versions without an eligible tag. The workflow verifies each archive's declared
+source revision. The isolated compiler host also checks packaged diagnostic IDs,
+severity, generated types, and code fixes.
 To reproduce the comparison with the released archives already downloaded,
 use the retained package directory, its manifest SHA256, and the same
 source revision used to build the candidate.
@@ -107,11 +110,11 @@ Markdown skip these jobs.
 | --- | --- |
 | ASP.NET Core | Publish a Release app and check Problem Details, trace ID, and redaction over an HTTP request. |
 | Windows MAUI | Publish a Windows x64 app and verify its startup registration with a real managed exception in a headless process. |
-| Android MAUI | Publish a trimmed Android x64 Release APK. Exercise the managed callback from the restored Android assembly on a desktop .NET host. |
+| Android MAUI | Publish a trimmed Android x64 Release APK, exercise its managed callback assembly on a desktop host, and verify startup and one redacted terminal report on an Android emulator. |
 
-The Android build and desktop callback checks establish package compatibility.
-On-device startup and notification delivery require a separate emulator or
-physical-device run of the APK.
+Run `scripts/packaging/Test-MauiAndroidEmulator.ps1 -Apk <path>` with an emulator
+or device attached through ADB to repeat Android runtime verification. Use the
+signed APK printed by the package consumer script.
 
 To rerun a consumer against the retained validated package directory, provide
 the candidate revision and manifest SHA256 from the quality job. Install the

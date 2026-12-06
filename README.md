@@ -10,7 +10,9 @@ vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for
 The shared build uses C# preview with the SDK selected in `global.json`.
 QuerySpec uses the sort order when seeking floating-point cursor pages and requires
 ordering for positive offsets. The packaged analyzer checks component references
-and prevents direct calls to sibling Managers.
+and prevents direct calls to sibling Managers. The release workflow verifies all
+five published package contracts and runs the trimmed Android MAUI consumer on
+an emulator.
 
 ## Changes in 5.0.4
 
@@ -170,7 +172,10 @@ Add the package reference that matches your application. For example:
 </ItemGroup>
 ```
 
-The main-branch workflow publishes validated packages to GitHub Packages. Stable version tags publish to NuGet.org through Trusted Publishing. See the [release checklist](docs/reviews/release-checklist.md) and [packaging guide](docs/packaging/README.md).
+A matching annotated release tag on `main` publishes the same validated packages
+to GitHub Packages and NuGet.org. Both jobs verify the contents served by their
+feed. See the [release checklist](docs/reviews/release-checklist.md) and
+[packaging guide](docs/packaging/README.md).
 
 A local build writes packages to the repository's `.nupkgs/` directory. After building the package, register the feed in the consuming solution:
 

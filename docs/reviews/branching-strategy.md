@@ -18,13 +18,12 @@ automatic alpha/preview/RC version derived from a branch name.
 | Pull request | Complete quality job | None |
 | Merge queue | Complete quality job | None |
 | Manual dispatch | Complete quality job | None |
-| Push to main | Complete quality job | GitHub Packages |
-| Push of a matching stable vX.Y.Z tag | Complete quality job and version check | NuGet.org |
+| Push to main | Complete quality job | Retained packages and verification evidence |
+| Push of a matching annotated vX.Y.Z tag on main | Complete quality job and version check | GitHub Packages, then NuGet.org |
 | Push to another branch | Instruction consistency | None |
 
-The tag trigger is broader than the release policy: the quality job rejects tags
-that are not stable `vX.Y.Z` or do not match every package's evaluated version.
-A stable tag does not also publish to GitHub Packages; that step is main-only.
+Publication requires an annotated `vX.Y.Z` tag on main history. The tag must
+match the evaluated version of every package staged by the workflow.
 
 ## Branch Policy
 
@@ -51,17 +50,16 @@ branches.
 2. Complete review and quality verification for the intended release commit.
    Do not use historical build/coverage artifacts as proof for a new revision.
 3. After release approval, create a matching stable tag on that commit and push it.
-4. Verify the tag quality job, exact artifact manifest, and NuGet.org publication.
+4. Verify the tag quality job, exact artifact manifest, and both package feeds.
 
-Tags never assign or rewrite versions. Both feeds use `--skip-duplicate`, so
-reusing a version cannot overwrite an existing package. Choose a new version for
-changed package contents.
+The version comes from repository configuration. Each publishing job rechecks
+the archive manifest and compares the package contents available on its feed
+with the candidate. Matching duplicates allow retries on the same release.
+Changed package contents require a new version.
 
-Each publishing job rechecks the exact manifest of the archives validated in
-the same workflow run. The main-branch job uses the repository token for GitHub
-Packages. The stable-tag job uses Trusted Publishing to exchange its GitHub OIDC
-token for a short-lived NuGet.org API key. See the [release checklist](release-checklist.md)
-for the policy binding and release verification.
+The GitHub Packages job uses the repository token. The NuGet.org job exchanges a
+GitHub OIDC token through Trusted Publishing after GitHub Packages verification
+succeeds. See the [[release-checklist|release checklist]] for release verification.
 
 ## Changelog
 
@@ -78,10 +76,11 @@ flowchart LR
     PR --> Quality[Quality gate]
     Quality --> Main[Merge to main]
     Main --> MainQuality[Push quality gate]
-    MainQuality --> GitHub[GitHub Packages]
+    MainQuality --> Artifacts[Validated artifacts]
     Main --> Approval[Release approval and matching stable tag]
     Approval --> TagQuality[Tag quality gate]
-    TagQuality --> NuGet[NuGet.org]
+    TagQuality --> GitHub["Publish and verify GitHub Packages"]
+    GitHub --> NuGet["Publish and verify NuGet.org"]
     NuGet --> Release[Publish GitHub Release]
     Release --> Changelog[Changelog pull request]
 ```

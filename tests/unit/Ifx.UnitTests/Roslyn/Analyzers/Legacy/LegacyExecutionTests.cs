@@ -46,7 +46,8 @@ public sealed class LegacyExecutionTests
     [TestMethod]
     public void LegacyDescriptorsHaveUniqueIdsAndPublishedRemediationLinks()
     {
-        var descriptors = Rules.SelectMany(row => LegacyHarness.Rule((string)row[0]).SupportedDiagnostics).ToArray();
+        var descriptors = Rules.SelectMany(row => LegacyHarness.Rule((string)row[0]).SupportedDiagnostics)
+            .Distinct<DiagnosticDescriptor>(ReferenceEqualityComparer.Instance).ToArray();
         Assert.AreEqual(descriptors.Length, descriptors.Select(rule => rule.Id).Distinct(StringComparer.Ordinal).Count());
         foreach (var rule in descriptors)
         {

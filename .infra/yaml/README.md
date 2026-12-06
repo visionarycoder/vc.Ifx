@@ -23,8 +23,8 @@ SQL Server conformance to succeed on the same candidate.
 | Other branch push | Instruction consistency only | Never |
 | Pull request, including forks | All changes | Never |
 | Merge queue | Same complete quality job | Never |
-| Push to main | Same complete quality job | GitHub Packages after success |
-| Push of stable vX.Y.Z tag | Same complete quality job; versions must match tag | NuGet.org after success |
+| Push to main | Same complete quality job | Retained packages and verification evidence |
+| Push of annotated stable vX.Y.Z tag on main | Same complete quality job and package version check | GitHub Packages, then NuGet.org |
 | Manual workflow dispatch | Same complete quality job | Never |
 
 The workflow uses `pull_request`, never `pull_request_target`. PR code runs on an
@@ -33,7 +33,9 @@ no supplied publish secrets, and no persisted checkout credentials. Publishing i
 a separate job gated on both a trusted push event and successful quality result.
 That job downloads the package/symbol archives, SDK selection file, and exact
 package manifest from the same workflow run. It verifies the manifest and archive
-hashes before installing the SDK. It does not check out or execute repository scripts.
+hashes before installing the SDK. Each job uses inline verification, then checks
+the package contents served by its feed. NuGet.org publication follows successful
+GitHub Packages verification.
 
 The default token has `contents: read`. Package verification receives
 `packages: read` to restore the published baseline. The GitHub Packages publish
@@ -53,10 +55,10 @@ major baseline, update the revision in the composite action and review the
 The SQLite integration test reads that payload, verifies its round trip and
 checks the matching rows and parameterized query.
 
-The gate also compares the staged `vc.Ifx` assemblies for .NET 10, Windows and
-Android, and the `vc.Ifx.Roslyn.Core` assembly for .NET Standard 2.0, with the
-published 5.0.3 NuGet archives. See the
-[package verification commands](../../docs/packaging/README.md#commands).
+The gate checks the staged assemblies for .NET 10, Windows, and Android and all
+four Roslyn packages against the most recent eligible tagged release. The
+verified GitHub Packages 5.0.4 publication establishes the initial baseline.
+See the [package verification commands](../../docs/packaging/README.md#commands).
 
 Live SQL Server conformance runs on pull requests affecting filtering, querying,
 query conformance tests, or their build and dependency configuration. It also

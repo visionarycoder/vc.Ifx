@@ -150,6 +150,7 @@ try {
         $apk = @(Get-ChildItem -LiteralPath $output -File -Filter '*-Signed.apk')
         if ($apk.Count -ne 1) { throw 'Expected one signed Android APK after trimmed Release publish.' }
         Write-Host "Trimmed Android Release APK $($apk[0].FullName), SHA256 $(Get-Hash $apk[0].FullName)."
+        if ($env:GITHUB_ENV) { "IFX_ANDROID_PROBE_APK=$($apk[0].FullName)" >> $env:GITHUB_ENV }
 
         $managedDirectory = Join-Path $root 'android-managed'
         Copy-ProbeFiles 'AndroidManaged' $managedDirectory
