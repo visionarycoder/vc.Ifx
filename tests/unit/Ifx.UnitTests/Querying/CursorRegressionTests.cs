@@ -62,6 +62,50 @@ public sealed class CursorRegressionTests
     }
 
     [TestMethod]
+    [DataRow(false, false)]
+    [DataRow(false, true)]
+    [DataRow(true, false)]
+    [DataRow(true, true)]
+    public void FloatingPointCursorFollowsSortOrder(bool singlePrecision, bool descending)
+    {
+        Measurement[] rows = [new(2, double.NaN), new(1, double.NaN), new(3, 0), new(4, 1)];
+        var query = QuerySpec<Measurement>.For(rows.AsQueryable()).UseKey(row => row.Id);
+        query = singlePrecision
+            ? (descending ? query.OrderByDescending(row => row.Single) : query.OrderBy(row => row.Single))
+            : (descending ? query.OrderByDescending(row => row.Value) : query.OrderBy(row => row.Value));
+        var expected = query.ToQueryable().ToArray();
+        var page = query.ToCursorPage(1);
+
+        foreach (var row in expected[..^1])
+        {
+            page.Items.Should().Equal(row);
+            page.NextCursor.Should().NotBeNull();
+            page = query.ToCursorPage(new CursorRequest(1, page.NextCursor));
+        }
+
+        page.Items.Should().Equal(expected[^1]);
+        page.NextCursor.Should().BeNull();
+    }
+
+    [TestMethod]
+    public void OffsetsRequireOrderingWhenTheQueryIsBuilt()
+    {
+        var query = QuerySpec<Row>.For(Rows.AsQueryable());
+        var offset = query.SkipItems(1).TakeItems(1);
+
+        Action unordered = () => offset.ToQueryable();
+        unordered.Should().Throw<InvalidOperationException>();
+        offset.OrderBy(row => row.Id).ToQueryable().Should().Equal(Rows[1]);
+        offset.UseKey(row => row.Id).ToQueryable().Should().Equal(Rows[1]);
+        query.TakeItems(1).ToQueryable().Should().Equal(Rows[0]);
+    }
+
+    private sealed record Measurement(int Id, double Value)
+    {
+        public float Single => (float)Value;
+    }
+
+    [TestMethod]
     public void SubsecondKeysRoundTripExactly()
     {
         var query = Query.OrderBy(x => x.Time);

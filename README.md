@@ -5,6 +5,13 @@
 
 vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for application teams. It is a library and tooling repository; it does not contain an application host. Consumers select and reference the packages their applications require.
 
+## Changes in 5.0.5
+
+The shared build uses C# preview with the SDK selected in `global.json`.
+QuerySpec uses the sort order when seeking floating-point cursor pages and requires
+ordering for positive offsets. The packaged analyzer checks component references
+and prevents direct calls to sibling Managers.
+
 ## Changes in 5.0.4
 
 Default interceptor telemetry records the exception type and error status.
@@ -151,7 +158,7 @@ All startup hooks direct agents to the repository's canonical guidance in [AGENT
 
 Update existing package references to the IDs above. The shared compiler contracts package is `vc.Ifx.Roslyn.Core`. Use `vc.Ifx.Roslyn.Core` and `vc.Ifx.Roslyn.Core.Diagnostics` for its source imports.
 
-The centrally configured package version is **5.0.4** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `vc.Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
+The centrally configured package version is **5.0.5** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `vc.Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
 
 ## Consume a package
 
@@ -159,7 +166,7 @@ Add the package reference that matches your application. For example:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="vc.Ifx" Version="5.0.4" />
+  <PackageReference Include="vc.Ifx" Version="5.0.5" />
 </ItemGroup>
 ```
 

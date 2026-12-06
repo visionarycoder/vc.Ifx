@@ -13,6 +13,13 @@ public sealed class LayerDependencyAnalyzerTests
     [DataRow("Manager.Game.Service", "Engine.Game.Service|Access.Game.Service", 0)]
     [DataRow("Access.Game.Service", "Engine.Game.Service|Client.Game.Maui", 2)]
     [DataRow("Engine.Game.Service", "vc.Ifx|External.Library", 0)]
+    [DataRow("Engine.Game.Round.Service", "Engine.Game.Round.Contract|engine.game.round.orm", 0)]
+    [DataRow("Engine.Game.Round.Service", "Engine.Game.Scoring.Contract", 1)]
+    [DataRow("Engine.Game.Round.Service", "Engine.Game.Round.Policy.Contract", 1)]
+    [DataRow("Access.Game.Service", "Access.Prefs.Contract", 1)]
+    [DataRow("Client.Game.Maui", "Client.Game.WebApi", 1)]
+    [DataRow("Manager.Game.Service", "Manager.Prefs.Contract", 0)]
+    [DataRow("Manager.Game.Service", "Manager.Prefs.Service", 1)]
     [DataRow("Client.Game.Tests", "Engine.Game.Service", 0)]
     [DataRow("Ifx.Core", "Engine.Game.Service", 0)]
     [DataRow("Utility", "Engine.Game.Service", 0)]
@@ -23,6 +30,21 @@ public sealed class LayerDependencyAnalyzerTests
 
         Assert.AreEqual(expected, diagnostics.Length);
         Assert.IsTrue(diagnostics.All(diagnostic => diagnostic.Id == "VC3601"));
+    }
+
+    [TestMethod]
+    [DataRow("Manager.Prefs.Contract", "Receipt Run(RemoteManager manager) => manager.Read();", 1)]
+    [DataRow("Manager.Prefs.Contract", "System.Func<Receipt> Run(RemoteManager manager) => manager.Read;", 1)]
+    [DataRow("Manager.Prefs.Contract", "void Run(System.Action<Receipt> publish, Receipt receipt) => publish(receipt);", 0)]
+    [DataRow("Manager.Game.Contract", "Receipt Run(RemoteManager manager) => manager.Read();", 0)]
+    public async Task PackagedAnalyzerDistinguishesManagerCallsFromContractUse(string referencedAssembly, string operation, int expected)
+    {
+        var reference = LegacyHarness.Reference(referencedAssembly, "public interface RemoteManager { Receipt Read(); } public sealed class Receipt { }");
+        var diagnostics = await AnalyzerHarness.RunAsync("class Probe { " + operation + " }", new LayerDependencyAnalyzer(),
+            assemblyName: "Manager.Game.Service", additionalReferences: [reference]);
+
+        Assert.AreEqual(expected, diagnostics.Length);
+        Assert.IsTrue(diagnostics.All(diagnostic => diagnostic.Id == "VC3201"));
     }
 
     [TestMethod]

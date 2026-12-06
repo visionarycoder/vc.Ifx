@@ -25,15 +25,18 @@ var specification = new QuerySpec<Customer>()
 var rows = await specification.Apply(db.Customers).ToListAsync(cancellationToken);
 ```
 
-Every fluent operation returns a new specification. Pagination requires explicit
-ordering; applications supply a unique tie-breaker. Apply never enumerates the
-query. Database access code owns cancellation, context lifetime, transactions,
-tracking and provider-specific includes.
+Every fluent operation returns a new specification. Use an explicit sort with
+`Page` and supply a unique tie-breaker. A positive `SkipItems` offset also requires
+a sort or `UseKey` when the query is built. `TakeItems` by itself limits the result.
+Apply never enumerates the query. Database access code owns cancellation, context
+lifetime, transactions, tracking and provider-specific includes.
 
 Use FilterMap for contract-to-entity expressions and FilterPolicy for allowed
 paths, operators and limits. QuerySpec accepts local EF expressions directly.
 A bound query reuses its plan and never caches rows. Cursor tokens include order
-metadata and full precision values. Restart pagination after upgrading.
+metadata and full precision values. In-memory cursors follow LINQ ordering for
+floating-point values, including ties on NaN. Relational queries use values
+supported by the database provider. Restart pagination after upgrading.
 
 Legacy QueryFilter and existing extensions remain available. The version-1 structural
 JSON format has a real embedded schema, working polymorphic serialization without

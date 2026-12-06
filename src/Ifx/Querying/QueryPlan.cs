@@ -193,18 +193,20 @@ internal sealed class QueryPlan<T>
 
     private static BinaryExpression Compare(Expression member, Expression value, SortDirection direction)
     {
-        if (member.Type == typeof(string) || member.Type == typeof(Guid))
+        Type type = member.Type;
+        if (type == typeof(string) || type == typeof(Guid) || type == typeof(double) || type == typeof(float))
         {
-            member = member.Type == typeof(string)
+            // CompareTo uses the same order as LINQ for floating-point keys, including NaN ties.
+            member = type == typeof(string)
                 ? Expression.Call(typeof(string), nameof(string.Compare), Type.EmptyTypes, member, value)
-                : Expression.Call(member, nameof(Guid.CompareTo), Type.EmptyTypes, value);
+                : Expression.Call(member, nameof(IComparable.CompareTo), Type.EmptyTypes, value);
             value = Expression.Constant(0);
         }
         else if (member.Type.IsEnum)
         {
-            Type type = Enum.GetUnderlyingType(member.Type);
-            member = Expression.Convert(member, type);
-            value = Expression.Convert(value, type);
+            Type underlying = Enum.GetUnderlyingType(type);
+            member = Expression.Convert(member, underlying);
+            value = Expression.Convert(value, underlying);
         }
         return direction == SortDirection.Ascending ? Expression.GreaterThan(member, value) : Expression.LessThan(member, value);
     }
@@ -288,6 +290,8 @@ internal sealed class QueryPlan<T>
     /// </summary>
     public IQueryable<T> ToQueryable()
     {
+        if (skip is > 0 && ordering.Count == 0 && key is null)
+            throw new InvalidOperationException("Pagination requires explicit ordering.");
         if (take.HasValue) ValidatePage(take.Value);
         IQueryable<T> query = ToUnpagedQueryable();
         if (skip is > 0) query = query.Skip(skip.Value);
