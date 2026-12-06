@@ -2,7 +2,7 @@
 title: Branching Strategy Playbook
 doc_type: guide
 status: active
-last_updated: 2026-12-04
+last_updated: 2026-12-05
 ---
 
 # Branching Strategy Playbook
@@ -33,9 +33,16 @@ reviewed pull requests. Optional release branches can isolate stabilization, but
 their names do not change versions or enable publication. Open a pull request or
 use manual dispatch to run this quality workflow for another branch.
 
-Passing checks and review are the intended merge policy. Administrators must
-configure required checks and branch protection separately; a workflow file does
-not prove those settings are enabled.
+Use the [[../../.github/rulesets/protect-main.json|Protect main ruleset]] in
+GitHub repository settings. The ruleset requires an up-to-date pull request
+and four GitHub Actions checks for `main`. It also restricts deletion and
+force pushes on that branch.
+
+VBD validation reports a check for every pull request and merge queue candidate.
+SQL Server conformance runs for changes that affect query behavior and reports a
+skipped check for changes outside its scope. Enable **Automatically delete head
+branches** under **Settings → General → Pull Requests** to remove merged topic
+branches.
 
 ## Version And Release Preparation
 

@@ -9,7 +9,14 @@ the build/test/coverage/pack definition without a second pipeline implementation
 
 ## Events And Permissions
 
-The **Instruction consistency** job checks every branch push, pull request, merge group, release tag and manual run. It resolves skill references against the vc.Agentic commit pinned in the workflow. Review that commit when adopting a new skill baseline. The quality gate depends on this check. Publication requires instruction consistency, quality and SQL Server conformance to succeed on the same candidate.
+The **Instruction consistency** job checks every branch push, pull request,
+merge group, release tag and manual run. It resolves skill references against
+the vc.Agentic commit pinned in the workflow. Review that commit when adopting a
+new skill baseline. **Framework quality gate** requires a successful package
+build and all applicable [runtime consumer checks](../../docs/packaging/README.md#runtime-package-consumers).
+Markdown-only pull requests skip the runtime consumers. Publication requires
+instruction consistency, package verification, all runtime consumers and
+SQL Server conformance to succeed on the same candidate.
 
 | Event | Quality gate | Publishing |
 | --- | --- | --- |
@@ -21,15 +28,16 @@ The **Instruction consistency** job checks every branch push, pull request, merg
 | Manual workflow dispatch | Same complete quality job | Never |
 
 The workflow uses `pull_request`, never `pull_request_target`. PR code runs on an
-ephemeral GitHub-hosted Ubuntu 24.04 runner with read-only repository permissions,
+ephemeral GitHub-hosted runners with read-only repository permissions,
 no supplied publish secrets, and no persisted checkout credentials. Publishing is
 a separate job gated on both a trusted push event and successful quality result.
 That job downloads the package/symbol archives, SDK selection file, and exact
 package manifest from the same workflow run. It verifies the manifest and archive
 hashes before installing the SDK. It does not check out or execute repository scripts.
 
-The default token has `contents: read`. Only the publish job receives
-`packages: write`; the NuGet.org key is passed only to its tag-publishing step.
+The default token has `contents: read`. Package verification receives
+`packages: read` to restore the published baseline. The GitHub Packages publish
+job receives `packages: write`. The NuGet.org key goes to its tag-publishing step.
 No cloud identity, Azure credentials, deployment environment, or self-hosted
 runner is required. Third-party action references are immutable commit SHAs with
 the verified release tag beside each reference.
@@ -44,6 +52,11 @@ major baseline, update the revision in the composite action and review the
 [persisted FilterSpec fixture](../../tests/integration/Ifx.IntegrationTests/Fixtures/FilterSpec.5.0.1.json).
 The SQLite integration test reads that payload, verifies its round trip and
 checks the matching rows and parameterized query.
+
+The gate also compares the staged `vc.Ifx` assemblies for .NET 10, Windows and
+Android, and the `vc.Ifx.Roslyn.Core` assembly for .NET Standard 2.0, with the
+published 5.0.3 NuGet archives. See the
+[package verification commands](../../docs/packaging/README.md#commands).
 
 Live SQL Server conformance runs on pull requests affecting filtering, querying,
 query conformance tests, or their build and dependency configuration. It also
@@ -71,9 +84,11 @@ runs for merge queues, pushes to main, release tags and manual runs.
    archives without the validator's `-Pack` switch, matches DLL/PDB payload hashes,
    and stages only the exact manifest inventory.
 8. Run real/mutated archive regression checks against the raw package directory.
-9. For a tag, require stable vX.Y.Z and verify every staged package version matches.
-10. Recheck the exact validated upload manifest after the self-tests. The workflow
+9. Compare the staged runtime and Roslyn Core APIs with the published baseline.
+10. For a tag, require stable vX.Y.Z and verify every staged package version matches.
+11. Recheck the exact validated upload manifest after the self-tests. The workflow
     uploads that staging directory only after successful quality completion.
+12. Run the applicable isolated runtime consumers and report the required gate result.
 
 Coverage is never filtered by test source folder, test name, or package in CI.
 There is no report-only path or allowed-failure step. The generated-code policy

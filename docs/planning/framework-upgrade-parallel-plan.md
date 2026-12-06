@@ -11,6 +11,16 @@ last_updated: 2026-12-05
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
 
+### Library release hardening, 2026-12-05
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-05
+Notes: Verify main branch protections, default telemetry privacy, published
+package compatibility and host consumers, dependency footprint, and
+servicing updates. Merge the verified topic commits into the release branch
+and publish them together as the owner-directed patch version 5.0.4.
+
 ### ASP.NET Core and .NET MAUI exception handling, 2026-12-04
 
 Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete

@@ -1,0 +1,26 @@
+using Microsoft.Maui;
+using Microsoft.Maui.Hosting;
+using vc.Ifx.Hosting.Maui.ExceptionHandling;
+
+namespace vc.Ifx.Packaging.RuntimeHost;
+
+public sealed class ProbeWinApplication : MauiWinUIApplication
+{
+    [STAThread]
+    private static void Main(string[] args)
+    {
+        if (args.Length == 1)
+            MauiExceptionProbe.Fail(args[0]);
+
+        WinRT.ComWrappersSupport.InitializeComWrappers();
+        Microsoft.UI.Xaml.Application.Start(initialization =>
+        {
+            var queue = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+            SynchronizationContext.SetSynchronizationContext(new Microsoft.UI.Dispatching.DispatcherQueueSynchronizationContext(queue));
+            _ = new ProbeWinApplication();
+        });
+    }
+
+    protected override MauiApp CreateMauiApp() =>
+        MauiApp.CreateBuilder().UseMauiApp<ProbeApp>().UseIfxExceptionHandling().Build();
+}

@@ -60,18 +60,22 @@ public sealed class TelemetryInterceptor : IInterceptor
             activity?.SetTag("proxy.duration_ms", stopwatch.ElapsedMilliseconds);
             activity?.SetTag("proxy.success", result.IsSuccess);
             if (!result.IsSuccess)
-                activity?.SetStatus(ActivityStatusCode.Error, "Proxy response failed");
+            {
+                activity?.SetTag("error.type", "response_failed");
+                activity?.SetStatus(ActivityStatusCode.Error);
+            }
             logger.LogDebug("Telemetry completed successfully for {RequestType} in {ElapsedMs}ms",
                 requestType, stopwatch.ElapsedMilliseconds);
             return result;
         }
         catch (Exception ex)
         {
+            string errorType = ex.GetType().ToString();
             activity?.SetTag("proxy.success", false);
-            activity?.SetTag("proxy.error", ex.Message);
-            activity?.SetStatus(ActivityStatusCode.Error, ex.Message);
-            logger.LogError(ex, "Telemetry interceptor caught exception for {RequestType} after {ElapsedMs}ms",
-                requestType, stopwatch.ElapsedMilliseconds);
+            activity?.SetTag("error.type", errorType);
+            activity?.SetStatus(ActivityStatusCode.Error);
+            logger.LogError("Telemetry interceptor caught {ErrorType} for {RequestType} after {ElapsedMs}ms",
+                errorType, requestType, stopwatch.ElapsedMilliseconds);
             throw;
         }
     }

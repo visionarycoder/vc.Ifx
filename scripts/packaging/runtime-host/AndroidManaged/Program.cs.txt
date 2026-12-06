@@ -1,0 +1,3 @@
+using vc.Ifx.Packaging.RuntimeHost;
+
+MauiExceptionProbe.Fail(args[0]);
