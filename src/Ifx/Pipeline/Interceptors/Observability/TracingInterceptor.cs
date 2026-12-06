@@ -56,7 +56,7 @@ public sealed class TracingInterceptor(ITracer tracer) : IInterceptor
         catch (Exception exception)
         {
             span.SetTag("status", "error");
-            span.SetTag("error.message", exception.Message);
+            span.SetTag("error.type", exception.GetType().ToString());
             throw;
         }
         finally

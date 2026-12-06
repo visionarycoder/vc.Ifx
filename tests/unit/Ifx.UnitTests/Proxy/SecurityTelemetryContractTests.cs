@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging.Abstractions;
+﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using System.Diagnostics;
 using vc.Ifx.Proxy;
@@ -28,7 +29,8 @@ public sealed class SecurityTelemetryContractTests
             List<Activity> completed = [];
             listener.ActivityStopped = activity => completed.Add(activity);
             ActivitySource.AddActivityListener(listener);
-            var interceptor = new TelemetryInterceptor(NullLogger<TelemetryInterceptor>.Instance, source);
+            var logger = new Mock<ILogger<TelemetryInterceptor>>();
+            var interceptor = new TelemetryInterceptor(logger.Object, source);
             Assert.AreEqual(-50, interceptor.Order);
             foreach (bool success in new[] { true, false })
             {
@@ -41,18 +43,28 @@ public sealed class SecurityTelemetryContractTests
                     var activity = completed[^1];
                     Assert.AreEqual(success, activity.GetTagItem("proxy.success"));
                     Assert.AreEqual(success ? ActivityStatusCode.Unset : ActivityStatusCode.Error, activity.Status);
+                    Assert.AreEqual(success ? null : "response_failed", activity.GetTagItem("error.type"));
+                    Assert.IsNull(activity.StatusDescription);
                     Assert.AreEqual(success ? "String" : "Unknown", activity.GetTagItem("proxy.request_type"));
                     Assert.IsNotNull(activity.GetTagItem("proxy.duration_ms"));
                 }
             }
             var exception = new InvalidOperationException("test failure");
             Assert.AreSame(exception, await Assert.ThrowsExactlyAsync<InvalidOperationException>(() => interceptor.InvokeAsync<int>(new(), (context, token) => throw exception)));
+            string errorType = typeof(InvalidOperationException).FullName!;
             if (listen)
             {
-                Assert.AreEqual(false, completed[^1].GetTagItem("proxy.success"));
-                Assert.AreEqual(ActivityStatusCode.Error, completed[^1].Status);
-                Assert.AreEqual(exception.Message, completed[^1].GetTagItem("proxy.error"));
+                var activity = completed[^1];
+                Assert.AreEqual(false, activity.GetTagItem("proxy.success"));
+                Assert.AreEqual(ActivityStatusCode.Error, activity.Status);
+                Assert.AreEqual(errorType, activity.GetTagItem("error.type"));
+                Assert.IsNull(activity.StatusDescription);
+                Assert.IsFalse(activity.TagObjects.Any(tag => Equals(tag.Value, exception.Message)));
             }
+            logger.Verify(value => value.Log(LogLevel.Error, It.IsAny<EventId>(),
+                It.Is<It.IsAnyType>((state, _) => state.ToString()!.Contains(errorType, StringComparison.Ordinal)
+                    && !state.ToString()!.Contains(exception.Message, StringComparison.Ordinal)),
+                null, It.IsAny<Func<It.IsAnyType, Exception?, string>>()), Times.Once);
             await Assert.ThrowsExactlyAsync<ArgumentNullException>(() => interceptor.InvokeAsync<int>(null!, (context, token) => throw new AssertFailedException()));
             await Assert.ThrowsExactlyAsync<ArgumentNullException>(() => interceptor.InvokeAsync<int>(new(), null!));
             await Assert.ThrowsAsync<OperationCanceledException>(() => interceptor.InvokeAsync<int>(new(), (context, token) => throw new AssertFailedException(), new(true)));
