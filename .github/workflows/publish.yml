@@ -81,7 +81,7 @@ jobs:
         run: node vc.Ifx/scripts/tests/instructions.test.js vc.Agentic
 
   quality:
-    name: Framework quality gate
+    name: Build and verify packages
     needs: instructions
     if: >-
       github.event_name != 'push' || github.ref == 'refs/heads/main' ||
@@ -245,6 +245,27 @@ jobs:
         run: |
           ./scripts/packaging/Test-RuntimePackageConsumer.ps1 -Directory artifacts/validated `
             -Revision $env:PACKAGE_REVISION -ManifestSha256 $env:PACKAGE_MANIFEST_SHA256 -Consumer $env:RUNTIME_CONSUMER
+
+  quality-gate:
+    name: Framework quality gate
+    needs: [instructions, quality, runtime-consumers]
+    if: >-
+      always() && (github.event_name != 'push' || github.ref == 'refs/heads/main' ||
+      startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require successful package and consumer checks
+        shell: bash
+        env:
+          PACKAGE_RESULT: ${{ needs.quality.result }}
+          CONSUMER_RESULT: ${{ needs.runtime-consumers.result }}
+          CONSUMERS_REQUIRED: ${{ github.event_name != 'pull_request' || needs.instructions.outputs.runtime-consumers-required == 'true' }}
+        run: |
+          printf 'Package verification result is %s\n' "$PACKAGE_RESULT"
+          printf 'Runtime consumer result is %s (required: %s)\n' "$CONSUMER_RESULT" "$CONSUMERS_REQUIRED"
+          [[ "$PACKAGE_RESULT" == success ]]
+          [[ "$CONSUMER_RESULT" == success || ( "$CONSUMERS_REQUIRED" == false && "$CONSUMER_RESULT" == skipped ) ]]
 
   publish:
     name: Publish validated packages to GitHub Packages

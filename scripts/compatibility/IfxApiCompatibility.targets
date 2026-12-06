@@ -18,4 +18,15 @@
         RoslynAssembliesPath="$(RoslynAssembliesPath)"
         EnableRuleCannotChangeParameterName="true" />
   </Target>
+
+  <Target Name="ValidateIfxPackageApiCompatibility"
+          DependsOnTargets="ResolveReferences;CollectApiCompatInputs">
+    <ValidateAssembliesTask
+        LeftAssemblies="$(IfxPublishedBaselineAssembly)"
+        RightAssemblies="$(IfxCandidatePackageAssembly)"
+        LeftAssembliesReferences="@(ReferencePath->'%(FullPath)', ',')"
+        RightAssembliesReferences="@(ReferencePath->'%(FullPath)', ',')"
+        RoslynAssembliesPath="$(RoslynAssembliesPath)"
+        EnableRuleCannotChangeParameterName="true" />
+  </Target>
 </Project>

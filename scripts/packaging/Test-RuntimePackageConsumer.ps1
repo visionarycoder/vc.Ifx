@@ -33,7 +33,9 @@ function Copy-ProbeFiles([string] $Name, [string] $ProjectDirectory) {
 }
 
 function Test-MauiCallback([string] $Assembly, [string] $ReportPath) {
-    $start = [Diagnostics.ProcessStartInfo]::new((Get-Command dotnet -CommandType Application).Source)
+    $dotnet = Get-Command dotnet -CommandType Application -TotalCount 1 -ErrorAction Stop
+    $start = [Diagnostics.ProcessStartInfo]::new($dotnet.Source)
+    $start.WorkingDirectory = Split-Path -Parent $Assembly
     $start.UseShellExecute = $false
     $start.CreateNoWindow = $true
     $start.RedirectStandardError = $true

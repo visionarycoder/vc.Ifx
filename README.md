@@ -5,6 +5,14 @@
 
 vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for application teams. It is a library and tooling repository; it does not contain an application host. Consumers select and reference the packages their applications require.
 
+## Changes in 5.0.4
+
+Default interceptor telemetry records the exception type and error status.
+EF Core uses the 10.0.15 servicing release. The release gate compares packed
+assemblies with the published 5.0.3 APIs and tests the verified runtime package
+in clean ASP.NET Core and .NET MAUI consumers. See the
+[packaging checks and dependency measurements](docs/packaging/README.md).
+
 ## Changes in 5.0.3
 
 Use `AddWebApiExceptionHandling()` to register standalone ASP.NET Core Problem

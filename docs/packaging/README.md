@@ -79,12 +79,29 @@ They retain mutation fixtures under the ignored artifacts directory. These tests
 do not measure framework line/branch coverage or substitute for analyzer/generator
 host execution and IDE code-fix discovery tests.
 
+## Published API baseline
+
+The package job compares the staged DLLs against the GitHub Packages archives
+published from Ifx 5.0.3. The comparison covers every runtime target and
+`vc.Ifx.Roslyn.Core`. It checks public API and parameter name compatibility
+within the major version and verifies both archives' source revisions.
+To reproduce the comparison with the released archives already downloaded,
+use the retained package directory, its manifest SHA256, and the same
+source revision used to build the candidate.
+
+```powershell
+./scripts/compatibility/Test-IfxPublishedPackageCompatibility.ps1 `
+    -PackageDirectory $validatedDirectory -ManifestSha256 $manifestSha256 `
+    -BaselinePackageDirectory $releasedDirectory
+```
+
 ## Runtime package consumers
 
 The publish workflow restores the validated `vc.Ifx` archive in three isolated
 consumers. Each consumes the exact manifest-verified archive from the quality job
-through an empty NuGet package cache. Both publication jobs require the consumers
-to pass. Pull requests that change only Markdown skip these jobs.
+through an empty NuGet package cache. The quality gate and both publication jobs
+require the applicable consumers to pass. Pull requests that change only
+Markdown skip these jobs.
 
 | Consumer | Verification |
 | --- | --- |
