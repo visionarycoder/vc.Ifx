@@ -1,0 +1,36 @@
+using System.Net;
+using System.Text.Json;
+using Microsoft.AspNetCore.TestHost;
+using vc.Ifx.Hosting.AspNetCore.WebApi.DependencyInjection;
+
+const string ExceptionDetails = "synthetic private exception details";
+const string QueryValue = "synthetic private query value";
+
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = Environments.Production });
+builder.WebHost.UseTestServer();
+builder.Logging.ClearProviders();
+builder.Services.AddWebApiExceptionHandling();
+
+await using var app = builder.Build();
+app.UseWebApiExceptionHandling();
+app.MapGet("/fault", Fail);
+await app.StartAsync();
+
+using var client = app.GetTestClient();
+using var response = await client.GetAsync("/fault?detail=" + Uri.EscapeDataString(QueryValue));
+var body = await response.Content.ReadAsStringAsync();
+using var problem = JsonDocument.Parse(body);
+var error = problem.RootElement;
+
+if (response.StatusCode != HttpStatusCode.InternalServerError
+    || response.Content.Headers.ContentType?.MediaType != "application/problem+json"
+    || error.GetProperty("status").GetInt32() != 500
+    || error.GetProperty("instance").GetString() != "/fault"
+    || string.IsNullOrWhiteSpace(error.GetProperty("traceId").GetString())
+    || body.Contains(ExceptionDetails, StringComparison.Ordinal)
+    || body.Contains(QueryValue, StringComparison.Ordinal))
+    throw new InvalidOperationException("Unexpected Problem Details from the packaged ASP.NET Core handler.");
+
+Console.WriteLine("ASP.NET Core returned safe Problem Details with a trace ID.");
+
+static string Fail() => throw new InvalidOperationException(ExceptionDetails);

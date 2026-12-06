@@ -1,0 +1,22 @@
+using Android.App;
+using Android.Runtime;
+using Android.Util;
+using Microsoft.Extensions.Logging;
+using Microsoft.Maui;
+using Microsoft.Maui.Hosting;
+using vc.Ifx.Hosting.Maui.ExceptionHandling;
+
+namespace vc.Ifx.Packaging.RuntimeHost;
+
+[Application]
+public sealed class ProbeApplication(nint handle, JniHandleOwnership ownership) : MauiApplication(handle, ownership)
+{
+    internal const string LogTag = "IfxMauiSmoke";
+
+    protected override MauiApp CreateMauiApp()
+    {
+        var builder = MauiApp.CreateBuilder().UseMauiApp<ProbeApp>();
+        builder.Logging.AddProvider(new ProbeLoggerProvider(message => Log.Error(LogTag, message)));
+        return builder.UseIfxExceptionHandling().Build();
+    }
+}
