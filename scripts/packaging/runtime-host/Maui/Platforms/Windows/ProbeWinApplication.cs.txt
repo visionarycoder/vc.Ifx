@@ -6,9 +6,17 @@ using vc.Ifx.Hosting.Maui.ExceptionHandling;
 
 namespace vc.Ifx.Packaging.RuntimeHost;
 
-public sealed class ProbeWinApplication : MauiWinUIApplication
+public sealed partial class ProbeWinApplication : MauiWinUIApplication
 {
     private static string? windowReportPath;
+
+    public ProbeWinApplication()
+    {
+        if (windowReportPath is { } path)
+            UnhandledException += (_, args) => File.AppendAllLines(path,
+                [$"WinUI startup failed: {args.Exception.GetType().Name} (0x{args.Exception.HResult:X8})"]);
+        InitializeComponent();
+    }
 
     [STAThread]
     private static void Main(string[] args)
