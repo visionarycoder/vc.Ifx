@@ -33,6 +33,7 @@ function Test-Mutation([string] $Name, [string] $Path, [switch] $Missing) {
         [IO.File]::SetAttributes($Path, $attributes)
     }
 }
+$originalDefines = $env:DefineConstants
 try {
     $acquired = $mutex.WaitOne([TimeSpan]::FromMinutes(20))
     if (-not $acquired) { throw 'Timed out waiting for framework mutex.' }
@@ -52,8 +53,11 @@ try {
     '{"type":"object"}' | Set-Content (Join-Path $fixture 'schema.json')
     'syntax = "proto3";' | Set-Content (Join-Path $fixture 'dispatch.proto')
     'source-root-mapping' | Set-Content (Join-Path $fixture '.provenance-mapping')
+    $env:DefineConstants = 'PROVENANCE_FIRST;PROVENANCE_SECOND'
     & (Join-Path $root 'scripts/Invoke-FrameworkTests.ps1') -BuildOnly -Project ([IO.Path]::GetRelativePath($root, (Join-Path $fixture 'Fixture.slnx'))) -Configuration Debug -ReportBuildDirectory $build -WarningsAsErrors
+    $env:DefineConstants = 'PROVENANCE_SECOND;PROVENANCE_FIRST'
     $result = Assert-IfxBuildProvenance -BuildDirectory $build -Configuration Debug
+    $checks.Add('equivalent compiler symbol order accepted')
     $projects = @($result.manifest.projects)
     $fixtureProjects = @($projects | Where-Object projectPath -CEQ (Join-Path $fixture 'Fixture.csproj'))
     $frameworks = @($fixtureProjects | ForEach-Object { $_.settings.TargetFramework } | Sort-Object -Unique)
@@ -151,6 +155,7 @@ try {
     Write-Host "PASS: $($checks.Count) provenance checks. Artifacts: $run"
     $global:LASTEXITCODE = 0
 } finally {
+    $env:DefineConstants = $originalDefines
     if ($acquired) { $mutex.ReleaseMutex() }
     $mutex.Dispose()
 }

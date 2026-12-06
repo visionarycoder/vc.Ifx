@@ -26,6 +26,7 @@ function Test-PackageArchive {
     )
 
     $compilerExtensions = @('vc.Ifx.Analyzers', 'vc.Ifx.CodeFixes', 'vc.Ifx.Generators', 'Ifx.Roslyn.Analyzers', 'Ifx.Roslyn.CodeFixes', 'Ifx.Roslyn.Generators')
+    $expectedPdbCount = 1
     $archive = [IO.Compression.ZipFile]::OpenRead([IO.Path]::GetFullPath($Path))
     try {
         [xml] $nuspec = Read-ArchiveText $archive "$PackageId.nuspec"
@@ -73,6 +74,22 @@ function Test-PackageArchive {
             Assert-PackageRule (@($paths | Where-Object { $_ -match '/Microsoft\.CodeAnalysis[^/]*\.dll$' }).Count -eq 0) 'Compiler extension bundles host Roslyn assemblies.'
         } else {
             $frameworks = if ($AssemblyName -eq 'Ifx') { @('net10.0', 'net10.0-windows7.0') } elseif ($AssemblyName -in @('vc.Ifx.Roslyn', 'Ifx.Roslyn.Core')) { @('netstandard2.0') } else { @('net10.0') }
+            if ($AssemblyName -eq 'Ifx') {
+                $androidAssets = @($paths | Where-Object { $_ -match '^lib/net10\.0-android[0-9.]+/Ifx\.dll$' })
+                if ($env:IfxBuildAndroid -eq 'true' -or $androidAssets.Count -gt 0) {
+                    Assert-PackageRule ($androidAssets.Count -eq 1) 'Expected one Android runtime asset.'
+                    $androidFramework = $androidAssets[0].Split('/')[1]
+                    $frameworks += $androidFramework
+                    $group = "*[local-name()='group'][@targetFramework='$androidFramework']"
+                    $androidDependencies = "*[local-name()='dependencies']/$group"
+                    Assert-PackageRule ($null -ne $metadata.SelectSingleNode("$androidDependencies/*[local-name()='dependency'][@id='Microsoft.Maui.Core']")) 'Missing MAUI dependency in Android assets.'
+                    Assert-PackageRule ($null -eq $metadata.SelectSingleNode("$androidDependencies/*[local-name()='dependency'][@id='OpenTelemetry.Instrumentation.AspNetCore']")) 'ASP.NET Core instrumentation leaked into Android dependencies.'
+                    Assert-PackageRule ($null -eq $metadata.SelectSingleNode("$androidDependencies/*[local-name()='dependency'][@id='Confluent.Kafka']")) 'Kafka native dependencies leaked into Android assets.'
+                    $androidFrameworkReference = $metadata.SelectSingleNode("*[local-name()='frameworkReferences']/$group/*[local-name()='frameworkReference'][@name='Microsoft.AspNetCore.App']")
+                    Assert-PackageRule ($null -eq $androidFrameworkReference) 'ASP.NET Core shared runtime leaked into Android framework references.'
+                }
+            }
+            $expectedPdbCount = @($frameworks).Count
             foreach ($framework in $frameworks) {
                 Assert-PackageRule ($paths -contains "lib/$framework/$AssemblyName.dll") "Missing framework library assembly for $framework."
                 Assert-PackageRule ($paths -contains "lib/$framework/$AssemblyName.xml") "Missing XML API documentation for $framework."
@@ -85,7 +102,6 @@ function Test-PackageArchive {
     $symbols = [IO.Compression.ZipFile]::OpenRead([IO.Path]::GetFullPath($symbolsPath))
     try {
         $pdbs = @($symbols.Entries | Where-Object { $_.FullName -like "*/$AssemblyName.pdb" })
-        $expectedPdbCount = if ($AssemblyName -eq 'Ifx') { 2 } else { 1 }
         Assert-PackageRule ($pdbs.Count -eq $expectedPdbCount) "Expected $expectedPdbCount package assembly PDB(s) in symbols archive."
         foreach ($pdb in $pdbs) {
             $stream = [IO.MemoryStream]::new()
