@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Concurrent;
+using System.Linq;
 using System.Threading;
 using vc.Ifx.Roslyn.Core;
 using vc.Ifx.Roslyn.Analyzers.Helpers;
@@ -18,44 +21,52 @@ public static class ServiceToServiceDependencyRule
     {
         context.EnableConcurrentExecution();
         context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
-        context.RegisterSymbolAction(AnalyzeSymbol, SymbolKind.NamedType);
+        context.RegisterCompilationStartAction(StartCompilation);
     }
 
-    private static void AnalyzeSymbol(SymbolAnalysisContext context)
+    private static void StartCompilation(CompilationStartAnalysisContext context)
+    {
+        string assemblyName = context.Compilation.Assembly.Name;
+        if (ProjectAnalyzer.GetProjectType(assemblyName) != ProjectType.Service)
+            return;
+
+        var declared = new ConcurrentDictionary<string, byte>(StringComparer.OrdinalIgnoreCase);
+        context.RegisterSymbolAction(symbol => AnalyzeDeclaration(symbol, assemblyName, declared), SymbolKind.NamedType);
+        context.RegisterCompilationEndAction(compilation => AnalyzeDirectReferences(compilation, assemblyName, declared));
+    }
+
+    private static void AnalyzeDeclaration(SymbolAnalysisContext context, string assemblyName, ConcurrentDictionary<string, byte> declared)
     {
         context.CancellationToken.ThrowIfCancellationRequested();
-        var namedType = (INamedTypeSymbol)context.Symbol;
-
-        var assemblyName = context.Compilation.Assembly.Name;
-
-        if (ProjectAnalyzer.GetProjectType(assemblyName!) != ProjectType.Service)
-            return;
-
-        var violation = FindServiceDependency(namedType, assemblyName!, context.CancellationToken);
-        if (violation == null)
-            return;
-
-        var (member, referencedAssembly) = violation.Value;
-        var location = member.Locations[0];
-        var diagnostic = Diagnostic.Create(Rule, location, assemblyName!, referencedAssembly);
-        context.ReportDiagnostic(diagnostic);
-    }
-
-    private static (ISymbol Source, string TargetAssembly)? FindServiceDependency(INamedTypeSymbol type, string currentAssembly, CancellationToken cancellationToken)
-    {
-        foreach (var (source, referencedType) in TypeDependencies.Enumerate(type, cancellationToken))
+        var type = (INamedTypeSymbol)context.Symbol;
+        foreach (var (source, dependency) in TypeDependencies.Enumerate(type, context.CancellationToken))
         {
-            var targetAssembly = referencedType.ContainingAssembly?.Name;
-            if (string.IsNullOrWhiteSpace(targetAssembly))
+            string? target = dependency.ContainingAssembly?.Name;
+            if (target == null || !IsOtherService(assemblyName, target))
                 continue;
 
-            if (targetAssembly!.Equals(currentAssembly, System.StringComparison.OrdinalIgnoreCase))
-                continue;
-
-            if (ProjectAnalyzer.GetProjectType(targetAssembly) == ProjectType.Service)
-                return (source, targetAssembly);
+            declared.TryAdd(target, 0);
+            context.ReportDiagnostic(Diagnostic.Create(Rule, source.Locations[0], assemblyName, target));
+            return;
         }
-
-        return null;
     }
+
+    private static void AnalyzeDirectReferences(CompilationAnalysisContext context, string assemblyName, ConcurrentDictionary<string, byte> declared)
+    {
+        context.CancellationToken.ThrowIfCancellationRequested();
+        if (!context.Options.AnalyzerConfigOptionsProvider.GlobalOptions.TryGetValue("build_property.IfxDirectProjectReferences", out var projects))
+            return;
+
+        var names = projects.Split(['|'], StringSplitOptions.RemoveEmptyEntries);
+        foreach (string name in names.Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(name => name, StringComparer.Ordinal))
+        {
+            context.CancellationToken.ThrowIfCancellationRequested();
+            if (IsOtherService(assemblyName, name) && !declared.ContainsKey(name))
+                context.ReportDiagnostic(Diagnostic.Create(Rule, Location.None, assemblyName, name));
+        }
+    }
+
+    private static bool IsOtherService(string assemblyName, string target) =>
+        !string.Equals(assemblyName, target, StringComparison.OrdinalIgnoreCase) &&
+        ProjectAnalyzer.GetProjectType(target) == ProjectType.Service;
 }

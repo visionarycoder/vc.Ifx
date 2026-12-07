@@ -45,6 +45,29 @@ public sealed class VolatilityDependencyTests
     }
 
     [TestMethod]
+    [DataRow("Manager.Orders.Service", "class Probe { }", null, 0, false)]
+    [DataRow("Manager.Orders.Service", "class Probe { }", "Access.Remote.Service|access.remote.service", 1, false)]
+    [DataRow("Manager.Orders.Service", "class Probe { public Remote.Item Value; }", "Access.Remote.Service", 1, true)]
+    [DataRow("Manager.Orders.Service", "class Probe { }", "Access.Remote.Contract|vc.Ifx|Manager.Orders.Service", 0, false)]
+    [DataRow("Manager.Orders.Contract", "class Probe { }", "Access.Remote.Service", 0, false)]
+    public async Task ServiceDependenciesCoverDirectProjectReferences(string assemblyName, string source,
+        string? directProjects, int expected, bool inSource)
+    {
+        var reference = LegacyHarness.Reference("Access.Remote.Service", RemoteSource);
+        var diagnostics = await AnalyzerHarness.RunAsync(source, LegacyHarness.Rule("ServiceToServiceDependencyRule"),
+            assemblyName: assemblyName, additionalReferences: [reference],
+            globalSettings: directProjects == null ? null : new() { ["build_property.IfxDirectProjectReferences"] = directProjects });
+
+        Assert.AreEqual(expected, diagnostics.Length);
+        foreach (var diagnostic in diagnostics)
+        {
+            Assert.AreEqual("VC3700", diagnostic.Id);
+            Assert.AreEqual(inSource, diagnostic.Location.IsInSource);
+            StringAssert.Contains(diagnostic.GetMessage(), "Access.Remote.Service");
+        }
+    }
+
+    [TestMethod]
     [DataRow("InfrastructureDomainDependencyRule", "Ifx.Core")]
     [DataRow("AccessToAccessDependencyRule", "Access.Local.Service")]
     [DataRow("ContractServiceDependencyRule", "Access.Local.Contract")]
