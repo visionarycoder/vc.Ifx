@@ -2,7 +2,7 @@
 title: Diagnostic Catalog
 doc_type: reference
 status: active
-last_updated: 2026-12-04
+last_updated: 2026-12-06
 ---
 # Diagnostic Catalog
 
@@ -134,12 +134,17 @@ Owner/emitter for every row is vc.Ifx.Analyzers through retained opt-in Initiali
 | VC3600 | Architecture.Volatility | Warning | Stable project declarations reference more volatile projects; move the dependency inward. |
 | VC3601 | Architecture.Layers | Warning | A direct project reference or an assembly used by the compilation violates the [VBD layer policy](#vbd-layer-dependencies). |
 | VC3602 | Architecture | Warning | Declared type dependency violates the same layer matrix; align layer ownership. |
-| VC3700 | Architecture.Volatility | Warning | Service declarations reference another Service; use stable contracts. |
+| VC3700 | Architecture.Volatility | Warning | A Service declares a dependency on another Service or directly references its project; use stable contracts. |
 | VC3800 | Architecture.Volatility | Warning | ORM is referenced outside its owning Service; encapsulate the implementation. |
 
 Naming classification preserves precedence and case-insensitive matching from `ProjectAnalyzer`: Contract, Service, ORM, Infrastructure, WebApi, AzureFunctions, Benchmarks, Test, then Unknown. Test-like text does not override an earlier Service/Contract suffix. The layer matrix and volatility matrix are tested separately.
 
 VC3100 inspects referenced assembly symbols in ordinal name order. Compilation-level diagnostics remain applicable when the compilation contains generated files. Symbol and syntax rules exclude generated source. The seven shared dependency walkers cover base types, interfaces, fields, properties/indexers, method returns/parameters/constraints and events, recursively expanding arrays, pointers and generic arguments. They deduplicate types and select the first source-order violation per type. VC3301 retains its narrower historical surface.
+
+VC3700 uses the same MSBuild inventory of direct project references as VC3601
+alongside declared types. It preserves declaration locations when reporting a
+dependency and ignores unused transitive references. Hosts must explicitly register VC3700 and provide the adopted build
+targets for direct project reference coverage.
 
 ### VBD layer dependencies
 
