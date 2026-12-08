@@ -2,12 +2,18 @@
 title: "Component and value contracts"
 doc_type: readme
 status: active
-last_updated: 2026-12-04
+last_updated: 2026-12-07
 ---
 
 # Component and value contracts
 
 The `Ifx` assembly uses `vc.Ifx` as its root namespace. Import the capability that owns each type.
+
+Use these technical contracts to build a component's own public contract.
+The component owns its business operations, payloads and invariants. For
+example, Ifx supplies the generic `ComponentResponse<T>` envelope and the
+component defines the business meaning of `T` and the outcome of its operation.
+See [[../../docs/architecture/root-library-consolidation#Infrastructure scope|infrastructure scope]].
 
 ## Component operations
 
