@@ -9,6 +9,15 @@ import subprocess
 from design_evaluation import evaluate
 
 
+def unique_fields(pairs):
+    record = {}
+    for key, value in pairs:
+        if key in record:
+            raise ValueError('Duplicate design lock field: ' + key)
+        record[key] = value
+    return record
+
+
 def validate(root, lock):
     errors = []
     if not isinstance(lock, dict) or type(lock.get('version')) is not int or lock['version'] != 1:
@@ -100,7 +109,7 @@ def main():
     args = parser.parse_args()
     evidence = []
     try:
-        lock = json.loads(args.lock.read_text(encoding='utf-8'))
+        lock = json.loads(args.lock.read_text(encoding='utf-8'), object_pairs_hook=unique_fields)
         errors = validate(args.root.resolve(), lock)
         if args.evaluate and not errors:
             if args.reporter is None or not args.reporter.is_file():

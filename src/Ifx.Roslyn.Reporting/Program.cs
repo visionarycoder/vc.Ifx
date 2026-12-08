@@ -9,8 +9,14 @@ internal static class Program
         if (args.Length == 2 && args[0] == "--design")
         {
             using JsonDocument input = JsonDocument.Parse(File.ReadAllText(args[1]));
-            string[] issues = DesignConformance.Check(input.RootElement);
-            Console.WriteLine(JsonSerializer.Serialize(new { passed = issues.Length == 0, issues, authorization_verified = false }));
+            string[] issues = DesignConformance.Check(input.RootElement, out bool boundaryTypeOwnershipChecked);
+            Console.WriteLine(JsonSerializer.Serialize(new
+            {
+                passed = issues.Length == 0,
+                issues,
+                authorization_verified = false,
+                boundary_type_ownership_checked = boundaryTypeOwnershipChecked,
+            }));
             return issues.Length == 0 ? 0 : 1;
         }
 

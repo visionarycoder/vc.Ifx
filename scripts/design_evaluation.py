@@ -13,6 +13,22 @@ def run_json(command, root):
     return json.loads(result.stdout)
 
 
+def check_reporter(root, reporter, request):
+    with tempfile.TemporaryDirectory(prefix='ifx-design-') as temporary:
+        request_path = Path(temporary) / 'request.json'
+        request_path.write_text(json.dumps(request), encoding='utf-8')
+        result = subprocess.run(['dotnet', str(reporter), '--design', str(request_path)],
+                                cwd=root, text=True, capture_output=True, timeout=300)
+        if result.returncode not in (0, 1):
+            raise ValueError('Semantic checker execution failed: ' + result.stderr[-4000:])
+        report = json.loads(result.stdout)
+    if request.get('boundary_type_owners') and report.get('boundary_type_ownership_checked') is not True:
+        raise ValueError('Semantic reporter did not verify boundary type ownership')
+    if not report['passed'] and not report['issues']:
+        return ['Semantic checker returned failure without evidence']
+    return report['issues']
+
+
 def evaluate(root, lock, reporter):
     builds = lock.get('builds')
     policy = lock.get('call_policy')
@@ -38,6 +54,12 @@ def evaluate(root, lock, reporter):
     for build in builds:
         if set(build['projects']) != set(lock['projects']):
             raise ValueError('Every build profile must map the full project inventory')
+        type_owners = build.get('boundary_type_owners', {})
+        if not isinstance(type_owners, dict) or any(
+            not identity or identity != identity.strip() or not isinstance(owner, str) or owner not in assignments
+            for identity, owner in type_owners.items()
+        ):
+            raise ValueError('Boundary type owners must map exact metadata names to assigned assemblies')
         properties = build['properties']
         if not properties or any(not isinstance(k, str) or not isinstance(v, str)
                                  or any(c in k + v for c in ';\r\n') for k, v in properties.items()):
@@ -106,22 +128,16 @@ def evaluate(root, lock, reporter):
                        'allowed_data_types': policy.get('allowed_data_types', {}).get(assignments[assembly], []),
                        'symbols': [s for s in effective['DefineConstants'].split(';') if s],
                        'language': effective['LangVersion'], 'sources': sources, 'references': references}
+            if type_owners:
+                request['boundary_type_owners'] = type_owners
             request['output_type'] = effective['OutputType']
             request['allow_unsafe'] = effective['AllowUnsafeBlocks'].lower() == 'true'
             request['check_overflow'] = effective['CheckForOverflowUnderflow'].lower() == 'true'
-            with tempfile.TemporaryDirectory(prefix='ifx-design-') as temporary:
-                request_path = Path(temporary) / 'request.json'
-                request_path.write_text(json.dumps(request), encoding='utf-8')
-                result = subprocess.run(['dotnet', str(reporter), '--design', str(request_path)],
-                                        cwd=root, text=True, capture_output=True, timeout=300)
-                if result.returncode not in (0, 1):
-                    raise ValueError('Semantic checker execution failed: ' + result.stderr[-4000:])
-                report = json.loads(result.stdout)
-                errors.extend(report['issues'])
-                if not report['passed'] and not report['issues']:
-                    errors.append('Semantic checker returned failure without evidence')
+            errors.extend(check_reporter(root, reporter, request))
             evidence.append({'project': name, 'profile': properties, 'properties': effective,
                              'resolved_packages': versions,
                              'inputs': {p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
                                         for p in sources + references + [a['FullPath'] for a in items['Analyzer']]}})
+        for owner in sorted(set(type_owners.values()) - seen_assemblies):
+            errors.append('Boundary type owner was not built in this profile: ' + owner)
     return errors, evidence

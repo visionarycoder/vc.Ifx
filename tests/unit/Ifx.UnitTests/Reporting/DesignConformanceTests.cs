@@ -1,8 +1,10 @@
-using vc.Ifx.Roslyn.Reporting;
+using System.Globalization;
+using System.Text.Json;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using vc.Ifx.Roslyn.Generators;
+using vc.Ifx.Roslyn.Reporting;
 using vc.Ifx.UnitTests.Generators.Implementation;
 
 namespace vc.Ifx.UnitTests.Reporting;
@@ -65,6 +67,68 @@ public sealed class DesignConformanceTests
     {
         Assert.IsTrue(Inspect("class M { public int Run(dynamic price) => price.Get(); }", []).Any(i => i.StartsWith("Dynamic dispatch", StringComparison.Ordinal)));
         Assert.IsTrue(Inspect("class M { private dynamic Price() => null; public int Run() => Price().Get(); }", []).Any(i => i.StartsWith("Dynamic dispatch", StringComparison.Ordinal)));
+    }
+
+    [TestMethod]
+    [DoNotParallelize]
+    [DataRow("Component.Contracts", "Catalog", "Component.Contracts", null)]
+    [DataRow("SharedTechnical", "Catalog", "Component.Contracts", "Boundary type Catalog.Entry`1 is declared in SharedTechnical and is owned by Component.Contracts.")]
+    [DataRow("SharedTechnical", "Technical", "Component.Contracts", null)]
+    [DataRow("Component.Contracts", "Technical", "Component.Contracts", "Boundary type Catalog.Entry`1 is missing from its approved assembly Component.Contracts.")]
+    [DataRow("SharedTechnical", "Catalog", "", null)]
+    [DataRow("SharedTechnical", "Catalog", null, null)]
+    public void DesignCommandReportsExactDeclarationOwnership(string assembly, string sourceNamespace,
+        string? inventoryOwner, string? expectedIssue)
+    {
+        string source = Path.GetTempFileName();
+        string requestPath = source + ".json";
+        TextWriter originalOutput = Console.Out;
+        using StringWriter output = new(CultureInfo.InvariantCulture);
+        try
+        {
+            File.WriteAllText(source, $"namespace {sourceNamespace}; public partial class Entry<T> {{ }} public partial class Entry<T> {{ }}");
+            Dictionary<string, object> request = new()
+            {
+                ["assembly"] = assembly,
+                ["component"] = "component",
+                ["assemblies"] = new Dictionary<string, string> { [assembly] = "component" },
+                ["allowed_contracts"] = Array.Empty<string>(),
+                ["allowed_data_types"] = Array.Empty<string>(),
+                ["symbols"] = Array.Empty<string>(),
+                ["language"] = "preview",
+                ["sources"] = new[] { source },
+                ["references"] = RuntimeReferences.Select(r => r.Display!).ToArray(),
+                ["output_type"] = "Library",
+                ["allow_unsafe"] = false,
+                ["check_overflow"] = false,
+            };
+            bool checkOwnership = !string.IsNullOrEmpty(inventoryOwner);
+            if (inventoryOwner is not null)
+            {
+                Dictionary<string, string> inventory = new();
+                if (checkOwnership)
+                    inventory.Add("Catalog.Entry`1", inventoryOwner);
+                request["boundary_type_owners"] = inventory;
+            }
+            File.WriteAllText(requestPath, JsonSerializer.Serialize(request));
+
+            Console.SetOut(output);
+            int exitCode = global::vc.Ifx.Roslyn.Reporting.Program.Main(["--design", requestPath]);
+            using JsonDocument result = JsonDocument.Parse(output.ToString());
+            JsonElement report = result.RootElement;
+            Assert.AreEqual(expectedIssue is null ? 0 : 1, exitCode);
+            Assert.AreEqual(expectedIssue is null, report.GetProperty("passed").GetBoolean());
+            Assert.AreEqual(checkOwnership, report.GetProperty("boundary_type_ownership_checked").GetBoolean());
+            Assert.IsFalse(report.GetProperty("authorization_verified").GetBoolean());
+            string?[] issues = report.GetProperty("issues").EnumerateArray().Select(issue => issue.GetString()).ToArray();
+            CollectionAssert.AreEqual(expectedIssue is null ? Array.Empty<string>() : new[] { expectedIssue }, issues);
+        }
+        finally
+        {
+            Console.SetOut(originalOutput);
+            File.Delete(requestPath);
+            File.Delete(source);
+        }
     }
 
     [TestMethod]

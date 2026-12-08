@@ -1,3 +1,10 @@
+---
+title: vc.Ifx
+doc_type: readme
+status: active
+last_updated: 2026-12-08
+---
+
 # vc.Ifx
 
 [![Framework quality and publish](https://github.com/visionarycoder/vc.Ifx/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/visionarycoder/vc.Ifx/actions/workflows/publish.yml)
@@ -160,7 +167,9 @@ All startup hooks direct agents to the repository's canonical guidance in [AGENT
 
 Update existing package references to the IDs above. The shared compiler contracts package is `vc.Ifx.Roslyn.Core`. Use `vc.Ifx.Roslyn.Core` and `vc.Ifx.Roslyn.Core.Diagnostics` for its source imports.
 
-The centrally configured package version is **5.0.5** ([Directory.Build.props](Directory.Build.props)). Version changes follow [semantic versioning](.agents/versioning.md). The `vc.Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
+The current Ifx package and runtime development version is **0.5.0**. The Ifx assembly identity retains version **5.0.6.0** for binary compatibility. Tags trigger package publication, so a version in source may be ahead of the versions available on a package feed. Use the version approved for the consuming project. See [[.agents/versioning|versioning policy]] and [Directory.Build.props](Directory.Build.props).
+
+The `vc.Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
 
 ## Consume a package
 
@@ -168,7 +177,7 @@ Add the package reference that matches your application. For example:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="vc.Ifx" Version="5.0.5" />
+  <PackageReference Include="vc.Ifx" Version="0.5.0" />
 </ItemGroup>
 ```
 
