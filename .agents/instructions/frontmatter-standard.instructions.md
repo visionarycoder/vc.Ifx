@@ -3,10 +3,10 @@ title: Front Matter Standard
 description: Apply a compact, predictable front matter contract to markdown files.
 doc_type: policy
 status: active
-last_updated: 2026-12-04
+last_updated: 2026-12-07
 target_audience: both
 complexity: low
-estimated_tokens: 555
+estimated_tokens: 680
 prerequisites: []
 related_skills:
   - documentation-governance
@@ -19,6 +19,11 @@ tags:
 # Front Matter Standard
 
 Agent applies one predictable YAML front matter contract to markdown files.
+
+For every Markdown edit, set `last_updated` to the edit date and refresh
+affected metadata, such as the title, summary, tags, status or related
+documents. Preserve stable identifiers and update document versions according
+to the applicable versioning rules when a document tracks its own version.
 
 ## Required Properties
 
@@ -53,7 +58,7 @@ Agent applies one predictable YAML front matter contract to markdown files.
 |---|---|---|---|
 | 1 | Agent adds the four required properties to Markdown files in the scope of `scripts/validate-frontmatter.js`. | Inspect front matter. | All required properties exist. |
 | 2 | Agent selects allowed `doc_type` and `status` values only. | Compare values to the allowed table. | No unknown values exist. |
-| 3 | Agent infers missing values from the file title, location, and role. | Review inferred values. | Inferred values match the file purpose. |
+| 3 | Agent infers missing values and refreshes affected metadata on edits. | Review values against the final content. | Values match the file's current purpose and edit date. |
 | 4 | Agent validates the final file set. | Run `npm run frontmatter:validate`. | Exit code `0`. |
 
 ## Inference Rules

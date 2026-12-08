@@ -1,3 +1,9 @@
+---
+title: Repository Instructions
+doc_type: instruction
+status: active
+last_updated: 2026-12-07
+---
 # Repository Instructions
 
 ## Agent harness entry points
@@ -14,6 +20,8 @@ During a governed application assignment this repository is read-only. Follow th
 Keep production Ifx APIs within the [[docs/architecture/root-library-consolidation#Infrastructure scope|infrastructure scope]]. Each application component owns its business contracts and objects. Reuse alone cannot justify moving them into a shared infrastructure project.
 
 ## Coding and quality gates
+
+Follow the [Markdown authoring guidance](.agents/instructions/documentation-governance.instructions.md) when editing repository documentation.
 
 | Rule | Source of truth | Enforcement |
 | --- | --- | --- |
