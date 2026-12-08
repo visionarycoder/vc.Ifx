@@ -1,9 +1,10 @@
-using vc.Ifx.Roslyn.Reporting;
+using System.Globalization;
 using System.Text.Json;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using vc.Ifx.Roslyn.Generators;
+using vc.Ifx.Roslyn.Reporting;
 using vc.Ifx.UnitTests.Generators.Implementation;
 
 namespace vc.Ifx.UnitTests.Reporting;
@@ -69,15 +70,20 @@ public sealed class DesignConformanceTests
     }
 
     [TestMethod]
-    [DataRow("Component.Contracts", "Catalog", true, null)]
-    [DataRow("SharedTechnical", "Catalog", true, "Boundary type Catalog.Entry`1 is declared in SharedTechnical and is owned by Component.Contracts.")]
-    [DataRow("SharedTechnical", "Technical", true, null)]
-    [DataRow("Component.Contracts", "Technical", true, "Boundary type Catalog.Entry`1 is missing from its approved assembly Component.Contracts.")]
-    [DataRow("SharedTechnical", "Catalog", false, null)]
-    public void ChecksExactDeclarationOwnershipWhenRequested(string assembly, string sourceNamespace,
-        bool useInventory, string? expectedIssue)
+    [DoNotParallelize]
+    [DataRow("Component.Contracts", "Catalog", "Component.Contracts", null)]
+    [DataRow("SharedTechnical", "Catalog", "Component.Contracts", "Boundary type Catalog.Entry`1 is declared in SharedTechnical and is owned by Component.Contracts.")]
+    [DataRow("SharedTechnical", "Technical", "Component.Contracts", null)]
+    [DataRow("Component.Contracts", "Technical", "Component.Contracts", "Boundary type Catalog.Entry`1 is missing from its approved assembly Component.Contracts.")]
+    [DataRow("SharedTechnical", "Catalog", "", null)]
+    [DataRow("SharedTechnical", "Catalog", null, null)]
+    public void DesignCommandReportsExactDeclarationOwnership(string assembly, string sourceNamespace,
+        string? inventoryOwner, string? expectedIssue)
     {
         string source = Path.GetTempFileName();
+        string requestPath = source + ".json";
+        TextWriter originalOutput = Console.Out;
+        using StringWriter output = new(CultureInfo.InvariantCulture);
         try
         {
             File.WriteAllText(source, $"namespace {sourceNamespace}; public partial class Entry<T> {{ }} public partial class Entry<T> {{ }}");
@@ -96,16 +102,31 @@ public sealed class DesignConformanceTests
                 ["allow_unsafe"] = false,
                 ["check_overflow"] = false,
             };
-            if (useInventory)
-                request["boundary_type_owners"] = new Dictionary<string, string> { ["Catalog.Entry`1"] = "Component.Contracts" };
-            JsonElement input = JsonSerializer.SerializeToElement(request);
-            string[] issues = DesignConformance.Check(input, out bool ownershipChecked);
-            Assert.AreEqual(useInventory, ownershipChecked);
-            CollectionAssert.AreEqual(expectedIssue is null ? Array.Empty<string>() : new[] { expectedIssue },
-                issues);
+            bool checkOwnership = !string.IsNullOrEmpty(inventoryOwner);
+            if (inventoryOwner is not null)
+            {
+                Dictionary<string, string> inventory = new();
+                if (checkOwnership)
+                    inventory.Add("Catalog.Entry`1", inventoryOwner);
+                request["boundary_type_owners"] = inventory;
+            }
+            File.WriteAllText(requestPath, JsonSerializer.Serialize(request));
+
+            Console.SetOut(output);
+            int exitCode = global::vc.Ifx.Roslyn.Reporting.Program.Main(["--design", requestPath]);
+            using JsonDocument result = JsonDocument.Parse(output.ToString());
+            JsonElement report = result.RootElement;
+            Assert.AreEqual(expectedIssue is null ? 0 : 1, exitCode);
+            Assert.AreEqual(expectedIssue is null, report.GetProperty("passed").GetBoolean());
+            Assert.AreEqual(checkOwnership, report.GetProperty("boundary_type_ownership_checked").GetBoolean());
+            Assert.IsFalse(report.GetProperty("authorization_verified").GetBoolean());
+            string?[] issues = report.GetProperty("issues").EnumerateArray().Select(issue => issue.GetString()).ToArray();
+            CollectionAssert.AreEqual(expectedIssue is null ? Array.Empty<string>() : new[] { expectedIssue }, issues);
         }
         finally
         {
+            Console.SetOut(originalOutput);
+            File.Delete(requestPath);
             File.Delete(source);
         }
     }
