@@ -1,4 +1,5 @@
 using vc.Ifx.Roslyn.Reporting;
+using System.Text.Json;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -65,6 +66,48 @@ public sealed class DesignConformanceTests
     {
         Assert.IsTrue(Inspect("class M { public int Run(dynamic price) => price.Get(); }", []).Any(i => i.StartsWith("Dynamic dispatch", StringComparison.Ordinal)));
         Assert.IsTrue(Inspect("class M { private dynamic Price() => null; public int Run() => Price().Get(); }", []).Any(i => i.StartsWith("Dynamic dispatch", StringComparison.Ordinal)));
+    }
+
+    [TestMethod]
+    [DataRow("Component.Contracts", "Catalog", true, null)]
+    [DataRow("SharedTechnical", "Catalog", true, "Boundary type Catalog.Entry`1 is declared in SharedTechnical and is owned by Component.Contracts.")]
+    [DataRow("SharedTechnical", "Technical", true, null)]
+    [DataRow("Component.Contracts", "Technical", true, "Boundary type Catalog.Entry`1 is missing from its approved assembly Component.Contracts.")]
+    [DataRow("SharedTechnical", "Catalog", false, null)]
+    public void ChecksExactDeclarationOwnershipWhenRequested(string assembly, string sourceNamespace,
+        bool useInventory, string? expectedIssue)
+    {
+        string source = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllText(source, $"namespace {sourceNamespace}; public partial class Entry<T> {{ }} public partial class Entry<T> {{ }}");
+            Dictionary<string, object> request = new()
+            {
+                ["assembly"] = assembly,
+                ["component"] = "component",
+                ["assemblies"] = new Dictionary<string, string> { [assembly] = "component" },
+                ["allowed_contracts"] = Array.Empty<string>(),
+                ["allowed_data_types"] = Array.Empty<string>(),
+                ["symbols"] = Array.Empty<string>(),
+                ["language"] = "preview",
+                ["sources"] = new[] { source },
+                ["references"] = RuntimeReferences.Select(r => r.Display!).ToArray(),
+                ["output_type"] = "Library",
+                ["allow_unsafe"] = false,
+                ["check_overflow"] = false,
+            };
+            if (useInventory)
+                request["boundary_type_owners"] = new Dictionary<string, string> { ["Catalog.Entry`1"] = "Component.Contracts" };
+            JsonElement input = JsonSerializer.SerializeToElement(request);
+            string[] issues = DesignConformance.Check(input, out bool ownershipChecked);
+            Assert.AreEqual(useInventory, ownershipChecked);
+            CollectionAssert.AreEqual(expectedIssue is null ? Array.Empty<string>() : new[] { expectedIssue },
+                issues);
+        }
+        finally
+        {
+            File.Delete(source);
+        }
     }
 
     [TestMethod]

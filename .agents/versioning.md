@@ -2,7 +2,7 @@
 title: vc.Ifx Versioning
 doc_type: policy
 status: active
-last_updated: 2026-12-01
+last_updated: 2026-12-08
 tags:
   - release
   - semantic-versioning
@@ -13,7 +13,7 @@ related_docs:
 
 # vc.Ifx Versioning
 
-The repository version is defined by `VersionPrefix` in [[../Directory.Build.props]]. Keep package metadata, [[../src/Ifx/GlobalConstants.cs]], tests, and current documentation aligned with that value.
+`VersionPrefix` in [[../Directory.Build.props]] defines the package and runtime release version. Keep package metadata, [[../src/Ifx/GlobalConstants.cs]], tests, and current documentation aligned with that value. `AssemblyVersion` preserves the existing binary identity during the pre-release version reset. Consumers continue to use their adopted package versions or commit pins until their baseline is updated through framework adoption.
 
 Use the version format `MAJOR.MINOR.PATCH`:
 

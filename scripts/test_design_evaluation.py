@@ -10,7 +10,42 @@ import subprocess
 import sys
 from unittest.mock import patch
 
-from design_evaluation import evaluate, run_json
+from design_evaluation import check_reporter, evaluate, run_json
+
+
+class BoundaryInventoryTests(unittest.TestCase):
+    def test_unknown_type_owner_is_rejected_before_build(self):
+        build = {'projects': {}, 'boundary_type_owners': {'Catalog.Entry': 'Missing'}}
+        lock = {'builds': [build], 'projects': {}, 'call_policy': {
+            'assemblies': {'Catalog': 'catalog'}, 'allowed_contracts': {'catalog': []}}}
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(ValueError, 'assigned assemblies'):
+                evaluate(Path(directory), lock, None)
+
+    def test_competing_owners_in_json_are_rejected(self):
+        script = Path(__file__).with_name('Test-DesignBaseline.py')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            lock = root / 'lock.json'
+            lock.write_text('{"boundary_type_owners":{"Catalog.Entry":"Owner","Catalog.Entry":"Other"}}',
+                            encoding='utf-8')
+            result = subprocess.run([sys.executable, str(script), '--root', directory, '--lock', str(lock)],
+                                    text=True, capture_output=True, timeout=30)
+        self.assertEqual(1, result.returncode, result.stdout + result.stderr)
+        self.assertIn('Duplicate design lock field: Catalog.Entry', json.loads(result.stdout)['errors'][0])
+
+    def test_inventory_requires_reporter_evidence(self):
+        response = {'passed': True, 'issues': []}
+        result = subprocess.CompletedProcess([], 0, stdout=json.dumps(response))
+        with tempfile.TemporaryDirectory() as directory, patch('design_evaluation.subprocess.run', return_value=result):
+            root = Path(directory)
+            reporter = root / 'reporter.dll'
+            self.assertEqual([], check_reporter(root, reporter, {}))
+            request = {'boundary_type_owners': {'Catalog.Entry': 'Owner'}}
+            with self.assertRaisesRegex(ValueError, 'did not verify boundary type ownership'):
+                check_reporter(root, reporter, request)
+            result.stdout = json.dumps({**response, 'boundary_type_ownership_checked': True})
+            self.assertEqual([], check_reporter(root, reporter, request))
 
 
 @unittest.skipUnless(os.environ.get('IFX_DESIGN_REPORTER'), 'Set IFX_DESIGN_REPORTER to a built reporting host')
@@ -35,6 +70,7 @@ class EvaluatedDesignTests(unittest.TestCase):
             'Engine/IPrice.cs': 'namespace Pricing; public interface IPrice { Task<int> GetAsync(CancellationToken token); }',
             'Engine/Price.cs': 'namespace Pricing; public sealed class Price : IPrice {'
                 ' public Task<int> GetAsync(CancellationToken token) => Task.FromResult(1); }',
+            'Engine/Quote.cs': 'namespace Pricing; public sealed record Quote(decimal Amount);',
             'Engine/Reuse.cs': 'namespace Pricing; public static class Reuse {'
                 ' public static Ifx.Proxy.ProxyContext Context() => new(); }',
             'Manager/Manager.csproj': '<Project Sdk="Microsoft.NET.Sdk"><ItemGroup>'
@@ -98,6 +134,19 @@ class EvaluatedDesignTests(unittest.TestCase):
             self.assertTrue(any('Forbidden component reference' in error for error in errors))
         finally:
             path.write_bytes(original)
+
+    def test_competing_boundary_type_declaration_is_rejected(self):
+        lock = copy.deepcopy(self.lock)
+        lock['builds'][0]['boundary_type_owners'] = {'Pricing.Quote': 'Engine'}
+        errors, _ = evaluate(self.root, lock, self.reporter)
+        self.assertEqual([], errors)
+        path = self.root / 'Manager/CompetingQuote.cs'
+        path.write_text('namespace Pricing; public sealed record Quote(decimal Amount);', encoding='utf-8')
+        try:
+            errors, _ = evaluate(self.root, lock, self.reporter)
+            self.assertIn('Boundary type Pricing.Quote is declared in Manager and is owned by Engine.', errors)
+        finally:
+            path.unlink()
 
     def test_missing_profile_project_is_rejected(self):
         lock = copy.deepcopy(self.lock)

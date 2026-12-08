@@ -8,7 +8,7 @@ namespace vc.Ifx.Roslyn.Reporting;
 /// <summary>Inspects resolved component calls against an externally reviewed policy.</summary>
 internal static class DesignConformance
 {
-    internal static string[] Check(JsonElement request)
+    internal static string[] Check(JsonElement request, out bool boundaryTypeOwnershipChecked)
     {
         string assembly = request.GetProperty("assembly").GetString()!;
         string component = request.GetProperty("component").GetString()!;
@@ -18,6 +18,10 @@ internal static class DesignConformance
             .Select(p => p.GetString()!).ToHashSet(StringComparer.Ordinal);
         HashSet<string> dataTypes = request.GetProperty("allowed_data_types").EnumerateArray()
             .Select(p => p.GetString()!).ToHashSet(StringComparer.Ordinal);
+        Dictionary<string, string>? typeOwners = request.TryGetProperty("boundary_type_owners", out JsonElement inventory)
+            ? inventory.EnumerateObject().ToDictionary(p => p.Name, p => p.Value.GetString()!, StringComparer.Ordinal)
+            : null;
+        boundaryTypeOwnershipChecked = typeOwners is { Count: > 0 };
         string[] symbols = request.GetProperty("symbols").EnumerateArray().Select(p => p.GetString()!).ToArray();
         if (!LanguageVersionFacts.TryParse(request.GetProperty("language").GetString()!, out LanguageVersion language))
             throw new ArgumentException("Unrecognized design-check language version.");
@@ -40,16 +44,18 @@ internal static class DesignConformance
             new CSharpCompilationOptions(outputKind,
                 allowUnsafe: request.GetProperty("allow_unsafe").GetBoolean(),
                 checkOverflow: request.GetProperty("check_overflow").GetBoolean()));
-        return CheckCompilation(compilation, component, components, contracts, dataTypes);
+        return CheckCompilation(compilation, component, components, contracts, dataTypes, typeOwners);
     }
 
     internal static string[] CheckCompilation(CSharpCompilation compilation, string component,
         IReadOnlyDictionary<string, string> components, IReadOnlySet<string> contracts,
-        IReadOnlySet<string>? dataTypes = null)
+        IReadOnlySet<string>? dataTypes = null, IReadOnlyDictionary<string, string>? typeOwners = null)
     {
         List<string> issues = [];
         if (!components.TryGetValue(compilation.AssemblyName!, out string? owner) || owner != component)
             issues.Add("Compilation has no matching component assignment.");
+        if (typeOwners is not null)
+            CheckBoundaryTypeOwners(compilation.Assembly, typeOwners, issues);
         foreach (Diagnostic error in compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error))
             issues.Add("Unresolved compilation: " + error);
         foreach (SyntaxTree tree in compilation.SyntaxTrees)
@@ -75,5 +81,23 @@ internal static class DesignConformance
             }
         }
         return issues.Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
+    }
+
+    private static void CheckBoundaryTypeOwners(IAssemblySymbol assembly,
+        IReadOnlyDictionary<string, string> typeOwners, List<string> issues)
+    {
+        foreach (var (identity, owner) in typeOwners)
+        {
+            bool declaredHere = assembly.GetTypeByMetadataName(identity) is not null;
+            if (assembly.Name == owner)
+            {
+                if (!declaredHere)
+                    issues.Add($"Boundary type {identity} is missing from its approved assembly {owner}.");
+            }
+            else if (declaredHere)
+            {
+                issues.Add($"Boundary type {identity} is declared in {assembly.Name} and is owned by {owner}.");
+            }
+        }
     }
 }

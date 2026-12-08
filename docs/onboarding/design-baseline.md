@@ -2,7 +2,7 @@
 title: Consumer design baseline checks
 doc_type: guide
 status: active
-last_updated: 2026-11-09
+last_updated: 2026-12-08
 ---
 
 # Consumer design baseline checks
@@ -88,7 +88,8 @@ expected values; do not derive the operational expected graph from a submission.
       "resolved_packages": {"Ifx": "0.1.0"},
       "resolved_references": {"Ifx.dll": "exact-approved-sha256"}
     }
-  }
+  },
+  "boundary_type_owners": {"Example.IRequest": "Example"}
 }
 ```
 
@@ -119,6 +120,20 @@ The reviewed data-type list permits exact DTO/enum references separately from
 service interfaces. The architect must verify that these are data types; a type
 name does not establish that classification. Expected contract file bytes and
 resolved reference hashes preserve the reviewed operations and signatures.
+
+An evaluated build profile may include `boundary_type_owners`, a projection of
+the approved design's boundary type inventory. Each key is the case-sensitive
+CLR metadata name of one expected declaration. Each value identifies its owning
+assembly from `call_policy.assemblies`. For example, `Catalog.Entry` names a
+top-level type and ``Catalog.Entry`1`` names a generic type with one parameter.
+Use `+` between a containing type and a nested type. The check requires each
+listed definition in its owning assembly and rejects the same declaration in
+any other evaluated assembly, including technical projects. Partial declarations
+in the owner count as one definition. Identical short names in separate namespaces
+remain distinct. The design review supplies the inventory and determines which
+types have business meaning. Unlisted declarations still require that review.
+Profiles with a nonempty inventory require a reporting host that confirms the
+ownership check in its result.
 
 Evaluated mode restores and rebuilds every project/profile, then queries actual
 MSBuild items. It checks imported and conditional project/package dependencies,
