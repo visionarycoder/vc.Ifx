@@ -30,7 +30,9 @@
         <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
 
         <!-- NuGet Package Settings -->
-        <VersionPrefix>5.0.6</VersionPrefix>
+        <VersionPrefix>0.5.0</VersionPrefix>
+        <!-- The package reset preserves the existing binary compatibility baseline. -->
+        <AssemblyVersion>5.0.6.0</AssemblyVersion>
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <!-- Single shared package output so every project in this repo, and other solutions
              that add this folder as a local NuGet source, resolve packages from one place. -->
