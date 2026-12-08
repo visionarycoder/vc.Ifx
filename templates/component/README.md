@@ -2,16 +2,28 @@
 title: Lightweight component starting point
 doc_type: guide
 status: active
-last_updated: 2026-11-08
+last_updated: 2026-12-07
 ---
 
 # Lightweight component starting point
 
-Copy Contract.cs.txt and Service.cs.txt into your project as .cs files and rename
-the example types. They require only Ifx and the standard task/cancellation APIs.
-The service echoes the request so the initial example runs without infrastructure.
-Replace that behavior with application work and register the approved typed proxy
-at your composition root before connecting components.
+Use `Contract.cs.txt` and `Service.cs.txt` as examples for the component that
+owns the capability. They require only Ifx and the standard task and
+cancellation APIs.
+
+1. Put the public interface and boundary payloads from `Contract.cs.txt` in
+   the owning component's `.Contract` project. Rename the types for the
+   component's vocabulary, put each top-level type in its own matching
+   `.cs` file and apply the contract project's namespace. Governed suites
+   verify and publish the contract through their adopted procedure before
+   starting the service.
+2. Put the implementation from `Service.cs.txt` in that component's
+   `.Service` project, using its own namespace and the approved reference to
+   the contract artifact. The example echoes the request. Implement application
+   work using the component's approved internal handler and response design.
+3. Register the approved typed proxy at the composition root before
+   connecting components. Consumers reference the provider's public contract
+   through the approved call path.
 
 The request is a plain record. It needs no logger, disposable base class, database
 connection, or interceptor attributes. The marked contract supports Task, Task<T>,

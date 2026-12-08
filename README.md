@@ -212,7 +212,7 @@ See [versioning](.agents/versioning.md) for version increments. See [tests/READM
 | `.agents/` | Canonical agent instructions, skills, prompts, and repository standards |
 | `.github/` | GitHub Actions workflows and Copilot discovery adapters |
 | `.infra/` | Reusable quality workflow implementation |
-| `templates/component/` | Component project starting point |
+| `templates/component/` | Starting point for component contracts and services |
 
 The [solution](vc.Ifx.slnx) groups the repository projects. Shared build settings and dependency versions are in [Directory.Build.props](Directory.Build.props), [Directory.Build.targets](Directory.Build.targets), and [Directory.Packages.props](Directory.Packages.props).
 

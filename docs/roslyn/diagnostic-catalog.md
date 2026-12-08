@@ -167,9 +167,11 @@ public contract to send messages through the approved bus. The packaged VC3201
 rule reports direct calls and method references into other Manager components.
 `VC3202` remains reserved for the retired Manager-to-Access rule.
 
-VC3601 checks dependency structure using assembly and project identities. The
-suite's design review verifies which component owns each business contract and
-object and whether a proposed Ifx capability is technical infrastructure. See
+VC3601 checks dependency structure using assembly and project identities.
+Unclassified callers and callers classified as infrastructure are outside its
+scope. In design review, verify which component owns each business contract
+and object and whether a proposed Ifx capability is technical infrastructure.
+Compare the meaning and invariants of declarations with similar names. See
 [[../architecture/root-library-consolidation#Infrastructure scope|infrastructure scope]].
 
 VC3200 preserves the bounded decimal/domain-member heuristic: decimal arithmetic, comparisons touching domain members on both sides, decimal aggregations and conditional projections are business-computation signals; framework/infrastructure-only composition is allowed. Lambda method symbols do not falsely count as domain members. Unresolved Manager calls are ignored by VC3201 rather than choosing an arbitrary compiler candidate. VC3300/500 check shallow field/property mutability; readonly fields, init-only properties and static state retain their existing treatment. They do not establish deep object immutability, and events are outside that state policy. VC3101 retains its permissive Test/Benchmark name matching; assembly naming alone is not a security boundary.

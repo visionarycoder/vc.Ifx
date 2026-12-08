@@ -33,6 +33,36 @@ fields and duplicate code are insufficient grounds for extraction. Review
 application ownership and proposed placement against the suite's adopted
 Governance rules before relying on the shared capability.
 
+### Generic mechanisms and provider APIs
+
+A generic mechanism belongs in Ifx when its operations, constraints, defaults
+and invariants have technical meaning independent of the application. A
+bounded buffer can enforce capacity and ordering for any item type. An
+interface that invokes a component's business operation belongs to that
+component's contract, even if all payload types are generic and the interface
+contains no implementation. Review what the API promises and which changes
+would alter that promise. Type names, namespace names and generic parameters
+alone cannot establish ownership.
+
+A technical provider interface defines how callers use a mechanism such as
+telemetry or storage. A no-op implementation can be a default where the
+contract explicitly permits that behavior. An operational implementation
+performs the capability and must be supplied when the application requires
+its effects. The published Ifx package includes general-purpose operational
+integrations. Assign suite-local provider implementations according to the
+suite's adopted governance and the component that owns the responsibility
+or resource.
+
+### Published Ifx and suite-local Ifx
+
+Use the published package, or an approved source checkout, when the upstream
+capability meets the need. The Framework lock identifies the upstream source
+revision. Record the package or source artifact actually used with the
+suite's approved dependency evidence. Keep suite-local Ifx additions focused
+on reusable technical needs that the upstream library does not cover, and
+record their scope and owner in the suite's design. Reference the approved
+upstream dependency and keep its source in the upstream checkout.
+
 ## Production packages
 
 | Project and package | Target | Responsibility |
