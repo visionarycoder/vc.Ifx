@@ -11,6 +11,17 @@ last_updated: 2026-12-07
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
 
+### Infrastructure adoption and component template guidance, 2026-12-07
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-07
+Notes: Clarified reusable abstractions, provider placement, consumption and
+the component scaffold. Compared the diagnostic guidance with the existing
+VC3601 implementation. The local instruction check with pinned Agentic,
+front matter, solution Markdown, C# layout and project hierarchy checks
+passed. Candidate CI and independent acceptance are pending.
+
 ### Application contract ownership guidance, 2026-12-07
 
 Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
