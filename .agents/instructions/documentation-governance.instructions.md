@@ -3,10 +3,10 @@ title: Documentation Governance Instruction
 description: Documentation governance and remediation workflow
 doc_type: instruction
 status: active
-last_updated: 2026-12-04
+last_updated: 2026-12-07
 target_audience: ai
 complexity: low
-estimated_tokens: 691
+estimated_tokens: 900
 prerequisites: []
 related_skills:
   - documentation-governance
@@ -29,6 +29,21 @@ Agent preserves link validity after file moves and renames.
 Agent aligns front matter with repository standards.
 Agent uses collaborative language without commanding tone.
 
+## Markdown and diagrams
+
+Author Obsidian-compatible Markdown. Use repository-relative Markdown links
+for navigation that must work in GitHub and other Markdown readers. Use
+Obsidian wiki links and aliases where the intended readers support them.
+Resolve links and heading anchors from the document's location.
+
+Refresh the edited document's YAML front matter as part of the same change.
+Apply the repository's [Front Matter Standard](frontmatter-standard.instructions.md).
+
+Include at least one Mermaid diagram of component boundaries and interactions
+in every System Design. Use fenced `mermaid` flowcharts for all activity
+diagrams. Show the relevant actions, branches and outcomes and verify that the
+diagram renders.
+
 ## Canonical Locations
 
 | Asset Type | Location | Purpose |
@@ -43,8 +58,8 @@ Agent uses collaborative language without commanding tone.
 
 | Step | Agent Action | Test | Pass Criteria |
 |---|---|---|---|
-| 1. Verify links | Agent checks all local relative links in changed markdown files. | Run link validator. | Zero broken local links. |
-| 2. Normalize front matter | Agent applies standard from `.agents/instructions/frontmatter-standard.instructions.md`. | Run `npm run frontmatter:validate`. | Zero validation errors. |
+| 1. Verify links | Agent checks local links and headings in changed Markdown files. | Resolve each target from the document. | Zero broken local links. |
+| 2. Update front matter | Agent refreshes the date and any metadata affected by the edit. | Run `npm run frontmatter:validate`. | Metadata describes the edited document and validation passes. |
 | 3. Verify placement | Agent compares file path to canonical location table. | Check file directory. | File resides in correct canonical location. |
 | 4. Update dependents | Agent updates inbound links and indexes when file moves or renames. | Search for old path references. | Zero references to old path remain. |
 | 5. Apply tone | Agent uses collaborative phrasing without command language. | Scan for imperative commands. | Documentation avoids commanding phrasing and directive forms. |
