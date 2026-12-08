@@ -2,7 +2,7 @@
 title: Ifx Project Ownership and Reusable Slices
 doc_type: reference
 status: active
-last_updated: 2026-12-04
+last_updated: 2026-12-07
 ---
 
 # Ifx Project Ownership and Reusable Slices
@@ -10,6 +10,28 @@ last_updated: 2026-12-04
 The repository now consolidates general, Azure, and Windows integrations into
 the `Ifx` project, assembly, and package. This supersedes the earlier guidance
 that assigned those provider families to separate projects and package IDs.
+
+## Infrastructure scope
+
+Ifx supplies reusable technical capabilities. Each capability owns its
+technical contracts, configuration and implementation. Examples include message
+transport, storage, logging, clock access and generic response envelopes. The
+capability must remain usable independently of any application's vocabulary,
+business rules and workflow.
+
+Application business interfaces, commands, events, request and response
+payloads, entities and value objects belong to the component that defines their
+meaning and invariants. This applies to both the universal library and
+suite-local Ifx. Publish supported boundary types through the owning component's
+contract, keep internal objects inside the component and use the suite's
+approved dependency and call paths. A message bus owns the delivery mechanism.
+The publishing component owns the meaning and schema of its business event.
+
+Reject an Ifx extraction that introduces an application's business semantics
+or couples independent business volatilities. Shared consumers, matching
+fields and duplicate code are insufficient grounds for extraction. Review
+application ownership and proposed placement against the suite's adopted
+Governance rules before relying on the shared capability.
 
 ## Production packages
 
