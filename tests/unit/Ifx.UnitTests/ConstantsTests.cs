@@ -13,7 +13,7 @@ public class ConstantsTests
     public void Version_ShouldHaveExpectedValue()
     {
         // Assert
-        GlobalConstants.Version.Should().Be("5.0.6");
+        GlobalConstants.Version.Should().Be("0.5.0");
     }
 
     [TestMethod]
