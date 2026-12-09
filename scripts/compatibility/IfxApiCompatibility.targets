@@ -1,4 +1,9 @@
 <Project>
+  <PropertyGroup Condition="$(VersionPrefix.StartsWith('0.')) And ('$(IfxApiBaselineVersion)' == '5.0.1' Or '$(IfxApiBaselineVersion)' == '5.0.4')">
+    <!-- The development reset intentionally lowers the assembly version across these historical comparisons. -->
+    <IfxLegacyAssemblyVersionNoWarn>CP0003</IfxLegacyAssemblyVersionNoWarn>
+  </PropertyGroup>
+
   <Target Name="GetIfxCompatibilityReferences"
           DependsOnTargets="ResolveReferences"
           Returns="@(ReferencePath)" />
@@ -16,6 +21,7 @@
         LeftAssembliesReferences="@(IfxBaselineReference->'%(FullPath)', ',')"
         RightAssembliesReferences="@(ReferencePath->'%(FullPath)', ',')"
         RoslynAssembliesPath="$(RoslynAssembliesPath)"
+        NoWarn="$(IfxLegacyAssemblyVersionNoWarn)"
         EnableRuleCannotChangeParameterName="true" />
   </Target>
 
@@ -27,6 +33,7 @@
         LeftAssembliesReferences="@(ReferencePath->'%(FullPath)', ',')"
         RightAssembliesReferences="@(ReferencePath->'%(FullPath)', ',')"
         RoslynAssembliesPath="$(RoslynAssembliesPath)"
+        NoWarn="$(IfxLegacyAssemblyVersionNoWarn)"
         EnableRuleCannotChangeParameterName="true" />
   </Target>
 </Project>

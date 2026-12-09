@@ -171,6 +171,7 @@ try {
             dotnet msbuild $package.Project -nologo -t:ValidateIfxPackageApiCompatibility -m:1 -p:BuildInParallel=false `
                 -p:Configuration=Release -p:BuildProjectReferences=false -warnaserror `
                 "-p:TargetFramework=$framework" "-p:CustomAfterMicrosoftCommonTargets=$targets" `
+                "-p:IfxApiBaselineVersion=$publishedVersion" `
                 "-p:IfxPublishedBaselineAssembly=$(Join-Path $left "$framework/$($package.Assembly)")" `
                 "-p:IfxCandidatePackageAssembly=$(Join-Path $right "$framework/$($package.Assembly)")"
             if ($LASTEXITCODE -ne 0) { throw "Packed API compatibility failed for $($package.Id) ($framework)." }
