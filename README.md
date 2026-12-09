@@ -167,7 +167,7 @@ All startup hooks direct agents to the repository's canonical guidance in [AGENT
 
 Update existing package references to the IDs above. The shared compiler contracts package is `vc.Ifx.Roslyn.Core`. Use `vc.Ifx.Roslyn.Core` and `vc.Ifx.Roslyn.Core.Diagnostics` for its source imports.
 
-The current Ifx package and runtime development version is **0.5.0**. The Ifx assembly identity retains version **5.0.6.0** for binary compatibility. Tags trigger package publication, so a version in source may be ahead of the versions available on a package feed. Use the version approved for the consuming project. See [[.agents/versioning|versioning policy]] and [Directory.Build.props](Directory.Build.props).
+The current Ifx package and runtime development version is **0.5.1**. The assembly identity uses **0.5.1.0**, the public version with a zero revision. Rebuild consumers that move from the previous **5.0.6.0** assembly identity. Tags trigger package publication, so a version in source may be ahead of the versions available on a package feed. Use the version approved for the consuming project. See [[.agents/versioning|versioning policy]] and [Directory.Build.props](Directory.Build.props).
 
 The `vc.Ifx` package combines the runtime and provider integrations and has a broad dependency graph. Review the [integration guides](src/Ifx/README.md) before adding it to an application.
 
@@ -177,7 +177,7 @@ Add the package reference that matches your application. For example:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="vc.Ifx" Version="0.5.0" />
+  <PackageReference Include="vc.Ifx" Version="0.5.1" />
 </ItemGroup>
 ```
 

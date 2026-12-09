@@ -2,7 +2,7 @@
 title: Package validation
 doc_type: readme
 status: active
-last_updated: 2026-12-05
+last_updated: 2026-12-08
 ---
 # Package validation
 
@@ -88,6 +88,12 @@ candidate. The verified GitHub Packages 5.0.4 revision is the baseline for
 versions without an eligible tag. The workflow verifies each archive's declared
 source revision. The isolated compiler host also checks packaged diagnostic IDs,
 severity, generated types, and code fixes.
+
+When the development line is checked against the historical Ifx 5.0.1 or 5.0.4
+baseline, the check suppresses only the assembly version decrease diagnostic
+(`CP0003`). That decrease follows from deriving the assembly version from the
+0.x public version. API and parameter name checks still apply to both comparisons.
+
 To reproduce the comparison with the released archives already downloaded,
 use the retained package directory, its manifest SHA256, and the same
 source revision used to build the candidate.

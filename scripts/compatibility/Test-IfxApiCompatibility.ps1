@@ -36,7 +36,7 @@ try {
         Write-Host "Checking Ifx $candidateVersion ($framework) against $baselineVersion."
         dotnet msbuild $project -nologo -t:ValidateIfxApiCompatibility -m:1 -p:BuildInParallel=false `
             -p:Configuration=Release -p:BuildProjectReferences=false -warnaserror `
-            "-p:TargetFramework=$framework" "-p:IfxApiBaselineRoot=$baseline" `
+            "-p:TargetFramework=$framework" "-p:IfxApiBaselineRoot=$baseline" "-p:IfxApiBaselineVersion=$baselineVersion" `
             "-p:CustomAfterMicrosoftCommonTargets=$targets"
         if ($LASTEXITCODE -ne 0) { throw "Ifx API compatibility failed for $framework." }
     }

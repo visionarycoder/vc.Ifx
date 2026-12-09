@@ -2,7 +2,7 @@
 title: vc.Ifx Parallel Upgrade Plan
 doc_type: plan
 status: active
-last_updated: 2026-12-07
+last_updated: 2026-12-08
 ---
 
 # vc.Ifx Parallel Upgrade Plan
@@ -10,6 +10,16 @@ last_updated: 2026-12-07
 ## Goal
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
+
+### Assembly version alignment, 2026-12-08
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-08
+Notes: Derive assembly identity from the public version and bump the patch to
+0.5.1. The local SDK probe verified package version 0.5.1, compiled assembly
+identity 0.5.1.0, and the scoped historical comparison. Candidate CI and
+acceptance are pending.
 
 ### Framework Markdown authoring, 2026-12-07
 
