@@ -30,7 +30,7 @@
         <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
 
         <!-- NuGet Package Settings -->
-        <VersionPrefix>0.5.1</VersionPrefix>
+        <VersionPrefix>0.6.0</VersionPrefix>
         <AssemblyVersion>$(VersionPrefix).0</AssemblyVersion>
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <!-- Single shared package output so every project in this repo, and other solutions

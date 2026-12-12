@@ -1,0 +1,4 @@
+{
+  "names": ["NinjaTrader", "credit-markets", "route_to_credit_markets"],
+  "reason": "Denylist keeping framework content domain-neutral (vc.Governance invariant I-38): third-party platform names and domain-specific identifiers must not reappear in tracked content."
+}
