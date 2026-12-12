@@ -61,8 +61,8 @@ System.InvalidOperationException: Unable to resolve service for type 'vc.Ifx.Pro
 ```text
 Expected a <System.ArgumentNullException> to be thrown, but found <System.NullReferenceException>:
 System.NullReferenceException: Object reference not set to an instance of an object.
-   at vc.Ifx.Extensions.CollectionExtensions.TryGetElement[T](ICollection`1 collection, Int32 index, T& value) in C:\dev\a\vc.Ifx\src\vc.Ifx\Extensions\CollectionExtensions.cs:line 50
-   at vc.Ifx.Tests.Extensions.CollectionExtensionsTests.<>c__DisplayClass17_0.<TryGetElement_WithNullCollection_ShouldThrowArgumentNullException>b__0() in C:\dev\a\vc.Ifx\tests\unit\vc.Ifx.UnitTests\Extensions\CollectionExtensionsTests.cs:line 264
+   at vc.Ifx.Extensions.CollectionExtensions.TryGetElement[T](ICollection`1 collection, Int32 index, T& value) in <repo>\src\vc.Ifx\Extensions\CollectionExtensions.cs:line 50
+   at vc.Ifx.Tests.Extensions.CollectionExtensionsTests.<>c__DisplayClass17_0.<TryGetElement_WithNullCollection_ShouldThrowArgumentNullException>b__0() in <repo>\tests\unit\vc.Ifx.UnitTests\Extensions\CollectionExtensionsTests.cs:line 264
    at FluentAssertions.Specialized.FunctionAssertions`1.InvokeSubject()
    at FluentAssertions.Specialized.DelegateAssertions`2.InvokeSubjectWithInterception().
 ```
@@ -304,8 +304,8 @@ Expected group.Children to contain 3 item(s), but found 2: {
 ```text
 Expected a <System.ArgumentNullException> to be thrown, but found <System.NullReferenceException>:
 System.NullReferenceException: Object reference not set to an instance of an object.
-   at vc.Ifx.Filtering.ExpressionToFilterNode.Translate[T](Expression`1 expression) in C:\dev\a\vc.Ifx\src\vc.Ifx.Filtering\ExpressionToFilterNode.cs:line 29
-   at vc.Ifx.Tests.Filtering.ExpressionToFilterNodeTests.<>c__DisplayClass22_0.<Translate_WithNullExpression_ShouldThrowException>b__0() in C:\dev\a\vc.Ifx\tests\unit\vc.Ifx.UnitTests\Filtering\ExpressionToFilterNodeTests.cs:line 436
+   at vc.Ifx.Filtering.ExpressionToFilterNode.Translate[T](Expression`1 expression) in <repo>\src\vc.Ifx.Filtering\ExpressionToFilterNode.cs:line 29
+   at vc.Ifx.Tests.Filtering.ExpressionToFilterNodeTests.<>c__DisplayClass22_0.<Translate_WithNullExpression_ShouldThrowException>b__0() in <repo>\tests\unit\vc.Ifx.UnitTests\Filtering\ExpressionToFilterNodeTests.cs:line 436
    at FluentAssertions.Specialized.ActionAssertions.InvokeSubject()
    at FluentAssertions.Specialized.DelegateAssertions`2.InvokeSubjectWithInterception().
 ```

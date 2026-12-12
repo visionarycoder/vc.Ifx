@@ -12,6 +12,7 @@ on:
       - "scripts/tests/vbd-artifacts.test.js"
       - "scripts/validate-frontmatter.js"
       - "scripts/sync-solution-markdown.js"
+      - "scripts/check_purity.py"
       - ".agents/**"
       - ".github/**"
       - "docs/**"
@@ -35,6 +36,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Run stand-alone purity check (invariant I-38)
+        run: python3 scripts/check_purity.py
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
