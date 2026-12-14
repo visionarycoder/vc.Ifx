@@ -2,7 +2,7 @@
 title: vc.Ifx
 doc_type: readme
 status: active
-last_updated: 2026-12-11
+last_updated: 2026-12-14
 ---
 
 # vc.Ifx
@@ -10,7 +10,7 @@ last_updated: 2026-12-11
 [![Framework quality and publish](https://github.com/visionarycoder/vc.Ifx/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/visionarycoder/vc.Ifx/actions/workflows/publish.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for application teams. It is a library and tooling repository; it does not contain an application host. Consumers select and reference the packages their applications require.
+vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for application teams. It is a library and tooling repository; it does not contain an application host. Consumers select and reference the packages their applications require. vc.Ifx is one of the four vc.Framework component repositories: vc.Governance defines the delivery rules, vc.Agentic the agent procedures, and vc.Lingua the agent communication language.
 
 ## Agent harnesses
 
