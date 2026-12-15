@@ -2,7 +2,7 @@
 title: Repository Instructions
 doc_type: instruction
 status: active
-last_updated: 2026-12-07
+last_updated: 2026-12-15
 ---
 # Repository Instructions
 
@@ -14,6 +14,8 @@ Codex, Claude Code, and Gemini CLI startup hooks direct agents to this file and 
 ## Scope and precedence
 
 These are the maintenance instructions for vc.Ifx. Apply the current assignment and owner decisions first. Use the active plan for claims and evidence, the solution and project files for membership and target frameworks, global.json for SDK selection, Directory.Build.props and Directory.Build.targets for language and coverage, and Directory.Packages.props for dependency versions. Local construction instructions may override a repository default within their declared project or path scope. State the rule, scope, and technical reason in the nearest applicable guidance. When a check enforces the default, use its narrow configuration or source-level exception so the effective rule and the gate agree. User decisions and adopted Governance requirements retain precedence. Examples, archived project names and historical verification reports cannot override the current baseline. Stop affected work and report unresolved conflicts.
+
+All human-readable content follows the ecosystem [Simplified Technical English writing standard](https://github.com/visionarycoder/vc.Lingua/blob/main/docs/writing-standard.md); ambiguous terms are locked in the [locked-term dictionary](https://github.com/visionarycoder/vc.Lingua/blob/main/docs/locked-terms.md).
 
 During a governed application assignment this repository is read-only. Follow the suite’s adopted Governance revision, Scribe procedure, specialist assignments and independent testing rules. A skill or local maintenance checklist grants no suite write authority.
 
