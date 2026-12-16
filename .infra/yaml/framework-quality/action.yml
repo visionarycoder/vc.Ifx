@@ -78,7 +78,8 @@ runs:
         $baseline = Join-Path $env:RUNNER_TEMP 'ifx-archive-baseline'
         git worktree add --detach $baseline 65c1444aa488ebd2a77064e3b3dfa8c9254194f9
         if ($LASTEXITCODE -ne 0) { throw 'Could not check out the pre-split Ifx baseline.' }
-        dotnet build (Join-Path $baseline 'src/Ifx/Ifx.csproj') -c Release -f net10.0 -m:1 -p:BuildInParallel=false
+        $null = New-Item -ItemType Directory -Path (Join-Path $baseline '.nupkgs') -Force
+        dotnet build (Join-Path $baseline 'src/Ifx/Ifx.csproj') -c Release -f net10.0 -p:IfxBuildAndroid=false -m:1 -p:BuildInParallel=false
         if ($LASTEXITCODE -ne 0) { throw 'Could not build the pre-split Ifx assembly.' }
         $manifest = Get-Content -LiteralPath (Join-Path $env:IFX_PACKAGE_UPLOAD_DIRECTORY 'package-manifest.json') -Raw | ConvertFrom-Json
         $version = ($manifest.packages | Where-Object id -CEQ 'vc.Ifx').version
