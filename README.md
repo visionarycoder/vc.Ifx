@@ -20,10 +20,11 @@ Every candidate must pass [instruction consistency](AGENTS.md#maintenance-baseli
 | --- | --- |
 | Codex | [AGENTS.md](AGENTS.md) and a startup hook in [.codex/hooks.json](.codex/hooks.json) |
 | Claude Code | [CLAUDE.md](CLAUDE.md) and a startup hook in [.claude/settings.json](.claude/settings.json) |
+| GitHub Copilot | [Copilot instructions](.github/copilot-instructions.md) and [startup hook](.github/hooks/entry.json) |
 | Gemini CLI | [GEMINI.md](GEMINI.md) and a startup hook in [.gemini/settings.json](.gemini/settings.json) |
 | OpenCode | [AGENTS.md](AGENTS.md), loaded natively by OpenCode |
 
-All startup hooks direct agents to the repository's canonical guidance in [AGENTS.md](AGENTS.md) and [.agents/README.md](.agents/README.md). OpenCode reads the root `AGENTS.md` automatically. Python 3.8+ on `PATH` is required for the Codex, Claude Code, and Gemini CLI hooks.
+All startup hooks direct agents to the repository's canonical guidance in [AGENTS.md](AGENTS.md) and [.agents/README.md](.agents/README.md). OpenCode reads the root `AGENTS.md` automatically. Python 3.8+ on `PATH` is required for the four startup hooks. GitHub Copilot uses `python3` on Unix.
 
 ## Packages
 

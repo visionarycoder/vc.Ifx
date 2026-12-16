@@ -15,6 +15,7 @@ Start with [AGENTS.md](../AGENTS.md). This folder contains scoped guidance, skil
 - [[CLAUDE]] and `.claude/settings.json` configure Claude Code.
 - [[GEMINI]] and `.gemini/settings.json` configure Gemini CLI.
 - `.codex/hooks.json` configures the Codex startup hook.
+- [.github/hooks/entry.json](../.github/hooks/entry.json) configures the GitHub Copilot startup hook.
 - OpenCode discovers [[AGENTS]] automatically.
 
 - [[copilot-instructions]]
