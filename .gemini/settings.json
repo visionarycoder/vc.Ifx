@@ -4,9 +4,9 @@
       {
         "hooks": [
           {
-            "name": "vc.Ifx entry point",
             "type": "command",
-            "command": "python scripts/agent_entry.py --gemini",
+            "name": "vc.Ifx entry point",
+            "command": "python -c \"import os, runpy; from pathlib import Path; runpy.run_path(str(Path(os.environ['GEMINI_PROJECT_DIR']) / 'scripts/agent_entry.py'), run_name='__main__')\" --gemini",
             "timeout": 5000
           }
         ]

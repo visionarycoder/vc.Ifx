@@ -5,7 +5,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python scripts/agent_entry.py"
+            "command": "python",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/scripts/agent_entry.py"
+            ],
+            "timeout": 5
           }
         ]
       }
