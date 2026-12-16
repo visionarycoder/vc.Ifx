@@ -3,7 +3,7 @@
 param(
     [string] $RepositoryRoot = (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent),
     [string] $PackageDirectory,
-    [string[]] $PackageId = @('vc.Ifx', 'vc.Ifx.Roslyn.Core', 'vc.Ifx.Roslyn.Analyzers', 'vc.Ifx.Roslyn.Generators', 'vc.Ifx.Roslyn.CodeFixes')
+    [string[]] $PackageId = @('vc.Ifx', 'vc.Ifx.Archiving', 'vc.Ifx.Archiving.SevenZip', 'vc.Ifx.Roslyn.Core', 'vc.Ifx.Roslyn.Analyzers', 'vc.Ifx.Roslyn.Generators', 'vc.Ifx.Roslyn.CodeFixes')
 )
 
 Set-StrictMode -Version Latest

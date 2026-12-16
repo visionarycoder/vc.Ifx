@@ -72,6 +72,8 @@ $manifest = Test-PackageArtifactManifest -Directory $validated -Revision $Revisi
 $runtime = @($manifest.packages | Where-Object id -CEQ 'vc.Ifx')
 if ($runtime.Count -ne 1) { throw 'Expected exactly one vc.Ifx runtime archive.' }
 $runtime = $runtime[0]
+$runtimePackages = @($manifest.packages | Where-Object id -CIn @('vc.Ifx', 'vc.Ifx.Archiving', 'vc.Ifx.Archiving.SevenZip'))
+if ($runtimePackages.Count -ne 3) { throw 'Expected the full and both optional archive packages.' }
 $temp = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { [IO.Path]::GetTempPath() }
 $root = Join-Path $temp "ifx-runtime-$([Guid]::NewGuid().ToString('N'))"
 $feed = Join-Path $root 'feed'
@@ -80,7 +82,9 @@ $projectDirectory = Join-Path $root 'app'
 $output = Join-Path $root 'publish'
 $null = New-Item -ItemType Directory -Path $feed
 $archivePath = Join-Path $feed $runtime.package.file
-Copy-Item -LiteralPath (Join-Path $validated $runtime.package.file) -Destination $archivePath
+foreach ($entry in $runtimePackages) {
+    Copy-Item -LiteralPath (Join-Path $validated $entry.package.file) -Destination $feed
+}
 Copy-Item -LiteralPath (Join-Path $validated $manifest.sdk.file) -Destination $root
 
 Write-Host "Testing $Consumer with vc.Ifx $($runtime.version), candidate $Revision."
@@ -100,7 +104,11 @@ $sourceName = [Security.SecurityElement]::Escape($source)
   </packageSources>
   <packageSourceMapping>
     <clear />
-    <packageSource key="candidate"><package pattern="vc.Ifx" /></packageSource>
+    <packageSource key="candidate">
+      <package pattern="vc.Ifx" />
+      <package pattern="vc.Ifx.Archiving" />
+      <package pattern="vc.Ifx.Archiving.SevenZip" />
+    </packageSource>
     <packageSource key="dependencies"><package pattern="*" /></packageSource>
   </packageSourceMapping>
 </configuration>
@@ -130,7 +138,12 @@ Push-Location -LiteralPath $root
 try {
     Invoke-DotNet (@('restore', $project) + $restore + $properties)
     $restored = Join-Path $packages "vc.ifx/$($runtime.version.ToLowerInvariant())/vc.ifx.$($runtime.version.ToLowerInvariant()).nupkg"
-    if ((Get-Hash $restored) -cne $runtime.package.sha256) { throw 'Restore selected a different runtime archive.' }
+    foreach ($entry in $runtimePackages) {
+        $id = $entry.id.ToLowerInvariant()
+        $version = $entry.version.ToLowerInvariant()
+        $selected = Join-Path $packages "$id/$version/$id.$version.nupkg"
+        if ((Get-Hash $selected) -cne $entry.package.sha256) { throw "Restore selected a different $id archive." }
+    }
 
     $assets = Get-Content -LiteralPath (Join-Path $projectDirectory 'obj/project.assets.json') -Raw | ConvertFrom-Json -AsHashtable
     if ($assets.libraries.Values.type -contains 'project') { throw 'The consumer restored a project reference.' }

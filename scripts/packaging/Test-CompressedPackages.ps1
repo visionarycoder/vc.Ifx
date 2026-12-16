@@ -15,7 +15,7 @@ function Invoke-DotNet([string[]] $Arguments) {
 }
 $projects = @(Get-ChildItem (Join-Path $root 'src') -Recurse -Filter '*.csproj' -File | Where-Object FullName -NotMatch '[\\/](bin|obj)[\\/]')
 $projects = @($projects | Where-Object { [xml] $definition = Get-Content -LiteralPath $_.FullName -Raw; $null -eq $definition.SelectSingleNode('//IsPackable[text()="false"]') })
-if ($projects.Count -ne 5) { throw 'Expected the five production packages after integration consolidation.' }
+if ($projects.Count -ne 7) { throw 'Expected the seven production packages.' }
 foreach ($project in $projects) {
     Invoke-DotNet @('pack', $project.FullName, '-c', 'Release', '--no-restore', '-o', $artifacts, '-m:1', '-p:BuildInParallel=false', '-p:GeneratePackageOnBuild=false', '-warnaserror', '-v:minimal')
     $packageId = "vc.$($project.BaseName)"
@@ -58,4 +58,4 @@ Invoke-DotNet @('build', (Join-Path $hostDirectory 'CompilerHost.csproj'), '-c',
 Invoke-DotNet @('exec', (Join-Path $hostDirectory 'bin/Release/net10.0/CompilerHost.dll'), $artifacts)
 & (Join-Path $PSScriptRoot 'Stage-ReleasePackages.ps1') -PackageDirectory $artifacts
 & (Join-Path $root 'tests/infrastructure/packaging/Test-ReleaseArtifactManifest.ps1') -Directory (Join-Path $artifacts 'release')
-Write-Host "PASS: five package/symbol pairs, compiler loading, generation, diagnostics, and standalone IDE-host code fixes. Artifacts: $artifacts"
+Write-Host "PASS: seven package/symbol pairs, compiler loading, generation, diagnostics, and standalone IDE-host code fixes. Artifacts: $artifacts"

@@ -2,12 +2,14 @@
 title: "vc.Ifx.Archiving"
 doc_type: readme
 status: active
-last_updated: 2026-12-04
+last_updated: 2026-12-16
 ---
 
 # vc.Ifx.Archiving
 
-The `Ifx` runtime includes BCL-backed GZip, TAR and ZIP providers. The [SevenZip provider](SevenZip/README.md) uses SharpCompress for 7z listing and extraction.
+This package includes BCL-backed GZip, TAR, and ZIP providers. Use the separate [vc.Ifx.Archiving.SevenZip package](../Ifx.Archiving.SevenZip/README.md) for 7z listing and extraction.
+
+The examples use the Microsoft.Extensions.DependencyInjection package to create a service provider.
 
 ## Providers
 

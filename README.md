@@ -31,6 +31,8 @@ All startup hooks direct agents to the repository's canonical guidance in [AGENT
 | Package | Purpose | Target framework |
 | --- | --- | --- |
 | [vc.Ifx](src/Ifx/README.md) | Runtime framework and provider integrations, including Azure and Windows MSMQ | `net10.0`; `net10.0-windows`; `net10.0-android` |
+| [vc.Ifx.Archiving](src/Ifx.Archiving/README.md) | Archive contracts, ZIP, TAR, and GZip | `net10.0` |
+| [vc.Ifx.Archiving.SevenZip](src/Ifx.Archiving.SevenZip/README.md) | 7-Zip provider | `net10.0` |
 | [vc.Ifx.Roslyn.Core](src/Ifx.Roslyn.Core/README.md) | Shared compiler-tooling contracts and models | `netstandard2.0` |
 | [vc.Ifx.Roslyn.Analyzers](src/Ifx.Roslyn.Analyzers/README.md) | C# static analysis | `netstandard2.0` |
 | [vc.Ifx.Roslyn.CodeFixes](src/Ifx.Roslyn.CodeFixes/README.md) | IDE fixes for supported analyzer diagnostics | `netstandard2.0` |
@@ -56,6 +58,11 @@ A matching annotated release tag on `main` publishes the same validated packages
 to GitHub Packages and NuGet.org. Both jobs verify the contents served by their
 feed. See the [release checklist](docs/reviews/release-checklist.md) and
 [packaging guide](docs/packaging/README.md).
+
+For archive-only applications, reference `vc.Ifx.Archiving` for ZIP, TAR, and GZip. Reference
+`vc.Ifx.Archiving.SevenZip` to add 7-Zip support. The full `vc.Ifx` package keeps its existing
+archive namespaces and registration methods and forwards the public archive types to their owning assemblies.
+See [ADR-0008](docs/adr/adr-0008.md) for the assembly identity details.
 
 A local build writes packages to the repository's `.nupkgs/` directory. After building the package, register the feed in the consuming solution:
 

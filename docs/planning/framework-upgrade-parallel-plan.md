@@ -1164,3 +1164,11 @@ tests with zero failures/skips; log: test-results/flatten-ifx-tests.log.
 
 Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
 Owner: Codex; Updated: 2026-11-08; Notes: User-assigned consolidation implemented: 17 libraries merged into Ifx; 25 source libraries and 38 solution projects remain. Parent-to-child references removed; nested projects reference compatible retained parents, with Abstractions exempt. `python scripts/Test-ProjectHierarchy.py` passed. `pwsh -NoProfile -File scripts/Invoke-FrameworkTests.ps1 -Project vc.Ifx.slnx -BuildOnly -Configuration Release -WarningsAsErrors` passed with zero warnings/errors. Same wrapper without BuildOnly passed 4,036 tests across eight test projects, zero failures/skips. Exact logs: test-results/consolidation-build.log and test-results/consolidation-all-tests.log. No coverage measurement or package publication claimed; legacy coverage/release infrastructure still assumes two test projects and an absent docs project. Status stays In-flight under the plan's coverage completion standard. See docs/architecture/root-library-consolidation.md for migration and current ownership.
+
+## Optional archive packages, 2026-12-16
+
+ADR-0008 owns the extraction boundaries and compatibility requirements. The archive
+projects own the provider source files and retain their original namespaces.
+The full package forwards the moved public types. Package validation covers both
+optional consumer dependency graphs, full package registration, and unchanged
+caller bytes compiled against the pre-split Ifx assembly.

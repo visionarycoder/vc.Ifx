@@ -2,12 +2,14 @@
 title: "vc.Ifx.Archiving.SevenZip"
 doc_type: readme
 status: active
-last_updated: 2026-12-04
+last_updated: 2026-12-16
 ---
 
 # vc.Ifx.Archiving.SevenZip
 
-[SevenZipArchive](SevenZipArchive.cs) implements `IArchiveProvider` for listing and extracting 7z files. SharpCompress ships as a dependency of `Ifx`. The provider has no archive creation API.
+[SevenZipArchive](SevenZipArchive.cs) implements `IArchiveProvider` for listing and extracting 7z files. SharpCompress and the base archive package ship as dependencies. The provider has no archive creation API.
+
+The examples use the Microsoft.Extensions.DependencyInjection package to create a service provider.
 
 ## Usage
 
