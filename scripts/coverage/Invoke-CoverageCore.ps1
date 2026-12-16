@@ -30,6 +30,10 @@ $solutionPaths = @($solution.SelectNodes('//Project') | ForEach-Object { [IO.Pat
 foreach ($project in @($sourceProjects) + @($testProjects)) {
     if ($project.FullName -notin $solutionPaths) { throw "Project absent from solution: $($project.FullName)" }
 }
+$archiveTestProject = @{
+    'Ifx.Archiving' = 'Ifx.Archiving.GZip.UnitTests'
+    'Ifx.Archiving.SevenZip' = 'Ifx.Archiving.SevenZip.UnitTests'
+}
 foreach ($testProject in $testProjects) {
     [xml] $projectXml = Get-Content -LiteralPath $testProject.FullName -Raw
     $referencePaths = @($projectXml.SelectNodes('//ProjectReference') | ForEach-Object {
@@ -38,7 +42,13 @@ foreach ($testProject in $testProjects) {
     if (-not $projectXml.SelectSingleNode('//PackageReference[@Include="coverlet.msbuild"]')) {
         throw "$($testProject.Name) must support coverage."
     }
-    $required = if ($testProject.BaseName -in @('Ifx.UnitTests', 'Ifx.IntegrationTests')) { $sourceProjects } else { $sourceProjects | Where-Object BaseName -eq 'Ifx' }
+    $required = if ($testProject.BaseName -in @('Ifx.UnitTests', 'Ifx.IntegrationTests')) {
+        $sourceProjects
+    } else {
+        $owner = @($archiveTestProject.Keys | Where-Object { $archiveTestProject[$_] -ceq $testProject.BaseName })
+        $requiredName = if ($owner.Count) { $owner[0] } else { 'Ifx' }
+        $sourceProjects | Where-Object BaseName -eq $requiredName
+    }
     foreach ($source in $required) {
         if ($source.FullName -notin $referencePaths) { throw "$($testProject.Name) is missing a direct reference to $($source.Name)." }
     }
@@ -47,7 +57,8 @@ $expected = @($sourceProjects.BaseName)
 if (-not $Full) {
     if ($Package -cnotin $expected) { throw "Unknown package: $Package" }
     $expected = @($Package)
-    $testProjects = @($testProjects | Where-Object BaseName -eq 'Ifx.UnitTests')
+    $testProjectName = $archiveTestProject[$Package] ?? 'Ifx.UnitTests'
+    $testProjects = @($testProjects | Where-Object BaseName -ceq $testProjectName)
 }
 $selection = Resolve-IfxTestSelection -ProjectPath $testProjects[0].FullName -SourceScope $TestSourceScope -TestPackage $TestPackage
 $TestSourceScope = $selection.SourceScope
