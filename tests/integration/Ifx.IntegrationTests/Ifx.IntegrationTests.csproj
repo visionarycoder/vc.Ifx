@@ -20,6 +20,8 @@
     <ProjectReference Include="../../../src/Ifx.Roslyn.Core/Ifx.Roslyn.Core.csproj" />
 
     <ProjectReference Include="../../../src/Ifx/Ifx.csproj" />
+    <ProjectReference Include="../../../src/Ifx.Archiving/Ifx.Archiving.csproj" />
+    <ProjectReference Include="../../../src/Ifx.Archiving.SevenZip/Ifx.Archiving.SevenZip.csproj" />
 
     <ProjectReference Include="../../../src/Ifx.Roslyn.Reporting/Ifx.Roslyn.Reporting.csproj" />
 

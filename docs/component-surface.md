@@ -32,38 +32,38 @@ See the [runtime guide](../src/Ifx/README.md), [component contracts](../src/Ifx/
 
 | Type | Declared operations |
 | --- | --- |
-| [ArchiveEntry](../src/Ifx/Archiving/ArchiveEntry.cs) | — |
-| [ArchiveExtractionOptions](../src/Ifx/Archiving/ArchiveExtractionOptions.cs) | — |
-| [ArchiveExtractionResult](../src/Ifx/Archiving/ArchiveExtractionResult.cs) | — |
-| [IArchiveProvider](../src/Ifx/Archiving/IArchiveProvider.cs) | `CanRead`, `ExtractAsync`, `ListEntriesAsync` |
+| [ArchiveEntry](../src/Ifx.Archiving/ArchiveEntry.cs) | — |
+| [ArchiveExtractionOptions](../src/Ifx.Archiving/ArchiveExtractionOptions.cs) | — |
+| [ArchiveExtractionResult](../src/Ifx.Archiving/ArchiveExtractionResult.cs) | — |
+| [IArchiveProvider](../src/Ifx.Archiving/IArchiveProvider.cs) | `CanRead`, `ExtractAsync`, `ListEntriesAsync` |
 
 ## vc.Ifx.Archiving.GZip
 
 | Type | Declared operations |
 | --- | --- |
-| [GZipArchive](../src/Ifx/Archiving/GZip/GZipArchive.cs) | `CanRead`, `ExtractAsync`, `ListEntriesAsync` |
-| [ServiceCollectionExtensions](../src/Ifx/Archiving/GZip/ServiceCollectionExtensions.cs) | `AddGZipArchiveProvider` |
+| [GZipArchive](../src/Ifx.Archiving/GZip/GZipArchive.cs) | `CanRead`, `ExtractAsync`, `ListEntriesAsync` |
+| [ServiceCollectionExtensions](../src/Ifx.Archiving/GZip/ServiceCollectionExtensions.cs) | `AddGZipArchiveProvider` |
 
 ## vc.Ifx.Archiving.SevenZip
 
 | Type | Declared operations |
 | --- | --- |
-| [ServiceCollectionExtensions](../src/Ifx/Archiving/SevenZip/ServiceCollectionExtensions.cs) | `AddSevenZipArchiving` |
-| [SevenZipArchive](../src/Ifx/Archiving/SevenZip/SevenZipArchive.cs) | `CanRead`, `ExtractAsync`, `ListEntriesAsync` |
+| [ServiceCollectionExtensions](../src/Ifx.Archiving.SevenZip/ServiceCollectionExtensions.cs) | `AddSevenZipArchiving` |
+| [SevenZipArchive](../src/Ifx.Archiving.SevenZip/SevenZipArchive.cs) | `CanRead`, `ExtractAsync`, `ListEntriesAsync` |
 
 ## vc.Ifx.Archiving.Tar
 
 | Type | Declared operations |
 | --- | --- |
-| [ServiceCollectionExtensions](../src/Ifx/Archiving/Tar/ServiceCollectionExtensions.cs) | `AddTarArchiveProvider` |
-| [TarArchive](../src/Ifx/Archiving/Tar/TarArchive.cs) | `CanRead`, `ExtractAsync`, `ListEntriesAsync` |
+| [ServiceCollectionExtensions](../src/Ifx.Archiving/Tar/ServiceCollectionExtensions.cs) | `AddTarArchiveProvider` |
+| [TarArchive](../src/Ifx.Archiving/Tar/TarArchive.cs) | `CanRead`, `ExtractAsync`, `ListEntriesAsync` |
 
 ## vc.Ifx.Archiving.Zip
 
 | Type | Declared operations |
 | --- | --- |
-| [ServiceCollectionExtensions](../src/Ifx/Archiving/Zip/ServiceCollectionExtensions.cs) | `AddZipArchiveProvider` |
-| [ZipArchive](../src/Ifx/Archiving/Zip/ZipArchive.cs) | `CanRead`, `ExtractAsync`, `ListEntriesAsync` |
+| [ServiceCollectionExtensions](../src/Ifx.Archiving/Zip/ServiceCollectionExtensions.cs) | `AddZipArchiveProvider` |
+| [ZipArchive](../src/Ifx.Archiving/Zip/ZipArchive.cs) | `CanRead`, `ExtractAsync`, `ListEntriesAsync` |
 
 ## vc.Ifx.Caching
 

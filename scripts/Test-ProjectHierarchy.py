@@ -12,14 +12,23 @@ errors = []
 if listed != set(projects):
     errors.append(f'Solution inventory mismatch: missing={set(projects) - listed}, stale={listed - set(projects)}')
 graph = {}
+archive_facade_edges = {('Ifx', 'Ifx.Archiving'), ('Ifx', 'Ifx.Archiving.SevenZip')}
 for path, tree in projects.items():
     references = {(path.parent / n.attrib['Include'].replace('\\', '/')).resolve() for n in tree.findall('.//ProjectReference')}
     graph[path] = references
     for target in references:
         if target not in projects:
             errors.append(f'Missing project: {path.stem} -> {target}')
-        if path.stem in source and target.stem.startswith(path.stem + '.') and 'Abstractions' not in target.stem.split('.'):
+        if (path.stem in source and target.stem.startswith(path.stem + '.')
+                and 'Abstractions' not in target.stem.split('.')
+                and (path.stem, target.stem) not in archive_facade_edges):
             errors.append(f'Parent references child: {path.stem} -> {target.stem}')
+    if path.stem == 'Ifx.Archiving':
+        if references:
+            errors.append('Ifx.Archiving must be independent of other projects.')
+        continue
+    if path.stem == 'Ifx.Archiving.SevenZip' and references != {source.get('Ifx.Archiving')}:
+        errors.append('Ifx.Archiving.SevenZip must reference only Ifx.Archiving.')
     if path.stem in source and path.stem != 'Ifx' and 'Abstractions' not in path.stem.split('.'):
         if path.stem.startswith('Ifx.Roslyn.') and path.stem != 'Ifx.Roslyn.Core':
             if source.get('Ifx.Roslyn.Core') not in references:
@@ -49,7 +58,7 @@ for path in projects:
     visit(path, set(), done)
 if errors:
     raise SystemExit('\n'.join(errors))
-expected = {'Ifx', 'Ifx.Roslyn.Core', 'Ifx.Roslyn.Analyzers', 'Ifx.Roslyn.Generators', 'Ifx.Roslyn.CodeFixes'}
+expected = {'Ifx', 'Ifx.Archiving', 'Ifx.Archiving.SevenZip', 'Ifx.Roslyn.Core', 'Ifx.Roslyn.Analyzers', 'Ifx.Roslyn.Generators', 'Ifx.Roslyn.CodeFixes'}
 libraries = {name for name, path in source.items() if projects[path].findtext('.//IsPackable') != 'false'}
 if libraries != expected:
     raise SystemExit(f'Production library set differs from the adopted layout: {libraries ^ expected}')

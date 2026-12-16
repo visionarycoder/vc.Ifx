@@ -339,6 +339,8 @@
     <Project Path="src/Ifx.Roslyn.Core/Ifx.Roslyn.Core.csproj" />
     <Project Path="src/Ifx.Roslyn.Reporting/Ifx.Roslyn.Reporting.csproj" />
     <Project Path="src/Ifx/Ifx.csproj" />
+    <Project Path="src/Ifx.Archiving/Ifx.Archiving.csproj" />
+    <Project Path="src/Ifx.Archiving.SevenZip/Ifx.Archiving.SevenZip.csproj" />
   </Folder>
   <Folder Name="/tests/" />
   <Folder Name="/scripts/">

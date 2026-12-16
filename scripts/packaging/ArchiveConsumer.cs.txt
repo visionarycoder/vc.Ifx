@@ -1,0 +1,47 @@
+using vc.Ifx.Archiving;
+using vc.Ifx.Archiving.GZip;
+using vc.Ifx.Archiving.Tar;
+using vc.Ifx.Archiving.Zip;
+#if SEVENZIP
+using vc.Ifx.Archiving.SevenZip;
+#endif
+#if FULL
+using Microsoft.Extensions.DependencyInjection;
+#endif
+
+IArchiveProvider[] providers = [new ZipArchive(), new TarArchive(), new GZipArchive()
+#if SEVENZIP
+    , new SevenZipArchive()
+#endif
+];
+var entry = new ArchiveEntry("probe.txt", 1, null);
+Require(entry.Name == "probe.txt" && ArchiveExtractionOptions.Default is not null
+    && new ArchiveExtractionResult([entry.Name]).ExtractedFiles.Count == 1);
+Require(providers.Select(provider => provider.Format).Distinct().Count() == providers.Length);
+Require(typeof(ArchiveEntry).Assembly.GetName().Name == "Ifx.Archiving");
+#if SEVENZIP
+Require(typeof(SevenZipArchive).Assembly.GetName().Name == "Ifx.Archiving.SevenZip");
+#endif
+#if FULL
+var services = new ServiceCollection();
+services.AddZipArchiveProvider().AddTarArchiveProvider().AddGZipArchiveProvider().AddSevenZipArchiving();
+using var servicesProvider = services.BuildServiceProvider();
+Require(servicesProvider.GetServices<IArchiveProvider>().Select(provider => provider.GetType())
+    .SequenceEqual(providers.Select(provider => provider.GetType())));
+var facade = System.Reflection.Assembly.Load("Ifx");
+var expected = new[]
+{
+    typeof(ArchiveEntry), typeof(ArchiveExtractionOptions), typeof(ArchiveExtractionResult), typeof(IArchiveProvider),
+    typeof(ZipArchive), typeof(TarArchive), typeof(GZipArchive), typeof(SevenZipArchive),
+    typeof(vc.Ifx.Archiving.Zip.ServiceCollectionExtensions), typeof(vc.Ifx.Archiving.Tar.ServiceCollectionExtensions),
+    typeof(vc.Ifx.Archiving.GZip.ServiceCollectionExtensions), typeof(vc.Ifx.Archiving.SevenZip.ServiceCollectionExtensions)
+};
+Require(facade.GetForwardedTypes().ToHashSet().SetEquals(expected));
+Require(facade.GetTypes().All(type => !expected.Contains(type)));
+#endif
+
+static void Require(bool condition)
+{
+    if (!condition)
+        throw new InvalidOperationException("Archive compatibility probe failed.");
+}

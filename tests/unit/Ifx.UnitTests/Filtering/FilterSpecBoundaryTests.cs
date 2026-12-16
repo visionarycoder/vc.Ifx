@@ -50,14 +50,15 @@ public sealed class FilterSpecBoundaryTests
     }
 
     [TestMethod]
-    public void IfxAssembly_References_IncludeConsolidatedProvidersAndExcludeCompilerTools()
+    public void IfxAssembly_References_AllowOnlyArchiveProjectionsAndExcludeCompilerTools()
     {
         string[] references = typeof(FilterNode).Assembly.GetReferencedAssemblies().Select(item => item.Name!).ToArray();
 
         references.Should().Contain("Azure.Messaging.ServiceBus");
         references.Should().Contain("Microsoft.EntityFrameworkCore");
-        references.Should().NotContain(name => name.StartsWith("Microsoft.CodeAnalysis", StringComparison.Ordinal)
-            || (name.StartsWith("Ifx.", StringComparison.Ordinal) && name != "Ifx"));
+        references.Should().NotContain(name => name.StartsWith("Microsoft.CodeAnalysis", StringComparison.Ordinal));
+        references.Where(name => name.StartsWith("Ifx.", StringComparison.Ordinal))
+            .Should().BeEquivalentTo("Ifx.Archiving", "Ifx.Archiving.SevenZip");
     }
 
     private sealed record Row(int Id, string Name);

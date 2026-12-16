@@ -2,7 +2,7 @@
 title: Ifx Project Ownership and Reusable Slices
 doc_type: reference
 status: active
-last_updated: 2026-12-07
+last_updated: 2026-12-16
 ---
 
 # Ifx Project Ownership and Reusable Slices
@@ -67,7 +67,9 @@ upstream dependency and keep its source in the upstream checkout.
 
 | Project and package | Target | Responsibility |
 | --- | --- | --- |
-| Ifx | net10.0; net10.0-windows | Runtime, general integrations, Azure integrations, and Windows MSMQ |
+| Ifx | net10.0; net10.0-windows; net10.0-android | Runtime, general integrations, Azure integrations, and Windows MSMQ |
+| Ifx.Archiving | net10.0 | Archive contracts, ZIP, TAR, and GZip |
+| Ifx.Archiving.SevenZip | net10.0 | 7-Zip provider and SharpCompress dependency |
 | Ifx.Roslyn.Core | netstandard2.0 | Shared compiler contracts and architecture models |
 | Ifx.Roslyn.Analyzers | netstandard2.0 | Compiler diagnostics |
 | Ifx.Roslyn.Generators | netstandard2.0 | Source generation |
@@ -77,7 +79,7 @@ The executable `src/Ifx.Roslyn.Reporting/Ifx.Roslyn.Reporting.csproj` targets
 net10.0 and owns report-file I/O, command-line execution, and source metrics. It
 is not a package.
 
-Provider files live under [[../../src/Ifx/README|src/Ifx]] in the capability
+Consolidated provider files live under [[../../src/Ifx/README|src/Ifx]] in the capability
 they implement. The SDK includes C# files directly from that project tree.
 EF Core lives in `Querying/EntityFrameworkCore`, gRPC in `Transport/Grpc`,
 and Azure providers in `Configuration`, `Messaging`, `Secrets` and `Storage`.
@@ -94,7 +96,11 @@ dependencies, plus the ASP.NET Core framework reference. This gives consumers of
 the package a larger dependency graph than the former provider-specific packages.
 Windows messaging remains isolated to the Windows target.
 
-The source groups are capability boundaries, not build or package boundaries.
+The archive packages own their code and tests. The full package references both
+archive packages and forwards the existing public archive types. See
+[ADR-0008](../adr/adr-0008.md) for the dependency graph and reflection compatibility.
+
+The other consolidated source groups define capability boundaries within `Ifx`.
 A later slice project should own its contracts, provider dependencies, and tests,
 and should be extracted only when the reusable boundary and dependency contract
 are explicit. Roslyn projects stay independent: compiler tooling does not enter
@@ -131,6 +137,6 @@ project references, upward dependency rules, cycles, target framework policy,
 and platform-specific MSMQ dependency placement. Run builds and tests through
 `scripts/Invoke-FrameworkTests.ps1`.
 
-The package quality workflow validates all five package and symbol pairs,
+The package quality workflow validates all seven package and symbol pairs,
 solution tests, package mutation and consumer checks, release-tag versions, and
 the exact artifact inventory and hashes.

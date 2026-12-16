@@ -2,12 +2,12 @@
 title: Package validation
 doc_type: readme
 status: active
-last_updated: 2026-12-08
+last_updated: 2026-12-16
 ---
 # Package validation
 
 Each source project declares its package identity, description, tags, repository,
-and local README. The five NuGet package IDs use the `vc.Ifx` prefix.
+and local README. The seven NuGet package IDs use the `vc.Ifx` prefix.
 Archive validation checks the package ID and assembly name independently.
 License and Source Link/symbol defaults are inherited from
 the infrastructure-owned build configuration. Package README content remains
@@ -24,7 +24,7 @@ Run from the repository root using PowerShell 7 and the .NET 10 SDK:
 pwsh -NoProfile -File scripts/packaging/Validate-Packages.ps1 -MetadataOnly
 
 # Targeted packing, then archive validation:
-./scripts/packaging/Validate-Packages.ps1 -Pack -PackageId vc.Ifx.Roslyn.Core,vc.Ifx.Roslyn.Analyzers,vc.Ifx.Roslyn.CodeFixes,vc.Ifx.Roslyn.Generators,vc.Ifx
+./scripts/packaging/Validate-Packages.ps1 -Pack -PackageId vc.Ifx.Archiving,vc.Ifx.Archiving.SevenZip
 
 pwsh -NoProfile -File scripts/packaging/Test-PackageValidation.ps1
 
@@ -74,7 +74,7 @@ packability and docs checks still run. `-SkipDocsCheck` skips only docs verifica
   directories. Every recursive docs item has a relative display path. The docs
   project deliberately imports no SDK build targets; clean/pack are no-ops.
 
-The validator tests accept five real packages and reject fourteen mutated archives.
+The validator tests accept seven real packages and reject fourteen mutated archives.
 They retain mutation fixtures under the ignored artifacts directory. These tests
 do not measure framework line/branch coverage or substitute for analyzer/generator
 host execution and IDE code-fix discovery tests.

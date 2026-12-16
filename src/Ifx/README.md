@@ -27,7 +27,7 @@ and migration notes.
 | Report unhandled managed exceptions in a .NET MAUI app | [MAUI](Hosting/Maui/README.md) |
 | Read configuration and secrets | [Configuration](Configuration/ConfigurationProvider.cs), [Secrets](Secrets/README.md) and [Key Vault](Secrets/Azure/KeyVault/README.md) |
 | Exchange messages | [Messaging providers](Messaging/README.md) |
-| Read and write data | [Storage](Storage/README.md) and [archives](Archiving/README.md) |
+| Read and write data | [Storage](Storage/README.md) and [archives](../Ifx.Archiving/README.md) |
 
 ## Register a policy
 

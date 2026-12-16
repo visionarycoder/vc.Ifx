@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>vc.Ifx.Archiving.SevenZip</PackageId>
+    <Description>7-Zip archive provider for .NET.</Description>
+    <PackageTags>ifx;archive;compression</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/visionarycoder/vc.Ifx</RepositoryUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="SharpCompress" />
+    <ProjectReference Include="../Ifx.Archiving/Ifx.Archiving.csproj" />
+  </ItemGroup>
+</Project>
