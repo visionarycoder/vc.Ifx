@@ -70,15 +70,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Could not determine whether runtime consumer verification is required.' }
           $required = ($changes.Count -gt 0).ToString().ToLowerInvariant()
           "required=$required" >> $env:GITHUB_OUTPUT
-      - name: Check out adopted skill library
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: visionarycoder/vc.Agentic
-          ref: 6794271d91d1ecd59ee8d3862739ea070c2e85e0
-          path: vc.Agentic
-          persist-credentials: false
-      - name: Check instructions against build settings, adapters and skills
-        run: node vc.Ifx/scripts/tests/instructions.test.js vc.Agentic
+      - name: Check local instructions, build settings and adapters
+        run: node vc.Ifx/scripts/tests/instructions.test.js
 
   quality:
     name: Build and verify packages

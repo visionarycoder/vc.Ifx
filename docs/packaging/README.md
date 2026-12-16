@@ -16,6 +16,14 @@ with the package owner; the packaging pass adds only missing mission statements.
 For clean restore and publish measurements and future provider boundaries,
 see [[package-footprint|Runtime package dependency footprint]].
 
+## Instruction checks
+
+Ifx release CI checks local build settings, scoped instructions, and harness
+adapters without a sibling checkout. [Framework coordinated compatibility](https://github.com/visionarycoder/vc.Framework/blob/main/docs/smoke-testing.md#coordinated-compatibility)
+verifies the external skill references against the selected Agentic revision.
+Run `node scripts/tests/instructions.test.js <Agentic-checkout>` from the Ifx root
+to repeat the paired check locally.
+
 ## Commands
 
 Run from the repository root using PowerShell 7 and the .NET 10 SDK:
