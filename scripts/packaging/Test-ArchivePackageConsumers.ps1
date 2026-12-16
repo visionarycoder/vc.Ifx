@@ -46,7 +46,8 @@ foreach ($id in @($archive, $sevenZip, 'vc.Ifx', 'LegacyCaller')) {
     $null = New-Item -Path $directory -ItemType Directory
     $project = Join-Path $directory 'Probe.csproj'
     $reference = if ($id -ceq 'LegacyCaller') {
-        '<Reference Include="Ifx" HintPath="{0}" Private="false" />' -f $previous
+        # Runtime dependencies come from the validated candidate packages.
+        '<Reference Include="Ifx" HintPath="{0}" Private="false" ExternallyResolved="true" />' -f $previous
     } else {
         '<PackageReference Include="{0}" Version="[{1}]" />' -f $id, $Version
     }
