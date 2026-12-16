@@ -2,7 +2,7 @@
 title: "ADR Index"
 doc_type: "reference"
 status: "active"
-last_updated: "2026-09-10"
+last_updated: "2026-12-15"
 summary: "Catalog of architecture decision records for the repository."
 owner: "Platform/IDL"
 tags:
@@ -38,6 +38,7 @@ ADRs are immutable: once accepted, they remain as historical records. If a decis
 | [ADR-0005](./adr-0005.md) | Add `IN` Membership Operator to Filtering Model and EF Core Translation | Accepted | 2025-11-18 | – |
 | [ADR-0006](./adr-0006.md) | Standardize ADR structure and navigation | Accepted | 2026-09-09 | – |
 | [ADR-0007](./adr-0007.md) | Versioning strategy | Accepted | 2026-09-10 | – |
+| [ADR-0008](./adr-0008.md) | Selectable archive packages | Proposed | 2026-12-15 | – |
 
 ---
 
