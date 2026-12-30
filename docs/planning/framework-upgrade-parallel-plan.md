@@ -2,7 +2,7 @@
 title: vc.Ifx Parallel Upgrade Plan
 doc_type: plan
 status: active
-last_updated: 2026-12-08
+last_updated: 2026-12-29
 ---
 
 # vc.Ifx Parallel Upgrade Plan
@@ -10,6 +10,13 @@ last_updated: 2026-12-08
 ## Goal
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
+
+### Code reuse technical contracts, 2026-12-29
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (Ifx)
+Updated: 2026-12-29
+Notes: [Phase 5](../architecture/code-reuse-contracts.md) defines 27 requirements and 32 [acceptance cases](../testing/code-reuse-acceptance.md). Local review covered the compiler, storage and reporting boundaries, all eleven Lingua actions, and the Governance prevention policy. The instruction, front matter, solution Markdown, project hierarchy, purity and C# layout checks passed. The review also checked requirement coverage, changed links and fixture arithmetic. See the pull request for the exact candidate and CI evidence. Implementation, runtime qualification and release acceptance remain separate.
 
 ### Assembly version alignment, 2026-12-08
 

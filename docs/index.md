@@ -2,12 +2,21 @@
 title: Living Architecture Playbook
 doc_type: reference
 status: active
-last_updated: 2026-12-04
+last_updated: 2026-12-29
 ---
 # Living Architecture Playbook
 
 For the current Ifx source layout, see
 [project ownership and migration](architecture/root-library-consolidation.md).
+
+## Code reuse contract proposals
+
+- [Technical requirements and discovery operations](architecture/code-reuse-contracts.md)
+- [Roslyn source normalization and token accounting](roslyn/source-normalization.md)
+- [Vector storage and index maintenance](architecture/code-reuse-index.md)
+- [Deterministic acceptance criteria](testing/code-reuse-acceptance.md)
+
+## Architecture Playbook
 
 Welcome to the **Architecture Playbook**.
 This repository captures **industry best practices**, **design patterns**, and a **Solution Architect Radar** to guide decision-making across specialties.

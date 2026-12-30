@@ -2,7 +2,7 @@
 title: vc.Ifx
 doc_type: readme
 status: active
-last_updated: 2026-12-14
+last_updated: 2026-12-29
 ---
 
 # vc.Ifx
@@ -11,6 +11,10 @@ last_updated: 2026-12-14
 [![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for application teams. It is a library and tooling repository; it does not contain an application host. Consumers select and reference the packages their applications require. vc.Ifx is one of the four vc.Framework component repositories: vc.Governance defines the delivery rules, vc.Agentic the agent procedures, and vc.Lingua the agent communication language.
+
+## Proposed code reuse contracts
+
+The [technical requirements](docs/architecture/code-reuse-contracts.md) cover source normalization, intent and source embeddings, vector storage, index maintenance and similarity discovery. The [acceptance criteria](docs/testing/code-reuse-acceptance.md) specify the expected evidence. These documents describe future capabilities. The current packages do not provide these operations.
 
 ## Agent harnesses
 
