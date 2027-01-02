@@ -4,6 +4,11 @@
     <IfxLegacyAssemblyVersionNoWarn>CP0003</IfxLegacyAssemblyVersionNoWarn>
   </PropertyGroup>
 
+  <!-- The pre-1.0 transition to provider-owned responses changes only this constructor's accessibility. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'Ifx' And ('$(IfxApiBaselineVersion)' == '0.6.0' Or '$(IfxApiBaselineVersion)' == '5.0.1' Or '$(IfxApiBaselineVersion)' == '5.0.4')">
+    <IfxResponseSuppression Include="$(MSBuildThisFileDirectory)ComponentResponseSuppressions.xml" />
+  </ItemGroup>
+
   <Target Name="GetIfxCompatibilityReferences"
           DependsOnTargets="ResolveReferences"
           Returns="@(ReferencePath)" />
@@ -16,6 +21,7 @@
       <Output TaskParameter="TargetOutputs" ItemName="IfxBaselineReference" />
     </MSBuild>
     <ValidateAssembliesTask
+        SuppressionFiles="@(IfxResponseSuppression)"
         LeftAssemblies="$(IfxApiBaselineRoot)/src/Ifx/bin/Release/$(TargetFramework)/Ifx.dll"
         RightAssemblies="$(TargetPath)"
         LeftAssembliesReferences="@(IfxBaselineReference->'%(FullPath)', ',')"
@@ -28,6 +34,7 @@
   <Target Name="ValidateIfxPackageApiCompatibility"
           DependsOnTargets="ResolveReferences;CollectApiCompatInputs">
     <ValidateAssembliesTask
+        SuppressionFiles="@(IfxResponseSuppression)"
         LeftAssemblies="$(IfxPublishedBaselineAssembly)"
         RightAssemblies="$(IfxCandidatePackageAssembly)"
         LeftAssembliesReferences="@(ReferencePath->'%(FullPath)', ',')"

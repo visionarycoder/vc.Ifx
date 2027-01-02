@@ -16,7 +16,7 @@ Apply the current owner override and [repository instructions](../../AGENTS.md) 
 Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
 Owner: Codex (Ifx)
 Updated: 2027-01-01
-Notes: Enabled inheritance of the generic component response. Kept the public constructor to preserve existing callers after API compatibility check CP0019 rejected protected access. Updated the contract, filtering example and tests for direct and derived responses.
+Notes: Changed the generic component response to an abstract base with a protected constructor. Updated the public contract and the filtering example. No instruction changes were needed. The focused Release run of `scripts/Invoke-FrameworkTests.ps1` with `-NoRestore -Filter 'FullyQualifiedName~ComponentResponseContractTests|FullyQualifiedName~ComponentRequestContractTests'` passed 3 tests. `npm run instructions:check`, `python scripts/Test-ProjectHierarchy.py` and `scripts/Test-CSharpLayout.ps1` passed. Coverage, candidate CI and release acceptance remain open.
 
 ### Code reuse technical contracts, 2026-12-29
 

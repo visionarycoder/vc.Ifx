@@ -7,17 +7,9 @@ namespace vc.Ifx.UnitTests.Abstractions;
 public sealed class ComponentResponseContractTests
 {
     [TestMethod]
-    public void ExistingCallersCanConstructTypedResponsesDirectly()
-    {
-        var response = new ComponentResponse<int>(success: true, value: 42);
-
-        Assert.IsTrue(response.Success);
-        Assert.AreEqual(42, response.Value);
-    }
-
-    [TestMethod]
     public void ContractOwnsTheConcreteResponseAndRetainsTheTypedOutcome()
     {
+        Assert.IsTrue(typeof(ComponentResponse<>).IsAbstract);
         var faults = new FaultCollection([new Fault("DIAGNOSTICS", "Secondary sink unavailable.")]);
         var response = new LookupResponse(true, "result", faults: faults) { Revision = 2 };
 

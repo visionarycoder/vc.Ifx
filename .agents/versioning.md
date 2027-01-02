@@ -24,3 +24,5 @@ Use the version format `MAJOR.MINOR.PATCH`:
 | Backwards-incompatible change | MAJOR | `1.0.0` → `2.0.0` |
 
 Reset lower-order components to zero when incrementing a higher-order component. The first stable release is `1.0.0`.
+
+The 0.7.0 development release has one approved exception to the major version rule. The generic component response now requires a provider-defined subclass. See the [migration note](../README.md) before upgrading.
