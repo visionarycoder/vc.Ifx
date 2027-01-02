@@ -2,7 +2,7 @@
 title: Using FilterSpec and QuerySpec in an Application Stack
 doc_type: guide
 status: active
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 # Using FilterSpec and QuerySpec in an Application Stack
 
@@ -38,6 +38,15 @@ current caller independently of the submitted predicate.
 
 ## Access handler
 
+Define the response in the Access contract project.
+
+```csharp
+public sealed class CustomerSearchResponse(bool success, List<int>? ids, ErrorCollection? errors = null)
+    : ComponentResponse<List<int>>(success, ids, errors);
+```
+
+Return that concrete response from the handler.
+
 ```csharp
 var policy = FilterPolicy<CustomerCriteria>.Create()
     .Allow(x => x.Active, FilterOperation.Equals)
@@ -47,7 +56,7 @@ var policy = FilterPolicy<CustomerCriteria>.Create()
 
 var check = policy.Validate(request.Filter, request.Page.Size);
 if (!check.Success)
-    return new ComponentResponse<List<int>>(false, null, check.ErrorsCollection);
+    return new CustomerSearchResponse(false, null, check.ErrorsCollection);
 
 var map = FilterMap<CustomerCriteria, CustomerRow>.Create()
     .Map(x => x.Active, row => row.Status == "A")
@@ -60,7 +69,7 @@ var ids = await QuerySpec<CustomerRow>.For(db.Customers.Where(x => x.TenantId ==
     .Page(request.Page)
     .Select(x => x.Id)
     .ToListAsync(cancellationToken);
-return new ComponentResponse<List<int>>(true, ids);
+return new CustomerSearchResponse(true, ids);
 ```
 
 Reuse a built policy or mapping while its configuration remains valid. Keep
