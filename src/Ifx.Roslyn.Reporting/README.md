@@ -1,3 +1,10 @@
+---
+title: "Ifx.Roslyn.Reporting"
+doc_type: readme
+status: active
+last_updated: 2027-01-02
+---
+
 # Ifx.Roslyn.Reporting
 
 Non-packable net10.0 executable for report input/output and source metrics. It

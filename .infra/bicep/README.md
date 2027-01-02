@@ -1,3 +1,10 @@
+---
+title: "Azure Infrastructure"
+doc_type: readme
+status: active
+last_updated: 2027-01-02
+---
+
 # Azure Infrastructure
 
 No Azure resources are required for the current framework CI/CD workflow.

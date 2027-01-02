@@ -1,3 +1,10 @@
+---
+title: "Ifx.Roslyn.CodeFixes"
+doc_type: readme
+status: active
+last_updated: 2027-01-02
+---
+
 # Ifx.Roslyn.CodeFixes
 
 > Current project ownership: Ifx.Roslyn.CodeFixes. Public namespaces use the `vc.Ifx` root beginning with version 2.0.

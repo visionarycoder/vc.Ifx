@@ -1,8 +1,8 @@
 ---
-title: Reporting Verification: 2026-09-09
+title: "Reporting Verification: 2026-09-09"
 doc_type: report
 status: active
-last_updated: 2026-09-10
+last_updated: 2027-01-02
 ---
 # Reporting Verification: 2026-09-09
 

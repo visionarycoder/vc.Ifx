@@ -1,3 +1,10 @@
+---
+title: "Package Artifact Regressions"
+doc_type: readme
+status: active
+last_updated: 2027-01-02
+---
+
 # Package Artifact Regressions
 
 Run these isolated checks without building, restoring, testing or packing real

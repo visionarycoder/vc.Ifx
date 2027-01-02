@@ -1,3 +1,10 @@
+---
+title: "Ifx.Roslyn.Analyzers"
+doc_type: readme
+status: active
+last_updated: 2027-01-02
+---
+
 # Ifx.Roslyn.Analyzers
 
 > Current project ownership: Ifx.Roslyn.Analyzers. Public namespaces use the `vc.Ifx` root beginning with version 2.0.

@@ -1,3 +1,10 @@
+---
+title: "Ifx.Roslyn.Generators"
+doc_type: readme
+status: active
+last_updated: 2027-01-02
+---
+
 # Ifx.Roslyn.Generators
 
 `Ifx.Roslyn.Generators` contains source generators that turn explicit framework annotations into compile-time artifacts. The package keeps generated code deterministic and discoverable while avoiding runtime reflection for repetitive framework plumbing.

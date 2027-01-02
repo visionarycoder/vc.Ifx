@@ -1,3 +1,10 @@
+---
+title: "Independent CI Quality-Gate Review"
+doc_type: reference
+status: active
+last_updated: 2027-01-02
+---
+
 # Independent CI Quality-Gate Review
 
 Date: 2026-09-10. Reviewer: Agent J. Remediation route: Orchestrator to Mendel.

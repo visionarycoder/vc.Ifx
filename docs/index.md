@@ -1,13 +1,32 @@
 ---
-title: Living Architecture Playbook
-doc_type: reference
+title: "vc.Ifx documentation"
+doc_type: index
 status: active
-last_updated: 2026-12-29
+last_updated: 2027-01-02
 ---
-# Living Architecture Playbook
 
-For the current Ifx source layout, see
-[project ownership and migration](architecture/root-library-consolidation.md).
+# vc.Ifx documentation
+
+> [!tip] Find a contract
+> Read the [project ownership guide](architecture/root-library-consolidation.md) to choose a package. The [table of contents](toc.md) lists every document, including package guides and tooling references.
+
+## Build a component
+
+- [Component surface](component-surface.md) and [request and response contracts](../src/Ifx/Contracts.md)
+- [Filter contracts](filtering/filter-contract.md), [query contracts](filtering/query-contract.md) and [application examples](filtering/application-stack-usage.md)
+- [Package boundaries](architecture/package-boundaries.md) and [package verification](packaging/verification.md)
+
+## Review a design
+
+- [Architecture decisions](adr/index.md) and [decision reading order](adr/toc.md)
+- [Best practice guides](best-practices/readme.md) and [the 2025 Q4 radar](best-practices/radar.md)
+- [Quarterly review procedure](reviews/quarterly-radar-review.md) and [review artifacts](reviews/readme.md)
+
+## Work in this repository
+
+- [Onboarding](onboarding/readme.md), [repository instructions](../AGENTS.md) and [local skills](../.agents/skills-index.md)
+- [Roslyn diagnostic debt analyzer](roslyn/diagnostic-debt-analyzer.md) and [performance tests](../performance/README.md)
+- [Repository overview and version](../README.md)
 
 ## Code reuse contract proposals
 
@@ -15,52 +34,3 @@ For the current Ifx source layout, see
 - [Roslyn source normalization and token accounting](roslyn/source-normalization.md)
 - [Vector storage and index maintenance](architecture/code-reuse-index.md)
 - [Deterministic acceptance criteria](testing/code-reuse-acceptance.md)
-
-## Architecture Playbook
-
-Welcome to the **Architecture Playbook**.
-This repository captures **industry best practices**, **design patterns**, and a **Solution Architect Radar** to guide decision-making across specialties.
-
----
-
-## 📡 Solution Architect Radar
-
-See the current maturity map of practices across specialties:
-
-👉 [Architecture Governance Reviews](reviews/quarterly-radar-review.md)
-
----
-
-## 🏗️ Best Practice Capsules
-
-Specialist guidance is maintained as discoverable skills:
-
-- [Skills catalog](../.agents/skills-index.md)
-- [Repository instructions](../.github/copilot-instructions.md)
-
----
-
-## ⚙️ Copilot Instructions
-
-Guides for AI-assisted development:
-
-- [C# Design Patterns](../.agents/instructions/design-patterns.instructions.md)
-- [Repo Standards](../.agents/repo-standards.md)
-
----
-
-## 📚 Supporting Docs
-
-- [Onboarding Guide](./onboarding/readme.md)
-- [Architecture Decision Records](./adr/index.md)
-- [Roslyn Diagnostic Debt Analyzer](./roslyn/diagnostic-debt-analyzer.md)
-- [Architecture Governance Reviews](./reviews/readme.md)
-
----
-
-## 🔄 How to Use
-
-1. **Start with the Radar** → See what’s Adopt/Trial/Assess/Hold.
-2. **Dive into Capsules** → Learn best practices for each specialty.
-3. **Check Copilot Instructions** → Ensure AI-generated code/docs align with standards.
-4. **Capture Decisions** → Use ADRs for context-specific trade-offs.

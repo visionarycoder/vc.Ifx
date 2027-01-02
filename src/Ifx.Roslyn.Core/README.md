@@ -1,3 +1,10 @@
+---
+title: "Ifx.Roslyn.Core"
+doc_type: readme
+status: active
+last_updated: 2027-01-02
+---
+
 # Ifx.Roslyn.Core
 
 Shared netstandard2.0 diagnostic identities, descriptors, and architecture models.

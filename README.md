@@ -2,7 +2,7 @@
 title: vc.Ifx
 doc_type: readme
 status: active
-last_updated: 2026-12-29
+last_updated: 2027-01-02
 ---
 
 # vc.Ifx
@@ -11,6 +11,9 @@ last_updated: 2026-12-29
 [![MIT License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 vc.Ifx provides reusable .NET runtime components and Roslyn compiler tooling for application teams. It is a library and tooling repository; it does not contain an application host. Consumers select and reference the packages their applications require. vc.Ifx is one of the four vc.Framework component repositories: vc.Governance defines the delivery rules, vc.Agentic the agent procedures, and vc.Lingua the agent communication language.
+
+> [!tip] Documentation
+> Start with the [topic index](docs/index.md) or browse the [table of contents](docs/toc.md).
 
 ## Proposed code reuse contracts
 
@@ -44,7 +47,7 @@ All startup hooks direct agents to the repository's canonical guidance in [AGENT
 
 Update existing package references to the IDs above. The shared compiler contracts package is `vc.Ifx.Roslyn.Core`. Use `vc.Ifx.Roslyn.Core` and `vc.Ifx.Roslyn.Core.Diagnostics` for its source imports.
 
-The current Ifx package and runtime development version is **0.7.0**. The assembly identity derives from the public version as **0.7.0.0**. Rebuild consumers when moving from the previous assembly identity. See the [versioning policy](.agents/versioning.md) and [Directory.Build.props](Directory.Build.props).
+The current Ifx package and runtime development version is **0.7.1**. The assembly identity derives from the public version as **0.7.1.0**. Rebuild consumers when moving from the previous assembly identity. See the [versioning policy](.agents/versioning.md) and [Directory.Build.props](Directory.Build.props).
 
 **Breaking change in 0.7.0.** `ComponentResponse<T>` is now abstract. Define a concrete response in the provider contract and call the protected base constructor. Replace direct construction before rebuilding. See the [component contracts](src/Ifx/Contracts.md).
 
@@ -56,7 +59,7 @@ Add the package reference that matches your application. For example:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="vc.Ifx" Version="0.7.0" />
+  <PackageReference Include="vc.Ifx" Version="0.7.1" />
 </ItemGroup>
 ```
 

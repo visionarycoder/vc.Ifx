@@ -1,3 +1,10 @@
+---
+title: "Extracted compiler-host package verification"
+doc_type: readme
+status: active
+last_updated: 2027-01-02
+---
+
 # Extracted compiler-host package verification
 
 Bounded Gate 2 fixture. The runner does not edit framework source, package metadata

@@ -1,8 +1,8 @@
 ---
-title: System Map: Architecture Governance Artifacts
+title: "System Map: Architecture Governance Artifacts"
 doc_type: reference
 status: active
-last_updated: 2026-09-10
+last_updated: 2027-01-02
 ---
 
 # System Map: Architecture Governance Artifacts
