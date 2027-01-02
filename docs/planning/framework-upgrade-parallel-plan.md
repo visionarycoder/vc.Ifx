@@ -2,7 +2,7 @@
 title: vc.Ifx Parallel Upgrade Plan
 doc_type: plan
 status: active
-last_updated: 2026-12-29
+last_updated: 2027-01-01
 ---
 
 # vc.Ifx Parallel Upgrade Plan
@@ -10,6 +10,13 @@ last_updated: 2026-12-29
 ## Goal
 
 Apply the current owner override and [repository instructions](../../AGENTS.md) to new work. The dated acceptance reports, original project list, dependency order and parallel map describe earlier releases. Use the current solution for project membership. Do not recreate retired packages or claim their historical sections. New maintenance assignments use a dated section and the status protocol below. A documentation-only review records the documentation checks and grants no project coverage or release acceptance.
+
+### Component response inheritance, 2027-01-01
+
+Status: [ ] Ready [x] In-flight [ ] Blocked [ ] Complete
+Owner: Codex (Ifx)
+Updated: 2027-01-01
+Notes: Changed the generic component response to an abstract base with a protected constructor. Updated the public contract and the filtering example. No instruction changes were needed. The focused Release run of `scripts/Invoke-FrameworkTests.ps1` with `-NoRestore -Filter 'FullyQualifiedName~ComponentResponseContractTests|FullyQualifiedName~ComponentRequestContractTests'` passed 3 tests. `npm run instructions:check`, `python scripts/Test-ProjectHierarchy.py` and `scripts/Test-CSharpLayout.ps1` passed. Coverage, candidate CI and release acceptance remain open.
 
 ### Code reuse technical contracts, 2026-12-29
 

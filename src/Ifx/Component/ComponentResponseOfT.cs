@@ -3,10 +3,10 @@ using vc.Ifx.Errors;
 namespace vc.Ifx.Component;
 
 /// <summary>
-/// Represents the outcome of a component operation that returns a value.
+/// Base for a component contract response that returns a typed value.
 /// </summary>
 /// <typeparam name="T">The response value type.</typeparam>
-public sealed class ComponentResponse<T> : ComponentResponse
+public abstract class ComponentResponse<T> : ComponentResponse
 {
     /// <summary>
     /// Initializes a response with an explicit outcome, value, and optional error and fault details.
@@ -15,7 +15,7 @@ public sealed class ComponentResponse<T> : ComponentResponse
     /// <param name="value">The value returned by the operation.</param>
     /// <param name="errorsCollection">Errors reported by the operation.</param>
     /// <param name="faultsCollection">Faults reported by the operation.</param>
-    public ComponentResponse(
+    protected ComponentResponse(
         bool success,
         T? value,
         ErrorCollection? errorsCollection = null,

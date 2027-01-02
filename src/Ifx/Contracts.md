@@ -2,7 +2,7 @@
 title: "Component and value contracts"
 doc_type: readme
 status: active
-last_updated: 2026-12-07
+last_updated: 2027-01-01
 ---
 
 # Component and value contracts
@@ -18,6 +18,8 @@ See [[../../docs/architecture/root-library-consolidation#Infrastructure scope|in
 ## Component operations
 
 Use [ComponentResponse](Component/ComponentResponse.cs) and [ComponentResponse<T>](Component/ComponentResponseOfT.cs) for outcomes that distinguish business errors from operational faults. `Success` states whether the required result was achieved. A successful save can include a fault from a secondary operation. A fault that prevents the save can accompany failure. Omitted collections resolve to their empty values. The generic response adds `Value`.
+
+Define concrete requests and responses in the provider's contract project. Put operation fields on those types as properties. Derive from `ComponentRequest` and `ComponentResponse` for a fixed set of named properties. For a single typed value, derive a concrete response from the abstract `ComponentResponse<T>` and pass the value and outcome to its protected constructor. This changes direct construction of the former sealed generic type. Callers must construct the provider's concrete response instead.
 
 | Type | Contract |
 | --- | --- |
