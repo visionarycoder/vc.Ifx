@@ -6,7 +6,7 @@ namespace vc.Ifx.Component;
 /// Base for a component contract response that returns a typed value.
 /// </summary>
 /// <typeparam name="T">The response value type.</typeparam>
-public abstract class ComponentResponse<T> : ComponentResponse
+public class ComponentResponse<T> : ComponentResponse
 {
     /// <summary>
     /// Initializes a response with an explicit outcome, value, and optional error and fault details.
@@ -15,7 +15,7 @@ public abstract class ComponentResponse<T> : ComponentResponse
     /// <param name="value">The value returned by the operation.</param>
     /// <param name="errorsCollection">Errors reported by the operation.</param>
     /// <param name="faultsCollection">Faults reported by the operation.</param>
-    protected ComponentResponse(
+    public ComponentResponse(
         bool success,
         T? value,
         ErrorCollection? errorsCollection = null,
