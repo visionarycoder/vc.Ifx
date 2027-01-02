@@ -2,7 +2,7 @@
 title: Quarterly Radar & Capsules Review
 doc_type: report
 status: active
-last_updated: 2026-09-10
+last_updated: 2027-01-02
 ---
 
 # Quarterly Radar & Capsules Review
@@ -107,4 +107,4 @@ timeline
 ## Related Visuals
 
 - [Branching Strategy Diagram](branching-strategy.md#branching-strategy-playbook)
-- [Radar Review](quarterly-radar-review.md#visual-radar-mermaid)
+- [Solution Architect Radar, 2025 Q4](../best-practices/radar.md)

@@ -2,13 +2,13 @@
 title: Prompt Catalog
 doc_type: readme
 status: active
-last_updated: 2026-07-26
+last_updated: 2027-01-02
 target_audience: both
 complexity: low
 estimated_tokens: 1103
 prerequisites: []
 related_skills: []
-appliesTo: **/*.prompt.md
+appliesTo: "**/*.prompt.md"
 tags:
   - prompts
   - catalog

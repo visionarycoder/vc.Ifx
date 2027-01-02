@@ -2,7 +2,7 @@
 title: Agent Skills Index
 doc_type: index
 status: active
-last_updated: 2026-12-01
+last_updated: 2027-01-02
 tags:
   - skills
   - agents
@@ -22,7 +22,6 @@ Reusable skill packages live in this folder. GitHub Copilot supports the `.agent
 - [[migrate-dotnet8-to-dotnet9/SKILL]]
 - [[migrate-mstest-v1v2-to-v3/SKILL]]
 - [[saam-ontology/SKILL]]
-- [[vbd-phased-modernization/SKILL]]
 - [[wa-state-afrs/SKILL]]
 - [[wa-state-cams/SKILL]]
 - [[wa-state-fems/SKILL]]

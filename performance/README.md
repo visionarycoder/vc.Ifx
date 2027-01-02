@@ -1,3 +1,10 @@
+---
+title: "Framework benchmarks"
+doc_type: readme
+status: active
+last_updated: 2027-01-02
+---
+
 # Framework benchmarks
 
 Run from the repository root in PowerShell 7 with SDK 10.0.401:

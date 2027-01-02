@@ -1,3 +1,10 @@
+---
+title: "vc.Ifx.Roslyn.Reporting"
+doc_type: readme
+status: active
+last_updated: 2027-01-02
+---
+
 # vc.Ifx.Roslyn.Reporting
 
 net10.0 library for deterministic, versioned SARIF, exact Coverlet coverage and

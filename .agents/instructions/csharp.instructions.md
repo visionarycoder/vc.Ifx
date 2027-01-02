@@ -1,9 +1,9 @@
 ---
 applyTo: "**/*.cs"
-title: Copilot Instructions: Core C# Generation
+title: "Copilot Instructions: Core C# Generation"
 doc_type: instruction
 status: active
-last_updated: 2026-12-04
+last_updated: 2027-01-02
 ---
 
 # Copilot Instructions: Core C# Generation

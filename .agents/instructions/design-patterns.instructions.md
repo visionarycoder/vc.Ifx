@@ -1,9 +1,9 @@
 ---
-title: Copilot Instructions: C# Design Patterns
+title: "Copilot Instructions: C# Design Patterns"
 applyTo: '**/*.cs'
 doc_type: instruction
 status: active
-last_updated: 2026-12-04
+last_updated: 2027-01-02
 ---
 
 # Copilot Instructions: C# Design Patterns

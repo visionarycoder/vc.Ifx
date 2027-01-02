@@ -1,3 +1,10 @@
+---
+title: "Cross-Package Integration Regressions"
+doc_type: readme
+status: active
+last_updated: 2027-01-02
+---
+
 # Cross-Package Integration Regressions
 
 This project exercises stable public contracts across package boundaries. All HTTP
